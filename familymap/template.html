@@ -456,6 +456,11 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 @media (max-width:899px){.jump{padding-bottom:calc(env(safe-area-inset-bottom) * .5)!important}.jump a,.jump a:first-child{min-height:52px!important;padding:4px 2px!important}.jump .ni{width:28px;height:28px}}
 footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 @media (max-width:899px){.dd.ftc{top:auto!important;bottom:-38px!important;right:12px!important;--s:34px!important}footer{padding-bottom:56px}}
+/* keep-clear rules (Matt 10 Dec): corner doodles get reserved space; tests/layout/doodles-clear.test.cjs checks every width */
+#stampsec h2,#stampsec .sub,#coming h2,#photos h2{padding-right:60px}
+@media (min-width:900px){.hero .wrap{padding-top:78px!important}}
+@media (min-width:700px){.prog,.progl{margin-right:54px}.dd.roopos{bottom:18px!important;right:0!important;--s:46px!important}}
+@media (max-width:899px){.hero .wrap{padding-top:58px!important}.dd.sunpos{top:6px!important;right:auto!important;left:calc(50% - 22px)!important}}
 </style>
 </head>
 <body>

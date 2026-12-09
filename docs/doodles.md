@@ -29,6 +29,13 @@ then scores each doodle: +20 if the day is in its `days`, +3 per matching word, 
 it was used the day before. Doodles tied to other countries are never used. Ties break on a stable hash, so the same
 build gives the same page. The sidebar/tab-bar icons are doodles too (`map`, `camera`, `plane`, `stamp`).
 
+## Never over text
+
+Doodles are placed by hand-picked CSS, so CI runs `node --test tests/layout/` after the build: it loads the page at every
+phone width from 320 to 460 px (all iPhones and Android phones), tablets and laptops, and fails the deploy if the drawn part
+of any doodle touches visible text. Run it locally after `uv run build-site` before pushing a template change. Fix a
+failure by reserving space (padding beside the text) rather than nudging the doodle a few pixels.
+
 ## Adding a doodle (nightly job step 1b3, or by hand)
 
 1. If nothing in `doodles.json` fits a new place, food, animal or activity (temples at Angkor, elephants or yoga in
