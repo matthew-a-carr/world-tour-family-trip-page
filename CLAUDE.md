@@ -15,7 +15,7 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
 - **Infrastructure is Terraform in `infra/`**, applied by Actions on `main`. Never change Cloudflare by hand or with another
   tool (the Vercel `world-tour` CNAME is the one exception, see docs/setup.md); never run `terraform apply` locally. Don't remove `prevent_destroy` on the media bucket.
 - Matt's rules for this page: every photo stays, full quality, no archiving or per-leg pages; days at a place, never
-  nights; captions short and factual, no humour or AI-slop words; Vietnamese + English.
+  nights; captions short, based on what we did, witty but heartfelt (Matt, 9 Dec; replaces "factual, no humour"), no AI-slop words; Vietnamese + English.
 - Secrets come from GitHub Actions secrets or the Claude environment (`docs/setup.md`), never from files. Never print, log or
   commit them. That includes the iCloud album token (`ICLOUD_ALBUM_TOKEN` / `ALBUM_TOKEN`).
 - **Python = uv + the latest Python (3.14, `.python-version`).** All tooling is the `family_site` package in `src/`
