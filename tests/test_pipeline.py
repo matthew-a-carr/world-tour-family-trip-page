@@ -54,3 +54,23 @@ def test_built_page_has_no_photo_coordinates(tmp_path):
     assert not any(k in p for p in photos for k in ("area", "gps", "lat", "lon", "id", "dhash"))
     assert all(p["p"]["1080"] for p in photos)
     assert '"area"' not in json.dumps(photos)
+
+
+def test_every_page_text_is_marked_and_translated():
+    """Matt 9 Dec 2026: no English left on the Vietnamese page. Fails CI (and previews) if the template has text that
+    isn't marked for translation, or a UI string with no Vietnamese. Fix: mark it (data-u / U('...')), then translate
+    it in the Claude project (i18n.py todo / set) so the nightly sync brings it here."""
+    from family_site.fm.i18n import problems
+    from family_site.paths import DATA
+
+    bad = problems((DATA / "template.html").read_text(encoding="utf-8"))
+    assert not bad, "\n".join(bad)
+
+
+def test_check_catches_unmarked_text():
+    from family_site.fm.i18n import unmarked
+
+    tpl = '<div><button>▶ Play the trip</button><span data-u>Ok text</span></div><script>x.setAttribute("a",1);'
+    tpl += "b.setAttribute('aria-label','Play again');c.innerHTML='<i aria-label=\"Zoom in\"></i>'</script>"
+    bad = " ".join(unmarked(tpl))
+    assert "Play the trip" in bad and "Play again" in bad and "Zoom in" in bad and "Ok text" not in bad

@@ -16,6 +16,7 @@ from family_site.fm.build import MODES
 from family_site.paths import DATA, FAMILY_MAP
 
 COPY = ("template.html", "places.json", "captions.json", "i18n.json", "geo.json", "km-cache.json")
+OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job (must show a person)
 EMOJI = {e for e, _ in MODES}
 
 
@@ -43,6 +44,9 @@ def main() -> None:
     DATA.mkdir(exist_ok=True)
     for name in COPY:
         shutil.copy2(FAMILY_MAP / name, DATA / name)
+    for name in OPTIONAL:
+        if (FAMILY_MAP / name).exists():
+            shutil.copy2(FAMILY_MAP / name, DATA / name)
     route = json.loads((FAMILY_MAP.parent / "route" / "route.json").read_text(encoding="utf-8"))
     write_json("route.json", sanitise_route(route))
     write_json("days.json", days())

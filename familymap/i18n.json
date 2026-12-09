@@ -40,6 +40,9 @@
   "Back in the big city for a few days before Christmas.": {
    "vi": "Trở lại thành phố lớn vài ngày trước Giáng sinh."
   },
+  "Back to the start": {
+   "vi": "Về điểm xuất phát"
+  },
   "Bags packed, goodbyes said, and off to Hanoi.": {
    "vi": "Xếp xong hành lý, chào tạm biệt mọi người, và lên đường đi Hà Nội."
   },
@@ -79,6 +82,9 @@
   "Chile": {
    "vi": "Chile"
   },
+  "Choose a stop": {
+   "vi": "Chọn một điểm dừng"
+  },
   "Christmas at the end of the world, Patagonia": {
    "vi": "Giáng sinh ở tận cùng thế giới, Patagonia"
   },
@@ -87,6 +93,12 @@
   },
   "Christmas with family in Ben Tre, a couple of hours south of Saigon.": {
    "vi": "Giáng sinh cùng gia đình ở Bến Tre, cách Sài Gòn vài tiếng về phía nam."
+  },
+  "Close": {
+   "vi": "Đóng"
+  },
+  "Close the tour": {
+   "vi": "Đóng chuyến xem"
   },
   "Close tour": {
    "vi": "Đóng chuyến xem"
@@ -121,6 +133,9 @@
   "Drawing the map…": {
    "vi": "Đang vẽ bản đồ…"
   },
+  "Drifted through the Trang An caves, then every step up Mua Cave. Worth it.": {
+   "vi": "Lênh đênh qua các hang động Tràng An, rồi leo từng bậc lên Hang Múa. Rất đáng."
+  },
   "Dubai": {
    "vi": "Dubai"
   },
@@ -129,6 +144,9 @@
   },
   "Finding where we are…": {
    "vi": "Đang tìm xem chúng mình ở đâu…"
+  },
+  "First day on the bikes: Heaven's Gate, Twin Mountains, numb bums.": {
+   "vi": "Ngày đầu trên xe máy: Cổng Trời, Núi Đôi, và cái mông tê cứng."
   },
   "First day on the bikes: Heaven's Gate, Twin Mountains, pine forests.": {
    "vi": "Ngày đầu ngồi xe máy: Cổng Trời, núi Đôi, rừng thông."
@@ -169,6 +187,9 @@
   "Hoan Kiem Lake": {
    "vi": "Hồ Hoàn Kiếm"
   },
+  "House handed over, bags on our backs, one very long flight to Hanoi.": {
+   "vi": "Nhà đã giao, ba lô trên vai, và một chuyến bay rất dài tới Hà Nội."
+  },
   "In {n} days": {
    "vi": "{n} ngày nữa"
   },
@@ -190,6 +211,9 @@
   "Landed at dawn in Vietnam's capital: the Old Quarter, Hoan Kiem Lake and the first bowls of phở.": {
    "vi": "Hạ cánh lúc bình minh ở thủ đô Việt Nam: phố cổ, hồ Hoàn Kiếm và những bát phở đầu tiên."
   },
+  "Landed at dawn, napped like pros, then a slow lap of Hoan Kiem Lake.": {
+   "vi": "Hạ cánh lúc bình minh, ngủ bù một giấc ngon lành, rồi thong thả dạo một vòng Hồ Hoàn Kiếm."
+  },
   "Landed at dawn, napped, then lost ourselves in Hanoi's Old Quarter and round Hoan Kiem Lake.": {
    "vi": "Hạ cánh lúc bình minh, chợp mắt một chút, rồi lang thang khắp phố cổ Hà Nội và quanh hồ Hoàn Kiếm."
   },
@@ -205,11 +229,17 @@
   "Landing in Hanoi": {
    "vi": "Hạ cánh ở Hà Nội"
   },
+  "Language": {
+   "vi": "Ngôn ngữ"
+  },
   "Laos": {
    "vi": "Lào"
   },
   "Last day of the loop: the Nho Que river, then back to Ha Giang and on to Hanoi.": {
    "vi": "Ngày cuối của cung đường: sông Nho Quế, rồi về lại Hà Giang và đi tiếp về Hà Nội."
+  },
+  "Last morning on the loop by the Nho Que. Sad to leave, sore to sit.": {
+   "vi": "Buổi sáng cuối của cung đường bên sông Nho Quế. Buồn vì phải đi, mỏi vì phải ngồi."
   },
   "Last updated {d}.": {
    "vi": "Cập nhật lần cuối {d}."
@@ -228,6 +258,15 @@
   },
   "Malaysia": {
    "vi": "Malaysia"
+  },
+  "Map": {
+   "vi": "Bản đồ"
+  },
+  "Map of the route": {
+   "vi": "Bản đồ hành trình"
+  },
+  "Map view": {
+   "vi": "Kiểu xem bản đồ"
   },
   "Matt and Tina’s Race Across the World": {
    "vi": "Matt và Tina vòng quanh thế giới"
@@ -262,6 +301,9 @@
   "Next in {n} days": {
    "vi": "Tiếp theo, {n} ngày nữa"
   },
+  "Next stop": {
+   "vi": "Điểm dừng tiếp theo"
+  },
   "Next tomorrow": {
    "vi": "Tiếp theo, ngày mai"
   },
@@ -279,6 +321,9 @@
   },
   "Night train": {
    "vi": "Tàu đêm"
+  },
+  "Night train to Da Nang. We'll call what we did on it sleeping.": {
+   "vi": "Tàu đêm vào Đà Nẵng. Tạm gọi những gì chúng mình làm trên tàu là ngủ."
   },
   "Night train to {to}": {
    "vi": "Tàu đêm đi {to}"
@@ -310,6 +355,9 @@
   "On the night train to {to}": {
    "vi": "Trên tàu đêm đi {to}"
   },
+  "Open {d} photos": {
+   "vi": "Mở ảnh ngày {d}"
+  },
   "Our photos and videos, newest first": {
    "vi": "Ảnh và video của chúng mình, mới nhất trước"
   },
@@ -331,6 +379,9 @@
   "Patagonia": {
    "vi": "Patagonia"
   },
+  "Pause": {
+   "vi": "Tạm dừng"
+  },
   "Penang's street food, the Cameron Highlands tea country and Kuala Lumpur.": {
    "vi": "Ẩm thực đường phố Penang, đồi chè Cameron Highlands và Kuala Lumpur."
   },
@@ -343,11 +394,32 @@
   "Phnom Penh": {
    "vi": "Phnôm Pênh"
   },
+  "Photo from {p}": {
+   "vi": "Ảnh ở {p}"
+  },
+  "Photo of the day": {
+   "vi": "Ảnh của ngày"
+  },
+  "Photos": {
+   "vi": "Ảnh"
+  },
   "Phu Quoc": {
    "vi": "Phú Quốc"
   },
+  "Play": {
+   "vi": "Phát"
+  },
+  "Play again": {
+   "vi": "Xem lại"
+  },
   "Play the trip": {
    "vi": "Xem cả chuyến đi"
+  },
+  "Previous": {
+   "vi": "Trước"
+  },
+  "Previous stop": {
+   "vi": "Điểm dừng trước"
   },
   "Quito and the Quilotoa crater lake.": {
    "vi": "Quito và hồ miệng núi lửa Quilotoa."
@@ -357,6 +429,9 @@
   },
   "Saigon": {
    "vi": "Sài Gòn"
+  },
+  "Sections": {
+   "vi": "Các mục"
   },
   "See the story ↓": {
    "vi": "Xem câu chuyện ↓"
@@ -382,17 +457,35 @@
   "Sleeper bus north to Ha Giang to start the loop.": {
    "vi": "Đi xe giường nằm lên Hà Giang để bắt đầu cung đường vòng."
   },
+  "Sleeper bus north to Ha Giang. Legroom optional, excitement not.": {
+   "vi": "Xe giường nằm lên Hà Giang. Chỗ để chân thì ít, nhưng háo hức thì nhiều."
+  },
   "Solid is where we’ve been, dotted is still to come.": {
    "vi": "Nét liền là nơi đã đi, nét đứt là nơi sắp tới."
   },
+  "Sound": {
+   "vi": "Âm thanh"
+  },
+  "Sound off": {
+   "vi": "Tắt tiếng"
+  },
+  "Sound on": {
+   "vi": "Bật tiếng"
+  },
   "South Korea": {
    "vi": "Hàn Quốc"
+  },
+  "Speed": {
+   "vi": "Tốc độ"
   },
   "Spring in Korea, from Busan up to Seoul.": {
    "vi": "Mùa xuân ở Hàn Quốc, từ Busan lên Seoul."
   },
   "Sri Lanka": {
    "vi": "Sri Lanka"
+  },
+  "Stamps": {
+   "vi": "Con dấu"
   },
   "Still to come": {
    "vi": "Sắp tới"
@@ -466,6 +559,12 @@
   "Vietnam's central coast: beaches, the Marble Mountains and Hoi An's lantern-lit old town next door.": {
    "vi": "Bờ biển miền Trung Việt Nam: bãi biển, Ngũ Hành Sơn và phố cổ Hội An lung linh đèn lồng ngay bên cạnh."
   },
+  "Waved at China from Lung Cu, then held on tight over Ma Pi Leng.": {
+   "vi": "Vẫy tay chào Trung Quốc từ Lũng Cú, rồi bám chặt khi vượt đèo Mã Pí Lèng."
+  },
+  "What’s next": {
+   "vi": "Chặng tiếp theo"
+  },
   "Where we are": {
    "vi": "Chúng mình đang ở đâu"
   },
@@ -474,6 +573,12 @@
   },
   "Wildlife in the Pantanal and the Iguaçu Falls.": {
    "vi": "Động vật hoang dã ở Pantanal và thác Iguaçu."
+  },
+  "Zoom in": {
+   "vi": "Phóng to"
+  },
+  "Zoom out": {
+   "vi": "Thu nhỏ"
   },
   "and": {
    "vi": "và"

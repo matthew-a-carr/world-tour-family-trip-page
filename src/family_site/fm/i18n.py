@@ -3,6 +3,7 @@ Translating new strings stays in the Claude nightly job (it writes the project c
 
 import json
 import re
+from html.parser import HTMLParser
 
 from family_site.paths import DATA
 
@@ -24,6 +25,81 @@ def ui_strings(tpl):
         if s.strip():
             out.add(s.strip())
     return out
+
+
+ATTR = re.compile(r'(?:aria-label|title|alt|placeholder)="([^"\'+<>]*[A-Za-z][^"\'+<>]*)"')
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+def _scripts(tpl):
+    js = "".join(re.findall(r"<script(?![^>]*application/json)[^>]*>(.*?)</script>", tpl, re.S))
+    return re.sub(r"(^|[\s;{}])//[^\n]*", r"\1", js)  # drop // comments (not URLs)
+
+
+def label_strings(tpl):
+    """Static aria-label/title/alt values in the markup (the template translates them on load)."""
+    html = re.sub(r"<script.*?</script>", "", tpl, flags=re.S)
+    return {m.strip() for m in ATTR.findall(html)}
+
+
+class _Text(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.st: list = []
+        self.out: list = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID:
+            self.st.append((tag, dict(attrs)))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.st) - 1, -1, -1):
+            if self.st[i][0] == tag:
+                del self.st[i:]
+                break
+
+    def handle_data(self, data):
+        x = data.strip()
+        if not x or not re.search("[A-Za-z]{2,}", x):
+            return
+        if any(t in ("script", "style", "title") for t, _ in self.st) or any(
+            a.get("translate") == "no" for _, a in self.st
+        ):
+            return
+        if self.st and "data-u" in self.st[-1][1]:
+            return
+        self.out.append(f"line {self.getpos()[0]}: text not marked data-u: {x[:80]!r}")
+
+
+def unmarked(tpl):
+    """Page text a Vietnamese reader would see in English (Matt, 9 Dec 2026: "none of the text like this is missed
+    again"): markup text not marked data-u, and script text or labels not wrapped in U(...)."""
+    p = _Text()
+    p.feed(tpl)
+    out = p.out
+    js, ok = _scripts(tpl), ui_strings(tpl)
+    out += [f"script label not wrapped in U(): {m.group(1)!r}" for m in ATTR.finditer(js)]
+    for m in re.finditer(r"setAttribute\('(?:aria-label|title|alt|placeholder)',([^;]*)", js):
+        for q in re.finditer(r"'([^']*[A-Za-z][^']*)'", m.group(1)):
+            if not m.group(1)[: q.start()].endswith("U("):
+                out.append(f"script label not wrapped in U(): {q.group(1)!r}")
+    for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'", js):
+        x = m.group(1)
+        prose = re.search(r"\b[A-Za-z]{2,}\s+[A-Za-z]{2,}", x)
+        if prose and not re.search(r'[<>{};=#/"]|\.\w|^\w+-', x) and x.strip() not in ok:
+            out.append(f"script text not wrapped in U(): {x[:80]!r}")
+    return out
+
+
+def problems(tpl, store=None):
+    """Everything that would show untranslated: unmarked text plus UI strings with no translation."""
+    st = store or load()
+    bad = unmarked(tpl)
+    for lang in st["langs"]:
+        if lang != "en":
+            ui = ui_strings(tpl) | label_strings(tpl)
+            bad += [f"no {lang} translation: {s!r}" for s in sorted(ui) if lang not in st["strings"].get(s, {})]
+    return bad
 
 
 def data_strings(data):
@@ -55,7 +131,7 @@ def data_strings(data):
 def embed(data, tpl):
     st = load()
     langs = st.get("langs", ["en"])
-    want = ui_strings(tpl) | data_strings(data)
+    want = ui_strings(tpl) | label_strings(tpl) | data_strings(data)
     tr = {
         lang: {s: st["strings"][s][lang] for s in want if lang in st["strings"].get(s, {})}
         for lang in langs

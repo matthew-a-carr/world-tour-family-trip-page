@@ -30,8 +30,13 @@ def test_media_and_missing_fail(tmp_path):
     assert "missing site/index.html" in errs
 
 
-def test_real_site_passes():
-    _, errs = check(SITE)
+def test_real_site_passes(tmp_path):
+    from family_site.fm.build import build
+
+    build("2026-12-09", tmp_path)
+    for f in ("_headers", "robots.txt"):
+        (tmp_path / f).write_bytes((SITE / f).read_bytes())
+    _, errs = check(tmp_path)
     assert errs == []
 
 

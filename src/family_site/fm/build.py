@@ -248,7 +248,7 @@ def add_km(nodes, trail):
         GX.save_cache(kmc)
 
 
-def build(today: str, out: Path, template: Path | None = None) -> dict:
+def build(today: str, out: Path, template: Path | None = None, captions: Path | None = None) -> dict:
     route = _load("route.json", None)
     P = _load("places.json", None)
     _, notes = places_auto.fill(P, route)
@@ -273,7 +273,7 @@ def build(today: str, out: Path, template: Path | None = None) -> dict:
         if w:
             n["where"] = w
     DAYS = _load("days.json", {})
-    CAPS = _load("captions.json", {})
+    CAPS = json.loads(captions.read_text(encoding="utf-8")) if captions else _load("captions.json", {})
     for n in nodes:
         ds = sorted({p.get("date") for p in n["photos"] if p.get("date")})
         days = {d: label(DAYS[d], n.get("name")) for d in ds if d in DAYS}
@@ -318,6 +318,17 @@ def build(today: str, out: Path, template: Path | None = None) -> dict:
         moments=moments,
         weather=weather,
     )
+    # photo of the day (Tina 9 Dec): latest day in potd.json whose pick is on the page; Matt: it must show a person, so
+    # the nightly Claude job picks it (never random). No pick, no Polaroid.
+    potd = _load("potd.json", {})
+    on_page = {p["file"]: (n["id"], p) for n in nodes for p in n["photos"] if not p.get("video")}
+    for d in sorted((d for d in potd if d <= today), reverse=True):
+        if potd[d] in on_page:
+            nid, p = on_page[potd[d]]
+            data["potd"] = dict(
+                k=p["file"][:-4], v=p.get("v", ""), lq=p.get("lq", ""), date=p.get("date") or d, node=nid
+            )
+            break
     data["langs"], data["tr"] = i18n.embed(data, tpl)
     geo_bytes = (DATA / "geo.json").read_bytes()
     data["geov"] = "".join(chr(97 + int(c, 16)) for c in hashlib.sha256(geo_bytes).hexdigest()[:10])
@@ -366,8 +377,9 @@ def main() -> None:
     ap.add_argument("--today", default=ict_today())
     ap.add_argument("--out", type=Path, default=SITE)
     ap.add_argument("--template", type=Path)
+    ap.add_argument("--captions", type=Path, help="preview a caption style")
     a = ap.parse_args()
-    build(a.today, a.out, a.template)
+    build(a.today, a.out, a.template, a.captions)
 
 
 if __name__ == "__main__":
