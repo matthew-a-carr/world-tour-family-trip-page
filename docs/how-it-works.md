@@ -43,9 +43,9 @@ One GitHub Actions workflow, `.github/workflows/ci-cd.yml`, on every push:
 - `site/` is committed already built (the build needs the Claude project folder, which Actions can't see).
 - Secrets: GitHub Actions secrets for the pipeline; Claude environment secrets for the nightly job (`docs/setup.md`).
 
-## Nightly (once switched on; artifact keeps running in parallel)
+## Nightly (live since 9 Dec 2026; artifact keeps running in parallel)
 
-The family page job (`travel-plan/jobs/family-page.md` in the Claude project) adds, after its artifact publish:
+The family page job (`travel-plan/jobs/family-page.md` step (3b) in the Claude project) runs, after its artifact publish and under the same lock:
 1. `uv run sync-media`
 2. `uv run build-site`
 3. `uv run check-site`, then commit `site/` + `media-uploaded.json` and push to `main` (only if changed). Actions deploys it.
