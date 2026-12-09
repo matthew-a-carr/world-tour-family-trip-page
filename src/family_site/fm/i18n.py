@@ -139,3 +139,23 @@ def embed(data, tpl):
         if lang != "en"
     }
     return langs, tr
+
+
+def todo_main() -> None:
+    """`uv run i18n-todo`: JSON {lang: [English strings on the page with no translation]} for the page as it would be
+    built now from familymap/ (template + data, including place names of photos added by album sync). The nightly job
+    translates them into the Claude project's i18n.json (i18n.py set), then `uv run sync-inputs` brings them here."""
+    import tempfile
+    from pathlib import Path
+
+    from family_site.fm.build import build, ict_today
+
+    with tempfile.TemporaryDirectory() as td:
+        data = build(ict_today(), Path(td))
+    tpl = (DATA / "template.html").read_text(encoding="utf-8")
+    st = load()
+    want = sorted(ui_strings(tpl) | label_strings(tpl) | data_strings(data))
+    todo = {lang: [s for s in want if lang not in st["strings"].get(s, {})] for lang in st["langs"] if lang != "en"}
+    print(json.dumps(todo, ensure_ascii=False, indent=1))
+    for b in unmarked(tpl):
+        print("UNMARKED", b)

@@ -26,7 +26,7 @@ flowchart LR
   subgraph Claude["Claude project (nightly 23:03 ICT)"]
     C[captions + Vietnamese<br/>route, template]
     SI[uv run sync-inputs]
-    AR[Claude artifact<br/>parallel for now]
+    AR[Old artifact link<br/>"we have moved" button]
   end
   V[Vercel DNS<br/>world-tour CNAME]
   FAM[👪 Family<br/>world-tour.matthewcarr.dev]
@@ -66,7 +66,7 @@ sequenceDiagram
   GA->>GH: commit familymap/photos.json + trail.json
   GA->>GA: CI/CD: build-site → check-site → terraform
   GA->>P: wrangler pages deploy (production)
-  J->>J: captions + Vietnamese for new days (artifact too)
+  J->>J: captions, photo of the day, Vietnamese (uv run i18n-todo)
   J->>GH: uv run sync-inputs, push familymap/
   GH->>GA: push → build and deploy again
 ```

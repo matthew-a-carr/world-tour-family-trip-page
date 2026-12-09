@@ -1,10 +1,10 @@
 # world-tour-family-trip-page
 
 Matt and Tina's family trip page ("Matt and Tina's Race Across the World") on Cloudflare Pages,
-running **in parallel** with the Claude artifact (5ATCrKSth9T8zL5ty326b9) for now.
+the only family page since 10 Dec 2026 (the old Claude artifact link shows a "we've moved" button).
 
 ## How it fits together
-- **Page:** built in CI from `familymap/` (`uv run build-site`, same logic as the artifact) into `site/`. Plain HTML/CSS/JS.
+- **Page:** built in CI from `familymap/` (`uv run build-site`) into `site/`. Plain HTML/CSS/JS.
 - **Media:** R2 bucket `family-trip-media`, served at `/_blob/<id>` by `functions/_blob/[id].js`.
 - **Infra:** Terraform in `infra/` (Cloudflare R2 + Pages + custom domain + album watcher Worker and its cron).
 - **Album watcher:** `worker/`, a Cloudflare Worker that checks the iCloud album every 30 minutes and sends GitHub an

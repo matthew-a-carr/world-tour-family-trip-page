@@ -22,12 +22,12 @@ Claude nightly job (23:03 ICT): captions + Vietnamese in the Claude project → 
 |---|---|---|
 | Page inputs | `familymap/` | `template.html`, `places.json`, `captions.json`, `i18n.json`, `geo.json`, `km-cache.json`, `route.json` (sanitised), `days.json` (from the nightly job) and `photos.json` + `trail.json` (from album sync). |
 | Photo list | `familymap/photos.json` | One entry per album item, keyed by its permanent iCloud master id: date/time taken, R2 ids, size, blurred preview, place name, rounded area (0.1°, ~11 km). **No exact GPS.** `trail.json` holds only km of day trips per day. |
-| Build | `uv run build-site` (`src/family_site/fm/`) | Port of the project's `family-map/build.py`; output is identical to the artifact build. Runs in CI. `site/index.html` and `site/geo.json` are build output and not committed. |
+| Build | `uv run build-site` (`src/family_site/fm/`) | Started as a port of the project's `family-map/build.py` (the repo is now the master). Runs in CI. `site/index.html` and `site/geo.json` are build output and not committed. |
 | Media | R2 bucket `family-trip-media` | One object per photo/video, key = 32 hex (artifact asset id for older items, `sha256(content)[:32]` for new ones). Never in git. |
 | Media server | `functions/_blob/[id].js` | Serves `/_blob/<id>` from R2 with Range support and year-long `immutable` caching. |
 | Album watcher | `worker/src/index.js`, Terraform `infra/worker.tf` (cron every 30 min) | Reads the album's item count and newest item (no downloads). Any change is sent to GitHub as `repository_dispatch` `album-changed` at the next check. Needs the `WORKER_GITHUB_TOKEN` secret; without it the change is held and sent once the token is added. State in R2 `_state/album-watch.json`. |
 | Album sync | `.github/workflows/album-sync.yml` → `uv run ingest` | Adds new album items (late uploads land on the day they were taken), drops removed ones, hides only an identical re-upload (same look, taken within 2 s), commits, then starts CI/CD. Safe to repeat; one run at a time. |
-| Nightly inputs | `uv run sync-inputs` (Claude nightly job) | Copies template, places, captions, Vietnamese, geo, km cache from the Claude project; writes the sanitised route (transport emoji only) and day names. |
+| Nightly inputs | `uv run sync-inputs` (Claude nightly job) | Copies places, captions, Vietnamese, geo, km cache, photo of the day from the Claude project (not the template: the repo's is the master); writes the sanitised route (transport emoji only) and day names. |
 | Headers | `site/_headers`, `site/robots.txt` | `noindex`, no referrer, HTML never cached. |
 | Tooling | `src/family_site/`, `pyproject.toml`, `uv.lock` | Python 3.14 via uv: `build-site`, `check-site`, `ingest`, `sync-inputs`, `album-status`, plus one-offs `seed-photos`, `sync-media`, `video-1080`, `photo-hq`. |
 
@@ -50,14 +50,14 @@ photo's own "taken" time and offset, so a photo uploaded days later goes on the 
 
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
   in the run summary (`https://<branch-with-dashes>.world-tour-family-trip-page.pages.dev`). Merge to `main` after Matt says go.
-  While the artifact still runs, the nightly `sync-inputs` copies the project's `template.html` over the repo one, so a
-  change that is live must also be in the project's `family-map/template.html`.
+  `familymap/template.html` is the master (the Claude artifact became a "we've moved" page on 10 Dec 2026).
 - Infrastructure lives only in `infra/` (Terraform). The one DNS record (`world-tour` CNAME on Vercel) is managed with Claude's Vercel connector.
 
 ## Nightly Claude job (captions and Vietnamese stay in Claude, Matt 9 Dec 2026)
 
-`travel-plan/jobs/family-page.md` step (3b), after the artifact publish and under the same lock: pull the repo,
-`uv run sync-inputs`, commit `familymap/` if changed, push to `main`. New photos show with no caption and in English
+`travel-plan/jobs/family-page.md`, under the job's lock: captions and photo of the day for new days, `uv run i18n-todo`
+(page text and place names with no Vietnamese, from the repo build) → translate into the project's i18n.json →
+`uv run sync-inputs` → pytest (includes the translation check) → commit `familymap/` → push to `main`. New photos show with no caption and in English
 until that night's run.
 
 ## Privacy

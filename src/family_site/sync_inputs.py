@@ -2,9 +2,10 @@
 
     uv run sync-inputs
 
-Copies template.html, places.json, captions.json, i18n.json, geo.json and km-cache.json as they are; writes days.json
+Copies places.json, captions.json, i18n.json, geo.json and km-cache.json as they are; writes days.json
 (day names from the day-by-day plan, people's names removed, via the project's days.py) and route.json SANITISED:
 each stop keeps only key, leg, place, first, last, firm and the transport emoji of 'how' (no numbers, times or text).
+template.html is NOT copied: since 10 Dec (artifact retired) familymap/template.html in the repo is the master.
 The photo list is NOT copied: GitHub Actions owns familymap/photos.json and trail.json (uv run ingest).
 """
 
@@ -15,7 +16,7 @@ import shutil
 from family_site.fm.build import MODES
 from family_site.paths import DATA, FAMILY_MAP
 
-COPY = ("template.html", "places.json", "captions.json", "i18n.json", "geo.json", "km-cache.json")
+COPY = ("places.json", "captions.json", "i18n.json", "geo.json", "km-cache.json")
 OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job (must show a person)
 EMOJI = {e for e, _ in MODES}
 
