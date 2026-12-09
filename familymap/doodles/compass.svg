@@ -1,1 +1,3 @@
-<circle class="o" style="fill:var(--dwhite)" cx="32" cy="34" r="20"/><path class="o" d="M32 11v3M28 9h8"/><path class="o in" style="fill:var(--d4)" d="M32 20l5 14h-10z"/><path class="o in" style="fill:var(--d3)" d="M27 34h10l-5 14z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" fill="none" stroke="#1d2a21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle class="o" style="fill:var(--dwhite,#ffffff)" cx="32" cy="34" r="20"/><path class="o" d="M32 11v3M28 9h8"/><path class="o in" style="fill:var(--d4,#e9764f)" d="M32 20l5 14h-10z"/><path class="o in" style="fill:var(--d3,#b3e2e7)" d="M27 34h10l-5 14z"/>
+</svg>

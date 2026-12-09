@@ -247,8 +247,8 @@ details.later[open] summary{margin-bottom:8px}
 @media (min-width:900px){#story{max-width:600px;margin:0 auto}}
 @media (min-width:900px){
 html{scroll-padding-top:16px}
-body{padding-left:220px}
-.jump{position:fixed;left:0;top:0;bottom:0;width:220px;border-bottom:0;border-right:1px solid var(--line);background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+body{padding-left:184px}
+.jump{position:fixed;left:0;top:0;bottom:0;width:184px;border-bottom:0;border-right:1px solid var(--line);background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 .jump .wrap{flex-direction:column;gap:2px;padding:28px 14px;max-width:none;overflow:visible}
 .jump a,.jump a:first-child{margin:0;min-height:48px;padding:0 14px;font-size:16px;border-bottom:0;border-radius:4px;gap:12px}
 .jump a span:first-child{font-size:20px}
@@ -260,7 +260,7 @@ body{padding-left:220px}
 /* phones: Instagram-style bottom tab bar (9 Dec, Matt) */
 @media (max-width:899px){
 html{scroll-padding-top:12px}
-body{padding-bottom:calc(48px + env(safe-area-inset-bottom) * .5)}
+body{padding-bottom:calc(56px + env(safe-area-inset-bottom) * .5)}
 .jump{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);padding-bottom:env(safe-area-inset-bottom)}
 .jump .wrap{justify-content:space-around;gap:0;padding:0;overflow:visible}
 .jump a,.jump a:first-child{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:4px 2px;margin:0;font-size:12px;border-bottom:0;border-top:3px solid transparent;margin-top:-1px}
@@ -401,7 +401,8 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 .dd .o.in{stroke:#1d2a21}
 @media (prefers-color-scheme:dark){#photos,#coming,#stampsec,footer{background:var(--peach)}}
 :root[data-pal=b]{--dink:#1d2a21;--dwhite:light-dark(#ffffff,#f4ecd9)}
-@media (prefers-color-scheme:dark){.dd{filter:drop-shadow(0 0 .7px #efe4cc) drop-shadow(0 0 .7px #efe4cc)}}
+/* dark mode (Matt 10 Dec): outer lines go cream, lines drawn on a fill (class "in") stay dark */
+@media (prefers-color-scheme:dark){.dd .o:not(.in),.jump .ni .o:not(.in){stroke:#efe4cc}}
 .dd .o{stroke:var(--dink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .dd.sunpos{top:12px}
 .dd.roopos{bottom:30px}
@@ -445,20 +446,19 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 /* nav icons are doodles too (Matt 10 Dec); phone tab bar slimmer */
 .jump .ni{display:inline-flex;width:26px;height:26px;flex:0 0 auto}
 .jump .ni svg{width:100%;height:100%;overflow:visible}
-.jump .ni .o{stroke:var(--dink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.jump .ni .o{stroke:var(--dink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .jump .ni .o:not([fill]){fill:none}.jump .ni .o.in{stroke:#1d2a21}
 .jump a:hover .ni,.jump a[aria-current=true] .ni{transform:rotate(-6deg) scale(1.06);transition:transform .2s}
-@media (min-width:900px){.jump .ni{width:30px;height:30px}}
-@media (prefers-color-scheme:dark){.jump .ni{filter:drop-shadow(0 0 .7px #efe4cc) drop-shadow(0 0 .7px #efe4cc)}}
-@media (max-width:899px){.jump{padding-bottom:calc(env(safe-area-inset-bottom) * .5)!important}.jump a,.jump a:first-child{min-height:44px!important;padding:3px 2px!important}.jump .ni{width:24px;height:24px}
-.jump a:not([aria-current=true]) .ni{opacity:.6}}
+@media (min-width:900px){.jump .ni{width:32px;height:32px}}
+.jump a .ni,.jump a:not([aria-current=true]) span.ni{opacity:1!important}
+@media (max-width:899px){.jump{padding-bottom:calc(env(safe-area-inset-bottom) * .5)!important}.jump a,.jump a:first-child{min-height:52px!important;padding:4px 2px!important}.jump .ni{width:28px;height:28px}}
+@media (max-width:899px){.dd.ftc{top:auto!important;bottom:-38px!important;right:12px!important;--s:34px!important}footer{padding-bottom:56px}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="lang" id="lang" role="group" aria-label="Language"></div>
   <div class="htop"><div class="htxt">
-  <p class="kick" data-u>Dec 2026 to Jan 2028</p>
   <h1><span data-u>Matt and Tina’s Race Across the World</span><i class="stk" aria-hidden="true">✈️</i></h1>
   <div class="now">
     <p class="where" id="where"><span id="wtxt" data-u>Finding where we are…</span><small id="wsub"></small></p>
@@ -688,7 +688,7 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   put(sw,'sprig','--s:48px;bottom:-24px;left:1%;--r:10deg','wide');
   put(sw,'bowl','--s:50px;bottom:-30px;right:3%;--r:-10deg');
   put(document.querySelector('#photos .wrap'),'camera','--s:50px;top:-4px;right:3%;--r:12deg');
-  put(document.querySelector('footer .wrap'),'chair','--s:46px;top:-6px;right:4%;--r:4deg');
+  put(document.querySelector('footer .wrap'),'chair','--s:46px;top:-6px;right:4%;--r:4deg','ftc');
   // the photo feed: one small doodle every few posts, in the margin beside the centred feed (laptops only)
   // doodles through the photo feed (Matt 9 Dec: a few around every photo day, like a scrapbook, all moving).
   // Laptops: three per day in the margins at different heights. Phones: two per day around the photo corners.

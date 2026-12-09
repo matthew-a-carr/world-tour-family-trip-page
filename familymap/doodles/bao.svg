@@ -1,1 +1,3 @@
-<path class="o" style="fill:#d9b27c" d="M6 44h52v10H6z"/><path class="o in" d="M14 44v10M24 44v10M34 44v10M44 44v10" opacity=".5"/><path class="o" style="fill:var(--dwhite)" d="M10 44c0-14 9-21 22-21s22 7 22 21z"/><path class="o in" d="M32 23l-7 9M32 23l7 9M32 23v10M32 23l-11 6M32 23l11 6" opacity=".55"/><path class="o" d="M22 17c-2-3 2-5 0-8M32 15c-2-3 2-5 0-8M42 17c-2-3 2-5 0-8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" fill="none" stroke="#1d2a21" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path class="o" style="fill:#d9b27c" d="M6 44h52v10H6z"/><path class="o in" d="M14 44v10M24 44v10M34 44v10M44 44v10" opacity=".5"/><path class="o" style="fill:var(--dwhite,#ffffff)" d="M10 44c0-14 9-21 22-21s22 7 22 21z"/><path class="o in" d="M32 23l-7 9M32 23l7 9M32 23v10M32 23l-11 6M32 23l11 6" opacity=".55"/><path class="o" d="M22 17c-2-3 2-5 0-8M32 15c-2-3 2-5 0-8M42 17c-2-3 2-5 0-8"/>
+</svg>

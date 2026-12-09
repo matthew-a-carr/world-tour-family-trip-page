@@ -1,8 +1,12 @@
 {
- "_about": "One entry per familymap/doodles/<name>.svg. countries: ISO codes from places.json, or [\"*\"] for anywhere. words: lower-case words or phrases that, found in a day's caption, day name, stop name, stop line or photo places, make this doodle fit that day. anim: wob (default), spin, fly, hop, sway. Drawn by the doodles skill (docs/doodles.md).",
+ "_about": "One entry per familymap/doodles/<name>.svg. countries: ISO codes from places.json, or [\"*\"] for anywhere. words: lower-case words or phrases that, found in a day's caption, day name, stop name, stop line or photo places, make this doodle fit that day. anim: wob (default), spin, fly, hop, sway. days: optional YYYY-MM-DD list of days whose photos show this thing (the nightly job adds them after looking at the photos); it then always appears on those days. Drawn by the doodles skill (docs/doodles.md).",
  "banhmi":   {"countries": ["vn"], "words": ["banh mi", "bánh mì", "street food", "lunch", "hoi an", "saigon", "hanoi", "old quarter"]},
  "bao":      {"countries": ["vn", "th", "my", "sg"], "words": ["bao", "dumpling", "dim sum", "street food", "dinner", "market"]},
  "bowl":     {"countries": ["vn", "kh", "la", "th"], "words": ["pho", "phở", "noodle", "bun", "bún", "dinner", "lunch", "food"]},
+ "cat":      {"countries": ["*"], "words": ["cat", "cats", "kitten", "cafe"], "days": ["2026-12-04", "2026-12-06", "2026-12-08"], "anim": "sway"},
+ "kid":      {"countries": ["*"], "words": ["kids", "children", "village", "school"], "days": ["2026-12-05"], "anim": "hop"},
+ "buddha":   {"countries": ["vn", "kh", "la", "th", "lk", "id", "kr", "jp", "mm"], "words": ["buddha", "pagoda", "temple", "chua", "monastery", "wat"], "days": ["2026-12-08"]},
+ "dragon":   {"countries": ["vn", "kh", "la", "th", "id", "kr", "jp", "sg", "my"], "words": ["dragon", "mua cave", "hang mua", "dragon bridge", "ha long", "komodo"], "days": ["2026-12-08", "2026-12-09"], "anim": "fly"},
  "camera":   {"countries": ["*"], "words": ["photo", "view", "viewpoint", "sights", "old quarter", "walk"]},
  "chair":    {"countries": ["*"], "words": ["beach", "island", "resort", "pool", "coast", "relax", "lazy"]},
  "coffee":   {"countries": ["*"], "words": ["coffee", "cafe", "café", "breakfast", "morning", "dawn"]},
