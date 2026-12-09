@@ -5,7 +5,7 @@
 // sends a repository_dispatch "album-changed" to GitHub, which runs .github/workflows/album-sync.yml.
 // A change must hold for one check (15 min) before it is sent, so a batch of uploads triggers one run, not many.
 //
-// Secrets (wrangler secret, set by CI from GitHub secrets): ALBUM_TOKEN, GITHUB_DISPATCH_TOKEN.
+// Secrets (Terraform infra/worker.tf, from GitHub secrets): ALBUM_TOKEN, and optional GITHUB_DISPATCH_TOKEN.
 // Never log the token or the album address.
 
 const CK = 'https://ckdatabasews.icloud.com/database/1/com.apple.photos.cloud/production';
@@ -62,12 +62,13 @@ async function dispatch(env, payload) {
 }
 
 export async function check(env, now = new Date()) {
-  if (!env.ALBUM_TOKEN || !env.GITHUB_DISPATCH_TOKEN) throw new Error('missing secret ALBUM_TOKEN or GITHUB_DISPATCH_TOKEN');
+  if (!env.ALBUM_TOKEN) throw new Error('missing secret ALBUM_TOKEN');
   const { count, signature: sig } = await albumStatus(env.ALBUM_TOKEN, env.ICLOUD_CK || CK);
   const obj = await env.MEDIA.get(STATE_KEY);
   const state = obj ? await obj.json() : null;
   const { action, next } = decide(state, sig);
-  if (action === 'dispatch') await dispatch(env, { count, detected_at: now.toISOString() });
+  // Without GITHUB_DISPATCH_TOKEN (optional for now) the change is only recorded in the state.
+  if (action === 'dispatch' && env.GITHUB_DISPATCH_TOKEN) await dispatch(env, { count, detected_at: now.toISOString() });
   await env.MEDIA.put(STATE_KEY, JSON.stringify({ ...next, count, checked_at: now.toISOString(), last_action: action }),
     { httpMetadata: { contentType: 'application/json' } });
   console.log(JSON.stringify({ action, count }));

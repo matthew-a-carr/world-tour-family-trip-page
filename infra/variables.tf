@@ -33,7 +33,9 @@ variable "album_token" {
   type      = string
   sensitive = true
 }
+# Optional: without it the Worker still watches the album but doesn't tell GitHub (album-sync only records for now).
 variable "worker_github_token" {
   type      = string
   sensitive = true
+  default   = ""
 }

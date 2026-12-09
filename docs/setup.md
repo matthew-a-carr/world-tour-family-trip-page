@@ -19,7 +19,7 @@ Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custo
 | `TF_STATE_ACCESS_KEY_ID` | R2 key from step 1 |
 | `TF_STATE_SECRET_ACCESS_KEY` | R2 secret from step 1 |
 | `ALBUM_TOKEN` | the iCloud shared-album token: CI checks it never appears on the page; Terraform gives it to the Worker as a secret |
-| `WORKER_GITHUB_TOKEN` | fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
+| `WORKER_GITHUB_TOKEN` (optional for now) | only needed once `album-sync` does real work. Fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
 
 4. **Claude project environment** (Project settings → cloud environment → Network secrets), for the nightly job:
    - `CLOUDFLARE_API_TOKEN`: a *separate* token with only Account › Workers R2 Storage › Edit (uploads photos)

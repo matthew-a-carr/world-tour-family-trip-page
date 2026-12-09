@@ -12,12 +12,13 @@ resource "cloudflare_workers_script" "album_watcher" {
   main_module        = "index.js"
   compatibility_date = "2026-12-01"
 
-  bindings = [
+  bindings = concat([
     { name = "MEDIA", type = "r2_bucket", bucket_name = cloudflare_r2_bucket.media.name },
     { name = "GITHUB_REPO", type = "plain_text", text = var.github_repo },
     { name = "ALBUM_TOKEN", type = "secret_text", text = var.album_token },
+    ], var.worker_github_token == "" ? [] : [
     { name = "GITHUB_DISPATCH_TOKEN", type = "secret_text", text = var.worker_github_token },
-  ]
+  ])
 
   observability = { enabled = true }
 }
