@@ -1,6 +1,7 @@
 # How it works
 
 The family page ("Matt and Tina's Race Across the World") is one static page plus a photo/video store.
+Mermaid diagrams of the whole flow: [architecture.md](architecture.md).
 
 ```
 iCloud shared album ──(nightly job, Claude)──▶ family-map/ in the Claude project folder
