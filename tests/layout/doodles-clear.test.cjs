@@ -1,6 +1,6 @@
 // Doodles must never sit on text (Matt, 10 Dec 2026: "identify why these keep happening and make sure they don't again").
 // Loads the built site/ in Chromium at phone, tablet and laptop sizes, light and dark, and fails if the drawn part of any
-// doodle (.dd and the hero sun) overlaps the glyph boxes of any visible text. Run: node --test tests/layout/  (after build-site)
+// doodle (.dd and the hero sun) overlaps the glyph boxes of any visible text. Run: node --test tests/layout/doodles-clear.test.cjs  (after build-site)
 const test = require('node:test');
 const assert = require('node:assert');
 const http = require('node:http');

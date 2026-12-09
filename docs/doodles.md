@@ -31,7 +31,7 @@ build gives the same page. The sidebar/tab-bar icons are doodles too (`map`, `ca
 
 ## Never over text
 
-Doodles are placed by hand-picked CSS, so CI runs `node --test tests/layout/` after the build: it loads the page at every
+Doodles are placed by hand-picked CSS, so CI runs `node --test tests/layout/doodles-clear.test.cjs` after the build: it loads the page at every
 phone width from 320 to 460 px (all iPhones and Android phones), tablets and laptops, and fails the deploy if the drawn part
 of any doodle touches visible text. Run it locally after `uv run build-site` before pushing a template change. Fix a
 failure by reserving space (padding beside the text) rather than nudging the doodle a few pixels.

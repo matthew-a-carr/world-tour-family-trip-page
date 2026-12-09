@@ -35,7 +35,7 @@ jobs:
         run: |
           npm i --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
-          node --test tests/layout/
+          node --test tests/layout/doodles-clear.test.cjs
       - uses: actions/upload-artifact@v4
         with: { name: site, path: site/, include-hidden-files: true, retention-days: 7 }
       - name: Function and Worker
