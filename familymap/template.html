@@ -403,6 +403,8 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 :root[data-pal=b]{--dink:#1d2a21;--dwhite:light-dark(#ffffff,#f4ecd9)}
 /* dark mode (Matt 10 Dec): outer lines go cream, lines drawn on a fill (class "in") stay dark */
 @media (prefers-color-scheme:dark){.dd .o:not(.in),.jump .ni .o:not(.in){stroke:#efe4cc}}
+/* ...except the outline of a cream-filled shape, which stays dark so the shape keeps its edge */
+@media (prefers-color-scheme:dark){.dd .o[style*="--dwhite"],.jump .ni .o[style*="--dwhite"]{stroke:#1d2a21}}
 .dd .o{stroke:var(--dink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .dd.sunpos{top:12px}
 .dd.roopos{bottom:30px}
@@ -452,6 +454,7 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 @media (min-width:900px){.jump .ni{width:32px;height:32px}}
 .jump a .ni,.jump a:not([aria-current=true]) span.ni{opacity:1!important}
 @media (max-width:899px){.jump{padding-bottom:calc(env(safe-area-inset-bottom) * .5)!important}.jump a,.jump a:first-child{min-height:52px!important;padding:4px 2px!important}.jump .ni{width:28px;height:28px}}
+footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 @media (max-width:899px){.dd.ftc{top:auto!important;bottom:-38px!important;right:12px!important;--s:34px!important}footer{padding-bottom:56px}}
 </style>
 </head>
