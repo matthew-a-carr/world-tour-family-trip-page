@@ -19,7 +19,7 @@ Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custo
 | `TF_STATE_ACCESS_KEY_ID` | R2 key from step 1 |
 | `TF_STATE_SECRET_ACCESS_KEY` | R2 secret from step 1 |
 | `ALBUM_TOKEN` | the iCloud shared-album token: CI checks it never appears on the page; Terraform gives it to the Worker as a secret |
-| `WORKER_GITHUB_TOKEN` (optional for now) | only needed once `album-sync` does real work. Fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
+| `WORKER_GITHUB_TOKEN` | **needed for 30-minute photo updates**: without it the Worker can't start album sync (it holds the change until the token exists). Fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
 
 4. **Claude project environment** (Project settings → cloud environment → Network secrets), for the nightly job:
    - `CLOUDFLARE_API_TOKEN`: a *separate* token with only Account › Workers R2 Storage › Edit (uploads photos)
@@ -60,6 +60,6 @@ To see what it sees: `ALBUM_TOKEN=... uv run album-status` (prints count, newest
 npx wrangler@4 r2 object put family-trip-media/<id> --file <photo> --local
 npx wrangler@4 pages dev site --r2 MEDIA=family-trip-media   # http://localhost:8788
 
-# Worker logic tests (decision: baseline / settling / dispatch)
+# Worker logic tests (decision: baseline / none / dispatch)
 node --test worker/watcher.test.mjs
 ```

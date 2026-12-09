@@ -3,11 +3,12 @@
 Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2. Read `docs/how-it-works.md` first.
 
 ## Rules
-- **Don't edit `site/index.html` or `site/geo.json` by hand.** They are build output of
-  `travel-plan/family-map/build.py` in the Claude project folder (`/mnt/project-files/`). Change the template/data there,
-  then run `uv run build-site`. The Claude artifact (5ATCrKSth9T8zL5ty326b9) is built from the same sources and
-  runs in parallel: keep them identical.
-- **Never commit media** (jpg/webp/avif/mp4). Photos and videos go to R2 via `uv run sync-media`, then `uv run video-1080` / `uv run photo-hq` upgrade them in place (1080p video, 2048 px photos, Cloudflare only); the page loads them from `/_blob/<id>`.
+- **The page is built in CI from `familymap/`** (`uv run build-site`); `site/index.html` and `site/geo.json` are not committed.
+  New album photos arrive by `uv run ingest` (GitHub Actions `album-sync.yml`, started by the Worker). Captions, Vietnamese,
+  template, places and route come from the Claude project via `uv run sync-inputs` in the nightly job. While the Claude
+  artifact (5ATCrKSth9T8zL5ty326b9) still runs, a live template change goes in the project's `family-map/template.html` too.
+- **`familymap/photos.json` never holds exact GPS** (only a 0.1° area and a place name; `photolist.save` refuses `gps`).
+- **Never commit media** (jpg/webp/avif/mp4). Photos and videos live in R2 (2048 px WebP, 1080p video); the page loads them from `/_blob/<id>`.
 - **PUBLIC page.** No hotels, booking refs, flight/bus/train numbers, times, prices, third-party names, email addresses,
   the iCloud album link, or anything with GPS. `uv run check-site` must pass before any push.
 - **Production = `main`** (GitHub Actions deploys it). Design, layout or caption-style changes go on a branch first: give

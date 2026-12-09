@@ -13,81 +13,70 @@ flowchart LR
   subgraph Apple["iCloud"]
     A[(Shared album<br/>originals with GPS)]
   end
-  subgraph Claude["Claude project (nightly job, 23:03 ICT)"]
-    F[fetch_photos.py<br/>resize, strip EXIF/GPS,<br/>re-encode video]
-    S[(Sheet Route tab<br/>→ route.json)]
-    C[captions.py + i18n.py<br/>Claude writes captions<br/>and Vietnamese]
-    B[build.py<br/>index.html + geo.json]
-    U[uv run sync-media]
-    G[uv run build-site<br/>+ check-site]
-  end
-  subgraph Art["Claude artifact (parallel)"]
-    AR[Family page artifact<br/>1 GB asset cap]
+  subgraph CF["Cloudflare"]
+    WK[Album watcher Worker<br/>cron every 30 min]
+    R2[(R2 family-trip-media)]
+    PG[Pages project<br/>+ functions/_blob]
   end
   subgraph GH["GitHub"]
-    R[(world-tour-family-trip-page<br/>site/ + infra/)]
-    W[Actions CI/CD]
+    AS[album-sync.yml<br/>uv run ingest]
+    R[(repo main<br/>familymap/ + infra/)]
+    W[ci-cd.yml<br/>build-site, check, deploy]
   end
-  subgraph CF["Cloudflare"]
-    R2[(R2 family-trip-media<br/>key = asset id)]
-    WK[Album watcher Worker<br/>cron every 30 min]
-    PG[Pages project<br/>+ functions/_blob]
+  subgraph Claude["Claude project (nightly 23:03 ICT)"]
+    C[captions + Vietnamese<br/>route, template]
+    SI[uv run sync-inputs]
+    AR[Claude artifact<br/>parallel for now]
   end
   V[Vercel DNS<br/>world-tour CNAME]
   FAM[👪 Family<br/>world-tour.matthewcarr.dev]
 
   P -->|post| A
-  A -->|token from secret| F
-  S --> B
-  F --> C --> B
-  B -->|publish| AR
-  F --> U -->|wrangler r2 put| R2
-  B --> G -->|git push main| R
-  R --> W -->|terraform apply| CF
+  WK -->|count + newest item| A
+  WK -->|album-changed| AS
+  AS -->|new items| A
+  AS -->|2048 px WebP, 1080p video| R2
+  AS -->|photos.json, no exact GPS| R
+  AS -->|workflow_dispatch| W
+  C --> SI -->|git push| R
+  C --> AR
+  R -->|push| W
   W -->|wrangler pages deploy| PG
   W -->|terraform apply| WK
-  WK -->|count + newest item| A
-  WK -->|album-changed| R
   FAM -->|DNS| V --> PG
   PG -->|/_blob/id| R2
 ```
 
-## 2. Nightly run
+## 2. New photos (album sync) and the nightly run
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant T as Scheduled task 23:03
-  participant J as Claude nightly session
+  participant WK as Album watcher Worker
+  participant GA as GitHub Actions
   participant I as iCloud album
-  participant A as Claude artifact
   participant R2 as Cloudflare R2
   participant GH as GitHub main
-  participant GA as GitHub Actions
   participant P as Cloudflare Pages
-
-  T->>J: start fresh session (family-page.md)
-  J->>I: fetch new items (album token)
-  I-->>J: photos and videos
-  J->>J: strip GPS, resize, encode, curate
-  J->>J: captions + translations for new days
-  J->>J: build.py → index.html, geo.json
-  J->>A: upload new assets, publish page
-  J->>R2: uv run sync-media (new asset ids only)
-  J->>J: uv run build-site + check-site
-  J->>GH: commit site/ and push (only if changed)
-  GH->>GA: push event
-  GA->>GA: check → terraform plan/apply
+  participant J as Claude nightly 23:03
+  WK->>GA: album-changed (within 30 min of an upload)
+  GA->>I: list items (anonymous, album token)
+  GA->>GA: new master ids → resize/encode, strip EXIF/GPS, place name, area
+  GA->>R2: put sha256 ids
+  GA->>GH: commit familymap/photos.json + trail.json
+  GA->>GA: CI/CD: build-site → check-site → terraform
   GA->>P: wrangler pages deploy (production)
-  J-->>T: post one line (or "no new photos")
+  J->>J: captions + Vietnamese for new days (artifact too)
+  J->>GH: uv run sync-inputs, push familymap/
+  GH->>GA: push → build and deploy again
 ```
 
 ## 3. CI/CD pipeline
 
 ```mermaid
 flowchart TD
-  push([git push]) --> check
-  check["check (uv, Python 3.14)<br/>ruff, pytest, privacy + size guard<br/>function + Worker tests"] -->|fail| stop([❌ stop, nothing deployed])
+  push([git push / album sync / 00:05 ICT daily]) --> check
+  check["check (uv, Python 3.14)<br/>ruff, pytest, build site/ from familymap/,<br/>privacy + size guard, Worker tests"] -->|fail| stop([❌ stop, nothing deployed])
   check -->|pass| infra
   infra["infra<br/>terraform init (state in R2 world-tour-tfstate)<br/>fmt, validate, plan"] --> isMain{branch is main?}
   isMain -->|yes| apply[terraform apply] --> prod["deploy: wrangler pages deploy<br/>→ world-tour.matthewcarr.dev"]
@@ -158,12 +147,12 @@ sequenceDiagram
   WK->>R2: read last seen / last sent
   alt unchanged since last sent
     WK->>R2: save, nothing sent
-  else changed, first time seen
-    WK->>R2: save as "settling" (Tina may still be uploading)
-  else same change held for 30 min
+  else changed and WORKER_GITHUB_TOKEN set
     WK->>GH: repository_dispatch album-changed
-    GH->>GH: album-sync.yml (records it for now)
+    GH->>GH: album-sync.yml: ingest, commit, build, deploy
     WK->>R2: save as sent
+  else changed, no token yet
+    WK->>R2: save, held until the token exists
   end
 ```
 
@@ -171,8 +160,8 @@ sequenceDiagram
 
 | Secret | Where | Used by |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | GitHub Actions | terraform, wrangler pages deploy |
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | GitHub Actions | terraform, wrangler pages deploy, album sync R2 uploads |
 | `TF_STATE_ACCESS_KEY_ID`, `TF_STATE_SECRET_ACCESS_KEY` | GitHub Actions | terraform state in R2 |
-| `ALBUM_TOKEN` | GitHub Actions → Terraform → Worker secret | CI privacy check; Worker reads the album count |
+| `ALBUM_TOKEN` | GitHub Actions (+ Terraform → Worker secret) | CI privacy check; album sync reads the album; Worker reads the album count |
 | `WORKER_GITHUB_TOKEN` → `GITHUB_DISPATCH_TOKEN` | GitHub Actions → Terraform → Worker secret | Worker sends `album-changed` |
-| `CLOUDFLARE_API_TOKEN` (R2-only), `CLOUDFLARE_ACCOUNT_ID`, `ICLOUD_ALBUM_TOKEN` | Claude environment | nightly job: fetch + upload |
+| `CLOUDFLARE_API_TOKEN` (R2-only), `CLOUDFLARE_ACCOUNT_ID`, `ICLOUD_ALBUM_TOKEN` | Claude environment | hand runs of ingest / photo-hq / video-1080 |
