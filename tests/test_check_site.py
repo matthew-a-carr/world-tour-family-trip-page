@@ -37,3 +37,10 @@ def test_real_site_passes():
 
 def test_signature_changes_with_count():
     assert signature(1, "a", 1) != signature(2, "a", 1)
+
+
+def test_location_tags_detected():
+    from family_site.videos import has_location
+
+    assert has_location({"format": {"tags": {"com.apple.quicktime.location.ISO6709": "+1"}}, "streams": []})
+    assert not has_location({"format": {"tags": {"encoder": "x"}}, "streams": [{"tags": {"language": "und"}}]})

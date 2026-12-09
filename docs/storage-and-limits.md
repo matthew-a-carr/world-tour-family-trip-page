@@ -27,4 +27,10 @@ Sources: [Pages limits](https://developers.cloudflare.com/pages/platform/limits/
 ## Watch points
 - **Functions quota:** the page caches photos by content in the browser and `/_blob/` responses are `immutable`, so repeat visits don't count. A very busy day (many first-time visitors scrolling all photos) is the only risk; if it ever bites, serve R2 through a public custom domain instead of the Function.
 - **R2 over 10 GB:** only if the pace doubles; cost would still be cents a month.
-- **Videos:** encoded at 720p, CRF 28, ≤90 s by `fetch_photos.py` (~6 MB/minute). Matt's rule: full quality, every photo, no archiving.
+- **Quality differs from the artifact (Matt, 9 Dec 2026), same URLs:** the artifact keeps 720p videos (CRF 28) and 1080 px
+  WebP q80 photos. For Cloudflare, `uv run video-1080` re-encodes each video from the album ORIGINAL to 1080p H.264
+  (short side 1080, CRF 22 capped at 5 Mbit/s, HDR tone-mapped, ≤90 s, all metadata incl. location stripped and
+  checked) and `uv run photo-hq` replaces each photo with a 2048 px WebP q88 from Apple's full-quality JPEG (no EXIF,
+  colour profile kept). Both overwrite the R2 object under the same asset id, tracked in `media-1080.json` /
+  `media-hq.json`. Roughly 3–16 MB per video and 150–300 KB per photo, so a year stays around 5–10 GB.
+  Visitors who already opened a photo keep the cached old copy. Matt's rule: full quality, every photo, no archiving.

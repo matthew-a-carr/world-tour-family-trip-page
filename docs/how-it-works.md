@@ -46,7 +46,7 @@ One GitHub Actions workflow, `.github/workflows/ci-cd.yml`, on every push:
 ## Nightly (live since 9 Dec 2026; artifact keeps running in parallel)
 
 The family page job (`travel-plan/jobs/family-page.md` step (3b) in the Claude project) runs, after its artifact publish and under the same lock:
-1. `uv run sync-media`
+1. `uv run sync-media`, then `uv run video-1080` and `uv run photo-hq` (Cloudflare-only quality upgrade, same ids)
 2. `uv run build-site`
 3. `uv run check-site`, then commit `site/` + `media-uploaded.json` and push to `main` (only if changed). Actions deploys it.
 

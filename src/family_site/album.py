@@ -34,14 +34,29 @@ def signature(count: int, newest: str, modified: int) -> str:
     return f"{count}:{newest}:{modified}"
 
 
-def status(token: str) -> dict:
+def resolve(token: str) -> tuple[str, str, dict]:
+    """Anonymous access to the shared album: (base URL, query string, zone). Same calls photos.icloud.com makes."""
     r = _post(f"{CK}/public/records/resolve?{Q}", {"shortGUIDs": [{"value": token}]})["results"][0]
     if "anonymousPublicAccess" not in r:
         raise RuntimeError(f"album not public: {r.get('serverErrorCode')} (Sharing Options › Anyone with the Link)")
     apa = r["anonymousPublicAccess"]
     base = apa["databasePartition"].rstrip("/") + "/database/1/com.apple.photos.cloud/production/shared"
-    qs = f"{Q}&publicAccessAuthToken={quote(apa['token'], safe='')}"
-    zone = r["zoneID"]
+    return base, f"{Q}&publicAccessAuthToken={quote(apa['token'], safe='')}", r["zoneID"]
+
+
+def lookup(token: str, record_names: list[str]) -> dict[str, dict]:
+    """Fetch album records (e.g. CPLMaster) by name: {recordName: record}."""
+    base, qs, zone = resolve(token)
+    out: dict[str, dict] = {}
+    for i in range(0, len(record_names), 50):
+        body = {"records": [{"recordName": n} for n in record_names[i : i + 50]], "zoneID": zone}
+        for rec in _post(f"{base}/records/lookup?{qs}", body).get("records", []):
+            out[rec["recordName"]] = rec
+    return out
+
+
+def status(token: str) -> dict:
+    base, qs, zone = resolve(token)
     count_q = {
         "recordType": "HyperionIndexCountLookup",
         "filterBy": [
@@ -68,8 +83,13 @@ def status(token: str) -> dict:
     }
 
 
+def album_token() -> str:
+    """ALBUM_TOKEN (GitHub/Worker) or ICLOUD_ALBUM_TOKEN (Claude environment)."""
+    return (os.environ.get("ALBUM_TOKEN") or os.environ.get("ICLOUD_ALBUM_TOKEN") or "").strip()
+
+
 def main() -> None:
-    token = os.environ.get("ALBUM_TOKEN", "").strip()
+    token = album_token()
     if not token:
         sys.exit("ALBUM_TOKEN not set (Claude environment secret ICLOUD_ALBUM_TOKEN, or GitHub secret ALBUM_TOKEN)")
     print(json.dumps(status(token), indent=2))
