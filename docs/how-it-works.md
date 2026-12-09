@@ -10,7 +10,7 @@ iCloud shared album ──(nightly job, Claude)──▶ family-map/ in the Clau
                                                └──▶ this repo
                                                      site/index.html, site/geo.json  (git → Actions → Cloudflare Pages)
                                                      photos/videos                   (wrangler → R2 bucket)
-                                                     infra/ (Terraform)              (Actions → Cloudflare + Vercel DNS)
+                                                     infra/ (Terraform)              (Actions → Cloudflare)
 ```
 
 ## Pieces
@@ -34,8 +34,8 @@ One GitHub Actions workflow, `.github/workflows/ci-cd.yml`, on every push:
 | **deploy** | `wrangler pages deploy --branch <branch>` → preview URL in the run summary | production: `world-tour.matthewcarr.dev` |
 
 - Design or caption-style changes go on a branch: Matt opens the preview link on his phone, then it's merged.
-- Infrastructure lives only in `infra/` (Terraform, state in R2 bucket `world-tour-tfstate`). Don't change Cloudflare
-  or the DNS record in a dashboard: change `infra/` and push.
+- Infrastructure lives only in `infra/` (Terraform, state in R2 bucket `world-tour-tfstate`). Don't change Cloudflare in
+  a dashboard: change `infra/` and push. The one DNS record (`world-tour` CNAME on Vercel) is managed with Claude's Vercel connector.
 - `site/` is committed already built (the build needs the Claude project folder, which Actions can't see).
 - Secrets: GitHub Actions secrets for the pipeline; Claude environment secrets for the nightly job (`docs/setup.md`).
 

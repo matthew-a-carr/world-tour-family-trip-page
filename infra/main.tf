@@ -34,12 +34,5 @@ resource "cloudflare_pages_domain" "site" {
   name         = local.hostname
 }
 
-# matthewcarr.dev DNS stays on Vercel; an explicit record overrides Vercel's * wildcard.
-resource "vercel_dns_record" "site" {
-  domain  = var.apex_domain
-  name    = var.subdomain
-  type    = "CNAME"
-  value   = cloudflare_pages_project.site.subdomain
-  ttl     = 60
-  comment = "Cloudflare Pages: family trip page (managed by Terraform in world-tour-family-trip-page)"
-}
+# DNS for matthewcarr.dev stays on Vercel and is NOT managed here (Matt, 9 Dec: no Vercel token).
+# One record, added once with Claude's Vercel connector: CNAME world-tour -> output "pages_dev_host".
