@@ -7,7 +7,7 @@ locals {
 resource "cloudflare_r2_bucket" "media" {
   account_id = var.cloudflare_account_id
   name       = var.media_bucket
-  location   = "apac"
+  location   = "weur"
   lifecycle { prevent_destroy = true } # holds a year of photos
 }
 
