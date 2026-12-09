@@ -9,7 +9,7 @@ Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custo
 2. **Cloudflare API token** (My Profile → API Tokens → Create custom token), this account only:
    - Account › Cloudflare Pages › Edit
    - Account › Workers R2 Storage › Edit
-   - Account › Workers Scripts › Edit (album watcher Worker)
+   - Developer Platform › Workers › Editor (album watcher Worker; replaces the legacy "Workers Scripts › Edit")
 3. **GitHub secrets** (repo → Settings → Secrets and variables → Actions → New repository secret):
 
 | Secret | Value |
