@@ -23,7 +23,7 @@ iCloud shared album ──(nightly job, Claude)──▶ family-map/ in the Clau
 | Media server | `functions/_blob/[id].js` | Pages Function bound to R2 as `MEDIA`. Serves `/_blob/<id>` (the URL the page already uses) with Range support (videos stream on iOS) and `immutable` year-long caching. |
 | Upload | `uv run sync-media` (`src/family_site/sync_media.py`) | Uploads assets not yet in R2 (from `family-map/assets.json` + `family-map/photos/`), records ids in `media-uploaded.json`. |
 | Headers | `site/_headers`, `site/robots.txt` | `noindex`, no referrer, HTML never cached so updates show at once. |
-| Album watcher | `worker/` (Cloudflare Worker, cron every 15 min) | Asks iCloud for the album's item count and newest item (no downloads). When that changes and holds for one check, sends GitHub `repository_dispatch` `album-changed`. State in R2 `_state/album-watch.json`. |
+| Album watcher | `worker/src/index.js`, deployed by Terraform `infra/worker.tf` (cron every 15 min) | Asks iCloud for the album's item count and newest item (no downloads). When that changes and holds for one check, sends GitHub `repository_dispatch` `album-changed`. State in R2 `_state/album-watch.json`. |
 | Album sync | `.github/workflows/album-sync.yml` | Runs on `album-changed`. **For now it only records the change**; the nightly Claude job still publishes photos and captions. |
 | Tooling | `src/family_site/`, `pyproject.toml`, `uv.lock` | Python 3.14 via uv: `check-site`, `build-site`, `sync-media`, `album-status`. |
 
@@ -35,7 +35,7 @@ One GitHub Actions workflow, `.github/workflows/ci-cd.yml`, on every push:
 |---|---|---|
 | **check** | `uv sync --locked`, ruff, pytest, privacy + size guard (`uv run check-site`), function + Worker syntax and tests | same |
 | **infra** | `terraform plan` (shown in the run summary) | `terraform plan` then `apply` |
-| **deploy** | `wrangler pages deploy --branch <branch>` → preview URL in the run summary | production: `world-tour.matthewcarr.dev`, then `wrangler deploy` of the album watcher + its secrets |
+| **deploy** | `wrangler pages deploy --branch <branch>` → preview URL in the run summary | production: `world-tour.matthewcarr.dev` |
 
 - Design or caption-style changes go on a branch: Matt opens the preview link on his phone, then it's merged.
 - Infrastructure lives only in `infra/` (Terraform, state in R2 bucket `world-tour-tfstate`). Don't change Cloudflare in

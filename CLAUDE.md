@@ -21,7 +21,7 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
 - **Python = uv + the latest Python (3.14, `.python-version`).** All tooling is the `family_site` package in `src/`
   with entry points in `pyproject.toml`; run it with `uv run <command>`, add deps with `uv add`, commit `uv.lock`.
   No bare `python3`/`pip`, no loose scripts. Lint/format with `uv run ruff`, test with `uv run pytest`.
-- **Album watcher Worker** is `worker/` (JS, no build step), deployed by CI with wrangler on `main`; its cron and
-  bindings are in `worker/wrangler.jsonc`. Its state lives in R2 under `_state/` (never a 32-hex key). It must never
+- **Album watcher Worker**: code in `worker/src/index.js` (JS, no build step); the script, bindings, secrets, cron and
+  "no public URL" are Terraform in `infra/worker.tf` (applied on `main`). Never `wrangler deploy` it. Its state lives in R2 under `_state/` (never a 32-hex key). It must never
   log the album token or address.
 - Keep `docs/` current when setup, limits or the pipeline change. UK spelling.

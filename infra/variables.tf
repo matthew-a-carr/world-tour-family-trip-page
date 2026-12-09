@@ -18,3 +18,22 @@ variable "subdomain" {
   type    = string
   default = "world-tour"
 }
+
+# Album watcher Worker. Secrets come from GitHub secrets as TF_VAR_*; they end up in the Terraform state, which is
+# in the private R2 bucket world-tour-tfstate (only the bucket-scoped state token and the account can read it).
+variable "worker_name" {
+  type    = string
+  default = "world-tour-album-watcher"
+}
+variable "github_repo" {
+  type    = string
+  default = "matthew-a-carr/world-tour-family-trip-page"
+}
+variable "album_token" {
+  type      = string
+  sensitive = true
+}
+variable "worker_github_token" {
+  type      = string
+  sensitive = true
+}

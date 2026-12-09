@@ -1,6 +1,6 @@
 # Setup
 
-Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custom domain) is **Terraform in `infra/`**, applied by GitHub Actions. Code (the page and the album watcher Worker) is deployed by wrangler from the same workflow. Only the bootstrap below is done by hand, once.
+Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custom domain) is **Terraform in `infra/`**, applied by GitHub Actions. The album watcher Worker (code, secrets, cron) is Terraform too (`infra/worker.tf`). Only the page files are deployed by wrangler. Only the bootstrap below is done by hand, once.
 
 ## 1. Bootstrap (Matt, once)
 1. **Terraform state bucket:** Cloudflare → R2 → Create bucket `world-tour-tfstate`.
@@ -18,7 +18,7 @@ Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custo
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard home → Account ID |
 | `TF_STATE_ACCESS_KEY_ID` | R2 key from step 1 |
 | `TF_STATE_SECRET_ACCESS_KEY` | R2 secret from step 1 |
-| `ALBUM_TOKEN` | the iCloud shared-album token: CI checks it never appears on the page, and it's copied into the Worker's secrets |
+| `ALBUM_TOKEN` | the iCloud shared-album token: CI checks it never appears on the page; Terraform gives it to the Worker as a secret |
 | `WORKER_GITHUB_TOKEN` | fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
 
 4. **Claude project environment** (Project settings → cloud environment → Network secrets), for the nightly job:
@@ -48,9 +48,10 @@ git commit -am "Sync" && git push           # Actions deploys main
 ```
 
 ## 4. Album watcher Worker
-Deployed by CI on every push to `main` (`wrangler deploy` in `worker/`), then its secrets `ALBUM_TOKEN` and
-`GITHUB_DISPATCH_TOKEN` are set from the GitHub secrets above. If either secret is missing the run shows a warning and
-the Worker runs but does nothing useful. It has no public URL. Logs: Cloudflare → Workers → `world-tour-album-watcher` → Logs.
+Terraform (`infra/worker.tf`) uploads `worker/src/index.js` (re-uploaded whenever its sha256 changes), binds the R2
+bucket, sets the secrets `ALBUM_TOKEN` and `GITHUB_DISPATCH_TOKEN` from the GitHub secrets above, adds the 15-minute
+cron and turns off workers.dev/preview URLs. The secrets are therefore also in the Terraform state, which is in the
+private `world-tour-tfstate` bucket. It has no public URL. Logs: Cloudflare → Workers → `world-tour-album-watcher` → Logs.
 
 To see what it sees: `ALBUM_TOKEN=... uv run album-status` (prints count, newest-added time and the change signature).
 
@@ -59,8 +60,6 @@ To see what it sees: `ALBUM_TOKEN=... uv run album-status` (prints count, newest
 npx wrangler@4 r2 object put family-trip-media/<id> --file <photo> --local
 npx wrangler@4 pages dev site --r2 MEDIA=family-trip-media   # http://localhost:8788
 
-# Worker: put ALBUM_TOKEN, GITHUB_DISPATCH_TOKEN (and GITHUB_API pointing at a mock) in worker/.dev.vars (git-ignored)
-cd worker && npx wrangler@4 dev --test-scheduled
-curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*/15+*+*+*+*"
+# Worker logic tests (decision: baseline / settling / dispatch)
 node --test worker/watcher.test.mjs
 ```

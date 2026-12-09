@@ -6,11 +6,11 @@ running **in parallel** with the Claude artifact (5ATCrKSth9T8zL5ty326b9) for no
 ## How it fits together
 - **Page:** `site/`, built by the same `build.py` as the artifact. Plain HTML/CSS/JS.
 - **Media:** R2 bucket `family-trip-media`, served at `/_blob/<id>` by `functions/_blob/[id].js`.
-- **Infra:** Terraform in `infra/` (Cloudflare R2 + Pages + custom domain).
+- **Infra:** Terraform in `infra/` (Cloudflare R2 + Pages + custom domain + album watcher Worker and its cron).
 - **Album watcher:** `worker/`, a Cloudflare Worker that checks the iCloud album every 15 minutes and sends GitHub an
   `album-changed` event (`.github/workflows/album-sync.yml`).
 - **Tooling:** Python 3.14 package `family_site` (`src/`), managed with [uv](https://docs.astral.sh/uv/):
   `uv sync`, then `uv run check-site | build-site | sync-media | album-status`, `uv run pytest`.
-- **CI/CD:** `.github/workflows/ci-cd.yml`: check → terraform plan/apply → deploy (live on `main`, preview on any other branch; the Worker deploys from `main`).
+- **CI/CD:** `.github/workflows/ci-cd.yml`: check → terraform plan/apply → deploy (live on `main`, preview on any other branch; Terraform deploys the Worker on `main`).
 
 Docs: [architecture diagrams](docs/architecture.md) · [how it works](docs/how-it-works.md) · [setup](docs/setup.md) · [storage and limits](docs/storage-and-limits.md) · agents: [CLAUDE.md](CLAUDE.md)

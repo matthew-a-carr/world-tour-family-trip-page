@@ -45,7 +45,7 @@ flowchart LR
   B --> G -->|git push main| R
   R --> W -->|terraform apply| CF
   W -->|wrangler pages deploy| PG
-  W -->|wrangler deploy| WK
+  W -->|terraform apply| WK
   WK -->|count + newest item| A
   WK -->|album-changed| R
   FAM -->|DNS| V --> PG
@@ -90,7 +90,7 @@ flowchart TD
   check["check (uv, Python 3.14)<br/>ruff, pytest, privacy + size guard<br/>function + Worker tests"] -->|fail| stop([❌ stop, nothing deployed])
   check -->|pass| infra
   infra["infra<br/>terraform init (state in R2 world-tour-tfstate)<br/>fmt, validate, plan"] --> isMain{branch is main?}
-  isMain -->|yes| apply[terraform apply] --> prod["deploy: wrangler pages deploy<br/>→ world-tour.matthewcarr.dev"] --> wk["wrangler deploy album watcher<br/>+ Worker secrets"]
+  isMain -->|yes| apply[terraform apply] --> prod["deploy: wrangler pages deploy<br/>→ world-tour.matthewcarr.dev"]
   isMain -->|no| prev["deploy: wrangler pages deploy --branch<br/>→ preview URL in run summary"]
   prev --> review([Matt checks on phone → merge to main])
 ```
@@ -132,10 +132,13 @@ flowchart LR
     b[cloudflare_r2_bucket.media<br/>prevent_destroy]
     p[cloudflare_pages_project.site<br/>MEDIA binding: prod + preview]
     d[cloudflare_pages_domain.site<br/>world-tour.matthewcarr.dev]
+    w[cloudflare_workers_script.album_watcher<br/>MEDIA + secrets, no public URL]
+    c[cloudflare_workers_cron_trigger<br/>*/15 * * * *]
   end
   st[(R2 world-tour-tfstate<br/>state, made by hand)]
   dns[Vercel DNS CNAME<br/>added once via Claude's Vercel connector]
   b --> p --> d
+  b --> w --> c
   TF -. state .- st
   d -. needs .- dns
 ```
@@ -168,8 +171,8 @@ sequenceDiagram
 
 | Secret | Where | Used by |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | GitHub Actions | terraform, wrangler deploy |
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | GitHub Actions | terraform, wrangler pages deploy |
 | `TF_STATE_ACCESS_KEY_ID`, `TF_STATE_SECRET_ACCESS_KEY` | GitHub Actions | terraform state in R2 |
-| `ALBUM_TOKEN` | GitHub Actions → Worker secret | CI privacy check; Worker reads the album count |
-| `WORKER_GITHUB_TOKEN` → `GITHUB_DISPATCH_TOKEN` | GitHub Actions → Worker secret | Worker sends `album-changed` |
+| `ALBUM_TOKEN` | GitHub Actions → Terraform → Worker secret | CI privacy check; Worker reads the album count |
+| `WORKER_GITHUB_TOKEN` → `GITHUB_DISPATCH_TOKEN` | GitHub Actions → Terraform → Worker secret | Worker sends `album-changed` |
 | `CLOUDFLARE_API_TOKEN` (R2-only), `CLOUDFLARE_ACCOUNT_ID`, `ICLOUD_ALBUM_TOKEN` | Claude environment | nightly job: fetch + upload |
