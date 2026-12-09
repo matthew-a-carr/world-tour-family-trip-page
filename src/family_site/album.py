@@ -6,11 +6,13 @@ Same CloudKit calls as the album-watcher Worker (worker/src/index.js), so you ca
 count, when the newest item was added and the change signature; never the token or any album address.
 """
 
+import base64
 import json
 import os
+import plistlib
 import sys
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from urllib.parse import quote
 
 CK = "https://ckdatabasews.icloud.com/database/1/com.apple.photos.cloud/production"
@@ -81,6 +83,80 @@ def status(token: str) -> dict:
         "newest_added": datetime.fromtimestamp(added / 1000, UTC).isoformat(timespec="minutes"),
         "signature": signature(n, asset["recordName"], asset["modified"]["timestamp"]),
     }
+
+
+def all_records(token: str) -> tuple[dict, dict]:
+    """Every item in the album: ({asset recordName: CPLAsset}, {master recordName: CPLMaster})."""
+    base, qs, zone = resolve(token)
+    assets: dict[str, dict] = {}
+    masters: dict[str, dict] = {}
+    rank = 0
+    for _ in range(500):
+        q = {
+            "recordType": "CPLAssetAndMasterByAddedDate",
+            "filterBy": [_flt("direction", "ASCENDING", "STRING"), _flt("startRank", rank, "INT64")],
+        }
+        recs = _post(f"{base}/records/query?{qs}", {"query": q, "zoneID": zone, "resultsLimit": 100}).get("records", [])
+        new = 0
+        for r in recs:
+            if r.get("recordType") == "CPLAsset" and r["recordName"] not in assets:
+                assets[r["recordName"]] = r
+                new += 1
+            elif r.get("recordType") == "CPLMaster":
+                masters[r["recordName"]] = r
+        if not new:
+            break
+        rank += new
+    return assets, masters
+
+
+def master_of(asset: dict) -> str | None:
+    return asset["fields"].get("masterRef", {}).get("value", {}).get("recordName")
+
+
+def is_live(asset: dict) -> bool:
+    f = asset["fields"]
+    return not (f.get("isHidden", {}).get("value") or f.get("trashReason", {}).get("value"))
+
+
+def meta(master: dict) -> dict:
+    try:
+        return plistlib.loads(base64.b64decode(master["fields"]["mediaMetaDataEnc"]["value"]))
+    except Exception:
+        return {}
+
+
+def when(asset: dict, m: dict) -> tuple[datetime | None, str]:
+    """Local time the photo was taken, and its UTC offset ('+07:00')."""
+    ex = m.get("{Exif}", {})
+    t, off = ex.get("DateTimeOriginal"), ex.get("OffsetTimeOriginal")
+    if t:
+        return datetime.strptime(t, "%Y:%m:%d %H:%M:%S"), off or ""
+    ms = asset["fields"].get("assetDate", {}).get("value")
+    tz = asset["fields"].get("timeZoneOffset", {}).get("value", 0) or 0
+    if ms is None:
+        return None, ""
+    local = datetime.fromtimestamp(ms / 1000, UTC).replace(tzinfo=None) + timedelta(seconds=tz)
+    return local, f"{tz // 3600:+03d}:{abs(tz) % 3600 // 60:02d}"
+
+
+def gps(m: dict, asset: dict | None = None) -> tuple[float, float] | None:
+    """EXACT location. Use in memory only (place name, area, trail km); never store or print it."""
+    g = m.get("{GPS}", {})
+    if "Latitude" not in g:
+        try:
+            loc = plistlib.loads(base64.b64decode(asset["fields"]["locationEnc"]["value"]))
+            return loc["lat"], loc["lon"]
+        except Exception:
+            return None
+    la = g["Latitude"] * (-1 if g.get("LatitudeRef") == "S" else 1)
+    lo = g["Longitude"] * (-1 if g.get("LongitudeRef") == "W" else 1)
+    return la, lo
+
+
+def is_video(master: dict) -> bool:
+    t = master["fields"].get("itemType", {}).get("value", "")
+    return "movie" in t or "mpeg" in t
 
 
 def album_token() -> str:

@@ -1,0 +1,374 @@
+"""Build site/index.html + site/geo.json from familymap/ (port of the project's family-map/build.py).
+
+    uv run build-site [--today YYYY-MM-DD] [--out DIR] [--template FILE]
+
+Same page logic as the Claude artifact build, but reads repo data only, so GitHub Actions can run it:
+  familymap/route.json   stops (sanitised: no transport numbers or times; 'how' holds only transport emoji)
+  familymap/places.json  public coordinates and one-liners      familymap/photos.json  photo list (NO exact GPS)
+  familymap/days.json    day names     captions.json   i18n.json   template.html   geo.json   km-cache.json   trail.json
+
+PRIVACY RULES (public page): never output hotels, bookings, money or transport numbers; a town is shown only if it is
+fixed, has started, or is a revisit; photos never carry coordinates; today's photos show no place name.
+"""
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import math
+import re
+import shutil
+import sys
+import urllib.request
+from pathlib import Path
+
+from family_site.fm import geo as GX
+from family_site.fm import i18n, places_auto
+from family_site.paths import DATA, REPO, SITE
+
+MODES = [
+    ("✈", "flight"),
+    ("🚆", "train"),
+    ("🚌", "bus"),
+    ("🚐", "van"),
+    ("🚗", "car"),
+    ("⛴", "boat"),
+    ("🚤", "boat"),
+    ("🏍", "moto"),
+]
+
+
+def modes(how):
+    found = []
+    for i in range(len(how or "")):
+        for e, m in MODES:
+            if how.startswith(e, i):
+                found.append(m)
+    return found
+
+
+def _load(name, default):
+    try:
+        return json.loads((DATA / name).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+
+
+def label(entry, place):
+    t, s = entry.get("t", ""), entry.get("s", "")
+    if not t or t.strip().lower() == (place or "").strip().lower():
+        return s or t
+    return t + (" · " + s if s else "")
+
+
+def ict_today() -> str:
+    return (dt.datetime.now(dt.UTC) + dt.timedelta(hours=7)).date().isoformat()
+
+
+def build_nodes(route, P, today):
+    nodes = [
+        dict(
+            id="london",
+            kind="start",
+            name="London",
+            cc="uk",
+            lat=P["start"]["lat"],
+            lon=P["start"]["lon"],
+            first="2026-12-02",
+            last="2026-12-02",
+            mode=None,
+            line="Off from Heathrow on the long flight to Hanoi.",
+        )
+    ]
+    shown = set()
+    for s in route["stops"]:
+        leg = s["leg"]
+        L = P["legs"].get(leg, {})
+        transit = s["place"] in ("Night train", "Night bus")
+        town_ok = s["first"] <= today or s["firm"] == "fixed" or (s["place"] in shown and s["firm"] != "rough")
+        m = modes(s.get("how"))
+        if transit and town_ok:
+            nodes.append(
+                dict(
+                    id=s["key"],
+                    kind="transit",
+                    name=s["place"],
+                    cc=L.get("cc"),
+                    leg=leg,
+                    first=s["first"],
+                    last=s["last"],
+                    mode=(m[0] if m else None),
+                    modes=m,
+                )
+            )
+            continue
+        pl = P["stops"].get(s["key"])
+        if town_ok and pl and not transit:
+            shown.add(s["place"])
+            nodes.append(
+                dict(
+                    id=s["key"],
+                    kind="town",
+                    name=s["place"],
+                    cc=L.get("cc"),
+                    leg=leg,
+                    lat=pl["lat"],
+                    lon=pl["lon"],
+                    first=s["first"],
+                    last=s["last"],
+                    mode=(m[0] if m else None),
+                    modes=m + pl.get("extra", []),
+                    line=pl.get("line", ""),
+                )
+            )
+            continue
+        prev = nodes[-1]
+        if prev["kind"] == "country" and prev["leg"] == leg:
+            prev["last"] = s["last"]
+            continue
+        if prev.get("leg") == leg and prev["kind"] == "town":
+            prev["last"] = s["last"]
+            continue
+        nodes.append(
+            dict(
+                id="c-" + re.sub(r"[^a-z]+", "-", leg.lower()).strip("-"),
+                kind="country",
+                name=leg,
+                cc=L.get("cc"),
+                cc2=L.get("cc2"),
+                leg=leg,
+                lat=L["lat"],
+                lon=L["lon"],
+                first=s["first"],
+                last=s["last"],
+                mode=(m[0] if m else None),
+                modes=m,
+                approx=s["firm"] == "rough",
+                line=L.get("line", ""),
+            )
+        )
+    # DAYS, not nights (Matt 8 Dec): a place shows from its first day to the day we leave = last night + 1.
+    for n in nodes:
+        if n["kind"] in ("town", "country"):
+            n["leave"] = (dt.date.fromisoformat(n["last"]) + dt.timedelta(days=1)).isoformat()
+    for i, n in enumerate(nodes):
+        if n["kind"] == "transit":
+            a, b = nodes[i - 1], nodes[i + 1]
+            n["lat"], n["lon"] = (a["lat"] + b["lat"]) / 2, (a["lon"] + b["lon"]) / 2
+            n["line"] = (
+                "Overnight on the "
+                + ("sleeper train" if "train" in n["name"].lower() else "sleeper bus")
+                + " to "
+                + b["name"]
+                + "."
+            )
+            n["to"] = b["name"]
+    return nodes
+
+
+def assign_photos(nodes, photos, today, hq, v1080):
+    for n in nodes:
+        n["photos"] = []
+    for ph in sorted(photos, key=lambda p: p.get("taken", "")):
+        d = ph.get("date")
+        tgt = None
+        if not d or d > today or ph.get("hide") or not ph.get("p"):
+            continue
+        if ph.get("video") and not ph.get("pv"):
+            continue
+        if d <= "2026-12-02" and ph.get("off", "") in ("+00:00", "+01:00", "Z", ""):
+            tgt = nodes[0]
+        else:
+            ti = 0
+            for i, n in enumerate(nodes):
+                if n["kind"] != "start" and n["first"] <= d <= n["last"]:
+                    tgt, ti = n, i
+            # travel days: a photo may belong to the stop we just left (rounded area is plenty to tell two towns apart)
+            if tgt and ph.get("area"):
+                prev = next((nodes[j] for j in range(ti - 1, 0, -1) if nodes[j]["kind"] in ("town", "country")), None)
+                if prev and prev["last"] >= (dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat():
+                    la, lo = ph["area"]
+
+                    def dist(n, la=la, lo=lo):
+                        return (n["lat"] - la) ** 2 + ((n["lon"] - lo) * math.cos(math.radians(la))) ** 2
+
+                    if tgt["kind"] == "transit" or dist(prev) < dist(tgt):
+                        tgt = prev
+        if not tgt:
+            continue
+        e = {k: ph[k] for k in ("file", "caption", "w", "h", "date", "video", "dur", "added", "lq") if ph.get(k)}
+        # cache key: content version + quality marks, so browsers re-fetch a photo/video after it is upgraded in place
+        e["v"] = (ph.get("v") or ph["p"][:8]) + ("q" if ph["p"] in hq else "") + ("x" if ph.get("pv") in v1080 else "")
+        e["p"] = {"1080": ph["p"]}
+        e["pf"] = "webp"
+        if ph.get("pv"):
+            e["pv"] = ph["pv"]
+        if d < today and ph.get("place"):
+            e["place"] = ph["place"]
+        tgt["photos"].append(e)
+
+
+def add_km(nodes, trail):
+    kmc = GX.load_cache()
+    before = json.dumps(kmc, sort_keys=True)
+    for i, n in enumerate(nodes):
+        if i == 0:
+            n["km"] = 0
+            continue
+        p = nodes[i - 1]
+        if n["kind"] == "transit":
+            nx = nodes[i + 1]
+            n["km"] = round(GX.leg_km((p["lat"], p["lon"]), (nx["lat"], nx["lon"]), n.get("mode"), kmc) / 2)
+        elif p["kind"] == "transit":
+            pp = nodes[i - 2]
+            n["km"] = GX.leg_km((pp["lat"], pp["lon"]), (n["lat"], n["lon"]), p.get("mode"), kmc) - p["km"]
+        else:
+            n["km"] = GX.leg_km((p["lat"], p["lon"]), (n["lat"], n["lon"]), n.get("mode"), kmc)
+
+        def town(x):
+            return x["kind"] in ("town", "start")
+
+        if n["kind"] == "transit" and town(p) and i + 1 < len(nodes) and town(nodes[i + 1]):
+            g = GX.leg_geo((p["lat"], p["lon"]), (nodes[i + 1]["lat"], nodes[i + 1]["lon"]), n.get("mode"), kmc)
+            if g:
+                h1, mid, h2 = GX.split_half(g)
+                n["geo"] = h1
+                n["lat"], n["lon"] = mid
+                nodes[i + 1]["geo"] = h2
+        elif n["kind"] == "town" and town(p):
+            g = GX.leg_geo((p["lat"], p["lon"]), (n["lat"], n["lon"]), n.get("mode"), kmc)
+            if g:
+                n["geo"] = g
+        # day trips: per-day trail km (trail.json, from ingest); travel days are skipped
+        if n["kind"] in ("town", "country"):
+            t = sum(km for d, km in trail.items() if n["first"] < d <= n["last"])
+            if t:
+                n["kmLocal"] = t
+    if json.dumps(kmc, sort_keys=True) != before:
+        GX.save_cache(kmc)
+
+
+def build(today: str, out: Path, template: Path | None = None) -> dict:
+    route = _load("route.json", None)
+    P = _load("places.json", None)
+    _, notes = places_auto.fill(P, route)
+    for x in notes:
+        print("PLACES:", x)
+    photos = _load("photos.json", [])
+    hq = set(json.loads((REPO / "media-hq.json").read_text())) if (REPO / "media-hq.json").exists() else set()
+    v1080 = set(json.loads((REPO / "media-1080.json").read_text())) if (REPO / "media-1080.json").exists() else set()
+    nodes = build_nodes(route, P, today)
+    assign_photos(nodes, photos, today, hq, v1080)
+    add_km(nodes, _load("trail.json", {}))
+    for n in nodes:
+        w = {}
+        for p in n["photos"]:
+            if not p.get("place"):
+                continue
+            w.setdefault(p["date"], [])
+            bare = p["place"].replace("near ", "")
+            if bare not in [x.replace("near ", "") for x in w[p["date"]]] and bare != n["name"]:
+                w[p["date"]].append(p["place"])
+        w = {d: v[:5] for d, v in w.items() if v}
+        if w:
+            n["where"] = w
+    DAYS = _load("days.json", {})
+    CAPS = _load("captions.json", {})
+    for n in nodes:
+        ds = sorted({p.get("date") for p in n["photos"] if p.get("date")})
+        days = {d: label(DAYS[d], n.get("name")) for d in ds if d in DAYS}
+        if days:
+            n["days"] = days
+        c = {d: CAPS[d] for d in ds if d in CAPS}
+        if c:
+            n["cap"] = c
+    cur = None
+    for n in nodes:
+        if n["kind"] in ("town", "country") and n["first"] <= today or n["kind"] == "transit" and n["first"] < today:
+            cur = n
+    weather = None
+    if cur and cur["kind"] != "transit":
+        try:
+            u = (
+                "https://api.open-meteo.com/v1/forecast?latitude={:.2f}&longitude={:.2f}&daily=temperature_2m_max,temperature_2m_min,"
+                "weather_code&timezone=auto&forecast_days=1".format(cur["lat"], cur["lon"])
+            )
+            w = json.load(urllib.request.urlopen(u, timeout=15))["daily"]
+            weather = dict(
+                at=cur["id"],
+                date=w["time"][0],
+                hi=round(w["temperature_2m_max"][0]),
+                lo=round(w["temperature_2m_min"][0]),
+                code=w["weather_code"][0],
+            )
+        except Exception as e:
+            print("weather skipped:", e, file=sys.stderr)
+    by_key = {s["key"]: s for s in route["stops"]}
+    moments = []
+    for m in P["moments"]:
+        s = by_key.get(m["at"])
+        if s:
+            moments.append(dict(d=s["first"], t=m["t"], e=m["e"], about=s["firm"] == "rough"))
+    tpl = (template or DATA / "template.html").read_text(encoding="utf-8")
+    data = dict(
+        built=today,
+        builtAt=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ"),
+        nodes=nodes,
+        countries=P["countries"],
+        moments=moments,
+        weather=weather,
+    )
+    data["langs"], data["tr"] = i18n.embed(data, tpl)
+    geo_bytes = (DATA / "geo.json").read_bytes()
+    data["geov"] = "".join(chr(97 + int(c, 16)) for c in hashlib.sha256(geo_bytes).hexdigest()[:10])
+    # DATE CHECK (8 Dec): ranges are days; 'today' never sits on a night bus/train on its boarding day
+    seq = [n for n in nodes if n["kind"] in ("town", "country")]
+    for a, c in zip(seq, seq[1:], strict=False):
+        if not (a["first"] <= a["last"] < a["leave"] and c["first"] >= a["last"]):
+            sys.exit(
+                "DATE CHECK failed: {} {}-{} then {} {}".format(a["id"], a["first"], a["last"], c["id"], c["first"])
+            )
+    if cur and cur["kind"] == "transit" and cur["first"] == today:
+        sys.exit("DATE CHECK failed: today shown on a transit")
+    if "range(n.first,n.last)" in tpl or "fmt(n.last)" in tpl:
+        sys.exit("DATE CHECK failed: template shows nights (use n.leave)")
+    # PRIVACY GUARD: nothing like a booking ref, transport number or price; no coordinates on photos
+    guard = json.dumps(
+        dict(data, nodes=[{k: v for k, v in n.items() if k != "photos"} for n in nodes]), ensure_ascii=False
+    )
+    caps = " ".join(p.get("caption", "") for n in nodes for p in n["photos"]) + " " + " ".join(CAPS.values())
+    bad = re.findall(r"\b(?:VN|SE|TO|GYG|12GO)\d{2,}|[£$€]\s?\d|\d{6,}", guard + " " + caps)
+    if re.search(r'"(lat|lon|gps|area)"', json.dumps([n["photos"] for n in nodes])):
+        sys.exit("PRIVACY GUARD: photo coordinates in page data")
+    if bad:
+        sys.exit(f"PRIVACY GUARD tripped: {bad[:5]}")
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(tpl.replace("/*DATA*/null", blob), encoding="utf-8")
+    shutil.copy2(DATA / "geo.json", out / "geo.json")
+    print(
+        "built",
+        today,
+        "nodes",
+        len(nodes),
+        "photos",
+        sum(len(n["photos"]) for n in nodes),
+        "weather",
+        bool(weather),
+        "->",
+        out,
+    )
+    return data
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Build the family page from familymap/")
+    ap.add_argument("--today", default=ict_today())
+    ap.add_argument("--out", type=Path, default=SITE)
+    ap.add_argument("--template", type=Path)
+    a = ap.parse_args()
+    build(a.today, a.out, a.template)
+
+
+if __name__ == "__main__":
+    main()

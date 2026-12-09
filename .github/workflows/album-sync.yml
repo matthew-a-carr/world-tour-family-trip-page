@@ -1,28 +1,61 @@
 name: Album sync
-# Started by the album watcher Worker (worker/) when the shared iCloud album has changed and settled for 15 minutes.
-# For now it only records the change: photos, captions and the page are still updated by the nightly Claude job
-# (23:03 ICT). Moving fetch → 1080p encode → R2 → build → deploy in here is the next step (docs/how-it-works.md).
+# New album photos and videos onto the page, on the day they were taken (late uploads too).
+# Started by the album watcher Worker (worker/, every 30 min) when the shared iCloud album changes, or by hand.
+# ingest: list album → new items → 2048 px WebP / 1080p video → R2 → familymap/photos.json (no exact GPS) → commit →
+# start CI/CD, which builds and deploys the page. Captions and Vietnamese stay with the nightly Claude job (Matt, 9 Dec).
 on:
   repository_dispatch:
     types: [album-changed]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write  # commit the photo list
+  actions: write   # start CI/CD (pushes made with GITHUB_TOKEN don't trigger workflows)
 concurrency:
   group: album-sync
   cancel-in-progress: false
 
 jobs:
-  record:
+  ingest:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALBUM_TOKEN: ${{ secrets.ALBUM_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Summary
-        env:
-          COUNT: ${{ github.event.client_payload.count }}
-          DETECTED: ${{ github.event.client_payload.detected_at }}
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: astral-sh/setup-uv@v10.4.2  # no floating v10 tag upstream
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && ffmpeg -hide_banner -filters | grep -q zscale
+      - name: GeoNames cache (place names, offline)
+        uses: actions/cache@v4
+        with:
+          path: .cache/geonames
+          key: geonames-v1-${{ hashFiles('familymap/places.json') }}
+          restore-keys: geonames-v1-
+      - run: uv sync --locked
+      - name: Ingest new album items
+        run: uv run ingest
+      - name: Commit and push
+        id: push
         run: |
-          {
-            echo "### Album changed"
-            echo "Items in album: ${COUNT:-n/a}, detected ${DETECTED:-by hand}."
-            echo "The nightly Claude job publishes the new photos and captions at 23:03 ICT."
-          } >> "$GITHUB_STEP_SUMMARY"
+          git add familymap/photos.json familymap/trail.json media-hq.json media-1080.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="album-sync" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Album sync $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep $((i * 5))
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Build and deploy (start CI/CD on main)
+        if: steps.push.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/ci-cd.yml/dispatches" -d '{"ref":"main"}'
+          echo "Started CI/CD on main." >> "$GITHUB_STEP_SUMMARY"

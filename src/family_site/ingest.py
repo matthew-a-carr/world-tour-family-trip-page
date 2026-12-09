@@ -1,0 +1,169 @@
+"""Bring the shared album and the page's photo list into step (run by GitHub Actions, .github/workflows/album-sync.yml).
+
+    uv run ingest [--dry-run] [--limit N]
+
+1. Lists every item in the album (anonymous CloudKit, ALBUM_TOKEN). An item is known by its permanent master record id.
+2. Items no longer in the album are dropped from the list (the page follows the album).
+3. Each new item: 2048 px WebP from Apple's large JPEG (no EXIF/GPS); a video is also re-encoded from the original to
+   1080p H.264 (metadata stripped, checked). Both go to R2 under sha256(content)[:32]. The entry gets its date and time
+   taken (so late uploads land on the right day), a rounded area and a place name; the exact location is never stored.
+4. trail.json (km of day trips per day) is recomputed from the exact locations, in memory.
+Failures are skipped and retried next run. Never prints the token, the album address or any location.
+"""
+
+import datetime as dt
+import hashlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+from family_site import album, r2
+from family_site import photolist as PL
+from family_site.paths import DATA, REPO
+from family_site.photos_hq import LONG_SIDE, QUALITY
+from family_site.videos import encode
+
+HQ = REPO / "media-hq.json"
+V1080 = REPO / "media-1080.json"
+
+
+def _get(url: str, timeout: int = 300) -> bytes:
+    with urllib.request.urlopen(url, timeout=timeout) as r:
+        return r.read()
+
+
+def photo(master: dict) -> tuple[bytes, Image.Image]:
+    f = master["fields"]
+    res = f.get("resJPEGMedRes") or f.get("resJPEGThumbRes")
+    if not res:
+        raise RuntimeError("no JPEG rendition")
+    raw = _get(res["value"]["downloadURL"].replace("${f}", "photo.jpg"))
+    img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
+    icc = img.info.get("icc_profile")
+    img = img.convert("RGB")
+    img.thumbnail((LONG_SIDE, LONG_SIDE), Image.Resampling.LANCZOS)
+    out = io.BytesIO()
+    img.save(out, "WEBP", quality=QUALITY, method=6, **({"icc_profile": icc} if icc else {}))
+    return out.getvalue(), img
+
+
+def video(master: dict, dst: Path) -> int:
+    f = master["fields"]
+    res = f.get("resOriginalRes") or f.get("resVidMedRes")
+    src = dst.with_suffix(".mov")
+    src.write_bytes(_get(res["value"]["downloadURL"].replace("${f}", "video.mov"), 600))
+    encode(src, dst)
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(dst)],
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    return round(float(out or 0))
+
+
+def _ids(path: Path) -> set:
+    return set(json.loads(path.read_text())) if path.exists() else set()
+
+
+def main() -> None:
+    dry = "--dry-run" in sys.argv
+    limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else 10**6
+    token = album.album_token()
+    if not token:
+        sys.exit("ALBUM_TOKEN not set")
+    if not dry and not (os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID")):
+        sys.exit("CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set")
+    route = json.loads((DATA / "route.json").read_text())
+    places = json.loads((DATA / "places.json").read_text())
+    assets, masters = album.all_records(token)
+    live = {}
+    for a in assets.values():
+        m = album.master_of(a)
+        if m in masters and album.is_live(a):
+            live[m] = a
+    photos = PL.load()
+    known = {p["id"] for p in photos}
+    gone = [p for p in photos if p["id"] not in live]
+    photos = [p for p in photos if p["id"] in live]
+
+    # per-day trail from every album item's exact location (memory only); also the place/time for new items
+    pts: dict[str, list] = {}
+    info = {}
+    for mid, a in live.items():
+        md = album.meta(masters[mid])
+        local, off = album.when(a, md)
+        g = album.gps(md, a)
+        info[mid] = (local, off, g)
+        if local and g:
+            pts.setdefault(local.date().isoformat(), []).append((local.isoformat(), g))
+
+    new = [mid for mid in live if mid not in known]
+    print(f"album {len(live)} items, page list {len(photos)}, new {len(new)}, removed {len(gone)}")
+    hq, v1080 = _ids(HQ), _ids(V1080)
+    added, fails = [], 0
+    now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ")
+    for mid in new[:limit]:
+        local, off, g = info[mid]
+        mst = masters[mid]
+        if dry:
+            print("would add", local.date().isoformat() if local else "?", "video" if album.is_video(mst) else "photo")
+            continue
+        try:
+            webp, img = photo(mst)
+            stem = hashlib.sha1(mid.encode()).hexdigest()[:16]
+            e = {"id": mid, "file": stem + ".jpg", "taken": local.isoformat() if local else "", "off": off}
+            e["date"] = local.date().isoformat() if local else ""
+            e |= {"w": img.width, "h": img.height, "lq": PL.lq(img), "dhash": PL.dhash(img), "added": now}
+            e["area"] = PL.area(g)
+            e["place"] = PL.place_for(g, e["date"], route, places)
+            e["p"] = hashlib.sha256(webp).hexdigest()[:32]
+            e["v"] = e["p"][:8]
+            with tempfile.TemporaryDirectory() as td:
+                pf = Path(td) / "p.webp"
+                pf.write_bytes(webp)
+                if album.is_video(mst):
+                    vf = Path(td) / "v.mp4"
+                    e["dur"] = video(mst, vf)
+                    e["pv"] = hashlib.sha256(vf.read_bytes()).hexdigest()[:32]
+                    e["video"] = stem + ".mp4"
+                    r2.put(vf, e["pv"], "video/mp4")
+                    v1080.add(e["pv"])
+                r2.put(pf, e["p"], "image/webp")
+                hq.add(e["p"])
+            e = {k: v for k, v in e.items() if v not in (None, "")}
+            if PL.is_reupload(e, photos):
+                e["hide"] = True
+            photos.append(e)
+            added.append(e)
+            print(f"added {e['date']} {'video' if e.get('video') else 'photo'} {e['p'][:8]}")
+        except Exception as ex:  # one bad item must not stop the rest; retried next run
+            fails += 1
+            print(f"FAILED one item: {type(ex).__name__}: {str(ex)[:120]}")
+    if dry:
+        return
+    PL.save(photos)
+    PL.TRAIL.write_text(json.dumps(PL.trail(pts), indent=1) + "\n")
+    HQ.write_text(json.dumps(sorted(hq | _ids(HQ))))  # union: photo-hq/video-1080 may have written meanwhile
+    V1080.write_text(json.dumps(sorted(v1080 | _ids(V1080))))
+    by_day: dict[str, int] = {}
+    for e in added:
+        by_day[e.get("date") or "?"] = by_day.get(e.get("date") or "?", 0) + 1
+    line = (
+        f"added {len(added)} ({', '.join(f'{d}: {n}' for d, n in sorted(by_day.items())) or '-'}), removed {len(gone)}"
+    )
+    line += f", failed {fails}" if fails else ""
+    print(line)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(f"### Album sync\n{line}\n")
+
+
+if __name__ == "__main__":
+    main()

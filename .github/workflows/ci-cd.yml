@@ -1,8 +1,10 @@
 name: CI/CD
-# One pipeline: check → terraform (plan on branches, apply on main) → deploy (preview on branches, production on main). The album watcher Worker is Terraform (infra/worker.tf).
+# One pipeline: check (lint, tests, build site/ from familymap/, privacy check) → terraform (plan on branches, apply on main) → deploy (preview on branches, production on main). The album watcher Worker is Terraform (infra/worker.tf).
 on:
   push:
   workflow_dispatch:
+  schedule:
+    - cron: '5 17 * * *'  # 00:05 ICT: rebuild so "today" moves on even when nothing was pushed
 permissions:
   contents: read
 concurrency:
@@ -23,10 +25,14 @@ jobs:
         run: uv run ruff check && uv run ruff format --check
       - name: Tests
         run: uv run pytest -q
+      - name: Build the page from familymap/
+        run: uv run build-site
       - name: Privacy and size checks
         env:
           ALBUM_TOKEN: ${{ secrets.ALBUM_TOKEN }}
         run: uv run check-site
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: site/, include-hidden-files: true, retention-days: 7 }
       - name: Function and Worker
         run: node --check "functions/_blob/[id].js" && node --check worker/src/index.js && node --test worker/watcher.test.mjs
 
@@ -80,6 +86,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: site/ }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Deploy to Cloudflare Pages

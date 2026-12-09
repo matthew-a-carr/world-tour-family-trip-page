@@ -1,0 +1,413 @@
+{
+ "_about": "Family page (The Long Way Round, public). Coords + friendly one-liners per Route-tab key, and per country/leg. NEVER put hotel names, addresses, booking refs, money or flight numbers here.",
+ "start": {
+  "name": "London",
+  "lat": 51.47,
+  "lon": -0.45
+ },
+ "stops": {
+  "hanoi-1": {
+   "lat": 21.03,
+   "lon": 105.85,
+   "line": "Landed at dawn in Vietnam's capital: the Old Quarter, Hoan Kiem Lake and the first bowls of phở."
+  },
+  "ha-giang": {
+   "lat": 22.82,
+   "lon": 104.98,
+   "line": "Three days on the Ha Giang loop in the far north by the Chinese border, riding pillion behind local easy riders.",
+   "extra": [
+    "moto"
+   ]
+  },
+  "hanoi-2": {
+   "lat": 21.03,
+   "lon": 105.85,
+   "line": "Back in Hanoi, with a day out to the limestone peaks and river caves of Ninh Binh."
+  },
+  "da-nang": {
+   "lat": 16.05,
+   "lon": 108.2,
+   "line": "Vietnam's central coast: beaches, the Marble Mountains and Hoi An's lantern-lit old town next door."
+  },
+  "saigon-1": {
+   "lat": 10.78,
+   "lon": 106.7,
+   "line": "A night in Ho Chi Minh City before flying out to the island."
+  },
+  "phu-quoc": {
+   "lat": 10.22,
+   "lon": 103.96,
+   "line": "Six nights of beach on Vietnam's island in the Gulf of Thailand."
+  },
+  "saigon-2": {
+   "lat": 10.78,
+   "lon": 106.7,
+   "line": "Back in the big city for a few days before Christmas."
+  },
+  "ben-tre": {
+   "lat": 10.24,
+   "lon": 106.38,
+   "line": "Christmas with family in Ben Tre, a couple of hours south of Saigon."
+  },
+  "saigon-3": {
+   "lat": 10.78,
+   "lon": 106.7,
+   "line": "Two more nights in Saigon before crossing into Cambodia."
+  },
+  "phnom-penh": {
+   "lat": 11.56,
+   "lon": 104.92,
+   "line": "Overland into Cambodia: the Royal Palace, the riverside and the country's history."
+  },
+  "siem-reap": {
+   "lat": 13.36,
+   "lon": 103.86,
+   "line": "New Year's Eve in Siem Reap, then sunrise over Angkor Wat."
+  },
+  "don-det": {
+   "lat": 13.97,
+   "lon": 105.92,
+   "line": "The 4000 Islands on the Mekong: hammocks, bikes and waterfalls."
+  },
+  "luang-prabang": {
+   "lat": 19.89,
+   "lon": 102.13,
+   "line": "Temples, monks at dawn and the turquoise Kuang Si falls."
+  },
+  "vang-vieng": {
+   "lat": 18.92,
+   "lon": 102.45,
+   "line": "Karst mountains and the river."
+  },
+  "bangkok": {
+   "lat": 13.75,
+   "lon": 100.5,
+   "line": "Temples, Chinatown and the river in Bangkok."
+  }
+ },
+ "legs": {
+  "Vietnam": {
+   "cc": "vn",
+   "lat": 16.0,
+   "lon": 107.0
+  },
+  "Cambodia": {
+   "cc": "kh",
+   "lat": 12.6,
+   "lon": 104.9
+  },
+  "Laos": {
+   "cc": "la",
+   "lat": 18.2,
+   "lon": 103.0,
+   "line": "Down the Mekong to the islands, then north by the new railway."
+  },
+  "Thailand": {
+   "cc": "th",
+   "lat": 15.5,
+   "lon": 100.5,
+   "line": "North to Chiang Mai, then down to the Andaman islands."
+  },
+  "Malaysia": {
+   "cc": "my",
+   "lat": 4.2,
+   "lon": 101.5,
+   "line": "Penang's street food, the Cameron Highlands tea country and Kuala Lumpur."
+  },
+  "Singapore": {
+   "cc": "sg",
+   "lat": 1.35,
+   "lon": 103.82,
+   "line": "A few days in Singapore."
+  },
+  "Sri Lanka": {
+   "cc": "lk",
+   "lat": 7.3,
+   "lon": 80.7,
+   "line": "The famous hill-country train from Kandy to Ella, then the south coast."
+  },
+  "Dubai": {
+   "cc": "ae",
+   "lat": 25.2,
+   "lon": 55.27,
+   "line": "A few days with friends."
+  },
+  "Japan": {
+   "cc": "jp",
+   "lat": 35.0,
+   "lon": 135.8,
+   "line": "Cherry blossom season, from Tokyo to Kyoto and Hiroshima."
+  },
+  "South Korea": {
+   "cc": "kr",
+   "lat": 36.5,
+   "lon": 127.8,
+   "line": "Spring in Korea, from Busan up to Seoul."
+  },
+  "Philippines": {
+   "cc": "ph",
+   "lat": 11.2,
+   "lon": 119.4,
+   "line": "Island-hopping by boat from El Nido to Coron."
+  },
+  "Indonesia": {
+   "cc": "id",
+   "lat": -8.5,
+   "lon": 115.3,
+   "line": "Bali, the Gili islands and the Komodo dragons."
+  },
+  "Mexico": {
+   "cc": "mx",
+   "lat": 19.43,
+   "lon": -99.13,
+   "line": "Mexico City, Oaxaca and the Yucatán."
+  },
+  "Guatemala": {
+   "cc": "gt",
+   "lat": 14.6,
+   "lon": -90.7,
+   "line": "Tikal's jungle ruins, Antigua and Lake Atitlán."
+  },
+  "Nicaragua": {
+   "cc": "ni",
+   "lat": 12.1,
+   "lon": -86.2,
+   "line": "León, Granada and the volcano island of Ometepe."
+  },
+  "Costa Rica": {
+   "cc": "cr",
+   "lat": 10.0,
+   "lon": -84.0,
+   "line": "Arenal volcano and the Caribbean coast."
+  },
+  "Colombia": {
+   "cc": "co",
+   "lat": 6.25,
+   "lon": -75.56,
+   "line": "Cartagena, Medellín and the coffee country."
+  },
+  "Ecuador": {
+   "cc": "ec",
+   "lat": -0.9,
+   "lon": -78.6,
+   "line": "Quito and the Quilotoa crater lake."
+  },
+  "Peru": {
+   "cc": "pe",
+   "lat": -13.53,
+   "lon": -71.97,
+   "line": "Hiking at Huaraz and the Inca Trail to Machu Picchu."
+  },
+  "Bolivia": {
+   "cc": "bo",
+   "lat": -19.0,
+   "lon": -66.5,
+   "line": "Lake Titicaca, La Paz and the Uyuni salt flats."
+  },
+  "Brazil": {
+   "cc": "br",
+   "lat": -22.0,
+   "lon": -56.0,
+   "line": "Wildlife in the Pantanal and the Iguaçu Falls."
+  },
+  "Argentina & central Chile": {
+   "cc": "ar",
+   "cc2": "cl",
+   "lat": -34.0,
+   "lon": -64.0,
+   "line": "Buenos Aires, Mendoza wine country, Santiago and the Lakes."
+  },
+  "Patagonia": {
+   "cc": "ar",
+   "cc2": "cl",
+   "lat": -50.0,
+   "lon": -72.5,
+   "line": "Hiking under Fitz Roy and the W trek in Torres del Paine, with Christmas at the end of the world."
+  },
+  "Australia": {
+   "cc": "au",
+   "lat": -33.87,
+   "lon": 151.21,
+   "line": "Landing in Australia to live and work for a while."
+  }
+ },
+ "countries": {
+  "vn": [
+   "Vietnam",
+   "🇻🇳",
+   "#6f8f3a",
+   "Asia/Ho_Chi_Minh"
+  ],
+  "kh": [
+   "Cambodia",
+   "🇰🇭",
+   "#6f8f3a",
+   "Asia/Phnom_Penh"
+  ],
+  "la": [
+   "Laos",
+   "🇱🇦",
+   "#6f8f3a",
+   "Asia/Vientiane"
+  ],
+  "th": [
+   "Thailand",
+   "🇹🇭",
+   "#6f93a6",
+   "Asia/Bangkok"
+  ],
+  "my": [
+   "Malaysia",
+   "🇲🇾",
+   "#6f93a6",
+   "Asia/Kuala_Lumpur"
+  ],
+  "sg": [
+   "Singapore",
+   "🇸🇬",
+   "#6f93a6",
+   "Asia/Singapore"
+  ],
+  "lk": [
+   "Sri Lanka",
+   "🇱🇰",
+   "#a08f52",
+   "Asia/Colombo"
+  ],
+  "ae": [
+   "UAE",
+   "🇦🇪",
+   "#a08f52",
+   "Asia/Dubai"
+  ],
+  "jp": [
+   "Japan",
+   "🇯🇵",
+   "#3f4238",
+   "Asia/Tokyo"
+  ],
+  "kr": [
+   "South Korea",
+   "🇰🇷",
+   "#3f4238",
+   "Asia/Seoul"
+  ],
+  "ph": [
+   "Philippines",
+   "🇵🇭",
+   "#5c8c80",
+   "Asia/Manila"
+  ],
+  "id": [
+   "Indonesia",
+   "🇮🇩",
+   "#5c8c80",
+   "Asia/Makassar"
+  ],
+  "mx": [
+   "Mexico",
+   "🇲🇽",
+   "#56743a",
+   "America/Mexico_City"
+  ],
+  "gt": [
+   "Guatemala",
+   "🇬🇹",
+   "#56743a",
+   "America/Guatemala"
+  ],
+  "ni": [
+   "Nicaragua",
+   "🇳🇮",
+   "#56743a",
+   "America/Managua"
+  ],
+  "cr": [
+   "Costa Rica",
+   "🇨🇷",
+   "#56743a",
+   "America/Costa_Rica"
+  ],
+  "co": [
+   "Colombia",
+   "🇨🇴",
+   "#8a7552",
+   "America/Bogota"
+  ],
+  "ec": [
+   "Ecuador",
+   "🇪🇨",
+   "#8a7552",
+   "America/Guayaquil"
+  ],
+  "pe": [
+   "Peru",
+   "🇵🇪",
+   "#8a7552",
+   "America/Lima"
+  ],
+  "bo": [
+   "Bolivia",
+   "🇧🇴",
+   "#8a7552",
+   "America/La_Paz"
+  ],
+  "br": [
+   "Brazil",
+   "🇧🇷",
+   "#5d7486",
+   "America/Sao_Paulo"
+  ],
+  "ar": [
+   "Argentina",
+   "🇦🇷",
+   "#5d7486",
+   "America/Argentina/Buenos_Aires"
+  ],
+  "cl": [
+   "Chile",
+   "🇨🇱",
+   "#5d7486",
+   "America/Santiago"
+  ],
+  "au": [
+   "Australia",
+   "🇦🇺",
+   "#6b6a3a",
+   "Australia/Sydney"
+  ]
+ },
+ "moments": [
+  {
+   "at": "ben-tre",
+   "t": "Christmas with family in Ben Tre",
+   "e": "🎄"
+  },
+  {
+   "at": "siem-reap",
+   "t": "New Year's Eve in Siem Reap, sunrise at Angkor Wat",
+   "e": "🎆"
+  },
+  {
+   "at": "japan",
+   "t": "Cherry blossom season in Japan",
+   "e": "🌸"
+  },
+  {
+   "at": "peru",
+   "t": "The Inca Trail to Machu Picchu",
+   "e": "🏔️"
+  },
+  {
+   "at": "patagonia",
+   "t": "Christmas at the end of the world, Patagonia",
+   "e": "🐧"
+  },
+  {
+   "at": "australia",
+   "t": "Landing in Australia",
+   "e": "🦘"
+  }
+ ],
+ "_moments": "Each moment names a Route-tab key in 'at'; build.py takes the date from that stop's first night (shown as 'around <month>' when the stop is rough). A key missing from the Route tab drops the moment."
+}

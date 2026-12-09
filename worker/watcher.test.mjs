@@ -7,10 +7,10 @@ const a = signature(185, 'x', 1), b = signature(186, 'y', 2), c = signature(187,
 
 test('first run sets a baseline and sends nothing', () => assert.equal(decide(null, a).action, 'baseline'));
 test('no change does nothing', () => assert.equal(decide({ seen: a, dispatched: a }, a).action, 'none'));
-test('a new change waits one check to settle', () => assert.equal(decide({ seen: a, dispatched: a }, b).action, 'settling'));
-test('a change that held for one check is sent', () => {
-  const d = decide({ seen: b, dispatched: a }, b);
+test('a change is sent at the next check', () => {
+  const d = decide({ seen: a, dispatched: a }, b);
   assert.equal(d.action, 'dispatch');
   assert.deepEqual(d.next, { seen: b, dispatched: b });
 });
-test('still uploading keeps waiting', () => assert.equal(decide({ seen: b, dispatched: a }, c).action, 'settling'));
+test('more uploads after a send are sent again', () => assert.equal(decide({ seen: b, dispatched: b }, c).action, 'dispatch'));
+test('a change not yet sent (no token) is still sent later', () => assert.equal(decide({ seen: b, dispatched: a }, b).action, 'dispatch'));

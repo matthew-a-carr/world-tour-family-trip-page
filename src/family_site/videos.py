@@ -137,9 +137,11 @@ def main() -> None:
     if not (token and os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID")):
         sys.exit("need ICLOUD_ALBUM_TOKEN, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID")
     todo = todo[:limit]
-    masters = lookup(token, [m for m, _ in todo])
+    masters: dict = {}  # download URLs expire (~1 h, HTTP 410), so look them up 20 at a time, just before use
     fails = 0
-    for master, asset_id in todo:
+    for i, (master, asset_id) in enumerate(todo):
+        if master not in masters:
+            masters = lookup(token, [m for m, _ in todo[i : i + 20]])
         try:
             res = masters[master]["fields"]["resOriginalRes"]["value"]
             with tempfile.TemporaryDirectory() as td:

@@ -5,13 +5,16 @@ description = "Build, check and media-sync tools for Matt and Tina's family trip
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "pillow>=12",  # family-map/build.py (thumbs) runs under this project's Python
+    "pillow>=12",  # photo encode, previews and dHash (ingest, seed-photos)
 ]
 
 [project.scripts]
 check-site = "family_site.check_site:main"
 sync-media = "family_site.sync_media:main"
-build-site = "family_site.build_site:main"
+build-site = "family_site.fm.build:main"
+sync-inputs = "family_site.sync_inputs:main"
+seed-photos = "family_site.seed_photos:main"
+ingest = "family_site.ingest:main"
 album-status = "family_site.album:main"
 video-1080 = "family_site.videos:main"
 photo-hq = "family_site.photos_hq:main"

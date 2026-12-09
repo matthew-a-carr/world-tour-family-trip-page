@@ -1,29 +1,9 @@
-"""Rebuild site/ from the same sources as the artifact (family-map/build.py), unchanged.
+"""Build site/index.html and site/geo.json from familymap/ (see family_site.fm.build). Never edit those by hand.
 
-    uv run build-site
-
-Runs build.py with this project's Python (3.14, isolated mode) into a temp dir and copies index.html and geo.json
-into site/. Never edit those two files by hand.
+uv run build-site [--today YYYY-MM-DD] [--out DIR] [--template FILE]
 """
 
-import shutil
-import subprocess
-import sys
-import tempfile
-from pathlib import Path
-
-from family_site.paths import FAMILY_MAP, SITE
-
-
-def main() -> None:
-    with tempfile.TemporaryDirectory() as out:
-        subprocess.run(
-            [sys.executable, "-I", str(FAMILY_MAP / "build.py"), "--out", out], check=True, stdout=subprocess.DEVNULL
-        )
-        for name in ("index.html", "geo.json"):
-            shutil.copy2(Path(out) / name, SITE / name)
-    print("site/ rebuilt")
-
+from family_site.fm.build import main
 
 if __name__ == "__main__":
     main()

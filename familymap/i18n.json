@@ -1,0 +1,650 @@
+{
+ "langs": [
+  "en",
+  "vi"
+ ],
+ "strings": {
+  "A few days in Singapore.": {
+   "vi": "Vài ngày ở Singapore."
+  },
+  "A few days with friends.": {
+   "vi": "Vài ngày bên bạn bè."
+  },
+  "A night in Ho Chi Minh City before flying out to the island.": {
+   "vi": "Một đêm ở TP. Hồ Chí Minh trước khi bay ra đảo."
+  },
+  "A sleeper bus up into the mountains to start the Ha Giang loop.": {
+   "vi": "Đi xe giường nằm lên vùng núi để bắt đầu cung đường Hà Giang."
+  },
+  "Arenal volcano and the Caribbean coast.": {
+   "vi": "Núi lửa Arenal và bờ biển Caribe."
+  },
+  "Argentina": {
+   "vi": "Argentina"
+  },
+  "Argentina & central Chile": {
+   "vi": "Argentina và miền trung Chile"
+  },
+  "Around {m}": {
+   "vi": "Khoảng {m}"
+  },
+  "Australia": {
+   "vi": "Úc"
+  },
+  "Australia, Jan 2028": {
+   "vi": "Úc, tháng 1/2028"
+  },
+  "Back in Hanoi, with a day out to the limestone peaks and river caves of Ninh Binh.": {
+   "vi": "Trở lại Hà Nội, có một ngày đi Ninh Bình ngắm núi đá vôi và hang động trên sông."
+  },
+  "Back in the big city for a few days before Christmas.": {
+   "vi": "Trở lại thành phố lớn vài ngày trước Giáng sinh."
+  },
+  "Bags packed, goodbyes said, and off to Hanoi.": {
+   "vi": "Xếp xong hành lý, chào tạm biệt mọi người, và lên đường đi Hà Nội."
+  },
+  "Bags packed, house handed over, and off we go: next stop Hanoi!": {
+   "vi": "Hành lý xong xuôi, bàn giao nhà, lên đường thôi: điểm đến tiếp theo là Hà Nội!"
+  },
+  "Bali, the Gili islands and the Komodo dragons.": {
+   "vi": "Bali, quần đảo Gili và rồng Komodo."
+  },
+  "Been": {
+   "vi": "Đã đi"
+  },
+  "Ben Tre": {
+   "vi": "Bến Tre"
+  },
+  "Bolivia": {
+   "vi": "Bolivia"
+  },
+  "Brazil": {
+   "vi": "Brazil"
+  },
+  "Buenos Aires, Mendoza wine country, Santiago and the Lakes.": {
+   "vi": "Buenos Aires, vùng rượu vang Mendoza, Santiago và vùng hồ."
+  },
+  "Cambodia": {
+   "vi": "Campuchia"
+  },
+  "Cartagena, Medellín and the coffee country.": {
+   "vi": "Cartagena, Medellín và vùng cà phê."
+  },
+  "Cherry blossom season in Japan": {
+   "vi": "Mùa hoa anh đào ở Nhật Bản"
+  },
+  "Cherry blossom season, from Tokyo to Kyoto and Hiroshima.": {
+   "vi": "Mùa hoa anh đào, từ Tokyo đến Kyoto và Hiroshima."
+  },
+  "Chile": {
+   "vi": "Chile"
+  },
+  "Christmas at the end of the world, Patagonia": {
+   "vi": "Giáng sinh ở tận cùng thế giới, Patagonia"
+  },
+  "Christmas with family in Ben Tre": {
+   "vi": "Giáng sinh cùng gia đình ở Bến Tre"
+  },
+  "Christmas with family in Ben Tre, a couple of hours south of Saigon.": {
+   "vi": "Giáng sinh cùng gia đình ở Bến Tre, cách Sài Gòn vài tiếng về phía nam."
+  },
+  "Close tour": {
+   "vi": "Đóng chuyến xem"
+  },
+  "Colombia": {
+   "vi": "Colombia"
+  },
+  "Coming up": {
+   "vi": "Sắp tới"
+  },
+  "Costa Rica": {
+   "vi": "Costa Rica"
+  },
+  "Da Nang": {
+   "vi": "Đà Nẵng"
+  },
+  "Day one on the back of the bikes: Heaven's Gate, the Twin Mountains and pine forests.": {
+   "vi": "Ngày đầu ngồi sau xe máy: Cổng Trời, núi Đôi và rừng thông."
+  },
+  "Day {n}": {
+   "vi": "Ngày {n}"
+  },
+  "Dec 2026 to Jan 2028": {
+   "vi": "Tháng 12/2026 đến tháng 1/2028"
+  },
+  "Den Vua Dinh": {
+   "vi": "Đền Vua Đinh"
+  },
+  "Down the Mekong to the islands, then north by the new railway.": {
+   "vi": "Xuôi sông Mê Kông ra các đảo, rồi lên phía bắc bằng tuyến đường sắt mới."
+  },
+  "Drawing the map…": {
+   "vi": "Đang vẽ bản đồ…"
+  },
+  "Dubai": {
+   "vi": "Dubai"
+  },
+  "Ecuador": {
+   "vi": "Ecuador"
+  },
+  "Finding where we are…": {
+   "vi": "Đang tìm xem chúng mình ở đâu…"
+  },
+  "First day on the bikes: Heaven's Gate, Twin Mountains, pine forests.": {
+   "vi": "Ngày đầu ngồi xe máy: Cổng Trời, núi Đôi, rừng thông."
+  },
+  "Grouped by day. Swipe each post sideways, like Instagram. Videos play by themselves; tap 🔇 for sound. Tap a photo for full screen; swipe down or ✕ to close. Double-tap a photo for a ❤️. New ones appear every evening.": {
+   "vi": "Xếp theo từng ngày. Vuốt ngang từng bài như Instagram. Video tự phát; chạm 🔇 để bật tiếng. Chạm vào ảnh để xem toàn màn hình; vuốt xuống hoặc ✕ để đóng. Chạm hai lần vào ảnh để thả ❤️. Ảnh mới được thêm mỗi tối."
+  },
+  "Guatemala": {
+   "vi": "Guatemala"
+  },
+  "Ha Giang": {
+   "vi": "Hà Giang"
+  },
+  "Ha Giang loop, day 1 · On the road": {
+   "vi": "Cung đường Hà Giang, ngày 1 · Lên đường"
+  },
+  "Ha Giang loop, day 2 · The far north": {
+   "vi": "Cung đường Hà Giang, ngày 2 · Cực Bắc"
+  },
+  "Ha Giang loop, day 3 · End of the loop": {
+   "vi": "Cung đường Hà Giang, ngày 3 · Kết thúc cung đường"
+  },
+  "Hang Mua": {
+   "vi": "Hang Múa"
+  },
+  "Hanoi": {
+   "vi": "Hà Nội"
+  },
+  "Hiking at Huaraz and the Inca Trail to Machu Picchu.": {
+   "vi": "Leo núi ở Huaraz và đi đường mòn Inca đến Machu Picchu."
+  },
+  "Hiking under Fitz Roy and the W trek in Torres del Paine, with Christmas at the end of the world.": {
+   "vi": "Leo núi dưới chân Fitz Roy và cung W ở Torres del Paine, đón Giáng sinh ở tận cùng thế giới."
+  },
+  "Hoa Lu, a boat through the Trang An caves, then up to Mua Cave.": {
+   "vi": "Hoa Lư, đi thuyền qua hang động Tràng An, rồi leo lên Hang Múa."
+  },
+  "Hoan Kiem Lake": {
+   "vi": "Hồ Hoàn Kiếm"
+  },
+  "In {n} days": {
+   "vi": "{n} ngày nữa"
+  },
+  "Indonesia": {
+   "vi": "Indonesia"
+  },
+  "Island-hopping by boat from El Nido to Coron.": {
+   "vi": "Đi thuyền qua các đảo từ El Nido đến Coron."
+  },
+  "It’s {t} there": {
+   "vi": "Ở đó đang là {t}"
+  },
+  "Japan": {
+   "vi": "Nhật Bản"
+  },
+  "Lake Titicaca, La Paz and the Uyuni salt flats.": {
+   "vi": "Hồ Titicaca, La Paz và cánh đồng muối Uyuni."
+  },
+  "Landed at dawn in Vietnam's capital: the Old Quarter, Hoan Kiem Lake and the first bowls of phở.": {
+   "vi": "Hạ cánh lúc bình minh ở thủ đô Việt Nam: phố cổ, hồ Hoàn Kiếm và những bát phở đầu tiên."
+  },
+  "Landed at dawn, napped, then lost ourselves in Hanoi's Old Quarter and round Hoan Kiem Lake.": {
+   "vi": "Hạ cánh lúc bình minh, chợp mắt một chút, rồi lang thang khắp phố cổ Hà Nội và quanh hồ Hoàn Kiếm."
+  },
+  "Landed at dawn, napped, then the Old Quarter and Hoan Kiem Lake.": {
+   "vi": "Hạ cánh lúc bình minh, chợp mắt một lát, rồi dạo phố cổ và hồ Hoàn Kiếm."
+  },
+  "Landing in Australia": {
+   "vi": "Đặt chân đến Úc"
+  },
+  "Landing in Australia to live and work for a while.": {
+   "vi": "Đến Úc để sống và làm việc một thời gian."
+  },
+  "Landing in Hanoi": {
+   "vi": "Hạ cánh ở Hà Nội"
+  },
+  "Laos": {
+   "vi": "Lào"
+  },
+  "Last day of the loop: the Nho Que river, then back to Ha Giang and on to Hanoi.": {
+   "vi": "Ngày cuối của cung đường: sông Nho Quế, rồi về lại Hà Giang và đi tiếp về Hà Nội."
+  },
+  "Last updated {d}.": {
+   "vi": "Cập nhật lần cuối {d}."
+  },
+  "Leaving home · Off we go": {
+   "vi": "Rời nhà · Lên đường"
+  },
+  "León, Granada and the volcano island of Ometepe.": {
+   "vi": "León, Granada và đảo núi lửa Ometepe."
+  },
+  "London": {
+   "vi": "Luân Đôn"
+  },
+  "London, 2 Dec 2026": {
+   "vi": "Luân Đôn, 2/12/2026"
+  },
+  "Malaysia": {
+   "vi": "Malaysia"
+  },
+  "Matt and Tina’s Race Across the World": {
+   "vi": "Matt và Tina vòng quanh thế giới"
+  },
+  "Mexico": {
+   "vi": "Mexico"
+  },
+  "Mexico City, Oaxaca and the Yucatán.": {
+   "vi": "Thành phố Mexico, Oaxaca và Yucatán."
+  },
+  "Morning arrival in Da Nang": {
+   "vi": "Sáng đến Đà Nẵng"
+  },
+  "NEW": {
+   "vi": "MỚI"
+  },
+  "New Year's Eve in Siem Reap, sunrise at Angkor Wat": {
+   "vi": "Đêm giao thừa ở Siem Reap, ngắm bình minh ở Angkor Wat"
+  },
+  "New Year's Eve in Siem Reap, then sunrise over Angkor Wat.": {
+   "vi": "Đêm giao thừa ở Siem Reap, rồi ngắm bình minh trên Angkor Wat."
+  },
+  "New stamp": {
+   "vi": "Con dấu mới"
+  },
+  "New stamps": {
+   "vi": "Con dấu mới"
+  },
+  "Next": {
+   "vi": "Tiếp theo"
+  },
+  "Next in {n} days": {
+   "vi": "Tiếp theo, {n} ngày nữa"
+  },
+  "Next tomorrow": {
+   "vi": "Tiếp theo, ngày mai"
+  },
+  "Ngoc Son Temple": {
+   "vi": "Đền Ngọc Sơn"
+  },
+  "Nicaragua": {
+   "vi": "Nicaragua"
+  },
+  "Night bus": {
+   "vi": "Xe giường nằm đêm"
+  },
+  "Night bus to {to}": {
+   "vi": "Xe đêm đi {to}"
+  },
+  "Night train": {
+   "vi": "Tàu đêm"
+  },
+  "Night train to {to}": {
+   "vi": "Tàu đêm đi {to}"
+  },
+  "Ninh Binh · Ninh Binh, then south": {
+   "vi": "Ninh Bình · Ninh Bình, rồi vào Nam"
+  },
+  "No photos from here yet.": {
+   "vi": "Chưa có ảnh ở đây."
+  },
+  "North to Chiang Mai, then down to the Andaman islands.": {
+   "vi": "Lên phía bắc đến Chiang Mai, rồi xuống các đảo biển Andaman."
+  },
+  "Nothing yet. We fly on 2 Dec 2026.": {
+   "vi": "Chưa có gì. Chúng mình bay ngày 2/12/2026."
+  },
+  "Now": {
+   "vi": "Hiện tại"
+  },
+  "Now, until {d}": {
+   "vi": "Hiện tại, đến {d}"
+  },
+  "Off from Heathrow on the long flight to Hanoi.": {
+   "vi": "Cất cánh từ Heathrow, chuyến bay dài đến Hà Nội."
+  },
+  "On the night bus to {to}": {
+   "vi": "Trên xe đêm đi {to}"
+  },
+  "On the night train to {to}": {
+   "vi": "Trên tàu đêm đi {to}"
+  },
+  "Our photos and videos, newest first": {
+   "vi": "Ảnh và video của chúng mình, mới nhất trước"
+  },
+  "Overland into Cambodia: the Royal Palace, the riverside and the country's history.": {
+   "vi": "Đi đường bộ sang Campuchia: Hoàng cung, bờ sông và lịch sử đất nước."
+  },
+  "Overnight on the sleeper bus to Saigon.": {
+   "vi": "Qua đêm trên xe giường nằm vào Sài Gòn."
+  },
+  "Overnight on the sleeper train to Da Nang.": {
+   "vi": "Qua đêm trên tàu giường nằm đến Đà Nẵng."
+  },
+  "Overnight train south, arriving in Da Nang.": {
+   "vi": "Đi tàu đêm vào Nam, đến Đà Nẵng."
+  },
+  "Passport stamps": {
+   "vi": "Con dấu hộ chiếu"
+  },
+  "Patagonia": {
+   "vi": "Patagonia"
+  },
+  "Penang's street food, the Cameron Highlands tea country and Kuala Lumpur.": {
+   "vi": "Ẩm thực đường phố Penang, đồi chè Cameron Highlands và Kuala Lumpur."
+  },
+  "Peru": {
+   "vi": "Peru"
+  },
+  "Philippines": {
+   "vi": "Philippines"
+  },
+  "Phnom Penh": {
+   "vi": "Phnôm Pênh"
+  },
+  "Phu Quoc": {
+   "vi": "Phú Quốc"
+  },
+  "Play the trip": {
+   "vi": "Xem cả chuyến đi"
+  },
+  "Quito and the Quilotoa crater lake.": {
+   "vi": "Quito và hồ miệng núi lửa Quilotoa."
+  },
+  "Resume the trip": {
+   "vi": "Xem tiếp chuyến đi"
+  },
+  "Saigon": {
+   "vi": "Sài Gòn"
+  },
+  "See the story ↓": {
+   "vi": "Xem câu chuyện ↓"
+  },
+  "Show me": {
+   "vi": "Xem ngay"
+  },
+  "Siem Reap": {
+   "vi": "Siem Reap"
+  },
+  "Since you last looked:": {
+   "vi": "Kể từ lần trước bạn xem:"
+  },
+  "Singapore": {
+   "vi": "Singapore"
+  },
+  "Six nights of beach on Vietnam's island in the Gulf of Thailand.": {
+   "vi": "Sáu đêm tắm biển trên hòn đảo của Việt Nam ở vịnh Thái Lan."
+  },
+  "Sleeper bus north for the Ha Giang loop. Legroom sold separately.": {
+   "vi": "Xe giường nằm lên Hà Giang chạy cung đường vòng. Chỗ duỗi chân thì tính riêng."
+  },
+  "Sleeper bus north to Ha Giang to start the loop.": {
+   "vi": "Đi xe giường nằm lên Hà Giang để bắt đầu cung đường vòng."
+  },
+  "Solid is where we’ve been, dotted is still to come.": {
+   "vi": "Nét liền là nơi đã đi, nét đứt là nơi sắp tới."
+  },
+  "South Korea": {
+   "vi": "Hàn Quốc"
+  },
+  "Spring in Korea, from Busan up to Seoul.": {
+   "vi": "Mùa xuân ở Hàn Quốc, từ Busan lên Seoul."
+  },
+  "Sri Lanka": {
+   "vi": "Sri Lanka"
+  },
+  "Still to come": {
+   "vi": "Sắp tới"
+  },
+  "Swipe sideways for more · swipe down to close": {
+   "vi": "Vuốt ngang để xem thêm · vuốt xuống để đóng"
+  },
+  "Thailand": {
+   "vi": "Thái Lan"
+  },
+  "That’s the lot.": {
+   "vi": "Hết rồi."
+  },
+  "That’s the whole plan": {
+   "vi": "Đó là toàn bộ kế hoạch"
+  },
+  "The Inca Trail to Machu Picchu": {
+   "vi": "Đường mòn Inca đến Machu Picchu"
+  },
+  "The famous hill-country train from Kandy to Ella, then the south coast.": {
+   "vi": "Chuyến tàu nổi tiếng qua vùng đồi từ Kandy đến Ella, rồi xuống bờ biển phía nam."
+  },
+  "The map couldn’t load. Everything else below still works.": {
+   "vi": "Không tải được bản đồ. Phần còn lại bên dưới vẫn xem được."
+  },
+  "The next few stops. Further ahead, plans show by country until they're booked.": {
+   "vi": "Vài điểm dừng sắp tới. Xa hơn nữa, kế hoạch được hiện theo quốc gia cho đến khi đặt chỗ."
+  },
+  "The start": {
+   "vi": "Điểm xuất phát"
+  },
+  "The whole plan, country by country": {
+   "vi": "Toàn bộ kế hoạch, từng quốc gia"
+  },
+  "This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.": {
+   "vi": "Trang này tự cập nhật mỗi tối theo kế hoạch của chúng mình. Các thành phố sẽ hiện ra khi đã đặt chỗ hoặc khi chúng mình đã đến nơi."
+  },
+  "This week": {
+   "vi": "Tuần này"
+  },
+  "Three days on the Ha Giang loop in the far north by the Chinese border, riding pillion behind local easy riders.": {
+   "vi": "Ba ngày trên cung đường Hà Giang ở cực Bắc giáp biên giới Trung Quốc, ngồi sau xe các tài xế địa phương."
+  },
+  "Tikal's jungle ruins, Antigua and Lake Atitlán.": {
+   "vi": "Tàn tích Tikal giữa rừng, Antigua và hồ Atitlán."
+  },
+  "To Ha Giang · Pick-up for the loop": {
+   "vi": "Đến Hà Giang · Lên đường đi cung đường"
+  },
+  "Tomorrow": {
+   "vi": "Ngày mai"
+  },
+  "Turtle Tower": {
+   "vi": "Tháp Rùa"
+  },
+  "Two more nights in Saigon before crossing into Cambodia.": {
+   "vi": "Thêm hai đêm ở Sài Gòn trước khi sang Campuchia."
+  },
+  "UAE": {
+   "vi": "UAE"
+  },
+  "Up to the Chinese border at Lung Cu, then over the Ma Pi Leng Pass.": {
+   "vi": "Lên tận biên giới Trung Quốc ở Lũng Cú, rồi vượt đèo Mã Pí Lèng."
+  },
+  "Up to the Chinese border at Lung Cu, then the jaw-dropping Ma Pi Leng Pass.": {
+   "vi": "Lên biên giới Trung Quốc ở Lũng Cú, rồi qua đèo Mã Pí Lèng ngoạn mục."
+  },
+  "Vietnam": {
+   "vi": "Việt Nam"
+  },
+  "Vietnam's central coast: beaches, the Marble Mountains and Hoi An's lantern-lit old town next door.": {
+   "vi": "Bờ biển miền Trung Việt Nam: bãi biển, Ngũ Hành Sơn và phố cổ Hội An lung linh đèn lồng ngay bên cạnh."
+  },
+  "Where we are": {
+   "vi": "Chúng mình đang ở đâu"
+  },
+  "Whole trip": {
+   "vi": "Cả chuyến đi"
+  },
+  "Wildlife in the Pantanal and the Iguaçu Falls.": {
+   "vi": "Động vật hoang dã ở Pantanal và thác Iguaçu."
+  },
+  "and": {
+   "vi": "và"
+  },
+  "around {m}": {
+   "vi": "khoảng {m}"
+  },
+  "arrived {how}": {
+   "vi": "đến {how}"
+  },
+  "by boat": {
+   "vi": "bằng thuyền"
+  },
+  "by bus": {
+   "vi": "bằng xe khách"
+  },
+  "by car": {
+   "vi": "bằng ô tô"
+  },
+  "by minibus": {
+   "vi": "bằng xe khách nhỏ"
+  },
+  "by motorbike": {
+   "vi": "bằng xe máy"
+  },
+  "by plane": {
+   "vi": "bằng máy bay"
+  },
+  "by train": {
+   "vi": "bằng tàu hỏa"
+  },
+  "clear": {
+   "vi": "trời quang"
+  },
+  "cloudy": {
+   "vi": "nhiều mây"
+  },
+  "countries so far": {
+   "vi": "quốc gia đã đến"
+  },
+  "country so far": {
+   "vi": "quốc gia đã đến"
+  },
+  "days on the road": {
+   "vi": "ngày trên đường"
+  },
+  "done": {
+   "vi": "xong"
+  },
+  "drizzle": {
+   "vi": "mưa phùn"
+  },
+  "fog": {
+   "vi": "sương mù"
+  },
+  "in {n} days": {
+   "vi": "{n} ngày nữa"
+  },
+  "journeys": {
+   "vi": "chặng đường"
+  },
+  "km travelled": {
+   "vi": "km đã đi"
+  },
+  "near Bo De": {
+   "vi": "gần Bồ Đề"
+  },
+  "near Dong Van": {
+   "vi": "gần Đồng Văn"
+  },
+  "near GJong Van": {
+   "vi": "gần Đồng Văn"
+  },
+  "near Ha Giang": {
+   "vi": "gần Hà Giang"
+  },
+  "near Hanoi": {
+   "vi": "gần Hà Nội"
+  },
+  "near Hoa Lu": {
+   "vi": "gần Hoa Lư"
+  },
+  "near Hoan Kiem": {
+   "vi": "gần Hoàn Kiếm"
+  },
+  "near Meo Vac": {
+   "vi": "gần Mèo Vạc"
+  },
+  "near Stanwell": {
+   "vi": "gần Stanwell"
+  },
+  "near Tam Son": {
+   "vi": "gần Tam Sơn"
+  },
+  "near Thanh Ba": {
+   "vi": "gần Thanh Ba"
+  },
+  "near Thien Ton": {
+   "vi": "gần Thiên Tôn"
+  },
+  "near Yen Minh": {
+   "vi": "gần Yên Minh"
+  },
+  "rain": {
+   "vi": "mưa"
+  },
+  "showers": {
+   "vi": "mưa rào"
+  },
+  "snow": {
+   "vi": "tuyết"
+  },
+  "some cloud": {
+   "vi": "có mây"
+  },
+  "storms": {
+   "vi": "giông bão"
+  },
+  "to come": {
+   "vi": "sắp tới"
+  },
+  "today": {
+   "vi": "hôm nay"
+  },
+  "we’re here": {
+   "vi": "đang ở đây"
+  },
+  "{a} of {b} countries stamped so far. Each one inks in the day we cross the border.": {
+   "vi": "Đã đóng dấu {a}/{b} quốc gia. Mỗi con dấu hiện lên vào ngày chúng mình qua biên giới."
+  },
+  "{a} stops, {b} countries": {
+   "vi": "{a} điểm dừng, {b} quốc gia"
+  },
+  "{lo}–{hi}°C today": {
+   "vi": "{lo}–{hi}°C hôm nay"
+  },
+  "{n} days until we fly": {
+   "vi": "Còn {n} ngày nữa là bay"
+  },
+  "{n} new": {
+   "vi": "{n} mới"
+  },
+  "{n} new photo": {
+   "vi": "{n} ảnh mới"
+  },
+  "{n} new photos and videos": {
+   "vi": "{n} ảnh và video mới"
+  },
+  "{n} new stop": {
+   "vi": "{n} điểm dừng mới"
+  },
+  "{n} new stops": {
+   "vi": "{n} điểm dừng mới"
+  },
+  "{n} photo": {
+   "vi": "{n} ảnh"
+  },
+  "{n} photos": {
+   "vi": "{n} ảnh"
+  },
+  "{n} video": {
+   "vi": "{n} video"
+  },
+  "{n} videos": {
+   "vi": "{n} video"
+  },
+  "{p}% of the way round": {
+   "vi": "Đã đi {p}% chặng đường"
+  },
+  "✕ Close": {
+   "vi": "✕ Đóng"
+  }
+ }
+}

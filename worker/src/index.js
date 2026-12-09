@@ -3,7 +3,8 @@
 // It reads only the album's item count and newest item (no photos are downloaded), keeps its state in the R2
 // media bucket under _state/ (the page's /_blob/ function only serves 32-hex ids, so this is never public), and
 // sends a repository_dispatch "album-changed" to GitHub, which runs .github/workflows/album-sync.yml.
-// A change must hold for one check (30 min) before it is sent, so a batch of uploads triggers one run, not many.
+// Any change is sent at the next check (so new photos are live within about 30-45 minutes). The sync job is safe to
+// repeat and GitHub queues runs one at a time, so a batch of uploads spread over two checks just means two short runs.
 //
 // Secrets (Terraform infra/worker.tf, from GitHub secrets): ALBUM_TOKEN, and optional GITHUB_DISPATCH_TOKEN.
 // Never log the token or the album address.
@@ -46,7 +47,6 @@ export async function albumStatus(token, ck = CK) {
 export function decide(state, sig) {
   if (!state) return { action: 'baseline', next: { seen: sig, dispatched: sig } };
   if (sig === state.dispatched) return { action: 'none', next: { ...state, seen: sig } };
-  if (sig !== state.seen) return { action: 'settling', next: { ...state, seen: sig } };
   return { action: 'dispatch', next: { seen: sig, dispatched: sig } };
 }
 
@@ -67,12 +67,16 @@ export async function check(env, now = new Date()) {
   const obj = await env.MEDIA.get(STATE_KEY);
   const state = obj ? await obj.json() : null;
   const { action, next } = decide(state, sig);
-  // Without GITHUB_DISPATCH_TOKEN (optional for now) the change is only recorded in the state.
-  if (action === 'dispatch' && env.GITHUB_DISPATCH_TOKEN) await dispatch(env, { count, detected_at: now.toISOString() });
-  await env.MEDIA.put(STATE_KEY, JSON.stringify({ ...next, count, checked_at: now.toISOString(), last_action: action }),
+  let done = action;
+  // Without GITHUB_DISPATCH_TOKEN the change is NOT marked as sent, so it goes out once the token is added.
+  if (action === 'dispatch') {
+    if (env.GITHUB_DISPATCH_TOKEN) await dispatch(env, { count, detected_at: now.toISOString() });
+    else { next.dispatched = state.dispatched; done = 'no-token'; }
+  }
+  await env.MEDIA.put(STATE_KEY, JSON.stringify({ ...next, count, checked_at: now.toISOString(), last_action: done }),
     { httpMetadata: { contentType: 'application/json' } });
-  console.log(JSON.stringify({ action, count }));
-  return { action, count };
+  console.log(JSON.stringify({ action: done, count }));
+  return { action: done, count };
 }
 
 export default {

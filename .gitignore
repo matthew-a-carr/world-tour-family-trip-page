@@ -13,3 +13,6 @@ infra/.terraform/
 .venv/
 .ruff_cache/
 .pytest_cache/
+.cache/
+site/index.html
+site/geo.json
