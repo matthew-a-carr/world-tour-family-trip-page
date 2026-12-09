@@ -1,5 +1,5 @@
 name: CI/CD
-# One pipeline: check → terraform (plan on branches, apply on main) → deploy (preview on branches, production on main).
+# One pipeline: check → terraform (plan on branches, apply on main) → deploy (preview on branches; production + album watcher Worker on main).
 on:
   push:
   workflow_dispatch:
@@ -14,18 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
+      - uses: astral-sh/setup-uv@v10
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
+      - name: Python env (uv, Python from .python-version)
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check && uv run ruff format --check
+      - name: Tests
+        run: uv run pytest -q
       - name: Privacy and size checks
         env:
           ALBUM_TOKEN: ${{ secrets.ALBUM_TOKEN }}
-        run: python3 scripts/check_site.py
-      - name: Function syntax
-        run: node --check "functions/_blob/[id].js"
-      - name: Scripts compile
-        run: python3 -m py_compile scripts/*.py && bash -n scripts/build_site.sh
+        run: uv run check-site
+      - name: Function and Worker
+        run: node --check "functions/_blob/[id].js" && node --check worker/src/index.js && node --test worker/watcher.test.mjs
 
   infra:
     needs: check
@@ -87,3 +90,23 @@ jobs:
         run: |
           if [ "${GITHUB_REF_NAME}" = main ]; then echo "### Live: https://world-tour.matthewcarr.dev" >> "$GITHUB_STEP_SUMMARY"
           else echo "### Preview: ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Deploy album watcher Worker (main only)
+        if: github.ref == 'refs/heads/main'
+        working-directory: worker
+        run: npx --yes wrangler@4 deploy
+      - name: Worker secrets (main only)
+        if: github.ref == 'refs/heads/main'
+        working-directory: worker
+        env:
+          ALBUM_TOKEN: ${{ secrets.ALBUM_TOKEN }}
+          GITHUB_DISPATCH_TOKEN: ${{ secrets.WORKER_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$ALBUM_TOKEN" ] || [ -z "$GITHUB_DISPATCH_TOKEN" ]; then
+            echo "::warning::ALBUM_TOKEN or WORKER_GITHUB_TOKEN secret missing: the Worker is deployed but will not check the album (docs/setup.md)"
+            exit 0
+          fi
+          f="$RUNNER_TEMP/worker-secrets.json"
+          ( umask 077; jq -n '{ALBUM_TOKEN: env.ALBUM_TOKEN, GITHUB_DISPATCH_TOKEN: env.GITHUB_DISPATCH_TOKEN}' > "$f" )
+          npx --yes wrangler@4 secret bulk "$f" >/dev/null
+          rm -f "$f"
+          echo "Worker secrets updated"

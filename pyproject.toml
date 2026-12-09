@@ -1,0 +1,32 @@
+[project]
+name = "family-site"
+version = "0.1.0"
+description = "Build, check and media-sync tools for Matt and Tina's family trip page"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "pillow>=12",  # family-map/build.py (thumbs) runs under this project's Python
+]
+
+[project.scripts]
+check-site = "family_site.check_site:main"
+sync-media = "family_site.sync_media:main"
+build-site = "family_site.build_site:main"
+album-status = "family_site.album:main"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

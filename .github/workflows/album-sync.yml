@@ -1,0 +1,28 @@
+name: Album sync
+# Started by the album watcher Worker (worker/) when the shared iCloud album has changed and settled for 15 minutes.
+# For now it only records the change: photos, captions and the page are still updated by the nightly Claude job
+# (23:03 ICT). Moving fetch → 1080p encode → R2 → build → deploy in here is the next step (docs/how-it-works.md).
+on:
+  repository_dispatch:
+    types: [album-changed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: album-sync
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summary
+        env:
+          COUNT: ${{ github.event.client_payload.count }}
+          DETECTED: ${{ github.event.client_payload.detected_at }}
+        run: |
+          {
+            echo "### Album changed"
+            echo "Items in album: ${COUNT:-n/a}, detected ${DETECTED:-by hand}."
+            echo "The nightly Claude job publishes the new photos and captions at 23:03 ICT."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -9,3 +9,7 @@ infra/.terraform/
 *.tfstate
 *.tfstate.*
 *.tfplan
+.dev.vars
+.venv/
+.ruff_cache/
+.pytest_cache/

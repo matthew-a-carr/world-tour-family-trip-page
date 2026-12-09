@@ -18,11 +18,14 @@ iCloud shared album ──(nightly job, Claude)──▶ family-map/ in the Clau
 
 | Piece | Where | What it does |
 |---|---|---|
-| Page | `site/` | Plain HTML/CSS/JS, no framework. Built by `travel-plan/family-map/build.py` (same as the artifact), copied in by `scripts/build_site.sh`. |
+| Page | `site/` | Plain HTML/CSS/JS, no framework. Built by `travel-plan/family-map/build.py` (same as the artifact), copied in by `uv run build-site`. |
 | Media | R2 bucket `family-trip-media` | One object per photo/video. Key = the artifact's asset id (32 hex). Never in git. |
 | Media server | `functions/_blob/[id].js` | Pages Function bound to R2 as `MEDIA`. Serves `/_blob/<id>` (the URL the page already uses) with Range support (videos stream on iOS) and `immutable` year-long caching. |
-| Upload | `scripts/sync_media.py` | Uploads assets not yet in R2 (from `family-map/assets.json` + `family-map/photos/`), records ids in `media-uploaded.json`. |
+| Upload | `uv run sync-media` (`src/family_site/sync_media.py`) | Uploads assets not yet in R2 (from `family-map/assets.json` + `family-map/photos/`), records ids in `media-uploaded.json`. |
 | Headers | `site/_headers`, `site/robots.txt` | `noindex`, no referrer, HTML never cached so updates show at once. |
+| Album watcher | `worker/` (Cloudflare Worker, cron every 15 min) | Asks iCloud for the album's item count and newest item (no downloads). When that changes and holds for one check, sends GitHub `repository_dispatch` `album-changed`. State in R2 `_state/album-watch.json`. |
+| Album sync | `.github/workflows/album-sync.yml` | Runs on `album-changed`. **For now it only records the change**; the nightly Claude job still publishes photos and captions. |
+| Tooling | `src/family_site/`, `pyproject.toml`, `uv.lock` | Python 3.14 via uv: `check-site`, `build-site`, `sync-media`, `album-status`. |
 
 ## CI/CD
 
@@ -30,9 +33,9 @@ One GitHub Actions workflow, `.github/workflows/ci-cd.yml`, on every push:
 
 | Job | Branch | Main |
 |---|---|---|
-| **check** | privacy + size guard (`scripts/check_site.py`), function and script syntax | same |
+| **check** | `uv sync --locked`, ruff, pytest, privacy + size guard (`uv run check-site`), function + Worker syntax and tests | same |
 | **infra** | `terraform plan` (shown in the run summary) | `terraform plan` then `apply` |
-| **deploy** | `wrangler pages deploy --branch <branch>` → preview URL in the run summary | production: `world-tour.matthewcarr.dev` |
+| **deploy** | `wrangler pages deploy --branch <branch>` → preview URL in the run summary | production: `world-tour.matthewcarr.dev`, then `wrangler deploy` of the album watcher + its secrets |
 
 - Design or caption-style changes go on a branch: Matt opens the preview link on his phone, then it's merged.
 - Infrastructure lives only in `infra/` (Terraform, state in R2 bucket `world-tour-tfstate`). Don't change Cloudflare in
@@ -43,9 +46,15 @@ One GitHub Actions workflow, `.github/workflows/ci-cd.yml`, on every push:
 ## Nightly (once switched on; artifact keeps running in parallel)
 
 The family page job (`travel-plan/jobs/family-page.md` in the Claude project) adds, after its artifact publish:
-1. `python3 -I scripts/sync_media.py`
-2. `scripts/build_site.sh`
-3. `python3 scripts/check_site.py`, then commit `site/` + `media-uploaded.json` and push to `main` (only if changed). Actions deploys it.
+1. `uv run sync-media`
+2. `uv run build-site`
+3. `uv run check-site`, then commit `site/` + `media-uploaded.json` and push to `main` (only if changed). Actions deploys it.
+
+## Next step: updates within ~15 minutes (not built yet)
+
+The Worker already notices new photos within 15–30 minutes. To publish them that fast, `album-sync.yml` would run
+fetch → 1080p encode → `sync-media` → build → deploy itself, which means moving the family-map code into this repo.
+Captions and Vietnamese stay in the nightly Claude job until then (Matt, 9 Dec 2026).
 
 ## Privacy
 
