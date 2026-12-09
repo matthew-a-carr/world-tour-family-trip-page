@@ -5,3 +5,7 @@ __pycache__/
 *.mp4
 *.webp
 *.avif
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan

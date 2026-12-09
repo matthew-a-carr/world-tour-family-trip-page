@@ -10,9 +10,12 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
 - **Never commit media** (jpg/webp/avif/mp4). Photos and videos go to R2 via `scripts/sync_media.py`; the page loads them from `/_blob/<id>`.
 - **PUBLIC page.** No hotels, booking refs, flight/bus/train numbers, times, prices, third-party names, email addresses,
   the iCloud album link, or anything with GPS. `scripts/check_site.py` must pass before any push.
-- **Production = `main`** (auto-deploys). Design, layout or caption-style changes go on a branch first: give Matt the
-  Cloudflare preview link and merge only after he says go. Routine nightly updates push straight to `main`.
+- **Production = `main`** (GitHub Actions deploys it). Design, layout or caption-style changes go on a branch first: give
+  Matt the preview link from the Actions run summary and merge only after he says go. Routine nightly updates push straight to `main`.
+- **Infrastructure is Terraform in `infra/`**, applied by Actions on `main`. Never change Cloudflare or the Vercel DNS
+  record by hand or with another tool; never run `terraform apply` locally. Don't remove `prevent_destroy` on the media bucket.
 - Matt's rules for this page: every photo stays, full quality, no archiving or per-leg pages; days at a place, never
   nights; captions short and factual, no humour or AI-slop words; Vietnamese + English.
-- Secrets come from the environment (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Never print, log or commit them.
+- Secrets come from GitHub Actions secrets or the Claude environment (`docs/setup.md`), never from files. Never print, log or
+  commit them. That includes the iCloud album token (`ICLOUD_ALBUM_TOKEN` / `ALBUM_TOKEN`).
 - Keep `docs/` current when setup, limits or the pipeline change. UK spelling.

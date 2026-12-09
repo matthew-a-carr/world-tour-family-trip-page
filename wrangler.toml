@@ -1,9 +1,0 @@
-# Cloudflare Pages project for the family trip page.
-# Pages serves site/ ; functions/_blob/[id].js serves photos/videos from R2.
-name = "world-tour-family-trip-page"
-pages_build_output_dir = "site"
-compatibility_date = "2026-12-01"
-
-[[r2_buckets]]
-binding = "MEDIA"
-bucket_name = "family-trip-media"

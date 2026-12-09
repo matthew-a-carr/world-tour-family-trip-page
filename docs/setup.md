@@ -1,35 +1,53 @@
-# One-off setup
+# Setup
 
-## 1. Cloudflare (Matt)
-1. **R2** → Create bucket `family-trip-media` (Standard storage, automatic location).
-2. **Workers & Pages** → Create → Pages → Connect to Git → `matthew-a-carr/world-tour-family-trip-page`.
-   - Production branch `main`. Framework preset: None. **Build command: empty. Output directory: `site`.**
-   - After the first deploy: Settings → Bindings → Add → R2 bucket, variable name `MEDIA`, bucket `family-trip-media`,
-     for **Production and Preview**. Redeploy once so the binding takes effect.
-3. **API token** (My Profile → API Tokens → Create custom token): Account › Cloudflare Pages › Edit,
-   Account › Workers R2 Storage › Edit, scoped to this account.
-   Add it in the Claude project's cloud environment as `CLOUDFLARE_API_TOKEN`, plus `CLOUDFLARE_ACCOUNT_ID`
-   (shown on the Cloudflare dashboard home). Never paste them into a chat.
+Everything on Cloudflare (R2 bucket, Pages project, R2 binding, custom domain) and the DNS record on Vercel
+is **Terraform in `infra/`**, applied by GitHub Actions. Only the bootstrap below is done by hand, once.
 
-## 2. Custom domain `world-tour.matthewcarr.dev`
-`matthewcarr.dev` is registered and its DNS is hosted on **Vercel** (team "matthewacarr's projects"). It stays there.
-1. Pages project → Custom domains → Set up a domain → `world-tour.matthewcarr.dev`.
-2. Vercel DNS: `CNAME world-tour → <project>.pages.dev` (Claude adds this with the Vercel connector).
-   An explicit record overrides Vercel's `*` wildcard. The apex CAA records allow `pki.goog` and `letsencrypt.org`,
-   which Cloudflare uses, so the certificate can issue. `.dev` is HTTPS-only, which Cloudflare handles.
-3. Wait for "Active" (usually minutes).
+## 1. Bootstrap (Matt, once)
+1. **Terraform state bucket:** Cloudflare → R2 → Create bucket `world-tour-tfstate`.
+   Then R2 → Manage API tokens → Create token: *Object Read & Write*, scoped to `world-tour-tfstate` only.
+   Keep the Access Key ID and Secret Access Key for step 3.
+2. **Cloudflare API token** (My Profile → API Tokens → Create custom token), this account only:
+   - Account › Cloudflare Pages › Edit
+   - Account › Workers R2 Storage › Edit
+3. **Vercel token** (Vercel → Account Settings → Tokens), scope: team "matthewacarr's projects".
+4. **GitHub secrets** (repo → Settings → Secrets and variables → Actions → New repository secret):
 
-## 3. First upload (Claude)
+| Secret | Value |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | token from step 2 |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard home → Account ID |
+| `VERCEL_API_TOKEN` | token from step 3 |
+| `TF_STATE_ACCESS_KEY_ID` | R2 key from step 1 |
+| `TF_STATE_SECRET_ACCESS_KEY` | R2 secret from step 1 |
+| `ALBUM_TOKEN` | the iCloud shared-album token (CI uses it only to make sure it never appears on the page) |
+
+5. **Claude project environment** (Project settings → cloud environment → Network secrets), for the nightly job:
+   - `CLOUDFLARE_API_TOKEN`: a *separate* token with only Account › Workers R2 Storage › Edit (uploads photos)
+   - `CLOUDFLARE_ACCOUNT_ID`
+   - `ICLOUD_ALBUM_TOKEN`: the album token, so it no longer has to live in project files
+
+Never paste any of these into a chat.
+
+## 2. First run
+Push to `main` (or re-run the "CI/CD" workflow). It will:
+1. `terraform apply`: create the R2 media bucket, the Pages project with its `MEDIA` binding, the custom domain
+   `world-tour.matthewcarr.dev`, and `CNAME world-tour → <project>.pages.dev` on Vercel.
+2. Deploy `site/` with `wrangler pages deploy`.
+
+Cloudflare then issues the certificate (minutes). The apex CAA records allow `pki.goog` and `letsencrypt.org`,
+which Cloudflare uses; `.dev` is HTTPS-only, which is fine.
+
+## 3. Photos (Claude)
 ```
 python3 -I scripts/sync_media.py --dry-run   # list what would upload
 python3 -I scripts/sync_media.py             # upload all assets to R2
 scripts/build_site.sh && python3 scripts/check_site.py
-git commit -am "Sync" && git push            # Pages deploys main
+git commit -am "Sync" && git push            # Actions deploys main
 ```
-Then compare the Pages URL with the artifact side by side.
 
 ## Local test
 ```
 npx wrangler@4 r2 object put family-trip-media/<id> --file <photo> --local
-npx wrangler@4 pages dev site     # http://localhost:8788
+npx wrangler@4 pages dev site --r2 MEDIA=family-trip-media   # http://localhost:8788
 ```

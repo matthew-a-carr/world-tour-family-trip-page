@@ -16,7 +16,7 @@ Week one of the trip (2–8 Dec) used 79 MB / 210 files, about 11 MB and 30 file
 | R2 writes (Class A) | 1M/month free | ~1,000/month (one per new photo) |
 | R2 reads (Class B) | 10M/month free | one per photo view not already cached |
 | R2 egress | Free | |
-| Pages builds | 500/month | ~31 nightly + design changes |
+| Pages deployments | 500 builds/month (direct uploads via Actions) | ~31 nightly + design changes |
 | Pages files | 20,000 per site, 25 MiB each | 4–5 files (media isn't in Pages) |
 | Pages previews | last 100 deployments kept; older previews deleted after 30 days | |
 | Functions | count toward Workers free requests (100,000/day) | every `/_blob/` fetch the browser hasn't cached |
