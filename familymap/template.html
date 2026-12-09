@@ -260,7 +260,7 @@ body{padding-left:220px}
 /* phones: Instagram-style bottom tab bar (9 Dec, Matt) */
 @media (max-width:899px){
 html{scroll-padding-top:12px}
-body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(48px + env(safe-area-inset-bottom) * .5)}
 .jump{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);padding-bottom:env(safe-area-inset-bottom)}
 .jump .wrap{justify-content:space-around;gap:0;padding:0;overflow:visible}
 .jump a,.jump a:first-child{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:4px 2px;margin:0;font-size:12px;border-bottom:0;border-top:3px solid transparent;margin-top:-1px}
@@ -412,10 +412,10 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 @media (max-width:899px){.dd.fd{bottom:4px;right:12px;--s:40px!important}.dd.fl{left:auto}.post .dots{min-height:22px}}
 .dd svg{transform-origin:50% 80%}
 .dd.ani.vis svg{animation:wob 2.8s ease-in-out infinite alternate}
-.dd.ani.vis[data-k=sun] svg{animation:spin 16s linear infinite;transform-origin:50% 50%}
-.dd.ani.vis[data-k=plane] svg{animation:fly 2.4s ease-in-out infinite alternate}
-.dd.ani.vis[data-k=roo] svg{animation:hop 1.3s cubic-bezier(.3,0,.4,1) infinite}
-.dd.ani.vis[data-k=umbrella] svg,.dd.ani.vis[data-k=hat] svg{animation:sway 3.2s ease-in-out infinite alternate}
+.dd.ani.vis[data-a=spin] svg{animation:spin 16s linear infinite;transform-origin:50% 50%}
+.dd.ani.vis[data-a=fly] svg{animation:fly 2.4s ease-in-out infinite alternate}
+.dd.ani.vis[data-a=hop] svg{animation:hop 1.3s cubic-bezier(.3,0,.4,1) infinite}
+.dd.ani.vis[data-a=sway] svg{animation:sway 3.2s ease-in-out infinite alternate}
 @keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fly{from{transform:translate(-3px,3px) rotate(-4deg)}to{transform:translate(4px,-5px) rotate(5deg)}}
@@ -435,6 +435,23 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 @media (prefers-color-scheme:dark){.jump{background:var(--nav)!important}}
 .dd.packpos{bottom:30px}
 @media (max-width:699px){.dd.packpos{bottom:22px;left:0;--s:40px!important}}
+/* phones (Matt 10 Dec: doodle placement was off): nothing over text; one doodle on the photo's bottom-left corner,
+   one in the gap under the post on the right; backpack and kangaroo either side of a centred progress label */
+@media (max-width:899px){
+  .post{padding-bottom:30px}
+  .dd.fd:not(.wd){top:auto!important;bottom:-2px!important;right:10px!important;left:auto!important}
+  .dd.fc,.dd.fc.cl,.dd.fc.cr{top:auto!important;bottom:-20px;left:12px!important;right:auto!important;--s:36px!important}}
+@media (max-width:699px){.progl{justify-content:center}.dd.packpos{bottom:18px;left:2px;--s:36px!important}.dd.roopos{bottom:18px;--s:40px!important}}
+/* nav icons are doodles too (Matt 10 Dec); phone tab bar slimmer */
+.jump .ni{display:inline-flex;width:26px;height:26px;flex:0 0 auto}
+.jump .ni svg{width:100%;height:100%;overflow:visible}
+.jump .ni .o{stroke:var(--dink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.jump .ni .o:not([fill]){fill:none}.jump .ni .o.in{stroke:#1d2a21}
+.jump a:hover .ni,.jump a[aria-current=true] .ni{transform:rotate(-6deg) scale(1.06);transition:transform .2s}
+@media (min-width:900px){.jump .ni{width:30px;height:30px}}
+@media (prefers-color-scheme:dark){.jump .ni{filter:drop-shadow(0 0 .7px #efe4cc) drop-shadow(0 0 .7px #efe4cc)}}
+@media (max-width:899px){.jump{padding-bottom:calc(env(safe-area-inset-bottom) * .5)!important}.jump a,.jump a:first-child{min-height:44px!important;padding:3px 2px!important}.jump .ni{width:24px;height:24px}
+.jump a:not([aria-current=true]) .ni{opacity:.6}}
 </style>
 </head>
 <body>
@@ -455,10 +472,10 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 </div></header>
 
 <nav class="jump" id="jump" aria-label="Sections"><div class="wrap">
-  <a href="#mapbox"><span aria-hidden="true">🗺️</span> <span data-u>Map</span></a>
-  <a href="#photos"><span aria-hidden="true">📸</span> <span data-u>Photos</span></a>
-  <a href="#coming"><span aria-hidden="true">⏭️</span> <span data-u>Coming up</span></a>
-  <a href="#stampsec"><span aria-hidden="true">🛂</span> <span data-u>Stamps</span></a>
+  <a href="#mapbox"><span class="ni" aria-hidden="true" data-d="map"></span> <span data-u>Map</span></a>
+  <a href="#photos"><span class="ni" aria-hidden="true" data-d="camera"></span> <span data-u>Photos</span></a>
+  <a href="#coming"><span class="ni" aria-hidden="true" data-d="plane"></span> <span data-u>Coming up</span></a>
+  <a href="#stampsec"><span class="ni" aria-hidden="true" data-d="stamp"></span> <span data-u>Stamps</span></a>
 </div></nav>
 <main>
 <div class="wrap" id="wknew"></div>
@@ -624,7 +641,7 @@ $('story').innerHTML=N.filter(n=>(n.kind!=='start'||(n.photos||[]).length)&&been
   const byDay={};(n.photos||[]).forEach(p=>(byDay[p.date||n.first]=byDay[p.date||n.first]||[]).push(p));
   const days=Object.keys(byDay).sort().reverse(),multi=days.length>1||n.first!==n.last;
   const cnt=a=>{const v=a.filter(p=>p.video).length,f=a.length-v,nw=a.filter(isNew).length;return [f?U(f>1?'{n} photos':'{n} photo',{n:f}):'',v?U(v>1?'{n} videos':'{n} video',{n:v}):'',nw?U('{n} new',{n:nw}):''].filter(Boolean).join(' · ')};
-  const ph=days.map(d=>{const a=byDay[d],hd=(multi?'<h4 class="dayh">'+(n.days&&n.days[d]?esc(TX(n.days[d]))+'<span>'+U('Day {n}',{n:day(d)-START+1})+' · '+esc(fmt(d,{wd:1}))+' · '+cnt(a)+'</span>':U('Day {n}',{n:day(d)-START+1})+' · '+esc(fmt(d,{wd:1}))+'<span>'+cnt(a)+'</span>')+'</h4>':'')+(n.where&&n.where[d]?'<p class="dwhere">📍 '+esc(n.where[d].map(TX).join(' · '))+'</p>':''),dc=n.cap&&n.cap[d]?'<p class="dcap">'+esc(TX(n.cap[d]))+'</p>':'';return '<div class="post" id="p-'+esc(n.id)+'-'+d+'">'+(hd||dc?'<div class="ph">'+hd+dc+'</div>':'')+'<div class="frame"><div class="car" tabindex="0" aria-label="'+esc(cnt(a))+'">'+a.map(card).join('')+'</div>'+(a.length>1?'<span class="cnt">1/'+a.length+'</span><button type="button" class="nav pv" aria-label="'+U('Previous')+'" disabled>‹</button><button type="button" class="nav nx" aria-label="'+U('Next')+'">›</button></div><div class="dots">'+(a.length<=15?a.map((_,k)=>'<i'+(k?'':' class="on"')+'></i>').join(''):'')+'</div>':'</div>')+'<p class="pcap">'+(a[0].place?'📍 '+esc(TX(a[0].place)):'')+'</p></div>'}).join('');
+  const ph=days.map(d=>{const a=byDay[d],hd=(multi?'<h4 class="dayh">'+(n.days&&n.days[d]?esc(TX(n.days[d]))+'<span>'+U('Day {n}',{n:day(d)-START+1})+' · '+esc(fmt(d,{wd:1}))+' · '+cnt(a)+'</span>':U('Day {n}',{n:day(d)-START+1})+' · '+esc(fmt(d,{wd:1}))+'<span>'+cnt(a)+'</span>')+'</h4>':'')+(n.where&&n.where[d]?'<p class="dwhere">📍 '+esc(n.where[d].map(TX).join(' · '))+'</p>':''),dc=n.cap&&n.cap[d]?'<p class="dcap">'+esc(TX(n.cap[d]))+'</p>':'';return '<div class="post" id="p-'+esc(n.id)+'-'+d+'" data-dd="'+esc(((n.dd||{})[d]||[]).join(' '))+'">'+(hd||dc?'<div class="ph">'+hd+dc+'</div>':'')+'<div class="frame"><div class="car" tabindex="0" aria-label="'+esc(cnt(a))+'">'+a.map(card).join('')+'</div>'+(a.length>1?'<span class="cnt">1/'+a.length+'</span><button type="button" class="nav pv" aria-label="'+U('Previous')+'" disabled>‹</button><button type="button" class="nav nx" aria-label="'+U('Next')+'">›</button></div><div class="dots">'+(a.length<=15?a.map((_,k)=>'<i'+(k?'':' class="on"')+'></i>').join(''):'')+'</div>':'</div>')+'<p class="pcap">'+(a[0].place?'📍 '+esc(TX(a[0].place)):'')+'</p></div>'}).join('');
   return '<li id="s-'+esc(n.id)+'" class="'+(here?'here':'')+'" style="--c:'+n.col+'"><div class="when">'+esc(here?((n.leave||n.last)>today?U('Now, until {d}',{d:fmt(n.leave||n.last)}):U('Now')):range(n.first,n.leave||n.last))+(m?' · '+U('arrived {how}',{how:m[1]}):'')+'</div><h3>'+esc(TX(n.name))+' '+flag(n)+(here?'<span class="tag">'+U('we’re here')+'</span>':'')+(newStop(n)?'<span class="nb">'+U('NEW')+'</span>':'')+'</h3><p>'+esc(TX(n.line))+'</p>'+(ph?ph:here?'<p class="empty">'+U('No photos from here yet.')+'</p>':'')+'</li>'}).join('')||'<li><p>'+U('Nothing yet. We fly on 2 Dec 2026.')+'</p></li>';
 $('built').textContent=U('Last updated {d}.',{d:fmt(D.built,{y:1})});
 // ---------- posts: Instagram-style swipe, in place ----------
@@ -653,25 +670,11 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
     box.href='#p-'+P.node+'-'+P.date;box.hidden=false;PK.fill(f)}
   // doodles: hand-drawn line art after Tina's two pictures (lemons, umbrella, sun, deckchair, citrus sprig, coffee, paper plane, hills)
   const o='class="o"',R='<g filter="url(#rough)">',E='</g>';
-  const DD={
-    lemon:R+'<path '+o+' fill="var(--d1)" d="M13 38c-4-11 5-22 18-24 11-2 20 4 22 13 2 11-7 20-19 21-10 1-18-3-21-10z"/><path '+o+' d="M53 26c3 0 5 1 6 3M10 36c-3 0-4 2-4 3"/><path '+o+' fill="var(--leaf)" d="M30 15c-1-7 4-11 11-12-1 7-5 11-11 12z"/><path '+o+' d="M21 33c4-5 10-7 16-7" opacity=".55"/>'+E,
-    umbrella:R+'<path '+o+' fill="var(--aw2)" d="M8 30C10 17 20 9 32 9s22 8 24 21q-6-5-12 0q-6-5-12 0q-6-5-12 0q-6-5-12 0z"/><path fill="var(--aw1)" d="M32 9C21 10 10 18 8 30q6-5 12 0zM32 9v21q6-5 12 0z"/><path '+o+' d="M8 30C10 17 20 9 32 9s22 8 24 21q-6-5-12 0q-6-5-12 0q-6-5-12 0q-6-5-12 0M32 9v-3M32 30v28M20 58h24"/>'+E,
-    sun:R+'<path '+o+' d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l5.5 5.5M45.5 45.5l5.5 5.5M13 51l5.5-5.5M45.5 18.5l5.5-5.5"/><circle '+o+' fill="var(--d1)" cx="32" cy="32" r="13"/><path class="o in" d="M26 30.5q1.5-2 3 0M35 30.5q1.5-2 3 0M27 36q5 4 10 0"/>'+E,
-    roo:R+'<path '+o+' fill="#dca06a" d="M20 9 L20 3 L23.5 9.5 C25 11 25 15 23 18 C30 20 37 25 40 32 C44 38 47 44 52 48 C56 51 60 53 63 55 C58 56 52 55 46 52 C46 55 44 57 42 58 L26 58 L27 55.5 L36 55 C33 52 30 49 28 45 C24 45 21 40 21 34 L17 31 L18 29.5 L21 30 C19 26 17 22 16 19 C13 18.5 10 17.5 9 15.5 C9.5 13.5 13 11.5 16 11 C17 10.5 18 10 20 9 Z"/><path '+o+' fill="#dca06a" d="M21.5 9.5 L17.5 4 L19 10.5"/><circle cx="14.5" cy="13.4" r="1.1" fill="#1d2a21"/><path class="o in" d="M36 40 C40 44 39 50 36 55" opacity=".55"/>'+E,
-    chair:R+'<path fill="var(--d2)" d="M25 20h14l6 24H31z"/><path fill="var(--aw2)" d="M29 20h3l6 24h-3zM35 20h2l6 24h-2z" opacity=".9"/><path '+o+' d="M25 20h14l6 24H31zM22 14l18 44M42 14L30 58M18 44h30M34 34l-14 24"/>'+E,
-    sprig:R+'<path '+o+' d="M8 52C20 44 30 34 52 14"/><path '+o+' fill="var(--leaf)" d="M22 42c-6-2-9-7-8-12 6 1 9 6 8 12zM34 30c0-7 4-11 9-12 0 6-3 10-9 12zM40 26c6 2 10 0 12-4-6-2-10 0-12 4z"/><circle '+o+' fill="var(--d2)" cx="27" cy="44" r="6"/><circle '+o+' fill="var(--d1)" cx="45" cy="36" r="5.5"/>'+E,
-    coffee:R+'<path '+o+' fill="var(--aw2)" d="M18 30h24v8c0 8-5 13-12 13s-12-5-12-13z"/><path '+o+' d="M42 33c5 0 7 2 7 5s-3 5-7 5M12 55h36M24 24c-2-3 2-5 0-8M32 24c-2-3 2-5 0-8"/><path fill="var(--d4)" d="M20 34h20v3H20z" opacity=".85"/>'+E,
-    plane:R+'<path '+o+' fill="var(--aw2)" d="M56 10L8 30l16 6 4 16 8-11 12 7z"/><path '+o+' d="M24 36L56 10 28 52"/><path '+o+' d="M14 46c-6 3-8 8-6 12" stroke-dasharray="3 5"/>'+E,
-    camera:R+'<rect '+o+' fill="var(--dwhite)" x="18" y="15" width="12" height="8" rx="1.5"/><rect '+o+' fill="var(--d2)" x="9" y="21" width="46" height="29" rx="4"/><path '+o+' d="M9 29h13M46 29h9"/><circle '+o+' fill="var(--d3)" cx="34" cy="36" r="10"/><circle '+o+' fill="var(--dwhite)" cx="34" cy="36" r="4.2"/><circle '+o+' fill="var(--d1)" cx="48" cy="25" r="2"/>'+E,
-    hat:R+'<path '+o+' fill="var(--d1)" d="M5 44L32 13l27 31q-27 9-54 0z"/><path '+o+' d="M15 40L32 13M25 44L32 13M39 44L32 13M49 40L32 13" opacity=".45"/><path '+o+' d="M18 46q-2 8 6 12M46 46q2 8-6 12"/>'+E,
-    bowl:R+'<path '+o+' d="M41 4l-7 27M50 7l-11 24"/><path '+o+' fill="var(--d3)" d="M7 31h50c0 12-11 20-25 20S7 43 7 31z"/><path '+o+' d="M23 51h18M14 31c4-6 9-6 13 0M25 31c4-7 10-7 14 0"/><circle fill="var(--leaf)" cx="44" cy="29" r="3"/><circle fill="var(--d4)" cx="20" cy="29" r="2.5"/>'+E,
-    ticket:R+'<path '+o+' style="fill:var(--d2)" d="M8 20h48v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z"/><path class="o in" d="M41 21v22" stroke-dasharray="2.5 3.5"/><path class="o in" d="M14 28h19M14 35h13"/>'+E,
-    compass:R+'<circle '+o+' style="fill:var(--dwhite)" cx="32" cy="34" r="20"/><path '+o+' d="M32 11v3M28 9h8"/><path class="o in" style="fill:var(--d4)" d="M32 20l5 14h-10z"/><path class="o in" style="fill:var(--d3)" d="M27 34h10l-5 14z"/>'+E,
-    pack:R+'<path '+o+' style="fill:var(--d2)" d="M17 24q0-12 15-12t15 12v26q0 5-5 5H22q-5 0-5-5z"/><path '+o+' d="M26 12q0-6 6-6t6 6"/><path class="o in" style="fill:var(--d1)" d="M22 38h20v10H22z"/><path class="o in" d="M22 30h20"/>'+E,
-    hills:R+'<path '+o+' fill="var(--d3)" d="M4 44l14-20 10 12 10-16 22 24z"/><path '+o+' fill="var(--dwhite)" d="M34 26l4-6 4 6-4 2z"/><path '+o+' d="M4 52q5-4 10 0t10 0 10 0 10 0 10 0 8 0M10 58q5-4 10 0t10 0 10 0 10 0"/>'+E
-  };
+  // the doodle library comes from the repo (familymap/doodles/*.svg + doodles.json), baked in by the build
+  const DD={};Object.entries(D.doodles||{}).forEach(([k,v])=>{DD[k]=R+v.s+E});
   const svg=k=>'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+DD[k]+'</svg>';
-  const put=(host,k,css,cls)=>{if(!host)return;const i=document.createElement('i');i.className='dd'+' ani'+(cls?' '+cls:'');i.dataset.k=k;i.setAttribute('style',css);i.innerHTML=svg(k);host.appendChild(i)};
+  document.querySelectorAll('.jump .ni[data-d]').forEach(s=>{if(DD[s.dataset.d])s.innerHTML=svg(s.dataset.d)});
+  const put=(host,k,css,cls)=>{if(!host||!DD[k])return;const i=document.createElement('i');i.className='dd'+' ani'+(cls?' '+cls:'');i.dataset.k=k;i.dataset.a=(D.doodles[k]||{}).a||'wob';i.setAttribute('style',css);i.innerHTML=svg(k);host.appendChild(i)};
   document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>');
   const hw=document.querySelector('.hero .wrap');
   put(hw,'sun','--s:54px;top:14px;left:calc(50% - 40px);--r:12deg','sunpos');
@@ -689,13 +692,14 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   // the photo feed: one small doodle every few posts, in the margin beside the centred feed (laptops only)
   // doodles through the photo feed (Matt 9 Dec: a few around every photo day, like a scrapbook, all moving).
   // Laptops: three per day in the margins at different heights. Phones: two per day around the photo corners.
-  const ks=['coffee','hat','ticket','lemon','bowl','compass','sun','chair','pack','camera','plane','umbrella','sprig','hills'];let q=0;
-  [...document.querySelectorAll('#story .post')].forEach((p,i)=>{const f=p.querySelector('.frame'),side=i%2;
-    const nx=()=>ks[(q++)%ks.length],sz=()=>'--s:'+(38+((q*7)%18))+'px;--r:'+((q*13)%26-13)+'deg;';
+  // each day's doodles are picked by the build to match what we did (fm/doodles.py); a day with none gets the general ones
+  const ks=Object.keys(DD);let q=0;
+  [...document.querySelectorAll('#story .post')].forEach((p,i)=>{const f=p.querySelector('.frame'),side=i%2,mine=(p.dataset.dd||'').split(' ').filter(k=>DD[k]);let m=0;
+    const nx=()=>m<mine.length?mine[m++]:ks[(q++)%ks.length],sz=()=>'--s:'+(38+(((i+m)*7)%18))+'px;--r:'+(((i*3+m)*13)%26-13)+'deg;';
     put(p,nx(),sz()+'--t:6%','fd '+(side?'fr':'fl'));
+    if(f)put(f,nx(),sz(),'fc '+(side?'cl':'cr'));
     put(p,nx(),sz()+'--t:46%','fd'+' wd '+(side?'fl':'fr'));
-    put(p,nx(),sz()+'--t:80%','fd'+' wd '+(side?'fr':'fl'));
-    if(f)put(f,nx(),sz(),'fc '+(side?'cl':'cr'))});
+    put(p,nx(),sz()+'--t:80%','fd'+' wd '+(side?'fr':'fl'))});
   document.querySelectorAll('.stk').forEach(e=>e.classList.add('ani'));
   const io2=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('vis',e.isIntersecting);if(e.isIntersecting)e.target.classList.add('go')}),{threshold:.5}):null;
   document.querySelectorAll('.ani').forEach(e=>io2?io2.observe(e):e.classList.add('go','vis'));

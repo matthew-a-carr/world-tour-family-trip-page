@@ -22,8 +22,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from family_site.fm import doodles, i18n, places_auto
 from family_site.fm import geo as GX
-from family_site.fm import i18n, places_auto
 from family_site.paths import DATA, REPO, SITE
 
 MODES = [
@@ -329,6 +329,9 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
                 k=p["file"][:-4], v=p.get("v", ""), lq=p.get("lq", ""), date=p.get("date") or d, node=nid
             )
             break
+    # doodles (10 Dec): the library + each photo day's picks (familymap/doodles/, doodles.json, fm/doodles.py)
+    data["doodles"] = doodles.library(DATA)
+    doodles.pick(nodes, P["countries"], CAPS, DATA)
     data["langs"], data["tr"] = i18n.embed(data, tpl)
     geo_bytes = (DATA / "geo.json").read_bytes()
     data["geov"] = "".join(chr(97 + int(c, 16)) for c in hashlib.sha256(geo_bytes).hexdigest()[:10])

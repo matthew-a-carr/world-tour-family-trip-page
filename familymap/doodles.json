@@ -1,0 +1,23 @@
+{
+ "_about": "One entry per familymap/doodles/<name>.svg. countries: ISO codes from places.json, or [\"*\"] for anywhere. words: lower-case words or phrases that, found in a day's caption, day name, stop name, stop line or photo places, make this doodle fit that day. anim: wob (default), spin, fly, hop, sway. Drawn by the doodles skill (docs/doodles.md).",
+ "banhmi":   {"countries": ["vn"], "words": ["banh mi", "bánh mì", "street food", "lunch", "hoi an", "saigon", "hanoi", "old quarter"]},
+ "bao":      {"countries": ["vn", "th", "my", "sg"], "words": ["bao", "dumpling", "dim sum", "street food", "dinner", "market"]},
+ "bowl":     {"countries": ["vn", "kh", "la", "th"], "words": ["pho", "phở", "noodle", "bun", "bún", "dinner", "lunch", "food"]},
+ "camera":   {"countries": ["*"], "words": ["photo", "view", "viewpoint", "sights", "old quarter", "walk"]},
+ "chair":    {"countries": ["*"], "words": ["beach", "island", "resort", "pool", "coast", "relax", "lazy"]},
+ "coffee":   {"countries": ["*"], "words": ["coffee", "cafe", "café", "breakfast", "morning", "dawn"]},
+ "compass":  {"countries": ["*"], "words": ["loop", "road", "border", "pass", "north", "south", "explore"]},
+ "hat":      {"countries": ["vn", "kh", "la"], "words": ["rice", "boat", "trang an", "ninh binh", "countryside", "river", "caves", "village", "loop"]},
+ "hills":    {"countries": ["*"], "words": ["mountain", "mountains", "pass", "hike", "trek", "loop", "caves", "peaks", "limestone", "valley", "climb"]},
+ "lemon":    {"countries": ["*"], "words": ["market", "fruit", "juice", "drink", "lemon"]},
+ "map":      {"countries": ["*"], "words": ["map", "route", "plan", "loop", "explore", "wander"]},
+ "stamp":    {"countries": ["*"], "words": ["border", "crossed", "stamp", "visa", "new country"]},
+ "moped":    {"countries": ["vn", "kh", "la", "th", "id"], "words": ["bike", "bikes", "loop", "pillion", "motorbike", "ride", "riding", "scooter", "ha giang", "easy rider"], "anim": "fly"},
+ "pack":     {"countries": ["*"], "words": ["packed", "bags", "flight", "flew", "bus", "train", "arrival", "landed", "left", "house"]},
+ "plane":    {"countries": ["*"], "words": ["flight", "flew", "fly", "plane", "landed", "airport"], "anim": "fly"},
+ "roo":      {"countries": ["au"], "words": ["australia", "kangaroo", "sydney", "melbourne"], "anim": "hop"},
+ "sprig":    {"countries": ["*"], "words": ["market", "garden", "tea", "fruit", "park"]},
+ "sun":      {"countries": ["*"], "words": ["beach", "island", "sun", "sunny", "coast", "pool", "hot"], "anim": "spin"},
+ "ticket":   {"countries": ["*"], "words": ["train", "bus", "sleeper", "ticket", "ride", "overnight", "boat"]},
+ "umbrella": {"countries": ["*"], "words": ["beach", "island", "coast", "pool", "rain"], "anim": "sway"}
+}
