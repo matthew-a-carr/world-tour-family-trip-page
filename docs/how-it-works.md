@@ -23,7 +23,7 @@ iCloud shared album ──(nightly job, Claude)──▶ family-map/ in the Clau
 | Media server | `functions/_blob/[id].js` | Pages Function bound to R2 as `MEDIA`. Serves `/_blob/<id>` (the URL the page already uses) with Range support (videos stream on iOS) and `immutable` year-long caching. |
 | Upload | `uv run sync-media` (`src/family_site/sync_media.py`) | Uploads assets not yet in R2 (from `family-map/assets.json` + `family-map/photos/`), records ids in `media-uploaded.json`. |
 | Headers | `site/_headers`, `site/robots.txt` | `noindex`, no referrer, HTML never cached so updates show at once. |
-| Album watcher | `worker/src/index.js`, deployed by Terraform `infra/worker.tf` (cron every 15 min) | Asks iCloud for the album's item count and newest item (no downloads). When that changes and holds for one check, sends GitHub `repository_dispatch` `album-changed`. State in R2 `_state/album-watch.json`. |
+| Album watcher | `worker/src/index.js`, deployed by Terraform `infra/worker.tf` (cron every 30 min) | Asks iCloud for the album's item count and newest item (no downloads). When that changes and holds for one check, sends GitHub `repository_dispatch` `album-changed`. State in R2 `_state/album-watch.json`. |
 | Album sync | `.github/workflows/album-sync.yml` | Runs on `album-changed`. **For now it only records the change**; the nightly Claude job still publishes photos and captions. |
 | Tooling | `src/family_site/`, `pyproject.toml`, `uv.lock` | Python 3.14 via uv: `check-site`, `build-site`, `sync-media`, `album-status`. |
 
@@ -50,9 +50,9 @@ The family page job (`travel-plan/jobs/family-page.md` step (3b) in the Claude p
 2. `uv run build-site`
 3. `uv run check-site`, then commit `site/` + `media-uploaded.json` and push to `main` (only if changed). Actions deploys it.
 
-## Next step: updates within ~15 minutes (not built yet)
+## Next step: updates within ~30–60 minutes (not built yet)
 
-The Worker already notices new photos within 15–30 minutes. To publish them that fast, `album-sync.yml` would run
+The Worker already notices new photos within 30–60 minutes. To publish them that fast, `album-sync.yml` would run
 fetch → 1080p encode → `sync-media` → build → deploy itself, which means moving the family-map code into this repo.
 Captions and Vietnamese stay in the nightly Claude job until then (Matt, 9 Dec 2026).
 

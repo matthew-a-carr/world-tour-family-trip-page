@@ -49,7 +49,7 @@ git commit -am "Sync" && git push           # Actions deploys main
 
 ## 4. Album watcher Worker
 Terraform (`infra/worker.tf`) uploads `worker/src/index.js` (re-uploaded whenever its sha256 changes), binds the R2
-bucket, sets the secrets `ALBUM_TOKEN` and `GITHUB_DISPATCH_TOKEN` from the GitHub secrets above, adds the 15-minute
+bucket, sets the secrets `ALBUM_TOKEN` and `GITHUB_DISPATCH_TOKEN` from the GitHub secrets above, adds the 30-minute
 cron and turns off workers.dev/preview URLs. The secrets are therefore also in the Terraform state, which is in the
 private `world-tour-tfstate` bucket. It has no public URL. Logs: Cloudflare → Workers → `world-tour-album-watcher` → Logs.
 

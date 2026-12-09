@@ -26,7 +26,7 @@ resource "cloudflare_workers_script" "album_watcher" {
 resource "cloudflare_workers_cron_trigger" "album_watcher" {
   account_id  = var.cloudflare_account_id
   script_name = cloudflare_workers_script.album_watcher.script_name
-  schedules   = [{ cron = "*/15 * * * *" }]
+  schedules   = [{ cron = "*/30 * * * *" }]
 }
 
 # No workers.dev URL or preview URLs: the Worker only runs on its cron.

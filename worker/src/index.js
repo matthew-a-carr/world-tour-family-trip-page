@@ -1,9 +1,9 @@
-// Album watcher: every 15 minutes, check the shared iCloud album and tell GitHub when it has changed.
+// Album watcher: every 30 minutes, check the shared iCloud album and tell GitHub when it has changed.
 //
 // It reads only the album's item count and newest item (no photos are downloaded), keeps its state in the R2
 // media bucket under _state/ (the page's /_blob/ function only serves 32-hex ids, so this is never public), and
 // sends a repository_dispatch "album-changed" to GitHub, which runs .github/workflows/album-sync.yml.
-// A change must hold for one check (15 min) before it is sent, so a batch of uploads triggers one run, not many.
+// A change must hold for one check (30 min) before it is sent, so a batch of uploads triggers one run, not many.
 //
 // Secrets (Terraform infra/worker.tf, from GitHub secrets): ALBUM_TOKEN, and optional GITHUB_DISPATCH_TOKEN.
 // Never log the token or the album address.

@@ -20,7 +20,7 @@ Week one of the trip (2–8 Dec) used 79 MB / 210 files, about 11 MB and 30 file
 | Pages files | 20,000 per site, 25 MiB each | 4–5 files (media isn't in Pages) |
 | Pages previews | last 100 deployments kept; older previews deleted after 30 days | |
 | Functions | count toward Workers free requests (100,000/day) | every `/_blob/` fetch the browser hasn't cached |
-| Album watcher Worker | 96 cron runs/day (of 100,000 free requests), ~4 subrequests each (limit 50), a few ms CPU (limit 10 ms) | every 15 minutes |
+| Album watcher Worker | 48 cron runs/day (of 100,000 free requests), ~4 subrequests each (limit 50), a few ms CPU (limit 10 ms) | every 30 minutes |
 
 Sources: [Pages limits](https://developers.cloudflare.com/pages/platform/limits/), [R2 pricing](https://developers.cloudflare.com/r2/pricing/).
 

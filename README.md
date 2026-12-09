@@ -7,7 +7,7 @@ running **in parallel** with the Claude artifact (5ATCrKSth9T8zL5ty326b9) for no
 - **Page:** `site/`, built by the same `build.py` as the artifact. Plain HTML/CSS/JS.
 - **Media:** R2 bucket `family-trip-media`, served at `/_blob/<id>` by `functions/_blob/[id].js`.
 - **Infra:** Terraform in `infra/` (Cloudflare R2 + Pages + custom domain + album watcher Worker and its cron).
-- **Album watcher:** `worker/`, a Cloudflare Worker that checks the iCloud album every 15 minutes and sends GitHub an
+- **Album watcher:** `worker/`, a Cloudflare Worker that checks the iCloud album every 30 minutes and sends GitHub an
   `album-changed` event (`.github/workflows/album-sync.yml`).
 - **Tooling:** Python 3.14 package `family_site` (`src/`), managed with [uv](https://docs.astral.sh/uv/):
   `uv sync`, then `uv run check-site | build-site | sync-media | album-status`, `uv run pytest`.

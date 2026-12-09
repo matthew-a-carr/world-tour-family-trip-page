@@ -30,7 +30,7 @@ flowchart LR
   end
   subgraph CF["Cloudflare"]
     R2[(R2 family-trip-media<br/>key = asset id)]
-    WK[Album watcher Worker<br/>cron every 15 min]
+    WK[Album watcher Worker<br/>cron every 30 min]
     PG[Pages project<br/>+ functions/_blob]
   end
   V[Vercel DNS<br/>world-tour CNAME]
@@ -133,7 +133,7 @@ flowchart LR
     p[cloudflare_pages_project.site<br/>MEDIA binding: prod + preview]
     d[cloudflare_pages_domain.site<br/>world-tour.matthewcarr.dev]
     w[cloudflare_workers_script.album_watcher<br/>MEDIA + secrets, no public URL]
-    c[cloudflare_workers_cron_trigger<br/>*/15 * * * *]
+    c[cloudflare_workers_cron_trigger<br/>*/30 * * * *]
   end
   st[(R2 world-tour-tfstate<br/>state, made by hand)]
   dns[Vercel DNS CNAME<br/>added once via Claude's Vercel connector]
@@ -143,7 +143,7 @@ flowchart LR
   d -. needs .- dns
 ```
 
-## 6. Album watcher (every 15 minutes)
+## 6. Album watcher (every 30 minutes)
 
 ```mermaid
 sequenceDiagram
@@ -153,14 +153,14 @@ sequenceDiagram
   participant I as iCloud album
   participant R2 as R2 _state/album-watch.json
   participant GH as GitHub Actions
-  CR->>WK: */15 * * * *
+  CR->>WK: */30 * * * *
   WK->>I: resolve (anonymous), item count, newest item
   WK->>R2: read last seen / last sent
   alt unchanged since last sent
     WK->>R2: save, nothing sent
   else changed, first time seen
     WK->>R2: save as "settling" (Tina may still be uploading)
-  else same change held for 15 min
+  else same change held for 30 min
     WK->>GH: repository_dispatch album-changed
     GH->>GH: album-sync.yml (records it for now)
     WK->>R2: save as sent
