@@ -86,7 +86,8 @@ def unmarked(tpl):
     for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'", js):
         x = m.group(1)
         prose = re.search(r"\b[A-Za-z]{2,}\s+[A-Za-z]{2,}", x)
-        if prose and not re.search(r'[<>{};=#/"]|\.\w|^\w+-', x) and x.strip() not in ok:
+        css = re.fullmatch(r"[a-z0-9 _-]+", x) and max(map(len, x.split()), default=0) <= 4  # class lists like 'fd wd '
+        if prose and not css and not re.search(r'[<>{};=#/"]|\.\w|^\w+-', x) and x.strip() not in ok:
             out.append(f"script text not wrapped in U(): {x[:80]!r}")
     return out
 
