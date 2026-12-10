@@ -13,7 +13,7 @@ What browsers allow (checked 10 Dec 2026, re-check before changing):
 | Other iPhone browsers and in-app browsers (Facebook, Zalo…) | "Open the page in Safari" with a copy-link button. |
 | Firefox on Android, laptops | Nothing shown. |
 
-- The card shows once per browser until it is closed, used or installed (`localStorage` `lwr-a2hs`). A quiet link in the
+- The card shows on the first two visits only (Safari can't tell the page is already on the home screen), and not again once it is closed, used or installed (`localStorage` `lwr-a2hs`). A quiet link in the
   footer stays so people can find the guide again. Nothing shows when the page already runs from the home screen.
 - Preview any version on any device with `?a2hs=safari`, `safari26`, `safari27`, `chrome`, `other` or `android`.
 - All text goes through `U()` and needs Vietnamese like the rest of the page.

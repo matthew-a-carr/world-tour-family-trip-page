@@ -955,6 +955,7 @@ try{(()=>{
     document.addEventListener('keydown',key);document.body.appendChild(g);g.querySelector('.ok').focus()};
   const go=async()=>{if(ask){const e=ask;ask=null;hide();e.prompt();try{const c=await e.userChoice;if(c&&c.outcome==='accepted'){set('done');link.hidden=true}}catch(x){}}else guide()};
   const offer=()=>{link.hidden=false;if(get()||card)return;
+    if(!dbg)try{const n=+(localStorage.getItem('lwr-a2hs-n')||0);if(n>=2){set('no');return}localStorage.setItem('lwr-a2hs-n',n+1)}catch(e){}  // first two visits only: an iPhone can't tell us it's already installed (Matt, 10 Dec)
     card=document.createElement('div');card.className='a2c';
     card.innerHTML='<img src="/icons/icon-192.png" alt="" width="36" height="36"><span>'+esc(U('Keep our trip on your home screen'))+'</span><button type="button" class="go">'+esc(ask?U('Install'):U('Show me how'))+'</button><button type="button" class="no" aria-label="'+esc(U('Close'))+'">✕</button>';
     card.addEventListener('click',e=>{if(e.target.closest('.go'))go();else if(e.target.closest('.no')){set('no');hide()}});
