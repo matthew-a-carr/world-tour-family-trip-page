@@ -5080,5 +5080,233 @@
   "place": "near Son Tra",
   "p": "c08def91b184a517292896e35ac9d4cd",
   "v": "c08def91"
+ },
+ {
+  "id": "AVwSXAYkLpDMAqOTIp9CvXo5PtSu",
+  "file": "37e445b0de965869.jpg",
+  "taken": "2026-12-10T09:57:01",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABQBQCdASoUABsAPu1kqk+ppSOiMBgIATAdiWQAt7gNGU1xLstUjQKD+vwGF6Y2Pq8jXYAA/UdLGoM5TyWhcFVfCkVM9nfOqwa7Bdp+2Ci6enJsju6AXRHoPDytZwhojgfKCV96W1XqujdSk/zdI+KgrOI1QKYuNu0fp2eilYMNIrDO5D/X+8EfM1NWCVSum7DSPPjCvQt0rpQ3a9mzKYfmFwFz/Z/q8acOnR8hSlFErIgAAAA=",
+  "dhash": "88880843238cecd8",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Son Tra",
+  "p": "bc538dceae9e85262106e2fd3a9ae14b",
+  "v": "bc538dce"
+ },
+ {
+  "id": "AUak8+WEeG9dVoXufu/NzcDZBuXv",
+  "file": "5fc10a847cde24b9.jpg",
+  "taken": "2026-12-10T11:46:34",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADQBQCdASoUABsAPu1ur1KppiQiqAgBMB2JQBfJZgoNe0mGKF1fWFekNV2wqiyxG+UsVHnBGrwAAP2zAw8p14szINczPZlgbtJPw6+O2/UgWAcNM+6CSk+X8gjVUbaGInydEPgf2WjvXtWhdQvSW6osJMRDI1XhRwKXPyz0gU+hPEldezD7xzRrjJAoiOIZ1zNrzaVlHjHkaGGf2R8aKI42dAPxkSsuJeHQD2vlw1tUpjq1U9A4t4td5nNsmPYINLiMdSKtdyGWnCTnvAUV0l+5dcv+IBm6OAA=",
+  "dhash": "c7d2465e1a169626",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near An Hai",
+  "p": "041fb822148ff828e0a3637f696922b8",
+  "v": "041fb822"
+ },
+ {
+  "id": "AeEif58EXHtE8rTqkxo9czm8qxmA",
+  "file": "aac7bff05aacd8f5.jpg",
+  "taken": "2026-12-10T11:51:48",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAACwBQCdASoUABsAPuVeok2pJSMiMAwBIByJagCdM1j3WElN63HX9HuhwEjHxhTLIjf4U3aWgAAA/pYd2pQmzTSniG+lBG0OGx5tD7u2xYiCbCW64v90sPwx6eD1GgNjC5qJFgN+vTjp+4bL2ecoK4d64+f1KXNuObZOhZov3rt2LO7dkhukUEfSbCUioBMcorr1h5cSIIMRQHgJTXrmRkFESP7rPB9RniUlQoF/WeAAFj8R0WxkO0AEgogZ+FxQdBofLQPpn7vxN5uz2m7QAA==",
+  "dhash": "1c8f93f6d49ebcb0",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near An Hai",
+  "p": "04e1dca4990c77e292e4c56aae0ccd0b",
+  "v": "04e1dca4"
+ },
+ {
+  "id": "ATOI0aUJzkQmQKEjNas++sQvF0L7",
+  "file": "27a56e58a72dec04.jpg",
+  "taken": "2026-12-10T11:54:07",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBACdASoUABsAPu1kqk2ppaQiMAgBMB2JQBjimxBKXEks9eGU1jhn+WCKEvoLasAA/vK0kXldk5vzjWLtASIWyXEm7yG3dKzsUUIkAu4a2YYvLxgiTK6vJWtGbuiibzoAuj2cy208Mlle+tTDhJUa/ShDw6BFldI28B59QaNRYYrbJ2zfQpJS5A6DomqZL3GR0Zf/UQYaIuFz+MikCkGr3yhox3LCbC6TWzPzqAAAAA==",
+  "dhash": "c10383c1e9400001",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near An Hai",
+  "p": "375d3ef67447fd3f46a0e9db53f8f5eb",
+  "v": "375d3ef6"
+ },
+ {
+  "id": "AbbzIT1IpdAiE7+nU29nTPwK/LuX",
+  "file": "dc700de3a30737c9.jpg",
+  "taken": "2026-12-10T12:22:10",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAADQBQCdASoUABsAPu1sq1EppaOiqAqpMB2JYwDA3A6zCR8dumTKL7QR2Ul4KKDGP3l3XkqP9UAAAPz2EbIOiK6imNuTZkYdWjnCLj5v6UkZ1Vm2mit3R2FXe0NV5SBzfViChAAWKjjFaFcq6sTS/HXddkPfOQYbmzdhl6tlNHydHwdPH8d+B+yCfuyrsSbnrosYw+6RbZpdSVGrfoaoe4mddsNW8a+Ws4JT5DvzFU2QZ7DgrGzD1p/lQAA=",
+  "dhash": "cc6656979f4e8f9d",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Son Tra",
+  "p": "23349833251890b547aa87033e81791d",
+  "v": "23349833"
+ },
+ {
+  "id": "AfG26PqUiLR6J8RmVYB/03lE5DwC",
+  "file": "c1b0077562e5ad85.jpg",
+  "taken": "2026-12-10T12:23:06",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAwBQCdASoUABsAPu1ur1IppiQiqAgBMB2JQBibATMdmF599liGKMNAx5TJzgRH/plgAAD+6x4EvfP9Zv48+VNiwFrCTI6dbpXs5ci8KYEjO1rGzbRRyVcMUGWby7AO4qy+eDlJ06VBnnrOAhf58EyuYBGJ7z6AR/x4mknlow4GWcMI1oYVD+fQKGqhg2am28Cug2ULmm+8g732i4r2RKahQJuN9YleBDzFlCvlo/43BpFp0QFcfPDV/OY5fjeBkHR9bpoX2FVI8fHTsDYn8+MDojnvD8/A50S20fEAAAA=",
+  "dhash": "f6f2522b9fece7f3",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Son Tra",
+  "p": "1e645f191f3e0bccd5cd4a930bac52b1",
+  "v": "1e645f19"
+ },
+ {
+  "id": "ATqIPRpI5STsXCQZ/E8gn5nZphd4",
+  "file": "a07c27a59ed628e9.jpg",
+  "taken": "2026-12-10T12:39:53",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADQBQCdASoUABsAPu1ur1IppiQiqAgBMB2JYgDCgmwAVf0h3vJRyDJpvprKMj8oH43f4/vsAIPgAP14zrdmnAj2Z/oqx3mi+83i0/hK96py9/rEQ2OoAr2+/+8+xpvNGruuAIThl962bmM+1CXEVp1tlBADmly5mhLN22VVKk9UYYBZA24HCmeAGw2CTkYTLzNVGFV9LMmyvIQCtm2FR389iacFDIx3z8ZXaCf7VzBVPnPaiQrsKJv1ZI76MBcBj23HEP/4bTcRTDzDSi1np9kg4jfHAJwI04Bv7EN7IavFJSxKAAA=",
+  "dhash": "d303379796dbc3c5",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Son Tra",
+  "p": "481c279ee2191c325d2a9ea9e6ebad50",
+  "v": "481c279e"
+ },
+ {
+  "id": "AeHR+VsL4oNlrG4MfjxqJHIXcl+w",
+  "file": "73a2593fdad73063.jpg",
+  "taken": "2026-12-10T12:41:12",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAAAQBQCdASoUABsAPu1krE+ppSQiMBgIATAdiWIArCEgAP11HzvcRTsu4q20mfDiD0cQAP0fik9qSjFTFccxKZphZc84PrzbjHYIRRke1XVGtp8gDFn89D8wyA0hjFyanZ+Qf5jqHJVcVN/K16+OP1c0L136xpqYGuVKeyClvDWPPUoy4+PmqDzImuJ/9PAEHDKYw9HQaYhk0xHo1NX5GDmLrbpQL75kPfLSm1g3euCwQ4t8sKm0QHTHZsXxBEE51844WC2n95V1zG/WEL8KdMFF7+GyByP+aqpBk22ZKXpBEgQd/UgAAA==",
+  "dhash": "82122beee7647417",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Son Tra",
+  "p": "6f032435a5509483c0c54e7f98987229",
+  "v": "6f032435"
+ },
+ {
+  "id": "AYNw5Lbg0BW0ZCjD+dc87NAnS33F",
+  "file": "aa14e645fe1f9190.jpg",
+  "taken": "2026-12-10T13:35:02",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 2048,
+  "h": 1536,
+  "lq": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASoUAA8APu1iqU2ppaQiMAgBMB2JQBOmUDX/wHx9U3iM9G1EopmlAAD+yWaMt98zhPLVxkT19zS/mlixXRsmNudjWnEbCSuFt44X4QrwjrGj6m7efxO1fpLnng2AXbFm65jD9n6TvwRUqA2XtF7lDECCxptpCLEAAAA=",
+  "dhash": "f668f1d098d9d99f",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near An Hai",
+  "p": "4f9add6caa33d94b3c239b60610f9353",
+  "v": "4f9add6c"
+ },
+ {
+  "id": "AQArJhHRKEvxZhcfdB0eiBAaKClU",
+  "file": "255a188545fbe1ef.jpg",
+  "taken": "2026-12-10T13:36:21",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 2048,
+  "h": 1536,
+  "lq": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JQBOgBAouTSTt+1kNgAD+anONiXXYLwZehQNsnPXu4LZv5JwdT3jiUIWRFoWxQmBPhdQNh/iuWgizfcY5TGUAAAA=",
+  "dhash": "00d0001ef0f8fe0f",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near An Hai",
+  "p": "80a1ec09ac7e204ac1834656def8f244",
+  "v": "80a1ec09"
+ },
+ {
+  "id": "AS8/YWrdc1kozt1AXJMkaiuuzb4C",
+  "file": "8b4607c48c1dc199.jpg",
+  "taken": "2026-12-10T13:51:08",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAwBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JYgC1F46BcKdj3lJosTi2OwS/oUe0WVKgAAD4jVoyZhwbl0pSMjxkn1bm6f2BXhGdH4Q2nTTX6g8z3LbjX6boM2ZFQrjl37OTWw/9dxr3EH2NOSPeZ9TMaRfWPHW4x29C0zuuQRx9NnQ8UJmAP7Lg/7ErzDqnb13hR+P+yUAvRShedIEhqu89jlijhSq1sXdw/StBe4QJz0SRPOXmJ21+dwAAAA==",
+  "dhash": "63a35acce4642232",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near An Hai",
+  "p": "60c2526e6cc141f4055895d082743d36",
+  "v": "60c2526e"
+ },
+ {
+  "id": "AbJ4kOcn7BA0LnW77a1an5bLbYpr",
+  "file": "bc427c27b3879bc5.jpg",
+  "taken": "2026-12-10T13:52:08",
+  "off": "+07:00",
+  "date": "2026-12-10",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBACdASoUABsAPu1qqlEppaOiqAqpMB2JYgAAFUJQacixehld8h/QzB7c1wgAAP6RdCvmqlkqblmYWWDGT4fObaqxd6R237X858S3/dRTFXjnokhfOKRxVNqrQwi1DcYuP6Zm8kS535svOt3trKW5onBPvB4nSKJYRkL7+4Ip89ktrpffVMD3opP/YOydK4VGOeAJ7um/Z4mA/z1g1Bc41e5ARVBK+H559uKVlOJ+3ZqIU/6XSAAA",
+  "dhash": "41404849e16530a3",
+  "added": "2026-12-10T07:31Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near An Hai",
+  "p": "64bcc51447141e73c7e67ea1c5a66e6f",
+  "v": "64bcc514"
  }
 ]
