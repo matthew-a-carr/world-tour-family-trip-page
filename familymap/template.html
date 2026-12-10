@@ -466,9 +466,9 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 @media (max-width:899px){.dd.ftc{top:auto!important;bottom:-38px!important;right:12px!important;--s:34px!important}footer{padding-bottom:56px}}
 /* keep-clear rules (Matt 10 Dec): corner doodles get reserved space; tests/layout/doodles-clear.test.cjs checks every width */
 #stampsec h2,#stampsec .sub,#coming h2,#photos h2{padding-right:60px}
-@media (min-width:900px){.hero .wrap{padding-top:164px!important}.dd.sunpos{left:calc(50% - 128px)!important;top:10px!important}}
+@media (min-width:900px){.hero .wrap{padding-top:218px!important}.dd.sunpos{left:calc(50% - 178px)!important;top:14px!important}}
 @media (min-width:700px){.prog,.progl{margin-right:54px}.dd.roopos{bottom:18px!important;right:0!important;--s:46px!important}}
-@media (max-width:899px){.hero .wrap{padding-top:118px!important}.dd.sunpos{top:4px!important;right:auto!important;left:calc(50% - 96px)!important}}
+@media (max-width:899px){.hero .wrap{padding-top:148px!important}.dd.sunpos{top:6px!important;right:auto!important;left:calc(50% - 132px)!important}}
 /* feed photos in the scrapbook style (Matt 10 Dec): a soft film grade like the Polaroid, lighter so photos stay true;
    printed-photo border + tape on phones too. The full-screen viewer shows the untouched photo. */
 .car .sl img,.car .sl video{filter:sepia(.07) saturate(.97) contrast(1.03) brightness(1.01) hue-rotate(-2deg)}
@@ -476,7 +476,7 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
   background:linear-gradient(rgb(255 196 120/.04),rgb(70 100 120/.03)),radial-gradient(130% 120% at 50% 45%,transparent 66%,rgb(40 22 5/.14))}
 @media (max-width:600px){.post .frame{margin:0 12px}.car{box-shadow:0 0 0 7px var(--card),0 6px 16px rgb(30 25 10/.14)!important;border-radius:2px!important}
   .post .frame{transform:rotate(-.5deg)}.post:nth-child(2n) .frame{transform:rotate(.5deg)}}
-@media (max-width:899px){.dd.uspos{top:0!important;left:calc(50% - 48px)!important;--s:116px!important}}
+@media (max-width:899px){.dd.uspos{top:-20px!important;left:calc(50% - 80px)!important;--s:190px!important}}
 </style>
 </head>
 <body>
@@ -702,7 +702,7 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>');
   const hw=document.querySelector('.hero .wrap');
   put(hw,'sun','--s:54px;top:14px;left:calc(50% - 40px);--r:12deg','sunpos');
-  put(hw,'us','--s:160px;top:0;left:calc(50% - 70px);--r:-2deg','uspos');  // the two of us as pen-doodle people at the Ninh Binh lily lake (Matt 10 Dec)
+  put(hw,'us','--s:270px;top:-30px;left:calc(50% - 112px);--r:-1.5deg','uspos');  // the two of us at the Ninh Binh lily lake, fine-line illustration from the photo (Matt 10 Dec); drawn 3:2 in the middle of its square box
   put(hw,'pack','--s:50px;bottom:30px;left:-6px;--r:-6deg','packpos');
   put(hw,'roo','--s:54px;bottom:30px;right:4px;--r:0deg','roopos');
   const cw=document.querySelector('#coming .wrap');
