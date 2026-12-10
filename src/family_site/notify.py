@@ -121,7 +121,7 @@ def main() -> None:
     state = _load("notified.json", None)
     action, new = plan(photos, state, now)
     print(f"{action}: {len(new)} new item(s)")
-    if action in ("none", "wait") or (arg != "--send" and action != "baseline"):
+    if action in ("none", "wait") or arg != "--send":
         if new:
             print("would send:", message(new, "en", days, tr)["title"])
         return
