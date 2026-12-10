@@ -70,6 +70,8 @@ def pick(nodes: list, countries: dict, caps: dict, folder: Path) -> None:
             )
             scored = []
             for k, m in meta.items():
+                if m.get("pick") is False:
+                    continue  # placed by the template only
                 cs = m.get("countries", ["*"])
                 if "*" not in cs and cc not in cs:
                     continue

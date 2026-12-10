@@ -476,6 +476,7 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
   background:linear-gradient(rgb(255 196 120/.04),rgb(70 100 120/.03)),radial-gradient(130% 120% at 50% 45%,transparent 66%,rgb(40 22 5/.14))}
 @media (max-width:600px){.post .frame{margin:0 16px}.car{box-shadow:0 0 0 10px var(--card),0 6px 16px rgb(30 25 10/.14)!important;border-radius:2px!important}
   .post .frame{transform:rotate(-.5deg)}.post:nth-child(2n) .frame{transform:rotate(.5deg)}}
+@media (max-width:899px){.dd.uspos{top:2px!important;left:calc(50% + 30px)!important;--s:52px!important}}
 </style>
 </head>
 <body>
@@ -701,6 +702,7 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>');
   const hw=document.querySelector('.hero .wrap');
   put(hw,'sun','--s:54px;top:14px;left:calc(50% - 40px);--r:12deg','sunpos');
+  put(hw,'us','--s:62px;top:8px;left:calc(50% + 24px);--r:-4deg','uspos');  // the two of us (Matt 10 Dec, from the engagement photo)
   put(hw,'pack','--s:50px;bottom:30px;left:-6px;--r:-6deg','packpos');
   put(hw,'roo','--s:54px;bottom:30px;right:4px;--r:0deg','roopos');
   const cw=document.querySelector('#coming .wrap');
