@@ -507,13 +507,13 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 .a2c span{font:700 15px/1.25 var(--serif)}.a2c::before{top:-9px;left:16px;width:60px;height:18px;background:var(--t1)}
 /* ---------- phone tab bar floats as see-through glass (Matt, 10 Dec 2026: "hover a bit from the bottom, like Instagram… Liquid Glass… olive a lot lighter, so you can see underneath") ---------- */
 @media (max-width:899px){
-body{padding-bottom:0}footer{padding-bottom:calc(104px + env(safe-area-inset-bottom) * .6)}
-.jump{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom) * .6)!important;max-width:420px;margin-inline:auto;padding:4px!important;border:1px solid rgb(255 255 255/.55)!important;border-radius:30px;
+body{padding-bottom:0}footer{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.jump{left:12px!important;right:12px!important;bottom:max(22px,calc(env(safe-area-inset-bottom) + 6px))!important;max-width:420px;margin-inline:auto;padding:4px!important;border:1px solid rgb(255 255 255/.55)!important;border-radius:30px;
   background:linear-gradient(rgb(255 255 255/.42),rgb(255 255 255/.14)),rgb(206 208 150/.46)!important;-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.75),inset 0 -1px 0 rgb(255 255 255/.25),0 8px 26px rgb(30 30 10/.22),0 1px 3px rgb(30 30 10/.12)}
 .jump a,.jump a:first-child{min-height:48px!important;margin:0!important;border:0!important;border-radius:26px;transition:background .2s}
 .jump a[aria-current=true]{background:rgb(255 255 255/.55);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 1px 4px rgb(30 30 10/.12)}
-.a2c{bottom:calc(82px + env(safe-area-inset-bottom) * .6)}}
+.a2c{bottom:calc(max(22px,calc(env(safe-area-inset-bottom) + 6px)) + 72px)}}
 @media (max-width:899px) and (prefers-color-scheme:dark){
 .jump{background:linear-gradient(rgb(255 255 255/.10),rgb(255 255 255/.02)),rgb(58 59 34/.45)!important;border-color:rgb(255 255 255/.16)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 8px 26px rgb(0 0 0/.45)}
 .jump a[aria-current=true]{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}}
