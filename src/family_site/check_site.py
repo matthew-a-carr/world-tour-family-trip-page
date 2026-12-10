@@ -3,7 +3,8 @@
     uv run check-site [site_dir]
 
 Checks: required files exist; every file is under Cloudflare Pages' 25 MiB limit and the file count is under
-20,000; no media files committed (they belong in R2); and a privacy guard for things that must never be on a
+20,000; no media files committed (they belong in R2;
+only small site/icons/*.png app icons are allowed); and a privacy guard for things that must never be on a
 public page (the iCloud album link, the album token from the ALBUM_TOKEN env var/secret, GPS EXIF tags,
 booking-site links, personal email addresses).
 """
@@ -41,7 +42,8 @@ def check(site: Path, album_token: str = "") -> tuple[int, list[str]]:
         rel = p.relative_to(site).as_posix()
         if p.stat().st_size > MAX_FILE:
             errs.append(f"{rel} is over 25 MiB (Pages limit)")
-        if p.suffix.lower() in MEDIA:
+        icon = p.parent.name == "icons" and p.suffix.lower() == ".png" and p.stat().st_size < 64_000
+        if p.suffix.lower() in MEDIA and not icon:
             errs.append(f"{rel}: media belongs in R2, not git")
         if p.suffix.lower() in TEXT:
             text = p.read_text(encoding="utf-8", errors="replace")

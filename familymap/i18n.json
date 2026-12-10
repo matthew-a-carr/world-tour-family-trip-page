@@ -19,6 +19,9 @@
   "A sleeper bus up into the mountains to start the Ha Giang loop.": {
    "vi": "Đi xe giường nằm lên vùng núi để bắt đầu cung đường Hà Giang."
   },
+  "Add to home screen": {
+   "vi": "Thêm vào màn hình chính"
+  },
   "Arenal volcano and the Caribbean coast.": {
    "vi": "Núi lửa Arenal và bờ biển Caribe."
   },
@@ -87,6 +90,12 @@
   },
   "Choose a stop": {
    "vi": "Chọn một điểm dừng"
+  },
+  "Choose “Add to Home Screen”, then “Add”.": {
+   "vi": "Chọn “Thêm vào MH chính” (Add to Home Screen), rồi bấm “Thêm”."
+  },
+  "Choose “Add to Home screen” or “Install app”.": {
+   "vi": "Chọn “Thêm vào màn hình chính” hoặc “Cài đặt ứng dụng”."
   },
   "Christmas at the end of the world, Patagonia": {
    "vi": "Giáng sinh ở tận cùng thế giới, Patagonia"
@@ -157,6 +166,9 @@
   "First day on the bikes: Heaven's Gate, Twin Mountains, pine forests.": {
    "vi": "Ngày đầu ngồi xe máy: Cổng Trời, núi Đôi, rừng thông."
   },
+  "Got it": {
+   "vi": "Đã hiểu"
+  },
   "Got rowed through Trang An's caves, then climbed Mua Cave's steps ourselves.": {
    "vi": "Được chèo thuyền đưa qua các hang Tràng An, rồi tự leo hết bậc Hang Múa."
   },
@@ -222,6 +234,9 @@
   },
   "Japan": {
    "vi": "Nhật Bản"
+  },
+  "Keep us on your home screen": {
+   "vi": "Để trang của chúng mình ngay trên màn hình chính"
   },
   "Lake Titicaca, La Paz and the Uyuni salt flats.": {
    "vi": "Hồ Titicaca, La Paz và cánh đồng muối Uyuni."
@@ -385,6 +400,9 @@
   "On the night train to {to}": {
    "vi": "Trên tàu đêm đi {to}"
   },
+  "Open the browser menu (⋮) at the top right.": {
+   "vi": "Mở menu trình duyệt (⋮) ở góc trên bên phải."
+  },
   "Open {d} photos": {
    "vi": "Mở ảnh ngày {d}"
   },
@@ -534,6 +552,15 @@
   },
   "Swipe sideways for more · swipe down to close": {
    "vi": "Vuốt ngang để xem thêm · vuốt xuống để đóng"
+  },
+  "Tap Share (the square with an arrow). On newer iPhones it’s inside the ••• menu.": {
+   "vi": "Bấm Chia sẻ (hình vuông có mũi tên). Trên iPhone đời mới, nút này nằm trong menu •••."
+  },
+  "Tap the Share button at the bottom of the screen.": {
+   "vi": "Bấm nút Chia sẻ ở cuối màn hình."
+  },
+  "Tap the Share button at the top right, next to the address bar.": {
+   "vi": "Bấm nút Chia sẻ ở góc trên bên phải, cạnh thanh địa chỉ."
   },
   "Thailand": {
    "vi": "Thái Lan"

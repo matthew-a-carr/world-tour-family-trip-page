@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matt and Tina’s Race Across the World</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Race Across">
+<meta name="theme-color" content="#b3e2e7">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -880,6 +888,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{cols();
   if(!reduce&&started){const io=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();replay()}},{threshold:.4});io.observe(box)}
   if(!reduce&&started)pulse()}).catch(()=>{$('load').textContent=U('The map couldn’t load. Everything else below still works.')});
 }
+
 </script>
 
 </body>
