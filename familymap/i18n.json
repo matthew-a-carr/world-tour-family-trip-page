@@ -13,6 +13,9 @@
   "A few days with friends.": {
    "vi": "Vài ngày bên bạn bè."
   },
+  "A few taps, then it opens like an app.": {
+   "vi": "Vài lần chạm là trang mở như một ứng dụng."
+  },
   "A night in Ho Chi Minh City before flying out to the island.": {
    "vi": "Một đêm ở TP. Hồ Chí Minh trước khi bay ra đảo."
   },
@@ -394,6 +397,9 @@
   "Ninh Binh · Ninh Binh, then south": {
    "vi": "Ninh Bình · Ninh Bình, rồi vào Nam"
   },
+  "No buttons at the bottom? Tap the address bar first.": {
+   "vi": "Không thấy nút ở phía dưới? Hãy chạm vào thanh địa chỉ trước."
+  },
   "No photos from here yet.": {
    "vi": "Chưa có ảnh ở đây."
   },
@@ -580,8 +586,14 @@
   "Tap Add at the top right": {
    "vi": "Chạm Thêm ở góc trên bên phải"
   },
+  "Tap Share": {
+   "vi": "Chạm Chia sẻ"
+  },
   "Tap Share (the square with an arrow). On newer iPhones it’s inside the ••• menu.": {
    "vi": "Bấm Chia sẻ (hình vuông có mũi tên). Trên iPhone đời mới, nút này nằm trong menu •••."
+  },
+  "Tap View More, then Add to Home Screen": {
+   "vi": "Chạm Xem thêm, rồi Thêm vào MH chính"
   },
   "Tap the Share button at the bottom of the screen": {
    "vi": "Chạm nút Chia sẻ ở cuối màn hình"
@@ -595,8 +607,14 @@
   "Tap the Share button by the address bar": {
    "vi": "Chạm nút Chia sẻ cạnh thanh địa chỉ"
   },
+  "Tap ⋯ at the bottom right of the screen": {
+   "vi": "Chạm ⋯ ở góc dưới bên phải màn hình"
+  },
   "Tap ⋯ at the bottom right, then Share": {
    "vi": "Chạm ⋯ ở góc dưới bên phải, rồi chọn Chia sẻ"
+  },
+  "Tap ☰ at the bottom left of the screen": {
+   "vi": "Chạm ☰ ở góc dưới bên trái màn hình"
   },
   "Thailand": {
    "vi": "Thái Lan"

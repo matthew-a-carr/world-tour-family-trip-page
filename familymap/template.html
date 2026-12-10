@@ -494,7 +494,7 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 .a2g .alt{margin:12px 0 0!important;font-size:13px!important}
 .a2g .cp{display:block;width:100%;min-height:46px;margin:0 0 10px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:600 16px var(--sans)}
 .a2a{position:fixed;z-index:71;width:54px;height:54px;color:#fff;pointer-events:none;animation:a2b 1s ease-in-out infinite alternate}
-.a2a.b{left:calc(50% - 27px);bottom:6px}.a2a.br{right:14px;bottom:6px;--a:-28deg}.a2a.tr{right:14px;top:6px;--a:208deg}
+.a2a.b{left:calc(50% - 27px);bottom:6px}.a2a.br{right:14px;bottom:6px;--a:-28deg}.a2a.bl{left:calc(24% - 27px);bottom:6px}.a2a.tr{right:14px;top:6px;--a:208deg}
 @keyframes a2b{from{transform:rotate(var(--a,0deg)) translateY(-12px)}to{transform:rotate(var(--a,0deg)) translateY(0)}}
 @media (max-height:560px){.a2a{display:none}}
 #a2l{display:block;margin:10px 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:32px}
@@ -925,28 +925,29 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{cols();
 
 // ---------- add to home screen (10 Dec 2026). No website can add itself on an iPhone, so iPhones get a three-tap guide;
 // Chrome/Samsung/Edge on Android hand us their own install sheet (beforeinstallprompt). Nothing shows once it runs as an app,
-// or in a browser where neither works. ?a2hs=safari|safari26|chrome|other|android previews each version on any device. ----------
+// or in a browser where neither works. ?a2hs=safari|safari26|safari27|chrome|other|android previews each version on any device. ----------
 try{(()=>{
   const ua=navigator.userAgent,dbg=new URLSearchParams(location.search).get('a2hs')||'';
   if(!dbg&&(matchMedia('(display-mode:standalone)').matches||navigator.standalone))return;
   const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),pad=ios&&!/iPhone|iPod/.test(ua);
   let kind=dbg;
-  if(!kind&&ios)kind=/CriOS/.test(ua)?'chrome':/Version\/[\d.]+.*Safari\//.test(ua)&&!/FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|FBAN|FBAV|Instagram|Line\/|Zalo|MicroMessenger/.test(ua)?(+(ua.match(/Version\/(\d+)/)||[])[1]>=26&&!pad?'safari26':'safari'):'other';
+  if(!kind&&ios)kind=/CriOS/.test(ua)?'chrome':/Version\/[\d.]+.*Safari\//.test(ua)&&!/FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|FBAN|FBAV|Instagram|Line\/|Zalo|MicroMessenger/.test(ua)?(v=>pad||v<26?'safari':v<27?'safari26':'safari27')(+(ua.match(/Version\/(\d+)/)||[])[1]||0):'other';
   const get=()=>{try{return localStorage.getItem('lwr-a2hs')}catch(e){return null}},set=v=>{try{localStorage.setItem('lwr-a2hs',v)}catch(e){}};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),link=document.getElementById('a2l');let card=null,ask=null;
-  const I={share:'<path d="M15 4v15M9.5 9.5 15 4l5.5 5.5M9 13H7v13h16V13h-2"/>',more:'<circle cx="15" cy="15" r="11"/><path d="M10 15h.01M15 15h.01M20 15h.01" stroke-width="3"/>',plus:'<rect x="5" y="5" width="20" height="20" rx="5"/><path d="M15 10v10M10 15h10"/>',add:'<path d="M6 16l6 6L24 9"/>',arrow:'<path d="M27 5c-1 12-1 24 0 38M15 32l12 12 12-12"/>'};
+  const I={share:'<path d="M15 4v15M9.5 9.5 15 4l5.5 5.5M9 13H7v13h16V13h-2"/>',menu:'<path d="M6 9h18M6 15h18M6 21h18"/>',more:'<circle cx="15" cy="15" r="11"/><path d="M10 15h.01M15 15h.01M20 15h.01" stroke-width="3"/>',plus:'<rect x="5" y="5" width="20" height="20" rx="5"/><path d="M15 10v10M10 15h10"/>',add:'<path d="M6 16l6 6L24 9"/>',arrow:'<path d="M27 5c-1 12-1 24 0 38M15 32l12 12 12-12"/>'};
   const svg=(k,vb)=>'<svg viewBox="0 0 '+(vb||'30 30')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
   const hide=()=>{if(card){card.remove();card=null}};
   const guide=()=>{
     hide();set('seen');
     const g=document.createElement('div');g.className='a2g';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
-    const first=kind==='safari26'?['more',U('Tap ⋯ at the bottom right, then Share')]:kind==='chrome'||pad?['share',U('Tap the Share button by the address bar')]:['share',U('Tap the Share button at the bottom of the screen')];
-    const steps=[first,['plus',U('Scroll down and tap Add to Home Screen')],['add',U('Tap Add at the top right')]];
+    const top=kind==='chrome'||(kind==='safari'&&pad),neu=kind==='safari27'||kind==='safari26';  // iOS 26+ Safari hides Share in a menu and Add to Home Screen behind View More
+    const steps=(neu?[kind==='safari27'?['menu',U('Tap ☰ at the bottom left of the screen')]:['more',U('Tap ⋯ at the bottom right of the screen')],['share',U('Tap Share')],['plus',U('Tap View More, then Add to Home Screen')]]
+      :[['share',top?U('Tap the Share button by the address bar'):U('Tap the Share button at the bottom of the screen')],['plus',U('Scroll down and tap Add to Home Screen')]]).concat([['add',U('Tap Add at the top right')]]);
     g.innerHTML='<div class="pn"><h2>'+esc(U('Add this page to your home screen'))+'</h2>'+(kind==='other'
       ?'<p>'+esc(U('This browser can’t add pages to the home screen. Open the page in Safari, then tap this again.'))+'</p><button type="button" class="cp">'+esc(U('Copy the link'))+'</button>'
-      :'<p>'+esc(U('Three taps, then it opens like an app.'))+'</p><ol>'+steps.map(([k,s])=>'<li>'+svg(k)+'<span>'+esc(s)+'</span></li>').join('')+'</ol>')
-      +'<button type="button" class="ok">'+esc(U('Got it'))+'</button>'+(kind==='other'?'':'<p class="alt">'+esc(U('Can’t see Add to Home Screen? Open this page in Safari first.'))+'</p>')+'</div>'
-      +(kind==='other'?'':'<div class="a2a '+(kind==='safari26'?'br':kind==='chrome'||pad?'tr':'b')+'">'+svg('arrow','54 54').replace('stroke-width="2"','stroke-width="4"')+'</div>');
+      :'<p>'+esc(U('A few taps, then it opens like an app.'))+'</p><ol>'+steps.map(([k,s])=>'<li>'+svg(k)+'<span>'+esc(s)+'</span></li>').join('')+'</ol>')
+      +'<button type="button" class="ok">'+esc(U('Got it'))+'</button>'+(kind==='other'?'':'<p class="alt">'+esc(neu?U('No buttons at the bottom? Tap the address bar first.'):U('Can’t see Add to Home Screen? Open this page in Safari first.'))+'</p>')+'</div>'
+      +(kind==='other'?'':'<div class="a2a '+(kind==='safari27'?'bl':kind==='safari26'?'br':top?'tr':'b')+'">'+svg('arrow','54 54').replace('stroke-width="2"','stroke-width="4"')+'</div>');
     const close=()=>{g.remove();document.removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')close()};
     g.addEventListener('click',e=>{const cp=e.target.closest('.cp');
       if(cp){const u=location.origin+'/';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{cp.textContent=U('Link copied')}).catch(()=>{cp.textContent=u})}
