@@ -461,6 +461,13 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 @media (min-width:900px){.hero .wrap{padding-top:78px!important}}
 @media (min-width:700px){.prog,.progl{margin-right:54px}.dd.roopos{bottom:18px!important;right:0!important;--s:46px!important}}
 @media (max-width:899px){.hero .wrap{padding-top:58px!important}.dd.sunpos{top:6px!important;right:auto!important;left:calc(50% - 22px)!important}}
+/* feed photos in the scrapbook style (Matt 10 Dec): a soft film grade like the Polaroid, lighter so photos stay true;
+   printed-photo border + tape on phones too. The full-screen viewer shows the untouched photo. */
+.car .sl img,.car .sl video{filter:sepia(.12) saturate(.94) contrast(1.05) brightness(1.02) hue-rotate(-4deg)}
+.car .sl::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(rgb(255 196 120/.07),rgb(70 100 120/.05)),radial-gradient(130% 120% at 50% 45%,transparent 62%,rgb(40 22 5/.22))}
+@media (max-width:600px){.post .frame{margin:0 12px}.car{box-shadow:0 0 0 6px var(--card),0 6px 16px rgb(30 25 10/.14)!important;border-radius:2px!important}
+  .post .frame{transform:rotate(-.5deg)}.post:nth-child(2n) .frame{transform:rotate(.5deg)}}
 </style>
 </head>
 <body>
