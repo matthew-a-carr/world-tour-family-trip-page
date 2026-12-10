@@ -1,0 +1,21 @@
+# Add to home screen
+
+The page is an installable web app: `site/manifest.webmanifest` (standalone, sun icon) plus the `apple-touch-icon` in
+`familymap/template.html`. No service worker (Chrome no longer needs one to install).
+
+What browsers allow (checked 10 Dec 2026, re-check before changing):
+
+| Browser | What the page does |
+|---|---|
+| Chrome, Samsung Internet, Edge on Android | Waits for `beforeinstallprompt`, then shows a small card with **Install**. One tap opens the browser's own install sheet. |
+| Safari on iPhone/iPad | No website can add itself. The card says **Show me how** and opens a three-tap guide (Share → Add to Home Screen → Add) with an arrow at the browser's button. iOS 26's compact bar gets the "⋯ then Share" wording. |
+| Chrome on iPhone | Same guide, pointing at the Share button by the address bar. |
+| Other iPhone browsers and in-app browsers (Facebook, Zalo…) | "Open the page in Safari" with a copy-link button. |
+| Firefox on Android, laptops | Nothing shown. |
+
+- The card shows once per browser until it is closed, used or installed (`localStorage` `lwr-a2hs`). A quiet link in the
+  footer stays so people can find the guide again. Nothing shows when the page already runs from the home screen.
+- Preview any version on any device with `?a2hs=safari`, `safari26`, `chrome`, `other` or `android`.
+- All text goes through `U()` and needs Vietnamese like the rest of the page.
+- Chrome 158's `navigator.install()` is desktop only so far and Safari has declined it; a configuration-profile web clip
+  was ruled out (Settings, passcode, "not signed" warning).
