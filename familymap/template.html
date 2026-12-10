@@ -466,9 +466,11 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 @media (max-width:899px){.dd.ftc{top:auto!important;bottom:-38px!important;right:12px!important;--s:34px!important}footer{padding-bottom:56px}}
 /* keep-clear rules (Matt 10 Dec): corner doodles get reserved space; tests/layout/doodles-clear.test.cjs checks every width */
 #stampsec h2,#stampsec .sub,#coming h2,#photos h2{padding-right:60px}
-@media (min-width:900px){.hero .wrap{padding-top:100px!important}.dd.sunpos{left:calc(50% - 62px)!important;top:14px!important}}
+@media (min-width:900px){.hero .wrap{padding-top:88px!important}}
 @media (min-width:700px){.prog,.progl{margin-right:54px}.dd.roopos{bottom:18px!important;right:0!important;--s:46px!important}}
-@media (max-width:899px){.hero .wrap{padding-top:76px!important}.dd.sunpos{top:8px!important;right:auto!important;left:calc(50% - 66px)!important}}
+@media (max-width:899px){.hero .wrap{padding-top:66px!important}.dd.sunpos{top:6px!important;right:auto!important;left:calc(50% - 22px)!important}}
+/* installed app on phones: the status-bar blur was cutting the sun and the two of us (Matt 10 Dec) */
+@media (max-width:899px) and (display-mode:standalone){.hero .wrap{padding-top:82px!important}.dd.sunpos,.dd.uspos{margin-top:16px}}
 /* feed photos in the scrapbook style (Matt 10 Dec): a soft film grade like the Polaroid, lighter so photos stay true;
    printed-photo border + tape on phones too. The full-screen viewer shows the untouched photo. */
 .car .sl img,.car .sl video{filter:sepia(.07) saturate(.97) contrast(1.03) brightness(1.01) hue-rotate(-2deg)}
@@ -476,7 +478,47 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
   background:linear-gradient(rgb(255 196 120/.04),rgb(70 100 120/.03)),radial-gradient(130% 120% at 50% 45%,transparent 66%,rgb(40 22 5/.14))}
 @media (max-width:600px){.post .frame{margin:0 12px}.car{box-shadow:0 0 0 7px var(--card),0 6px 16px rgb(30 25 10/.14)!important;border-radius:2px!important}
   .post .frame{transform:rotate(-.5deg)}.post:nth-child(2n) .frame{transform:rotate(.5deg)}}
-@media (max-width:899px){.dd.uspos{top:-8px!important;left:calc(50% - 14px)!important;--s:88px!important}}
+@media (max-width:899px){.dd.uspos{top:0!important;left:calc(50% + 28px)!important;--s:62px!important}}
+/* ---------- add to home screen (10 Dec 2026, Matt): Android = the browser's own install sheet, iPhone = a three-tap guide; docs/home-screen.md ---------- */
+.a2c{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;background:var(--card);color:var(--ink);border-radius:4px;box-shadow:0 4px 18px rgb(20 20 10/.28);font:500 15px/1.3 var(--sans)}
+.a2c img{width:36px;height:36px;border-radius:8px;flex:0 0 auto}.a2c span{flex:1 1 auto;min-width:0}
+.a2c button{flex:0 0 auto;min-height:40px;border:0;border-radius:4px;font:600 15px var(--sans)}
+.a2c .go{background:var(--ink);color:var(--bg);padding:0 14px}.a2c .no{background:transparent;color:var(--soft);width:36px;font-size:18px;padding:0}
+@media (min-width:900px){.a2c{left:auto;right:20px;bottom:20px;max-width:400px}}
+.a2g{position:fixed;inset:0;z-index:70;background:rgb(0 0 0/.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.a2g .pn{background:var(--card);color:var(--ink);border-radius:8px;padding:22px 20px 18px;max-width:360px;width:100%;box-shadow:0 10px 40px rgb(0 0 0/.4)}
+.a2g h2{font:700 22px/1.2 var(--serif);margin:0 0 6px}.a2g .pn>p{margin:0 0 14px;color:var(--soft);font:400 15px/1.45 var(--sans)}
+.a2g ol{list-style:none;margin:0 0 14px;padding:0;counter-reset:a}
+.a2g li{counter-increment:a;display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font:500 16px/1.35 var(--sans)}
+.a2g li::before{content:counter(a);flex:0 0 auto;font:700 20px/1 var(--serif);width:16px;color:var(--hi)}
+.a2g li svg{flex:0 0 auto;width:30px;height:30px}.a2g li span{flex:1 1 auto}
+.a2g .ok{width:100%;min-height:46px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);font:600 16px var(--sans)}
+.a2g .alt{margin:12px 0 0!important;font-size:13px!important}
+.a2g .cp{display:block;width:100%;min-height:46px;margin:0 0 10px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:600 16px var(--sans)}
+.a2a{position:fixed;z-index:71;width:54px;height:54px;color:#fff;pointer-events:none;animation:a2b 1s ease-in-out infinite alternate}
+.a2a.b{left:calc(50% - 27px);bottom:6px}.a2a.br{right:14px;bottom:6px;--a:-28deg}.a2a.bl{left:calc(24% - 27px);bottom:6px}.a2a.tr{right:14px;top:6px;--a:208deg}
+@keyframes a2b{from{transform:rotate(var(--a,0deg)) translateY(-12px)}to{transform:rotate(var(--a,0deg)) translateY(0)}}
+@media (max-height:560px){.a2a{display:none}}
+.a2f{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:460px;margin:26px 0 6px;padding:20px 18px 18px;background:var(--card);color:var(--ink);border-radius:3px;box-shadow:0 3px 12px rgb(30 25 10/.14);transform:rotate(-.6deg)}
+.a2f[hidden]{display:none}
+.a2f::before,.a2c::before{content:"";position:absolute;top:-11px;left:22px;width:78px;height:22px;transform:rotate(-5deg);background:var(--t3);pointer-events:none}
+.a2f img{width:52px;height:52px;border-radius:12px;flex:0 0 auto;box-shadow:0 1px 4px rgb(30 25 10/.18)}
+.a2f div{flex:1 1 180px;min-width:0}.a2f b{display:block;font:700 19px/1.2 var(--serif)}.a2f span{display:block;margin-top:4px;font:400 14px/1.4 var(--sans);color:var(--soft)}
+.a2f button{flex:1 1 100%;min-height:46px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);font:600 16px var(--sans)}
+.a2f i{flex:0 0 auto;width:52px;text-align:center;font-style:normal;font-size:36px;line-height:1}#a2n{transform:rotate(.5deg)}#a2n::before{background:var(--t2);left:auto;right:26px;transform:rotate(4deg)}.a2c i{font-style:normal;font-size:26px;flex:0 0 auto}
+.a2c span{font:700 15px/1.25 var(--serif)}.a2c::before{top:-9px;left:16px;width:60px;height:18px;background:var(--t1)}
+/* ---------- phone tab bar floats as see-through glass (Matt, 10 Dec 2026: "hover a bit from the bottom, like Instagram… Liquid Glass… olive a lot lighter, so you can see underneath") ---------- */
+@media (max-width:899px){
+body{padding-bottom:0}footer{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.jump{left:12px!important;right:12px!important;bottom:max(22px,calc(env(safe-area-inset-bottom) + 6px))!important;max-width:420px;margin-inline:auto;padding:4px!important;border:1px solid rgb(255 255 255/.55)!important;border-radius:30px;
+  background:linear-gradient(rgb(255 255 255/.42),rgb(255 255 255/.14)),rgb(206 208 150/.46)!important;-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.75),inset 0 -1px 0 rgb(255 255 255/.25),0 8px 26px rgb(30 30 10/.22),0 1px 3px rgb(30 30 10/.12)}
+.jump a,.jump a:first-child{min-height:48px!important;margin:0!important;border:0!important;border-radius:26px;transition:background .2s}
+.jump a[aria-current=true]{background:rgb(255 255 255/.55);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 1px 4px rgb(30 30 10/.12)}
+.a2c{bottom:calc(max(22px,calc(env(safe-area-inset-bottom) + 6px)) + 72px)}}
+@media (max-width:899px) and (prefers-color-scheme:dark){
+.jump{background:linear-gradient(rgb(255 255 255/.10),rgb(255 255 255/.02)),rgb(58 59 34/.45)!important;border-color:rgb(255 255 255/.16)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 8px 26px rgb(0 0 0/.45)}
+.jump a[aria-current=true]{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}}
 </style>
 </head>
 <body>
@@ -539,7 +581,7 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
     <div class="stamps" id="stamps"></div>
   </div></section>
 </main>
-<footer><div class="wrap"><span data-u>This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.</span> <span id="built"></span></div></footer>
+<footer><div class="wrap"><span data-u>This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.</span> <span id="built"></span><div class="a2f" id="a2l" hidden></div><div class="a2f" id="a2n" hidden></div></div></footer>
 
 
 
@@ -695,14 +737,14 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   // doodles: hand-drawn line art after Tina's two pictures (lemons, umbrella, sun, deckchair, citrus sprig, coffee, paper plane, hills)
   const o='class="o"',R='<g filter="url(#rough)">',E='</g>';
   // the doodle library comes from the repo (familymap/doodles/*.svg + doodles.json), baked in by the build
-  const DD={};Object.entries(D.doodles||{}).forEach(([k,v])=>{DD[k]=(v.r===0?'<g>':R)+v.s+E});
+  const DD={};Object.entries(D.doodles||{}).forEach(([k,v])=>{DD[k]=R+v.s+E});
   const svg=k=>'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+DD[k]+'</svg>';
   document.querySelectorAll('.jump .ni[data-d]').forEach(s=>{if(DD[s.dataset.d])s.innerHTML=svg(s.dataset.d)});
   const put=(host,k,css,cls)=>{if(!host||!DD[k])return;const i=document.createElement('i');i.className='dd'+' ani'+(cls?' '+cls:'');i.dataset.k=k;i.dataset.a=(D.doodles[k]||{}).a||'wob';i.setAttribute('style',css);i.innerHTML=svg(k);host.appendChild(i)};
   document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>');
   const hw=document.querySelector('.hero .wrap');
   put(hw,'sun','--s:54px;top:14px;left:calc(50% - 40px);--r:12deg','sunpos');
-  put(hw,'us','--s:104px;top:-6px;left:calc(50% + 2px);--r:-1.5deg','uspos');  // the two of us at the Ninh Binh lily lake, fine-line illustration from the photo (Matt 10 Dec); drawn 3:2 in the middle of its square box
+  put(hw,'us','--s:76px;top:6px;left:calc(50% + 22px);--r:-2deg','uspos');  // the two of us at the Ninh Binh lily lake, fine-line drawing from the photo (Matt 10 Dec)
   put(hw,'pack','--s:50px;bottom:30px;left:-6px;--r:-6deg','packpos');
   put(hw,'roo','--s:54px;bottom:30px;right:4px;--r:0deg','roopos');
   const cw=document.querySelector('#coming .wrap');
@@ -889,6 +931,84 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{cols();
 (async()=>{const id='/pk/geo.json?'+(D.geov||''),c=D.geov&&window.caches&&isSecureContext?await caches.open('mt-photos-1').catch(()=>null):null;if(c){const h=await c.match(id);if(h)return h.json()}const r=await fetch('geo.json');if(c&&r.ok)c.put(id,r.clone()).catch(()=>{});return r.json()})().then(g=>{paths=g.c.map(([k,d])=>({k,p:new Path2D(d)}));$('load').remove();draw();
   if(!reduce&&started){const io=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();replay()}},{threshold:.4});io.observe(box)}
   if(!reduce&&started)pulse()}).catch(()=>{$('load').textContent=U('The map couldn’t load. Everything else below still works.')});
+
+// ---------- add to home screen (10 Dec 2026). No website can add itself on an iPhone, so iPhones get a three-tap guide;
+// Chrome/Samsung/Edge on Android hand us their own install sheet (beforeinstallprompt). Nothing shows once it runs as an app,
+// or in a browser where neither works. ?a2hs=safari|safari26|safari27|chrome|other|android previews each version on any device. ----------
+try{(()=>{
+  const ua=navigator.userAgent,dbg=new URLSearchParams(location.search).get('a2hs')||'';
+  if(!dbg&&(matchMedia('(display-mode:standalone)').matches||navigator.standalone))return;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),pad=ios&&!/iPhone|iPod/.test(ua)&&Math.min(screen.width,screen.height)>=600;  // an iPhone asking for the desktop site says Macintosh too
+  let kind=dbg==='debug'?'':dbg;
+  if(!kind&&ios)kind=/CriOS/.test(ua)?'chrome':/Version\/[\d.]+.*Safari\//.test(ua)&&!/FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|FBAN|FBAV|Instagram|Line\/|Zalo|MicroMessenger/.test(ua)?(v=>pad||v<26?'safari':v<27?'safari26':'safari27')(+(ua.match(/Version\/(\d+)/)||[])[1]||0):'other';
+  const get=()=>{try{return localStorage.getItem('lwr-a2hs')}catch(e){return null}},set=v=>{try{localStorage.setItem('lwr-a2hs',v)}catch(e){}};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),link=document.getElementById('a2l');let card=null,ask=null;
+  const I={share:'<path d="M15 4v15M9.5 9.5 15 4l5.5 5.5M9 13H7v13h16V13h-2"/>',menu:'<path d="M6 9h18M6 15h18M6 21h18"/>',more:'<circle cx="15" cy="15" r="11"/><path d="M10 15h.01M15 15h.01M20 15h.01" stroke-width="3"/>',plus:'<rect x="5" y="5" width="20" height="20" rx="5"/><path d="M15 10v10M10 15h10"/>',add:'<path d="M6 16l6 6L24 9"/>',arrow:'<path d="M27 5c-1 12-1 24 0 38M15 32l12 12 12-12"/>'};
+  const svg=(k,vb)=>'<svg viewBox="0 0 '+(vb||'30 30')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
+  const hide=()=>{if(card){card.remove();card=null}};
+  const foot=()=>{link.innerHTML='<img src="/icons/icon-192.png" alt="" width="52" height="52"><div><b>'+esc(U('Keep our trip on your home screen'))+'</b><span>'+esc(U('Opens like an app, and can tell you when we add photos.'))+'</span></div><button type="button">'+esc(ask?U('Install'):U('Show me how'))+'</button>';link.hidden=false};
+  const guide=()=>{
+    hide();set('seen');
+    const g=document.createElement('div');g.className='a2g';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
+    const top=kind==='chrome'||(kind==='safari'&&pad),neu=kind==='safari27'||kind==='safari26';  // iOS 26+ Safari keeps Share in a menu. Wording follows Apple's iPhone User Guide (EN + VI)
+    const steps=(neu?[kind==='safari27'?['menu',U('Tap ☰ at the bottom left of the screen')]:['more',U('Tap ⋯ at the bottom right of the screen')],['share',U('Tap Share')],['plus',U('Scroll down and tap Add to Home Screen')]]
+      :[['share',top?U('Tap the Share button by the address bar'):U('Tap the Share button at the bottom of the screen')],['plus',U('Scroll down and tap Add to Home Screen')]]).concat([['add',U('Tap Add')]]);
+    g.innerHTML='<div class="pn"><h2>'+esc(U('Add this page to your home screen'))+'</h2>'+(kind==='other'
+      ?'<p>'+esc(U('This browser can’t add pages to the home screen. Open the page in Safari, then tap this again.'))+'</p><button type="button" class="cp">'+esc(U('Copy the link'))+'</button>'
+      :'<p>'+esc(U('A few taps, then it opens like an app.'))+'</p><ol>'+steps.map(([k,s])=>'<li>'+svg(k)+'<span>'+esc(s)+'</span></li>').join('')+'</ol>')
+      +'<button type="button" class="ok">'+esc(U('Got it'))+'</button>'+(dbg==='debug'?'<p class="alt" translate="no">'+esc(kind+' · '+screen.width+'×'+screen.height+' · '+ua)+'</p>':'')+(kind==='other'?'':'<p class="alt">'+esc(neu?U('No buttons at the bottom? Tap the address bar first.'):U('Can’t see Add to Home Screen? Open this page in Safari first.'))+'</p>')+'</div>'
+      +(kind==='other'?'':'<div class="a2a '+(kind==='safari27'?'bl':kind==='safari26'?'br':top?'tr':'b')+'">'+svg('arrow','54 54').replace('stroke-width="2"','stroke-width="4"')+'</div>');
+    const close=()=>{g.remove();document.removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')close()};
+    g.addEventListener('click',e=>{const cp=e.target.closest('.cp');
+      if(cp){const u=location.origin+'/';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{cp.textContent=U('Link copied')}).catch(()=>{cp.textContent=u})}
+      else if(e.target===g||e.target.closest('.ok'))close()});
+    document.addEventListener('keydown',key);document.body.appendChild(g);g.querySelector('.ok').focus()};
+  const go=async()=>{if(ask){const e=ask;ask=null;hide();e.prompt();try{const c=await e.userChoice;if(c&&c.outcome==='accepted'){set('done');link.hidden=true}}catch(x){}}else guide()};
+  const offer=()=>{foot();if(get()||card)return;
+    if(!dbg)try{const n=+(localStorage.getItem('lwr-a2hs-n')||0);if(n>=2){set('no');return}localStorage.setItem('lwr-a2hs-n',n+1)}catch(e){}  // first two visits only: an iPhone can't tell us it's already installed (Matt, 10 Dec)
+    card=document.createElement('div');card.className='a2c';
+    card.innerHTML='<img src="/icons/icon-192.png" alt="" width="36" height="36"><span>'+esc(U('Keep our trip on your home screen'))+'</span><button type="button" class="go">'+esc(ask?U('Install'):U('Show me how'))+'</button><button type="button" class="no" aria-label="'+esc(U('Close'))+'">✕</button>';
+    card.addEventListener('click',e=>{if(e.target.closest('.go'))go();else if(e.target.closest('.no')){set('no');hide()}});
+    document.body.appendChild(card)};
+  link.addEventListener('click',e=>{if(e.target.closest('button'))go()});
+  if(kind==='android'){ask={prompt(){},userChoice:Promise.resolve({outcome:'dismissed'})};offer()}
+  else if(kind)setTimeout(offer,dbg?0:2500);
+  else{addEventListener('beforeinstallprompt',e=>{if(!matchMedia('(pointer:coarse)').matches)return;e.preventDefault();ask=e;offer()});
+    addEventListener('appinstalled',()=>{set('done');hide();link.hidden=true})}
+})()}catch(e){}
+
+// ---------- new-photo notifications (10 Dec 2026, Matt; docs/notifications.md). One push after photos go live, only for
+// people who switch it on. Works in Chrome/Samsung/Edge on Android and in the iPhone home-screen app (iOS 16.4+);
+// Safari tabs on iPhone have no push, so the switch isn't shown there. ?push=show previews the switch anywhere. ----------
+try{(()=>{
+  const dbg=new URLSearchParams(location.search).get('push')==='show';
+  if(!dbg&&!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window))return;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),box=document.getElementById('a2n');
+  const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+  const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const api=(m,body)=>fetch('/api/push',{method:m,headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let on=false,msg='',card=null;
+  const hide=()=>{if(card){card.remove();card=null}};
+  const draw=()=>{box.innerHTML='<i aria-hidden="true">🔔</i><div><b>'+esc(on?U('New photo alerts are on'):U('Get a ping when we add photos'))+'</b><span>'+esc(msg||U('One notification when new photos land. Nothing else.'))+'</span></div><button type="button">'+esc(on?U('Turn off'):U('Turn on'))+'</button>';box.hidden=false};
+  const enable=async()=>{msg='';hide();try{
+      if(await Notification.requestPermission()!=='granted'){msg=U('Notifications are blocked for this page in your phone’s settings.');return draw()}
+      const r=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+      const k=(await(await fetch('/api/push')).json()).key;
+      const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k)});
+      if(!(await api('POST',{sub:s.toJSON(),lang:LG})).ok)throw 0;on=true}catch(e){msg=U('That didn’t work. Please try again later.')}draw()};
+  const disable=async()=>{msg='';try{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){await api('DELETE',{endpoint:s.endpoint});await s.unsubscribe()}on=false}catch(e){}draw()};
+  box.addEventListener('click',e=>{if(e.target.closest('button'))(on?disable:enable)()});
+  // In the home-screen app, offer it once or twice in a small card (the home-screen card never shows there).
+  const offer=()=>{let seen=null;try{seen=localStorage.getItem('lwr-push')}catch(e){}
+    if(on||seen||!(app||dbg)||(!dbg&&Notification.permission!=='default')||document.querySelector('.a2c'))return;
+    if(!dbg)try{const n=+(localStorage.getItem('lwr-push-n')||0);if(n>=2)return;localStorage.setItem('lwr-push-n',n+1)}catch(e){}
+    card=document.createElement('div');card.className='a2c';
+    card.innerHTML='<i aria-hidden="true">🔔</i><span>'+esc(U('Get a ping when we add photos'))+'</span><button type="button" class="go">'+esc(U('Turn on'))+'</button><button type="button" class="no" aria-label="'+esc(U('Close'))+'">✕</button>';
+    card.addEventListener('click',e=>{if(e.target.closest('.go'))enable();else if(e.target.closest('.no')){try{localStorage.setItem('lwr-push','no')}catch(x){}hide()}});
+    document.body.appendChild(card)};
+  (dbg&&!navigator.serviceWorker?Promise.resolve(null):navigator.serviceWorker.getRegistration().then(r=>r&&r.pushManager.getSubscription()))
+    .then(s=>{on=!!s;if(s)api('POST',{sub:s.toJSON(),lang:LG}).catch(()=>{});draw();setTimeout(offer,dbg?0:3000)}).catch(()=>draw());
+})()}catch(e){}
 }
 
 </script>

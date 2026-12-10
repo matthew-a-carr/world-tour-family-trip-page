@@ -68,7 +68,7 @@ test('no doodle overlaps text', { timeout: 900000 }, async () => {
       const p = await b.newPage({ viewport: { width: W, height: H }, colorScheme: scheme, reducedMotion: 'reduce', isMobile: W < 900, hasTouch: W < 900 });
       await p.route('**/_blob/**', (r) => r.fulfill({ status: 404, body: '' }));
       await p.addInitScript(() => { window.__noAnim = 1; });
-      await p.goto(base, { waitUntil: 'load' });
+      await p.goto(base + (process.env.LAYOUT_QUERY || ''), { waitUntil: 'load' }); // e.g. LAYOUT_QUERY='?a2hs=safari27' shows the home-screen block
       await p.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });
       await p.waitForTimeout(300);
       const { texts, dds } = await p.evaluate(measure, PAD);

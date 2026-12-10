@@ -13,11 +13,17 @@
   "A few days with friends.": {
    "vi": "Vài ngày bên bạn bè."
   },
+  "A few taps, then it opens like an app.": {
+   "vi": "Vài lần chạm là trang mở như một ứng dụng."
+  },
   "A night in Ho Chi Minh City before flying out to the island.": {
    "vi": "Một đêm ở TP. Hồ Chí Minh trước khi bay ra đảo."
   },
   "A sleeper bus up into the mountains to start the Ha Giang loop.": {
    "vi": "Đi xe giường nằm lên vùng núi để bắt đầu cung đường Hà Giang."
+  },
+  "Add this page to your home screen": {
+   "vi": "Thêm trang này vào Màn hình chính"
   },
   "Add to home screen": {
    "vi": "Thêm vào màn hình chính"
@@ -76,6 +82,9 @@
   "Cambodia": {
    "vi": "Campuchia"
   },
+  "Can’t see Add to Home Screen? Open this page in Safari first.": {
+   "vi": "Không thấy Thêm vào Màn hình chính? Hãy mở trang này bằng Safari trước."
+  },
   "Cartagena, Medellín and the coffee country.": {
    "vi": "Cartagena, Medellín và vùng cà phê."
   },
@@ -121,6 +130,9 @@
   "Coming up": {
    "vi": "Sắp tới"
   },
+  "Copy the link": {
+   "vi": "Sao chép liên kết"
+  },
   "Costa Rica": {
    "vi": "Costa Rica"
   },
@@ -165,6 +177,9 @@
   },
   "First day on the bikes: Heaven's Gate, Twin Mountains, pine forests.": {
    "vi": "Ngày đầu ngồi xe máy: Cổng Trời, núi Đôi, rừng thông."
+  },
+  "Get a ping when we add photos": {
+   "vi": "Nhận thông báo khi tụi mình thêm ảnh"
   },
   "Got it": {
    "vi": "Đã hiểu"
@@ -226,6 +241,9 @@
   "Indonesia": {
    "vi": "Indonesia"
   },
+  "Install": {
+   "vi": "Cài đặt"
+  },
   "Island-hopping by boat from El Nido to Coron.": {
    "vi": "Đi thuyền qua các đảo từ El Nido đến Coron."
   },
@@ -234,6 +252,9 @@
   },
   "Japan": {
    "vi": "Nhật Bản"
+  },
+  "Keep our trip on your home screen": {
+   "vi": "Giữ chuyến đi của tụi mình trên Màn hình chính"
   },
   "Keep us on your home screen": {
    "vi": "Để trang của chúng mình ngay trên màn hình chính"
@@ -295,6 +316,9 @@
   "León, Granada and the volcano island of Ometepe.": {
    "vi": "León, Granada và đảo núi lửa Ometepe."
   },
+  "Link copied": {
+   "vi": "Đã sao chép liên kết"
+  },
   "London": {
    "vi": "Luân Đôn"
   },
@@ -333,6 +357,9 @@
   },
   "New Year's Eve in Siem Reap, then sunrise over Angkor Wat.": {
    "vi": "Đêm giao thừa ở Siem Reap, rồi ngắm bình minh trên Angkor Wat."
+  },
+  "New photo alerts are on": {
+   "vi": "Đã bật thông báo ảnh mới"
   },
   "New stamp": {
    "vi": "Con dấu mới"
@@ -376,6 +403,9 @@
   "Ninh Binh · Ninh Binh, then south": {
    "vi": "Ninh Bình · Ninh Bình, rồi vào Nam"
   },
+  "No buttons at the bottom? Tap the address bar first.": {
+   "vi": "Không thấy nút ở phía dưới? Hãy chạm vào thanh địa chỉ trước."
+  },
   "No photos from here yet.": {
    "vi": "Chưa có ảnh ở đây."
   },
@@ -384,6 +414,9 @@
   },
   "Nothing yet. We fly on 2 Dec 2026.": {
    "vi": "Chưa có gì. Chúng mình bay ngày 2/12/2026."
+  },
+  "Notifications are blocked for this page in your phone’s settings.": {
+   "vi": "Thông báo của trang này đang bị chặn trong phần cài đặt điện thoại."
   },
   "Now": {
    "vi": "Hiện tại"
@@ -400,11 +433,20 @@
   "On the night train to {to}": {
    "vi": "Trên tàu đêm đi {to}"
   },
+  "One notification when new photos land. Nothing else.": {
+   "vi": "Chỉ một thông báo mỗi khi có ảnh mới. Không gì khác."
+  },
   "Open the browser menu (⋮) at the top right.": {
    "vi": "Mở menu trình duyệt (⋮) ở góc trên bên phải."
   },
   "Open {d} photos": {
    "vi": "Mở ảnh ngày {d}"
+  },
+  "Opens like an app, and can tell you when we add photos.": {
+   "vi": "Mở như một ứng dụng và có thể báo cho bạn khi tụi mình thêm ảnh."
+  },
+  "Opens like an app, one tap from your home screen.": {
+   "vi": "Mở như một ứng dụng, chỉ một chạm từ Màn hình chính."
   },
   "Our photos and videos, newest first": {
    "vi": "Ảnh và video của chúng mình, mới nhất trước"
@@ -484,6 +526,9 @@
   "Saigon": {
    "vi": "Sài Gòn"
   },
+  "Scroll down and tap Add to Home Screen": {
+   "vi": "Cuộn danh sách xuống, sau đó chạm vào Thêm vào Màn hình chính"
+  },
   "Sections": {
    "vi": "Các mục"
   },
@@ -492,6 +537,9 @@
   },
   "Show me": {
    "vi": "Xem ngay"
+  },
+  "Show me how": {
+   "vi": "Xem cách làm"
   },
   "Siem Reap": {
    "vi": "Siem Reap"
@@ -553,8 +601,23 @@
   "Swipe sideways for more · swipe down to close": {
    "vi": "Vuốt ngang để xem thêm · vuốt xuống để đóng"
   },
+  "Tap Add": {
+   "vi": "Chạm vào Thêm"
+  },
+  "Tap Add at the top right": {
+   "vi": "Chạm Thêm ở góc trên bên phải"
+  },
+  "Tap Share": {
+   "vi": "Chạm vào Chia sẻ"
+  },
   "Tap Share (the square with an arrow). On newer iPhones it’s inside the ••• menu.": {
    "vi": "Bấm Chia sẻ (hình vuông có mũi tên). Trên iPhone đời mới, nút này nằm trong menu •••."
+  },
+  "Tap View More, then Add to Home Screen": {
+   "vi": "Chạm Xem thêm, rồi Thêm vào MH chính"
+  },
+  "Tap the Share button at the bottom of the screen": {
+   "vi": "Chạm vào nút Chia sẻ ở cuối màn hình"
   },
   "Tap the Share button at the bottom of the screen.": {
    "vi": "Bấm nút Chia sẻ ở cuối màn hình."
@@ -562,8 +625,23 @@
   "Tap the Share button at the top right, next to the address bar.": {
    "vi": "Bấm nút Chia sẻ ở góc trên bên phải, cạnh thanh địa chỉ."
   },
+  "Tap the Share button by the address bar": {
+   "vi": "Chạm vào nút Chia sẻ cạnh thanh địa chỉ"
+  },
+  "Tap ⋯ at the bottom right of the screen": {
+   "vi": "Chạm vào ⋯ ở góc dưới bên phải màn hình"
+  },
+  "Tap ⋯ at the bottom right, then Share": {
+   "vi": "Chạm ⋯ ở góc dưới bên phải, rồi chọn Chia sẻ"
+  },
+  "Tap ☰ at the bottom left of the screen": {
+   "vi": "Chạm vào ☰ ở góc dưới bên trái màn hình"
+  },
   "Thailand": {
    "vi": "Thái Lan"
+  },
+  "That didn’t work. Please try again later.": {
+   "vi": "Chưa được. Bạn thử lại sau nhé."
   },
   "That’s the lot.": {
    "vi": "Hết rồi."
@@ -589,6 +667,9 @@
   "The whole plan, country by country": {
    "vi": "Toàn bộ kế hoạch, từng quốc gia"
   },
+  "This browser can’t add pages to the home screen. Open the page in Safari, then tap this again.": {
+   "vi": "Trình duyệt này không thêm được trang vào Màn hình chính. Hãy mở trang bằng Safari rồi chạm lại vào đây."
+  },
   "This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.": {
    "vi": "Trang này tự cập nhật mỗi tối theo kế hoạch của chúng mình. Các thành phố sẽ hiện ra khi đã đặt chỗ hoặc khi chúng mình đã đến nơi."
   },
@@ -598,6 +679,9 @@
   "Three days on the Ha Giang loop in the far north by the Chinese border, riding pillion behind local easy riders.": {
    "vi": "Ba ngày trên cung đường Hà Giang ở cực Bắc giáp biên giới Trung Quốc, ngồi sau xe các tài xế địa phương."
   },
+  "Three taps, then it opens like an app.": {
+   "vi": "Ba lần chạm là trang mở như một ứng dụng."
+  },
   "Tikal's jungle ruins, Antigua and Lake Atitlán.": {
    "vi": "Tàn tích Tikal giữa rừng, Antigua và hồ Atitlán."
   },
@@ -606,6 +690,12 @@
   },
   "Tomorrow": {
    "vi": "Ngày mai"
+  },
+  "Turn off": {
+   "vi": "Tắt"
+  },
+  "Turn on": {
+   "vi": "Bật"
   },
   "Turtle Tower": {
    "vi": "Tháp Rùa"

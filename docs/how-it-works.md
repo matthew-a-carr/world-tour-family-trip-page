@@ -28,6 +28,7 @@ Claude nightly job (23:03 ICT): captions + Vietnamese in the Claude project → 
 | Album watcher | `worker/src/index.js`, Terraform `infra/worker.tf` (cron every 30 min) | Reads the album's item count and newest item (no downloads). Any change is sent to GitHub as `repository_dispatch` `album-changed` at the next check. Needs the `WORKER_GITHUB_TOKEN` secret; without it the change is held and sent once the token is added. State in R2 `_state/album-watch.json`. |
 | Album sync | `.github/workflows/album-sync.yml` → `uv run ingest` | Adds new album items (late uploads land on the day they were taken), drops removed ones, hides only an identical re-upload (same look, taken within 2 s), commits, then starts CI/CD. Safe to repeat; one run at a time. |
 | Nightly inputs | `uv run sync-inputs` (Claude nightly job) | Copies places, captions, Vietnamese, geo, km cache, photo of the day from the Claude project (not the template: the repo's is the master); writes the sanitised route (transport emoji only) and day names. |
+| Add to home screen, notifications | [home-screen.md](home-screen.md), [notifications.md](notifications.md) | Install card and iPhone guide; opt-in push when new photos are live. |
 | Headers | `site/_headers`, `site/robots.txt` | `noindex`, no referrer, HTML never cached. |
 | Tooling | `src/family_site/`, `pyproject.toml`, `uv.lock` | Python 3.14 via uv: `build-site`, `check-site`, `ingest`, `sync-inputs`, `album-status`, plus one-offs `seed-photos`, `sync-media`, `video-1080`, `photo-hq`. |
 
