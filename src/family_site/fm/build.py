@@ -61,6 +61,44 @@ def label(entry, place):
     return t + (" · " + s if s else "")
 
 
+def _km(a, b):
+    return math.hypot(a[0] - b[0], (a[1] - b[1]) * math.cos(math.radians(a[0]))) * 111.2
+
+
+DAY_NEAR_KM = 10  # photo areas are rounded to 0.1° (~11 km grid): a visited town lies within ~8 km of one
+
+
+def day_check(nodes, photos):
+    """Photos win over the plan (Matt 10 Dec: a Hoi An day trip planned for the 10th happened on the 11th).
+
+    A day whose title names a day-trip town (resolves in GeoNames, more than DAY_NEAR_KM from where we stay) but
+    whose photos (3+ with an area) were all taken further than DAY_NEAR_KM from it shows the stay town instead,
+    with no plan subtitle. Returns {date: note}; the nightly job then writes the right name to days-extra.json.
+    """
+    by_day = {}
+    for ph in photos:
+        if ph.get("area") and ph.get("date") and not ph.get("hide"):
+            by_day.setdefault(ph["date"], []).append(tuple(ph["area"]))
+    notes = {}
+    for n in nodes:
+        if n["kind"] != "town":
+            continue
+        for d, e in list((n.get("_days") or {}).items()):
+            areas = by_day.get(d, [])
+            if len(areas) < 3 or not e.get("t"):
+                continue
+            t = places_auto.find_town(e["t"], n.get("cc") or "")
+            if not t:
+                continue
+            town = (t["lat"], t["lon"])
+            if _km(town, (n["lat"], n["lon"])) <= DAY_NEAR_KM:
+                continue
+            if min(_km(town, a) for a in areas) > DAY_NEAR_KM:
+                n["_days"][d] = {"t": n["name"]}
+                notes[d] = f"plan says {e['t']!r} but {len(areas)} photos are all elsewhere: showing {n['name']}"
+    return notes
+
+
 def ict_today() -> str:
     return (dt.datetime.now(dt.UTC) + dt.timedelta(hours=7)).date().isoformat()
 
@@ -276,7 +314,12 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     CAPS = json.loads(captions.read_text(encoding="utf-8")) if captions else _load("captions.json", {})
     for n in nodes:
         ds = sorted({p.get("date") for p in n["photos"] if p.get("date")})
-        days = {d: label(DAYS[d], n.get("name")) for d in ds if d in DAYS}
+        n["_days"] = {d: DAYS[d] for d in ds if d in DAYS}
+    for d, note in sorted(day_check(nodes, photos).items()):
+        print("DAY CHECK:", d, note)
+    for n in nodes:
+        ds = sorted({p.get("date") for p in n["photos"] if p.get("date")})
+        days = {d: label(e, n.get("name")) for d, e in n.pop("_days").items()}
         if days:
             n["days"] = days
         c = {d: CAPS[d] for d in ds if d in CAPS}

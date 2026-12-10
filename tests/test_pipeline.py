@@ -74,3 +74,21 @@ def test_check_catches_unmarked_text():
     tpl += "b.setAttribute('aria-label','Play again');c.innerHTML='<i aria-label=\"Zoom in\"></i>'</script>"
     bad = " ".join(unmarked(tpl))
     assert "Play the trip" in bad and "Play again" in bad and "Zoom in" in bad and "Ok text" not in bad
+
+
+def test_day_name_follows_the_photos_not_the_plan():
+    """Matt 10 Dec: the plan had a Hoi An day trip on the 10th; we rode around Da Nang and went on the 11th."""
+    from family_site.fm.build import day_check
+
+    def node():
+        return dict(kind="town", name="Da Nang", cc="vn", lat=16.05, lon=108.2, _days={"2026-12-10": {"t": "Hoi An"}})
+
+    in_da_nang = [dict(date="2026-12-10", area=[16.1, 108.2])] * 2 + [dict(date="2026-12-10", area=[16.0, 108.3])]
+    n = node()
+    assert "2026-12-10" in day_check([n], in_da_nang)
+    assert n["_days"]["2026-12-10"] == {"t": "Da Nang"}
+
+    in_hoi_an = in_da_nang + [dict(date="2026-12-10", area=[15.9, 108.3])]
+    n = node()
+    assert day_check([n], in_hoi_an) == {}
+    assert n["_days"]["2026-12-10"] == {"t": "Hoi An"}

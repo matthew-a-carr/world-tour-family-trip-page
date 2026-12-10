@@ -32,6 +32,14 @@ Claude nightly job (23:03 ICT): captions + Vietnamese in the Claude project → 
 | Headers | `site/_headers`, `site/robots.txt` | `noindex`, no referrer, HTML never cached. |
 | Tooling | `src/family_site/`, `pyproject.toml`, `uv.lock` | Python 3.14 via uv: `build-site`, `check-site`, `ingest`, `sync-inputs`, `album-status`, plus one-offs `seed-photos`, `sync-media`, `video-1080`, `photo-hq`. |
 
+## Day names follow the photos
+
+Day headings come from the day-by-day plan (`days.json`), but the photos win: if a day's title is a day-trip town (more
+than 10 km from where we stay) and 3+ photos that day were all taken more than 10 km from it, the build shows the stay
+town instead and prints `DAY CHECK:` (Matt, 10 Dec 2026: Hoi An was planned for the 10th, we went on the 11th). The
+nightly job then writes the real day name into the project's `family-map/days-extra.json`, which overrides the plan.
+Where we sleep still comes only from the route.
+
 ## How it knows what's new
 
 Each album item has a permanent iCloud master record id. `photos.json` lists the ids already on the page; anything in the
