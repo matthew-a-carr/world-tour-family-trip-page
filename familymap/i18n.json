@@ -23,7 +23,7 @@
    "vi": "Đi xe giường nằm lên vùng núi để bắt đầu cung đường Hà Giang."
   },
   "Add this page to your home screen": {
-   "vi": "Thêm trang này vào màn hình chính"
+   "vi": "Thêm trang này vào Màn hình chính"
   },
   "Add to home screen": {
    "vi": "Thêm vào màn hình chính"
@@ -83,7 +83,7 @@
    "vi": "Campuchia"
   },
   "Can’t see Add to Home Screen? Open this page in Safari first.": {
-   "vi": "Không thấy Thêm vào MH chính? Hãy mở trang này bằng Safari trước."
+   "vi": "Không thấy Thêm vào Màn hình chính? Hãy mở trang này bằng Safari trước."
   },
   "Cartagena, Medellín and the coffee country.": {
    "vi": "Cartagena, Medellín và vùng cà phê."
@@ -251,7 +251,7 @@
    "vi": "Nhật Bản"
   },
   "Keep our trip on your home screen": {
-   "vi": "Giữ chuyến đi của tụi mình trên màn hình chính"
+   "vi": "Giữ chuyến đi của tụi mình trên Màn hình chính"
   },
   "Keep us on your home screen": {
    "vi": "Để trang của chúng mình ngay trên màn hình chính"
@@ -431,7 +431,7 @@
    "vi": "Mở ảnh ngày {d}"
   },
   "Opens like an app, one tap from your home screen.": {
-   "vi": "Mở như một ứng dụng, chỉ một chạm từ màn hình chính."
+   "vi": "Mở như một ứng dụng, chỉ một chạm từ Màn hình chính."
   },
   "Our photos and videos, newest first": {
    "vi": "Ảnh và video của chúng mình, mới nhất trước"
@@ -512,7 +512,7 @@
    "vi": "Sài Gòn"
   },
   "Scroll down and tap Add to Home Screen": {
-   "vi": "Cuộn xuống và chạm Thêm vào MH chính"
+   "vi": "Cuộn danh sách xuống, sau đó chạm vào Thêm vào Màn hình chính"
   },
   "Sections": {
    "vi": "Các mục"
@@ -586,11 +586,14 @@
   "Swipe sideways for more · swipe down to close": {
    "vi": "Vuốt ngang để xem thêm · vuốt xuống để đóng"
   },
+  "Tap Add": {
+   "vi": "Chạm vào Thêm"
+  },
   "Tap Add at the top right": {
    "vi": "Chạm Thêm ở góc trên bên phải"
   },
   "Tap Share": {
-   "vi": "Chạm Chia sẻ"
+   "vi": "Chạm vào Chia sẻ"
   },
   "Tap Share (the square with an arrow). On newer iPhones it’s inside the ••• menu.": {
    "vi": "Bấm Chia sẻ (hình vuông có mũi tên). Trên iPhone đời mới, nút này nằm trong menu •••."
@@ -599,7 +602,7 @@
    "vi": "Chạm Xem thêm, rồi Thêm vào MH chính"
   },
   "Tap the Share button at the bottom of the screen": {
-   "vi": "Chạm nút Chia sẻ ở cuối màn hình"
+   "vi": "Chạm vào nút Chia sẻ ở cuối màn hình"
   },
   "Tap the Share button at the bottom of the screen.": {
    "vi": "Bấm nút Chia sẻ ở cuối màn hình."
@@ -608,16 +611,16 @@
    "vi": "Bấm nút Chia sẻ ở góc trên bên phải, cạnh thanh địa chỉ."
   },
   "Tap the Share button by the address bar": {
-   "vi": "Chạm nút Chia sẻ cạnh thanh địa chỉ"
+   "vi": "Chạm vào nút Chia sẻ cạnh thanh địa chỉ"
   },
   "Tap ⋯ at the bottom right of the screen": {
-   "vi": "Chạm ⋯ ở góc dưới bên phải màn hình"
+   "vi": "Chạm vào ⋯ ở góc dưới bên phải màn hình"
   },
   "Tap ⋯ at the bottom right, then Share": {
    "vi": "Chạm ⋯ ở góc dưới bên phải, rồi chọn Chia sẻ"
   },
   "Tap ☰ at the bottom left of the screen": {
-   "vi": "Chạm ☰ ở góc dưới bên trái màn hình"
+   "vi": "Chạm vào ☰ ở góc dưới bên trái màn hình"
   },
   "Thailand": {
    "vi": "Thái Lan"
@@ -647,7 +650,7 @@
    "vi": "Toàn bộ kế hoạch, từng quốc gia"
   },
   "This browser can’t add pages to the home screen. Open the page in Safari, then tap this again.": {
-   "vi": "Trình duyệt này không thêm được trang vào màn hình chính. Hãy mở trang bằng Safari rồi chạm lại vào đây."
+   "vi": "Trình duyệt này không thêm được trang vào Màn hình chính. Hãy mở trang bằng Safari rồi chạm lại vào đây."
   },
   "This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.": {
    "vi": "Trang này tự cập nhật mỗi tối theo kế hoạch của chúng mình. Các thành phố sẽ hiện ra khi đã đặt chỗ hoặc khi chúng mình đã đến nơi."

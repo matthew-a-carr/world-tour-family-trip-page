@@ -947,9 +947,9 @@ try{(()=>{
   const guide=()=>{
     hide();set('seen');
     const g=document.createElement('div');g.className='a2g';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
-    const top=kind==='chrome'||(kind==='safari'&&pad),neu=kind==='safari27'||kind==='safari26';  // iOS 26+ Safari hides Share in a menu and Add to Home Screen behind View More
-    const steps=(neu?[kind==='safari27'?['menu',U('Tap ☰ at the bottom left of the screen')]:['more',U('Tap ⋯ at the bottom right of the screen')],['share',U('Tap Share')],['plus',U('Tap View More, then Add to Home Screen')]]
-      :[['share',top?U('Tap the Share button by the address bar'):U('Tap the Share button at the bottom of the screen')],['plus',U('Scroll down and tap Add to Home Screen')]]).concat([['add',U('Tap Add at the top right')]]);
+    const top=kind==='chrome'||(kind==='safari'&&pad),neu=kind==='safari27'||kind==='safari26';  // iOS 26+ Safari keeps Share in a menu. Wording follows Apple's iPhone User Guide (EN + VI)
+    const steps=(neu?[kind==='safari27'?['menu',U('Tap ☰ at the bottom left of the screen')]:['more',U('Tap ⋯ at the bottom right of the screen')],['share',U('Tap Share')],['plus',U('Scroll down and tap Add to Home Screen')]]
+      :[['share',top?U('Tap the Share button by the address bar'):U('Tap the Share button at the bottom of the screen')],['plus',U('Scroll down and tap Add to Home Screen')]]).concat([['add',U('Tap Add')]]);
     g.innerHTML='<div class="pn"><h2>'+esc(U('Add this page to your home screen'))+'</h2>'+(kind==='other'
       ?'<p>'+esc(U('This browser can’t add pages to the home screen. Open the page in Safari, then tap this again.'))+'</p><button type="button" class="cp">'+esc(U('Copy the link'))+'</button>'
       :'<p>'+esc(U('A few taps, then it opens like an app.'))+'</p><ol>'+steps.map(([k,s])=>'<li>'+svg(k)+'<span>'+esc(s)+'</span></li>').join('')+'</ol>')

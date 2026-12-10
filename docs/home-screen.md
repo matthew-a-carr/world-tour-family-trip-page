@@ -8,7 +8,7 @@ What browsers allow (checked 10 Dec 2026, re-check before changing):
 | Browser | What the page does |
 |---|---|
 | Chrome, Samsung Internet, Edge on Android | Waits for `beforeinstallprompt`, then shows a small card with **Install**. One tap opens the browser's own install sheet. |
-| Safari on iPhone/iPad | No website can add itself. The card says **Show me how** and opens a short guide with an arrow at the browser's button. iOS 27: ☰ (bottom left) → Share → View More → Add to Home Screen → Add. iOS 26: ⋯ (bottom right) → Share → View More → Add to Home Screen → Add. Older: Share → Add to Home Screen → Add. The version comes from `Version/NN` in the user agent. |
+| Safari on iPhone/iPad | No website can add itself. The card says **Show me how** and opens a short guide with an arrow at the browser's button. iOS 27: ☰ (bottom left) → Share → scroll to Add to Home Screen → Add. iOS 26: ⋯ (bottom right) → Share → scroll to Add to Home Screen → Add. Menu names follow Apple's iPhone User Guide in both languages (Vietnamese: Chia sẻ, Thêm vào Màn hình chính, Thêm). Older: Share → Add to Home Screen → Add. The version comes from `Version/NN` in the user agent. |
 | Chrome on iPhone | Same guide, pointing at the Share button by the address bar. |
 | Other iPhone browsers and in-app browsers (Facebook, Zalo…) | "Open the page in Safari" with a copy-link button. |
 | Firefox on Android, laptops | Nothing shown. |
