@@ -39,7 +39,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: site, path: site/, include-hidden-files: true, retention-days: 7 }
       - name: Function and Worker
-        run: node --check "functions/_blob/[id].js" && node --check worker/src/index.js && node --test worker/watcher.test.mjs
+        run: node --check "functions/_blob/[id].js" && node --check functions/api/push.js && node --check site/sw.js && node --check worker/src/index.js && node --test worker/watcher.test.mjs functions/push.test.mjs
 
   infra:
     needs: check
@@ -105,3 +105,13 @@ jobs:
         run: |
           if [ "${GITHUB_REF_NAME}" = main ]; then echo "### Live: https://world-tour.matthewcarr.dev" >> "$GITHUB_STEP_SUMMARY"
           else echo "### Preview: ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"; fi
+      # New-photo notifications (docs/notifications.md): after the live deploy, so the photos are there when people tap.
+      # Sends only on runs started by album sync (workflow_dispatch); other runs just report. Never fails the deploy.
+      - uses: astral-sh/setup-uv@v10.4.2
+        if: github.ref == 'refs/heads/main'
+      - name: Tell subscribed phones about new photos
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          uv sync --locked --no-dev
+          uv run --no-sync notify-photos ${{ github.event_name == 'workflow_dispatch' && '--send' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"

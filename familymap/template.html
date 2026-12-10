@@ -503,6 +503,7 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 .a2f img{width:52px;height:52px;border-radius:12px;flex:0 0 auto;box-shadow:0 1px 4px rgb(30 25 10/.18)}
 .a2f div{flex:1 1 180px;min-width:0}.a2f b{display:block;font:700 19px/1.2 var(--serif)}.a2f span{display:block;margin-top:4px;font:400 14px/1.4 var(--sans);color:var(--soft)}
 .a2f button{flex:1 1 100%;min-height:46px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);font:600 16px var(--sans)}
+.a2f i{flex:0 0 auto;width:52px;text-align:center;font-style:normal;font-size:36px;line-height:1}#a2n{transform:rotate(.5deg)}#a2n::before{background:var(--t2);left:auto;right:26px;transform:rotate(4deg)}.a2c i{font-style:normal;font-size:26px;flex:0 0 auto}
 .a2c span{font:700 15px/1.25 var(--serif)}.a2c::before{top:-9px;left:16px;width:60px;height:18px;background:var(--t1)}
 /* ---------- phone tab bar floats as see-through glass (Matt, 10 Dec 2026: "hover a bit from the bottom, like Instagram… Liquid Glass… olive a lot lighter, so you can see underneath") ---------- */
 @media (max-width:899px){
@@ -578,7 +579,7 @@ body{padding-bottom:0}footer{padding-bottom:calc(104px + env(safe-area-inset-bot
     <div class="stamps" id="stamps"></div>
   </div></section>
 </main>
-<footer><div class="wrap"><span data-u>This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.</span> <span id="built"></span><div class="a2f" id="a2l" hidden></div></div></footer>
+<footer><div class="wrap"><span data-u>This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.</span> <span id="built"></span><div class="a2f" id="a2l" hidden></div><div class="a2f" id="a2n" hidden></div></div></footer>
 
 
 
@@ -943,7 +944,7 @@ try{(()=>{
   const I={share:'<path d="M15 4v15M9.5 9.5 15 4l5.5 5.5M9 13H7v13h16V13h-2"/>',menu:'<path d="M6 9h18M6 15h18M6 21h18"/>',more:'<circle cx="15" cy="15" r="11"/><path d="M10 15h.01M15 15h.01M20 15h.01" stroke-width="3"/>',plus:'<rect x="5" y="5" width="20" height="20" rx="5"/><path d="M15 10v10M10 15h10"/>',add:'<path d="M6 16l6 6L24 9"/>',arrow:'<path d="M27 5c-1 12-1 24 0 38M15 32l12 12 12-12"/>'};
   const svg=(k,vb)=>'<svg viewBox="0 0 '+(vb||'30 30')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
   const hide=()=>{if(card){card.remove();card=null}};
-  const foot=()=>{link.innerHTML='<img src="/icons/icon-192.png" alt="" width="52" height="52"><div><b>'+esc(U('Keep our trip on your home screen'))+'</b><span>'+esc(U('Opens like an app, one tap from your home screen.'))+'</span></div><button type="button">'+esc(ask?U('Install'):U('Show me how'))+'</button>';link.hidden=false};
+  const foot=()=>{link.innerHTML='<img src="/icons/icon-192.png" alt="" width="52" height="52"><div><b>'+esc(U('Keep our trip on your home screen'))+'</b><span>'+esc(U('Opens like an app, and can tell you when we add photos.'))+'</span></div><button type="button">'+esc(ask?U('Install'):U('Show me how'))+'</button>';link.hidden=false};
   const guide=()=>{
     hide();set('seen');
     const g=document.createElement('div');g.className='a2g';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
@@ -972,6 +973,39 @@ try{(()=>{
   else if(kind)setTimeout(offer,dbg?0:2500);
   else{addEventListener('beforeinstallprompt',e=>{if(!matchMedia('(pointer:coarse)').matches)return;e.preventDefault();ask=e;offer()});
     addEventListener('appinstalled',()=>{set('done');hide();link.hidden=true})}
+})()}catch(e){}
+
+// ---------- new-photo notifications (10 Dec 2026, Matt; docs/notifications.md). One push after photos go live, only for
+// people who switch it on. Works in Chrome/Samsung/Edge on Android and in the iPhone home-screen app (iOS 16.4+);
+// Safari tabs on iPhone have no push, so the switch isn't shown there. ?push=show previews the switch anywhere. ----------
+try{(()=>{
+  const dbg=new URLSearchParams(location.search).get('push')==='show';
+  if(!dbg&&!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window))return;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),box=document.getElementById('a2n');
+  const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+  const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const api=(m,body)=>fetch('/api/push',{method:m,headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let on=false,msg='',card=null;
+  const hide=()=>{if(card){card.remove();card=null}};
+  const draw=()=>{box.innerHTML='<i aria-hidden="true">🔔</i><div><b>'+esc(on?U('New photo alerts are on'):U('Get a ping when we add photos'))+'</b><span>'+esc(msg||U('One notification when new photos land. Nothing else.'))+'</span></div><button type="button">'+esc(on?U('Turn off'):U('Turn on'))+'</button>';box.hidden=false};
+  const enable=async()=>{msg='';hide();try{
+      if(await Notification.requestPermission()!=='granted'){msg=U('Notifications are blocked for this page in your phone’s settings.');return draw()}
+      const r=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+      const k=(await(await fetch('/api/push')).json()).key;
+      const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k)});
+      if(!(await api('POST',{sub:s.toJSON(),lang:LG})).ok)throw 0;on=true}catch(e){msg=U('That didn’t work. Please try again later.')}draw()};
+  const disable=async()=>{msg='';try{const r=await navigator.serviceWorker.getRegistration(),s=r&&await r.pushManager.getSubscription();if(s){await api('DELETE',{endpoint:s.endpoint});await s.unsubscribe()}on=false}catch(e){}draw()};
+  box.addEventListener('click',e=>{if(e.target.closest('button'))(on?disable:enable)()});
+  // In the home-screen app, offer it once or twice in a small card (the home-screen card never shows there).
+  const offer=()=>{let seen=null;try{seen=localStorage.getItem('lwr-push')}catch(e){}
+    if(on||seen||!(app||dbg)||(!dbg&&Notification.permission!=='default')||document.querySelector('.a2c'))return;
+    if(!dbg)try{const n=+(localStorage.getItem('lwr-push-n')||0);if(n>=2)return;localStorage.setItem('lwr-push-n',n+1)}catch(e){}
+    card=document.createElement('div');card.className='a2c';
+    card.innerHTML='<i aria-hidden="true">🔔</i><span>'+esc(U('Get a ping when we add photos'))+'</span><button type="button" class="go">'+esc(U('Turn on'))+'</button><button type="button" class="no" aria-label="'+esc(U('Close'))+'">✕</button>';
+    card.addEventListener('click',e=>{if(e.target.closest('.go'))enable();else if(e.target.closest('.no')){try{localStorage.setItem('lwr-push','no')}catch(x){}hide()}});
+    document.body.appendChild(card)};
+  (dbg&&!navigator.serviceWorker?Promise.resolve(null):navigator.serviceWorker.getRegistration().then(r=>r&&r.pushManager.getSubscription()))
+    .then(s=>{on=!!s;if(s)api('POST',{sub:s.toJSON(),lang:LG}).catch(()=>{});draw();setTimeout(offer,dbg?0:3000)}).catch(()=>draw());
 })()}catch(e){}
 }
 

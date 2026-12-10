@@ -178,6 +178,9 @@
   "First day on the bikes: Heaven's Gate, Twin Mountains, pine forests.": {
    "vi": "Ngày đầu ngồi xe máy: Cổng Trời, núi Đôi, rừng thông."
   },
+  "Get a ping when we add photos": {
+   "vi": "Nhận thông báo khi tụi mình thêm ảnh"
+  },
   "Got it": {
    "vi": "Đã hiểu"
   },
@@ -355,6 +358,9 @@
   "New Year's Eve in Siem Reap, then sunrise over Angkor Wat.": {
    "vi": "Đêm giao thừa ở Siem Reap, rồi ngắm bình minh trên Angkor Wat."
   },
+  "New photo alerts are on": {
+   "vi": "Đã bật thông báo ảnh mới"
+  },
   "New stamp": {
    "vi": "Con dấu mới"
   },
@@ -409,6 +415,9 @@
   "Nothing yet. We fly on 2 Dec 2026.": {
    "vi": "Chưa có gì. Chúng mình bay ngày 2/12/2026."
   },
+  "Notifications are blocked for this page in your phone’s settings.": {
+   "vi": "Thông báo của trang này đang bị chặn trong phần cài đặt điện thoại."
+  },
   "Now": {
    "vi": "Hiện tại"
   },
@@ -424,11 +433,17 @@
   "On the night train to {to}": {
    "vi": "Trên tàu đêm đi {to}"
   },
+  "One notification when new photos land. Nothing else.": {
+   "vi": "Chỉ một thông báo mỗi khi có ảnh mới. Không gì khác."
+  },
   "Open the browser menu (⋮) at the top right.": {
    "vi": "Mở menu trình duyệt (⋮) ở góc trên bên phải."
   },
   "Open {d} photos": {
    "vi": "Mở ảnh ngày {d}"
+  },
+  "Opens like an app, and can tell you when we add photos.": {
+   "vi": "Mở như một ứng dụng và có thể báo cho bạn khi tụi mình thêm ảnh."
   },
   "Opens like an app, one tap from your home screen.": {
    "vi": "Mở như một ứng dụng, chỉ một chạm từ Màn hình chính."
@@ -625,6 +640,9 @@
   "Thailand": {
    "vi": "Thái Lan"
   },
+  "That didn’t work. Please try again later.": {
+   "vi": "Chưa được. Bạn thử lại sau nhé."
+  },
   "That’s the lot.": {
    "vi": "Hết rồi."
   },
@@ -672,6 +690,12 @@
   },
   "Tomorrow": {
    "vi": "Ngày mai"
+  },
+  "Turn off": {
+   "vi": "Tắt"
+  },
+  "Turn on": {
+   "vi": "Bật"
   },
   "Turtle Tower": {
    "vi": "Tháp Rùa"
