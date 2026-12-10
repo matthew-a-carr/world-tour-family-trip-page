@@ -25,7 +25,7 @@
  "temple": {"countries": ["kh", "th", "la", "vn", "id", "mm", "lk", "in", "np", "jp", "kr"], "words": ["temple", "temples", "angkor", "wat", "pagoda", "shrine"], "days": ["2026-12-08"]},
  "elephant": {"countries": ["th", "la", "kh", "lk", "in", "np"], "words": ["elephant", "elephants", "sanctuary"], "anim": "hop"},
  "tuktuk": {"countries": ["th", "kh", "la", "lk", "in", "id"], "words": ["tuk tuk", "tuk-tuk", "tuktuk", "remork", "ride"], "anim": "fly"},
- "us": {"countries": ["*"], "words": [], "pick": false, "rough": false, "anim": "sway"},
+ "us": {"countries": ["*"], "words": [], "pick": false, "anim": "sway"},
  "camera":   {"countries": ["*"], "words": ["photo", "view", "viewpoint", "sights", "old quarter", "walk"]},
  "chair":    {"countries": ["*"], "words": ["beach", "island", "resort", "pool", "coast", "relax", "lazy"]},
  "coffee":   {"countries": ["*"], "words": ["coffee", "cafe", "café", "breakfast", "morning", "dawn"]},
