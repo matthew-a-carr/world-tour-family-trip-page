@@ -32,7 +32,7 @@ def main() -> None:
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/doodles.html")
     lib = doodles.library(DATA)
     cells = "".join(
-        f'<figure><svg viewBox="0 0 64 64"><g filter="url(#rough)">{v["s"]}</g></svg>'
+        f'<figure><svg viewBox="0 0 64 64"><g{"" if v.get("r") == 0 else ' filter="url(#rough)"'}>{v["s"]}</g></svg>'
         f"<figcaption>{html.escape(k)}</figcaption></figure>"
         for k, v in sorted(lib.items())
     )

@@ -1,5 +1,5 @@
 {
- "_about": "One entry per familymap/doodles/<name>.svg. countries: ISO codes from places.json, or [\"*\"] for anywhere. words: lower-case words or phrases that, found in a day's caption, day name, stop name, stop line or photo places, make this doodle fit that day. anim: wob (default), spin, fly, hop, sway. days: optional YYYY-MM-DD list of days whose photos show this thing (the nightly job adds them after looking at the photos); it then always appears on those days. pick: false keeps a doodle out of the daily picks (placed by the template only, e.g. us, the two of us by the sun). Drawn by the doodles skill (docs/doodles.md).",
+ "_about": "One entry per familymap/doodles/<name>.svg. countries: ISO codes from places.json, or [\"*\"] for anywhere. words: lower-case words or phrases that, found in a day's caption, day name, stop name, stop line or photo places, make this doodle fit that day. anim: wob (default), spin, fly, hop, sway. days: optional YYYY-MM-DD list of days whose photos show this thing (the nightly job adds them after looking at the photos); it then always appears on those days. rough: false turns off the hand-drawn wobble (for detailed illustrations). pick: false keeps a doodle out of the daily picks (placed by the template only, e.g. us, the two of us by the sun). Drawn by the doodles skill (docs/doodles.md).",
  "banhmi":   {"countries": ["vn"], "words": ["banh mi", "bánh mì", "street food", "lunch", "hoi an", "saigon", "hanoi", "old quarter"]},
  "bao":      {"countries": ["vn", "th", "my", "sg"], "words": ["bao", "dumpling", "dim sum", "street food", "dinner", "market"]},
  "bowl":     {"countries": ["vn", "kh", "la", "th"], "words": ["pho", "phở", "noodle", "bun", "bún", "dinner", "lunch", "food"]},
@@ -25,7 +25,7 @@
  "temple": {"countries": ["kh", "th", "la", "vn", "id", "mm", "lk", "in", "np", "jp", "kr"], "words": ["temple", "temples", "angkor", "wat", "pagoda", "shrine"], "days": ["2026-12-08"]},
  "elephant": {"countries": ["th", "la", "kh", "lk", "in", "np"], "words": ["elephant", "elephants", "sanctuary"], "anim": "hop"},
  "tuktuk": {"countries": ["th", "kh", "la", "lk", "in", "id"], "words": ["tuk tuk", "tuk-tuk", "tuktuk", "remork", "ride"], "anim": "fly"},
- "us": {"countries": ["*"], "words": [], "pick": false, "anim": "wob"},
+ "us": {"countries": ["*"], "words": [], "pick": false, "rough": false, "anim": "sway"},
  "camera":   {"countries": ["*"], "words": ["photo", "view", "viewpoint", "sights", "old quarter", "walk"]},
  "chair":    {"countries": ["*"], "words": ["beach", "island", "resort", "pool", "coast", "relax", "lazy"]},
  "coffee":   {"countries": ["*"], "words": ["coffee", "cafe", "café", "breakfast", "morning", "dawn"]},

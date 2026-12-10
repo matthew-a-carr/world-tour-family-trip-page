@@ -466,7 +466,7 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 @media (max-width:899px){.dd.ftc{top:auto!important;bottom:-38px!important;right:12px!important;--s:34px!important}footer{padding-bottom:56px}}
 /* keep-clear rules (Matt 10 Dec): corner doodles get reserved space; tests/layout/doodles-clear.test.cjs checks every width */
 #stampsec h2,#stampsec .sub,#coming h2,#photos h2{padding-right:60px}
-@media (min-width:900px){.hero .wrap{padding-top:78px!important}}
+@media (min-width:900px){.hero .wrap{padding-top:100px!important}}
 @media (min-width:700px){.prog,.progl{margin-right:54px}.dd.roopos{bottom:18px!important;right:0!important;--s:46px!important}}
 @media (max-width:899px){.hero .wrap{padding-top:58px!important}.dd.sunpos{top:6px!important;right:auto!important;left:calc(50% - 22px)!important}}
 /* feed photos in the scrapbook style (Matt 10 Dec): a soft film grade like the Polaroid, lighter so photos stay true;
@@ -476,7 +476,7 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
   background:linear-gradient(rgb(255 196 120/.04),rgb(70 100 120/.03)),radial-gradient(130% 120% at 50% 45%,transparent 66%,rgb(40 22 5/.14))}
 @media (max-width:600px){.post .frame{margin:0 16px}.car{box-shadow:0 0 0 10px var(--card),0 6px 16px rgb(30 25 10/.14)!important;border-radius:2px!important}
   .post .frame{transform:rotate(-.5deg)}.post:nth-child(2n) .frame{transform:rotate(.5deg)}}
-@media (max-width:899px){.dd.uspos{top:2px!important;left:calc(50% + 30px)!important;--s:52px!important}}
+@media (max-width:899px){.dd.uspos{top:0!important;left:calc(50% + 28px)!important;--s:60px!important}}
 </style>
 </head>
 <body>
@@ -695,14 +695,14 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   // doodles: hand-drawn line art after Tina's two pictures (lemons, umbrella, sun, deckchair, citrus sprig, coffee, paper plane, hills)
   const o='class="o"',R='<g filter="url(#rough)">',E='</g>';
   // the doodle library comes from the repo (familymap/doodles/*.svg + doodles.json), baked in by the build
-  const DD={};Object.entries(D.doodles||{}).forEach(([k,v])=>{DD[k]=R+v.s+E});
+  const DD={};Object.entries(D.doodles||{}).forEach(([k,v])=>{DD[k]=(v.r===0?'<g>':R)+v.s+E});
   const svg=k=>'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+DD[k]+'</svg>';
   document.querySelectorAll('.jump .ni[data-d]').forEach(s=>{if(DD[s.dataset.d])s.innerHTML=svg(s.dataset.d)});
   const put=(host,k,css,cls)=>{if(!host||!DD[k])return;const i=document.createElement('i');i.className='dd'+' ani'+(cls?' '+cls:'');i.dataset.k=k;i.dataset.a=(D.doodles[k]||{}).a||'wob';i.setAttribute('style',css);i.innerHTML=svg(k);host.appendChild(i)};
   document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>');
   const hw=document.querySelector('.hero .wrap');
   put(hw,'sun','--s:54px;top:14px;left:calc(50% - 40px);--r:12deg','sunpos');
-  put(hw,'us','--s:62px;top:8px;left:calc(50% + 24px);--r:-4deg','uspos');  // the two of us (Matt 10 Dec, from the engagement photo)
+  put(hw,'us','--s:84px;top:0;left:calc(50% + 22px);--r:-3deg','uspos');  // the two of us (Matt 10 Dec, from the engagement photo)
   put(hw,'pack','--s:50px;bottom:30px;left:-6px;--r:-6deg','packpos');
   put(hw,'roo','--s:54px;bottom:30px;right:4px;--r:0deg','roopos');
   const cw=document.querySelector('#coming .wrap');

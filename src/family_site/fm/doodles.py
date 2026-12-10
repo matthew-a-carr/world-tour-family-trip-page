@@ -47,6 +47,8 @@ def library(folder: Path) -> dict:
             raise SystemExit(f"DOODLES: {f.name} has script, links, text or images (not allowed)")
         anim = m.get("anim", "wob")
         out[name] = {"s": svg, "a": anim if anim in ANIMS else "wob"}
+        if m.get("rough") is False:
+            out[name]["r"] = 0  # detailed illustration: no hand-drawn wobble filter
     for f in (folder / "doodles").glob("*.svg"):
         if f.stem not in out:
             raise SystemExit(f"DOODLES: {f.name} has no entry in doodles.json")
