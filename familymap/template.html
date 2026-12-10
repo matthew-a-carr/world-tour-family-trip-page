@@ -497,7 +497,13 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 .a2a.b{left:calc(50% - 27px);bottom:6px}.a2a.br{right:14px;bottom:6px;--a:-28deg}.a2a.bl{left:calc(24% - 27px);bottom:6px}.a2a.tr{right:14px;top:6px;--a:208deg}
 @keyframes a2b{from{transform:rotate(var(--a,0deg)) translateY(-12px)}to{transform:rotate(var(--a,0deg)) translateY(0)}}
 @media (max-height:560px){.a2a{display:none}}
-#a2l{display:block;margin:10px 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.a2f{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:460px;margin:26px 0 6px;padding:20px 18px 18px;background:var(--card);color:var(--ink);border-radius:3px;box-shadow:0 3px 12px rgb(30 25 10/.14);transform:rotate(-.6deg)}
+.a2f[hidden]{display:none}
+.a2f::before,.a2c::before{content:"";position:absolute;top:-11px;left:22px;width:78px;height:22px;transform:rotate(-5deg);background:var(--t3);pointer-events:none}
+.a2f img{width:52px;height:52px;border-radius:12px;flex:0 0 auto;box-shadow:0 1px 4px rgb(30 25 10/.18)}
+.a2f div{flex:1 1 180px;min-width:0}.a2f b{display:block;font:700 19px/1.2 var(--serif)}.a2f span{display:block;margin-top:4px;font:400 14px/1.4 var(--sans);color:var(--soft)}
+.a2f button{flex:1 1 100%;min-height:46px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);font:600 16px var(--sans)}
+.a2c span{font:700 15px/1.25 var(--serif)}.a2c::before{top:-9px;left:16px;width:60px;height:18px;background:var(--t1)}
 /* ---------- phone tab bar floats as see-through glass (Matt, 10 Dec 2026: "hover a bit from the bottom, like Instagram… Liquid Glass… olive a lot lighter, so you can see underneath") ---------- */
 @media (max-width:899px){
 body{padding-bottom:0}footer{padding-bottom:calc(104px + env(safe-area-inset-bottom) * .6)}
@@ -572,7 +578,7 @@ body{padding-bottom:0}footer{padding-bottom:calc(104px + env(safe-area-inset-bot
     <div class="stamps" id="stamps"></div>
   </div></section>
 </main>
-<footer><div class="wrap"><span data-u>This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.</span> <span id="built"></span><button type="button" id="a2l" hidden data-u>Add this page to your home screen</button></div></footer>
+<footer><div class="wrap"><span data-u>This page updates itself every evening from our plans. Towns appear once they're booked or we've got there.</span> <span id="built"></span><div class="a2f" id="a2l" hidden></div></div></footer>
 
 
 
@@ -929,14 +935,15 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{cols();
 try{(()=>{
   const ua=navigator.userAgent,dbg=new URLSearchParams(location.search).get('a2hs')||'';
   if(!dbg&&(matchMedia('(display-mode:standalone)').matches||navigator.standalone))return;
-  const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),pad=ios&&!/iPhone|iPod/.test(ua);
-  let kind=dbg;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),pad=ios&&!/iPhone|iPod/.test(ua)&&Math.min(screen.width,screen.height)>=600;  // an iPhone asking for the desktop site says Macintosh too
+  let kind=dbg==='debug'?'':dbg;
   if(!kind&&ios)kind=/CriOS/.test(ua)?'chrome':/Version\/[\d.]+.*Safari\//.test(ua)&&!/FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|FBAN|FBAV|Instagram|Line\/|Zalo|MicroMessenger/.test(ua)?(v=>pad||v<26?'safari':v<27?'safari26':'safari27')(+(ua.match(/Version\/(\d+)/)||[])[1]||0):'other';
   const get=()=>{try{return localStorage.getItem('lwr-a2hs')}catch(e){return null}},set=v=>{try{localStorage.setItem('lwr-a2hs',v)}catch(e){}};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),link=document.getElementById('a2l');let card=null,ask=null;
   const I={share:'<path d="M15 4v15M9.5 9.5 15 4l5.5 5.5M9 13H7v13h16V13h-2"/>',menu:'<path d="M6 9h18M6 15h18M6 21h18"/>',more:'<circle cx="15" cy="15" r="11"/><path d="M10 15h.01M15 15h.01M20 15h.01" stroke-width="3"/>',plus:'<rect x="5" y="5" width="20" height="20" rx="5"/><path d="M15 10v10M10 15h10"/>',add:'<path d="M6 16l6 6L24 9"/>',arrow:'<path d="M27 5c-1 12-1 24 0 38M15 32l12 12 12-12"/>'};
   const svg=(k,vb)=>'<svg viewBox="0 0 '+(vb||'30 30')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
   const hide=()=>{if(card){card.remove();card=null}};
+  const foot=()=>{link.innerHTML='<img src="/icons/icon-192.png" alt="" width="52" height="52"><div><b>'+esc(U('Keep our trip on your home screen'))+'</b><span>'+esc(U('Opens like an app, one tap from your home screen.'))+'</span></div><button type="button">'+esc(ask?U('Install'):U('Show me how'))+'</button>';link.hidden=false};
   const guide=()=>{
     hide();set('seen');
     const g=document.createElement('div');g.className='a2g';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
@@ -946,7 +953,7 @@ try{(()=>{
     g.innerHTML='<div class="pn"><h2>'+esc(U('Add this page to your home screen'))+'</h2>'+(kind==='other'
       ?'<p>'+esc(U('This browser can’t add pages to the home screen. Open the page in Safari, then tap this again.'))+'</p><button type="button" class="cp">'+esc(U('Copy the link'))+'</button>'
       :'<p>'+esc(U('A few taps, then it opens like an app.'))+'</p><ol>'+steps.map(([k,s])=>'<li>'+svg(k)+'<span>'+esc(s)+'</span></li>').join('')+'</ol>')
-      +'<button type="button" class="ok">'+esc(U('Got it'))+'</button>'+(kind==='other'?'':'<p class="alt">'+esc(neu?U('No buttons at the bottom? Tap the address bar first.'):U('Can’t see Add to Home Screen? Open this page in Safari first.'))+'</p>')+'</div>'
+      +'<button type="button" class="ok">'+esc(U('Got it'))+'</button>'+(dbg==='debug'?'<p class="alt" translate="no">'+esc(kind+' · '+screen.width+'×'+screen.height+' · '+ua)+'</p>':'')+(kind==='other'?'':'<p class="alt">'+esc(neu?U('No buttons at the bottom? Tap the address bar first.'):U('Can’t see Add to Home Screen? Open this page in Safari first.'))+'</p>')+'</div>'
       +(kind==='other'?'':'<div class="a2a '+(kind==='safari27'?'bl':kind==='safari26'?'br':top?'tr':'b')+'">'+svg('arrow','54 54').replace('stroke-width="2"','stroke-width="4"')+'</div>');
     const close=()=>{g.remove();document.removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')close()};
     g.addEventListener('click',e=>{const cp=e.target.closest('.cp');
@@ -954,13 +961,13 @@ try{(()=>{
       else if(e.target===g||e.target.closest('.ok'))close()});
     document.addEventListener('keydown',key);document.body.appendChild(g);g.querySelector('.ok').focus()};
   const go=async()=>{if(ask){const e=ask;ask=null;hide();e.prompt();try{const c=await e.userChoice;if(c&&c.outcome==='accepted'){set('done');link.hidden=true}}catch(x){}}else guide()};
-  const offer=()=>{link.hidden=false;if(get()||card)return;
+  const offer=()=>{foot();if(get()||card)return;
     if(!dbg)try{const n=+(localStorage.getItem('lwr-a2hs-n')||0);if(n>=2){set('no');return}localStorage.setItem('lwr-a2hs-n',n+1)}catch(e){}  // first two visits only: an iPhone can't tell us it's already installed (Matt, 10 Dec)
     card=document.createElement('div');card.className='a2c';
     card.innerHTML='<img src="/icons/icon-192.png" alt="" width="36" height="36"><span>'+esc(U('Keep our trip on your home screen'))+'</span><button type="button" class="go">'+esc(ask?U('Install'):U('Show me how'))+'</button><button type="button" class="no" aria-label="'+esc(U('Close'))+'">✕</button>';
     card.addEventListener('click',e=>{if(e.target.closest('.go'))go();else if(e.target.closest('.no')){set('no');hide()}});
     document.body.appendChild(card)};
-  link.addEventListener('click',go);
+  link.addEventListener('click',e=>{if(e.target.closest('button'))go()});
   if(kind==='android'){ask={prompt(){},userChoice:Promise.resolve({outcome:'dismissed'})};offer()}
   else if(kind)setTimeout(offer,dbg?0:2500);
   else{addEventListener('beforeinstallprompt',e=>{if(!matchMedia('(pointer:coarse)').matches)return;e.preventDefault();ask=e;offer()});
