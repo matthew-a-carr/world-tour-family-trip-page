@@ -1,6 +1,6 @@
 # Add to home screen
 
-The page is an installable web app: `site/manifest.webmanifest` (standalone, sun icon) plus the `apple-touch-icon` in
+The page is an installable web app: `site/manifest.webmanifest` (standalone; the icon is the doodle of the two of us on spa blue, rendered from `familymap/doodles/us.svg`) plus the `apple-touch-icon` in
 `familymap/template.html`. No service worker (Chrome no longer needs one to install).
 
 What browsers allow (checked 10 Dec 2026, re-check before changing):
