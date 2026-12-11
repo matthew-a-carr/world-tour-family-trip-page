@@ -914,7 +914,7 @@ const nowView=()=>fit(N.slice(Math.max(1,ci-3),ci+3).filter(n=>n.kind!=='country
 const allView=()=>fit(N.map(n=>n.p),0);
 function fly(to,ms){cancelAnimationFrame(anim);if(reduce||!ms){view=to;draw();return}const from={...view},t0=performance.now();const c0=[(vw/2-from.x)/from.k,(vh/2-from.y)/from.k],c1=[(vw/2-to.x)/to.k,(vh/2-to.y)/to.k];
   const step=now=>{const t=Math.min(1,(now-t0)/ms),e=t<.5?4*t*t*t:1-(-2*t+2)**3/2;const k=Math.exp(Math.log(from.k)+(Math.log(to.k)-Math.log(from.k))*e);const cx=c0[0]+(c1[0]-c0[0])*e,cy=c0[1]+(c1[1]-c0[1])*e;view={k,x:vw/2-cx*k,y:vh/2-cy*k};draw();if(t<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
-function line(pts,f){ctx.beginPath();const n=pts.length-1,m=f==null?n:f*n;ctx.moveTo(pts[0][0],pts[0][1]);for(let j=1;j<=Math.floor(m);j++)ctx.lineTo(pts[j][0],pts[j][1]);if(m<n){const j=Math.floor(m),u=m-j;ctx.lineTo(pts[j][0]+(pts[j+1][0]-pts[j][0])*u,pts[j][1]+(pts[j+1][1]-pts[j][1])*u)}ctx.stroke()}
+function line(pts,f){if(!pts||pts.length<2)return;ctx.beginPath();const n=pts.length-1,m=f==null?n:f*n;ctx.moveTo(pts[0][0],pts[0][1]);for(let j=1;j<=Math.floor(m);j++)ctx.lineTo(pts[j][0],pts[j][1]);if(m<n){const j=Math.floor(m),u=m-j;ctx.lineTo(pts[j][0]+(pts[j+1][0]-pts[j][0])*u,pts[j][1]+(pts[j+1][1]-pts[j][1])*u)}ctx.stroke()}
 // map journey icons: the same transport doodles as the stats (Matt 11 Dec), drawn as images; emoji if a doodle is missing
 const MDK={flight:'aeroplane',train:'train',bus:'bus',van:'bus',car:'car',boat:'boat',moto:'moped'},MIMG={};
 function mimg(md){const k=MDK[md],d=k&&(D.doodles||{})[k];if(!d)return null;const key=md+K.ink;if(key in MIMG)return MIMG[key];MIMG[key]=null;
@@ -932,7 +932,7 @@ function draw(){if(!vw)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.
   for(let i=1;i<=Math.floor(pb);i++)line(N[i].pts);
   const fl=Math.floor(prog),fr=prog-fl;if(fr>0&&N[fl+1]&&fl<ci)line(N[fl+1].pts,fr);
   if(prog>ci){ctx.strokeStyle=K.here;ctx.lineWidth=2.4/k;ctx.setLineDash([6/k,5/k]);for(let i=ci+1;i<=fl;i++)line(N[i].pts);if(fr>0&&N[fl+1])line(N[fl+1].pts,fr);ctx.setLineDash([])}
-  if(touring&&N[fl+1]&&fr>0){const pts=N[fl+1].pts,m=fr*(pts.length-1),j=Math.min(pts.length-2,Math.floor(m)),u=m-j,hx=pts[j][0]+(pts[j+1][0]-pts[j][0])*u,hy=pts[j][1]+(pts[j+1][1]-pts[j][1])*u;ctx.beginPath();ctx.arc(hx,hy,5/k,0,7);ctx.fillStyle=K.here;ctx.fill()}
+  if(touring&&N[fl+1]&&N[fl+1].pts&&N[fl+1].pts.length>1&&fr>0){const pts=N[fl+1].pts,m=fr*(pts.length-1),j=Math.min(pts.length-2,Math.floor(m)),u=m-j,hx=pts[j][0]+(pts[j+1][0]-pts[j][0])*u,hy=pts[j][1]+(pts[j+1][1]-pts[j][1])*u;ctx.beginPath();ctx.arc(hx,hy,5/k,0,7);ctx.fillStyle=K.here;ctx.fill()}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   {const S0=p=>[p[0]*k+x,p[1]*k+y];ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='14px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';
    for(let i=1;i<N.length;i++){const n=N[i],pr=N[i-1];if(pr.kind==='transit'||!n.pts||n.pts.length<2)continue;const md=n.mode||(n.km>1500?'flight':null),m=MODE[md];if(!m)continue;
