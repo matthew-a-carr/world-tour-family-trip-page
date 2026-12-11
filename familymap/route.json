@@ -95,15 +95,15 @@
    "leg": "Vietnam",
    "place": "Saigon",
    "first": "2026-12-27",
-   "last": "2026-12-28",
-   "firm": "planned",
+   "last": "2026-12-27",
+   "firm": "fixed",
    "how": "🚗"
   },
   {
    "key": "phnom-penh",
    "leg": "Cambodia",
    "place": "Phnom Penh",
-   "first": "2026-12-29",
+   "first": "2026-12-28",
    "last": "2026-12-30",
    "firm": "fixed",
    "how": "🚌"

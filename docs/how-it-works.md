@@ -28,6 +28,7 @@ Claude nightly job (23:03 ICT): captions + Vietnamese in the Claude project → 
 | Album watcher | `worker/src/index.js`, Terraform `infra/worker.tf` (cron every 30 min) | Reads the album's item count and newest item (no downloads). Any change is sent to GitHub as `repository_dispatch` `album-changed` at the next check. Needs the `WORKER_GITHUB_TOKEN` secret; without it the change is held and sent once the token is added. State in R2 `_state/album-watch.json`. |
 | Album sync | `.github/workflows/album-sync.yml` → `uv run ingest` | Adds new album items (late uploads land on the day they were taken), drops removed ones, hides only an identical re-upload (same look, taken within 2 s), commits, then starts CI/CD. Safe to repeat; one run at a time. |
 | Nightly inputs | `uv run sync-inputs` (Claude nightly job) | Copies places, captions, Vietnamese, geo, km cache, photo of the day from the Claude project (not the template: the repo's is the master); writes the sanitised route (transport emoji only) and day names. |
+| Route between nightlies | `uv run sync-inputs --route` (6:41 brief, step 2c) | Right after the brief rebuilds route.json from the Route tab, writes only the sanitised `familymap/route.json` and pushes it, so a booking made in the evening is on the map that morning, not the next night. |
 | Add to home screen, notifications | [home-screen.md](home-screen.md), [notifications.md](notifications.md) | Install card and iPhone guide; opt-in push when new photos are live. |
 | Headers | `site/_headers`, `site/robots.txt` | `noindex`, no referrer, HTML never cached. |
 | Tooling | `src/family_site/`, `pyproject.toml`, `uv.lock` | Python 3.14 via uv: `build-site`, `check-site`, `ingest`, `sync-inputs`, `album-status`, plus one-offs `seed-photos`, `sync-media`, `video-1080`, `photo-hq`. |
@@ -68,6 +69,14 @@ photo's own "taken" time and offset, so a photo uploaded days later goes on the 
 (page text and place names with no Vietnamese, from the repo build) → translate into the project's i18n.json →
 `uv run sync-inputs` → pytest (includes the translation check) → commit `familymap/` → push to `main`. New photos show with no caption and in English
 until that night's run.
+
+## Transport emoji (11 Dec 2026)
+
+The mode on the map, the coming-up cards and the journeys count comes from the Route tab's "Getting there" for the
+stop we arrive at. `sync_inputs.transport()` keeps only the transport emoji, in order (`⛴ … then 🚌` = boat + bus).
+Other emoji for the same thing are mapped to the page's own (🚍→🚌, 🚄→🚆, 🚕/🛺→🚗, 🚢→⛴, 🛵→🏍); with no emoji at all it
+falls back to words (bus, coach, train, flight, ferry, minibus, taxi, motorbike). A stop with text but no mode prints
+`MODE?`. The route reaches the page twice a day: the 6:41 brief (`--route`) and the 23:03 nightly (full sync).
 
 ## Privacy
 

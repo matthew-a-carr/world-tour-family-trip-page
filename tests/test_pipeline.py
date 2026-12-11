@@ -92,3 +92,25 @@ def test_day_name_follows_the_photos_not_the_plan():
     n = node()
     assert day_check([n], in_hoi_an) == {}
     assert n["_days"]["2026-12-10"] == {"t": "Hoi An"}
+
+
+@pytest.mark.parametrize(
+    ("how", "want", "mode"),
+    [
+        ("🚌 Long Phuong bus Saigon → Phnom Penh, 09:30 28 Dec", "🚌", ["bus"]),
+        ("✈️ VN1827 SGN → PQC", "✈", ["flight"]),
+        ("⛴️ Boat + van to Pakse 11:00, then 🚌 night bus to Vientiane", "⛴🚌", ["boat", "bus"]),
+        ("🚍 Giant Ibis to Siem Reap", "🚌", ["bus"]),
+        ("🚄 Fast train", "🚆", ["train"]),
+        ("🛺 Tuk-tuk to the border", "🚗", ["car"]),
+        ("Bus Phnom Penh → Siem Reap, ~08:00 31 Dec", "🚌", ["bus"]),
+        ("Ferry then a minibus", "⛴🚐", ["boat", "van"]),
+        ("Business class lounge", "", []),
+        ("", "", []),
+    ],
+)
+def test_route_mode_is_picked_up(how, want, mode):
+    stop = dict(key="k", leg="L", place="P", first="2026-12-28", last="2026-12-30", firm="fixed", how=how)
+    got = sanitise_route({"stops": [stop]})["stops"][0]["how"]
+    assert got == want
+    assert modes(got) == mode
