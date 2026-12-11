@@ -6608,5 +6608,122 @@
   "place": "near Son Tra",
   "p": "2dcd72e0114c75258e814581f6a13826",
   "v": "2dcd72e0"
+ },
+ {
+  "id": "AdspgM4wrVsUn7gLsSr13Yh0IZyr",
+  "file": "6f2867e667104b7c.jpg",
+  "taken": "2026-12-11T18:57:28",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASoUABsAPu1kq06ppaQiKA1RMB2JYwDOOEXgJQ7C3Oe7Ow+cJyaJ0gODQwAA/vQyl6gDqsacbJxdPTIezWP7ExzyokxjB72OMVAXFbsgrduUrFU5biE8HOruiejR4vJfjRs9CDbsjQWfo1fcPtgZAHeoh3xf0m4qjBwAAA==",
+  "dhash": "a2839570337efe3f",
+  "added": "2026-12-11T13:01Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Da Nang",
+  "p": "cf6f9b7c92dd779c0bd453db4e353811",
+  "v": "cf6f9b7c"
+ },
+ {
+  "id": "AZrJPAlylwgSW/K7s394p+5FnVHX",
+  "file": "9d5d73fecc7a21ca.jpg",
+  "taken": "2026-12-11T18:57:33",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1080,
+  "h": 1920,
+  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBgCdASoUACQAPu1mqE2ppaOiMAgBMB2JaACsMsJGUCnH/HAbuHMAdDP5so/Oa+6Gg+2q5IT4qBZqGAAA/vKiWi2NzlfswIIMI82ngNTY3sYCYhbtSJiLuvlEvebAmzPYsSXLNj0jdx5jFvmh5tVzr1LS7dI2ThtcWqaGaIxvPie4GGv4g4jHqeYOiE/KXYbVlILv/lrXe59W/5fZo6Af+x+230qOBPjB720C2QdH4z1anNUDwstWYLIiYz4gAAA=",
+  "dhash": "cfcea963c3c3a321",
+  "added": "2026-12-11T13:01Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Da Nang",
+  "p": "5a3eb23a422446011721993932c148e4",
+  "v": "5a3eb23a",
+  "dur": 10,
+  "pv": "e8e5e5da9fa46ce7773851fe0ef43666",
+  "video": "9d5d73fecc7a21ca.mp4"
+ },
+ {
+  "id": "Aea60Wn+bPu31mxTmprqQSYAh3bD",
+  "file": "ad9990719967bddd.jpg",
+  "taken": "2026-12-11T19:10:32",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBQCdASoUABsAPu1iqE2ppaOiMAgBMB2JYgC7Muov/gPGGRq9tbgTA6fzkDRMu8TLj91AAP7r9OM6wa+qt/67qyfMOdGJZdBVSgsJ6CNF7aAMM62TKsH/UgLEZsbFbXCKzSlmzPbtPts59xVkSLmce+kfwh0kdKJOLYJj6TfKK2o5fIB7v/hEhdf9I/hCGBZgPD5WvX5eLIz4ANCDbd2HumsU6uVhJ1bDJUqNEzBfuNTO8Fzl49fzlN606IJcFhnT1usFZ0l8zOneoAA=",
+  "dhash": "39dfe2cbecca4f0f",
+  "added": "2026-12-11T13:01Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Da Nang",
+  "p": "097aab37f75315a490e45f2ca6a6ba17",
+  "v": "097aab37"
+ },
+ {
+  "id": "ASxtRAgPKukZZUIRSDwz5xv3s+3z",
+  "file": "68d544043a99557f.jpg",
+  "taken": "2026-12-11T19:10:47",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAABwBQCdASoUABsAPu1kqk+ppSOiMBgIATAdiWYArAAKSYGADpW4U0fJ5W3sb08nUT7y1iXgAOHn62fGIVTSzeU9XeBdFeteqG7+HVpP9XJNN21JwoIkCbm67tUHt5gj8ILbeQT8Hat9U5aj+AbwZmueDo4IB8m956wp9k1vMGncNmylDu6wU/rPk4yKlrG1SIEsLdVaN1EDc3myr8AczvZbBJhJv1RkoZAIoak/ierOgORZTfITV0w+U/AGMEJNRTLmTOsZPt6X0U+y9fsv9nXXUzereCVY7MgAAA==",
+  "dhash": "30b09262e5e8e1ea",
+  "added": "2026-12-11T13:01Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Da Nang",
+  "p": "6956f81c8c2420010b7341bff9f1be09",
+  "v": "6956f81c"
+ },
+ {
+  "id": "AUkhS0WtWOWj67s80dHKWvrztQkS",
+  "file": "c3e7e4244c1c1bbb.jpg",
+  "taken": "2026-12-11T19:10:56",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUABsAPu1kqk4ppaQiMAgBMB2JbAC7ABg0ySwRbMj5vfh1DP/vsQIAAP70L5fbnCq5if+PdZK42Jr7nm37O2VS9zyVn/biVZc7azETioLH+e9Dv7EQh5ew/nDAa2arL5rcuooikbJCJ6W4RKD9ixazsYJhZCbeoHmKzWZWiZ2zCNHS16AAAA==",
+  "dhash": "abb411d0c0e0f0f0",
+  "added": "2026-12-11T13:01Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Da Nang",
+  "p": "32df3ad8f0d15ef557cac9b8554fe0d8",
+  "v": "32df3ad8"
+ },
+ {
+  "id": "AcjkhnMKQDMqoGUeq5IUv4wEscrG",
+  "file": "e283cf211c5a82c7.jpg",
+  "taken": "2026-12-11T19:31:54",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAADQBQCdASoUABsAPu1or1AppaSiqAqpMB2JZgCsMoM3WCTsfIYXyepqu57PlwldEnmU3xeyzDMAAP6sOKX8ikXKHzEvq2cpPf1+KPyfkjlnmrMGpl4TVcsKEzMcG4SEKM9IfrdC+q554U9oxyKdq3Js8hZW5fJEFL5I2kw9WnVDIHODMxw5rVCkmUOkBtGKzUfKwwnqC+Hu8E/9tFg7k7+BqL88DC8di0ajB0K5O1IUCpyX31FndvfYKb2wzFrQOsT3sVlg5TBshd7aMESQhITwAAA=",
+  "dhash": "a68eccc8cce6e4e0",
+  "added": "2026-12-11T13:01Z",
+  "area": [
+   16.1,
+   108.2
+  ],
+  "place": "near Da Nang",
+  "p": "1ca5d23c7ea21d28e7fbc421fb1a2012",
+  "v": "1ca5d23c"
  }
 ]
