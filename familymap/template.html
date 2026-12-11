@@ -325,7 +325,9 @@ h1 .stk{font-size:.62em;vertical-align:.18em;margin-left:.25em}
 h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
 /* Polaroid photo of the day */
 .potd{flex:0 0 auto;display:block;position:relative;text-decoration:none;color:#2b2a26;width:clamp(210px,27vw,290px);margin:6px 8px 4px auto;
-  background:#fdfbf4;padding:11px 11px 0;box-shadow:0 1px 1px rgb(0 0 0/.08),0 10px 24px rgb(30 25 10/.22);transform:rotate(2.6deg);transition:transform .25s}
+  transform:rotate(2.6deg);transition:transform .25s}
+.potd .pc{display:block;position:relative;z-index:2;background:#fdfbf4;padding:11px 11px 0;box-shadow:0 1px 1px rgb(0 0 0/.08),0 10px 24px rgb(30 25 10/.22);
+  transform-origin:50% 60%;will-change:transform;backface-visibility:hidden}
 .potd:hover{transform:rotate(.6deg) scale(1.02)}
 .potd[hidden]{display:none}
 .potd .tape{position:absolute;top:-13px;left:50%;width:92px;height:26px;margin-left:-46px;transform:rotate(-5deg);background:var(--t3);
@@ -335,7 +337,9 @@ h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
   filter:sepia(.28) saturate(.88) contrast(1.08) brightness(1.04) hue-rotate(-8deg)}
 .pol img.ld{opacity:1}
 /* photo of the day album: swipe the Polaroid (Matt 11 Dec) */
-.potd.more::before{content:"";position:absolute;inset:0;background:#f4efe2;transform:rotate(-5deg) translate(-6px,4px);box-shadow:0 6px 16px rgb(30 25 10/.18);z-index:-1}
+/* the next photo waits on a card behind; a swipe flicks the top card round to the back (Matt 11 Dec) */
+.potd .pc.bk{position:absolute;inset:0;z-index:1;transform:rotate(-5deg) translate(-6px,4px) scale(.98);box-shadow:0 6px 16px rgb(30 25 10/.18)}
+.potd .pc.bk .tape,.potd .pc.bk .dst{opacity:0}.potd .pc .tape,.potd .pc .dst{transition:opacity .3s}.potd .pc.gone{visibility:hidden}
 .potd{touch-action:pan-y;-webkit-user-select:none;user-select:none}.potd img{-webkit-user-drag:none;pointer-events:none}
 .potd .pn{position:absolute;bottom:4px;width:32px;height:30px;display:flex;align-items:center;justify-content:center;font:500 22px/1 var(--sans);color:#2b2a26;border-radius:6px;cursor:pointer;z-index:3}
 .potd .pn.p{right:36px}.potd .pn.n{right:4px}.potd .pn:hover{background:rgb(0 0 0/.06)}.potd .pn.off{opacity:.25;pointer-events:none}
@@ -546,7 +550,7 @@ body{padding-bottom:0}footer{padding-bottom:calc(118px + env(safe-area-inset-bot
     <p class="where" id="where"><span id="wtxt" data-u>Finding where we are…</span><small id="wsub"></small></p>
     <p class="next" id="next"></p>
   </div></div>
-  <a class="potd" id="potd" hidden><span class="tape" aria-hidden="true"></span><figure class="pol"><img alt=""><span class="dst"></span></figure><span class="potl" data-u>Photo of the day</span></a>
+  <a class="potd" id="potd" hidden><span class="pc"><span class="tape" aria-hidden="true"></span><figure class="pol"><img alt=""><span class="dst"></span></figure><span class="potl" data-u>Photo of the day</span></span></a>
   </div>
   <div class="stats" id="stats"></div>
   <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
@@ -746,35 +750,57 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
 (()=>{
   // Polaroid: build.py picks D.potd (latest day with photos, one photo, stable for the day; potd.json can override)
   const P=D.potd,box=$('potd');
-  if(P&&box&&PK){const f=box.querySelector('.pol');f.dataset.k=P.k;f.dataset.v=P.v||'';
-    if(P.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(P.lq))f.style.backgroundImage='url('+P.lq+')';
-    const[y,m,d]=P.date.split('-');f.querySelector('.dst').textContent="'"+y.slice(2)+' '+m+' '+d;
-    box.href='#p-'+P.node+'-'+P.date;box.hidden=false;PK.fill(f);
-    // earlier photos of the day as an album (Matt 11 Dec): swipe the Polaroid (or ‹ ›, ←/→) to flip back through every pick; tap = that day
+  if(P&&box&&PK){const LQ=/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/;
+    // put one photo of the day on a card: low-res blur first, then the photo
+    const put1=(c,x)=>{const f=c.querySelector('.pol'),im=f.querySelector('img'),[y,m,d]=x.date.split('-');c._x=x;f.dataset.k=x.k;f.dataset.v=x.v||'';
+      f.style.backgroundImage=x.lq&&LQ.test(x.lq)?'url('+x.lq+')':'';f.querySelector('.dst').textContent="'"+y.slice(2)+' '+m+' '+d;
+      im.classList.remove('ld');im.removeAttribute('src');PK.get(x.k,x.v,PK.feed()).then(s=>{if(s&&c._x===x){im.onload=()=>im.classList.add('ld');im.src=s}})};
+    let top=box.querySelector('.pc');put1(top,P);box.href='#p-'+P.node+'-'+P.date;box.hidden=false;
+    // earlier photos of the day as an album (Matt 11 Dec): swipe the Polaroid (or ‹ ›, ←/→) to flip back through every pick; tap = that day.
+    // The next photo waits on a card behind; swiping flicks the top card out and round to the back while the next one lifts to the front.
     const PS=(D.potds||[]).filter(x=>x&&x.k&&x.node&&x.date);
-    if(PS.length>1){box.classList.add('more');const im=f.querySelector('img'),RT='rotate(2.6deg)';let pi=0,busy=false;
+    if(PS.length>1){box.classList.add('more');let pi=0,busy=false;
+      const BK='rotate(-5deg) translate(-6px,4px) scale(.98)',FR='none';
+      let bk=top.cloneNode(true);bk.classList.add('bk');bk._x=null;bk.setAttribute('aria-hidden','true');box.insertBefore(bk,top);
       box.insertAdjacentHTML('beforeend','<span class="pn p" role="button" tabindex="-1" aria-label="'+esc(U('Previous'))+'">‹</span><span class="pn n" role="button" tabindex="-1" aria-label="'+esc(U('Next'))+'">›</span>');
       const pv=box.querySelector('.pn.p'),nx=box.querySelector('.pn.n');
-      const load=x=>PK.get(x.k,x.v,PK.feed());
-      const set=i=>{pi=i;const x=PS[i],[y,m,d]=x.date.split('-');f.dataset.k=x.k;f.dataset.v=x.v||'';
-        f.style.backgroundImage=x.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(x.lq)?'url('+x.lq+')':'';
-        im.classList.remove('ld');im.removeAttribute('src');load(x).then(s=>{if(s&&f.dataset.k===x.k){im.onload=()=>im.classList.add('ld');im.src=s}});
-        f.querySelector('.dst').textContent="'"+y.slice(2)+' '+m+' '+d;box.href='#p-'+x.node+'-'+x.date;
-        pv.classList.toggle('off',i===0);nx.classList.toggle('off',i===PS.length-1);[i-1,i+1].forEach(j=>{if(PS[j])load(PS[j])})};
-      const go=(dir,from)=>{const j=pi+dir;if(busy)return;if(!PS[j]){box.animate&&box.animate([{transform:from||RT},{transform:'translateX('+(-dir*14)+'px) '+RT},{transform:RT}],{duration:260,easing:'ease-out'});return}
-        busy=true;const out='translateX('+(-dir*70)+'px) rotate('+(2.6-dir*9)+'deg)',inn='translateX('+(dir*70)+'px) rotate('+(2.6+dir*9)+'deg)';
-        if(!box.animate||VRM){set(j);busy=false;return}
-        box.animate([{transform:from||RT,opacity:1},{transform:out,opacity:0}],{duration:140,easing:'ease-in',fill:'forwards'}).onfinish=a=>{set(j);
-          const b=box.animate([{transform:inn,opacity:0},{transform:RT,opacity:1}],{duration:240,easing:VEASE});box.getAnimations().forEach(x=>{if(x!==b)x.cancel()});b.onfinish=()=>{busy=false}}};
-      set(0);
-      let sx=null,sy0=0,dx=0,drag=false,moved=false;box.draggable=false;box.addEventListener('dragstart',e=>e.preventDefault());
-      box.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.pn'))return;sx=e.clientX;sy0=e.clientY;dx=0;drag=false;moved=false});
-      box.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;const dy=e.clientY-sy0;if(!drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){drag=true;moved=true;try{box.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10){sx=null;return}}
-        if(drag)box.style.transform='translateX('+dx+'px) rotate('+(2.6+dx/30)+'deg)'});
-      const up=()=>{if(sx==null)return;sx=null;if(!drag)return;drag=false;const cur=box.style.transform;box.style.transform='';
-        if(Math.abs(dx)>50)go(dx<0?1:-1,cur);else if(box.animate)box.animate([{transform:cur},{transform:RT}],{duration:200,easing:VEASE})};
+      const pre=i=>{if(PS[i])PK.get(PS[i].k,PS[i].v,PK.feed())};
+      // the card behind shows the next (older) photo; none behind on the oldest
+      const behind=()=>{const x=PS[pi+1];bk.classList.toggle('gone',!x);if(x&&bk._x!==x)put1(bk,x)};
+      const ui=()=>{const x=PS[pi];box.href='#p-'+x.node+'-'+x.date;pv.classList.toggle('off',pi===0);nx.classList.toggle('off',pi===PS.length-1);pre(pi+2);pre(pi-1)};
+      behind();ui();
+      const swap=()=>{const t=top;top=bk;bk=t;top.classList.remove('bk','gone');bk.classList.add('bk');top.removeAttribute('aria-hidden');bk.setAttribute('aria-hidden','true');
+        top.style.zIndex=bk.style.zIndex='';box.insertBefore(bk,top)};
+      const SPR='cubic-bezier(.22,1,.36,1)',OUT='cubic-bezier(.33,0,.15,1)';
+      // dir +1 = older: the top card flies out to the side, tucks behind, and the card behind lifts to the front.
+      // dir -1 = newer: the newer photo comes out from behind, swings round and lands on top.
+      const go=(dir,from)=>{if(busy)return;const j=pi+dir;
+        if(!PS[j]){top.animate([{transform:from||FR},{transform:'translateX('+(-dir*12)+'px)'},{transform:FR}],{duration:320,easing:SPR});return}
+        busy=true;const side=x=>'translate('+x+'%,-4%) rotate('+(x/8)+'deg) scale(1.02)';
+        const fin=()=>{pi=j;behind();ui();busy=false};
+        if(VRM||!top.animate){if(dir<0)put1(bk,PS[j]);swap();fin();return}
+        if(dir>0){const a=top,b=bk;
+          a.animate([{transform:from||FR,offset:0,easing:OUT},{transform:side(-78),offset:.42,easing:SPR},{transform:BK,offset:1}],{duration:620});
+          b.animate([{transform:BK,boxShadow:'0 6px 16px rgb(30 25 10/.18)'},{transform:FR,boxShadow:'0 1px 1px rgb(0 0 0/.08),0 10px 24px rgb(30 25 10/.22)'}],{duration:520,delay:90,easing:SPR,fill:'backwards'});
+          swap();a.style.zIndex=3;setTimeout(()=>{a.style.zIndex=''},260);setTimeout(fin,640)}
+        else{const a=bk,b=top;put1(a,PS[j]);a.classList.remove('gone');
+          a.animate([{transform:BK,offset:0,easing:OUT},{transform:side(78),offset:.42,easing:SPR},{transform:FR,offset:1}],{duration:620});
+          b.animate([{transform:from||FR},{transform:BK}],{duration:520,delay:90,easing:SPR,fill:'backwards'});
+          swap();a.style.zIndex=0;setTimeout(()=>{a.style.zIndex=''},260);setTimeout(fin,640)}};
+      // drag: the top card follows the finger, the one behind lifts a little; let go past 50 px (or flick fast) to turn the page
+      let sx=null,sy0=0,dx=0,t0=0,drag=false,moved=false;box.draggable=false;box.addEventListener('dragstart',e=>e.preventDefault());
+      const follow=()=>{top.style.transform='translateX('+dx+'px) rotate('+(dx/24)+'deg)';const k=Math.min(1,Math.abs(dx)/220)*.5;
+        bk.style.transform='rotate('+(-5*(1-k))+'deg) translate('+(-6*(1-k))+'px,'+(4*(1-k))+'px) scale('+(.98+.02*k)+')'};
+      box.addEventListener('pointerdown',e=>{if(busy||e.button||e.target.closest('.pn'))return;sx=e.clientX;sy0=e.clientY;dx=0;t0=e.timeStamp;drag=false;moved=false});
+      box.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;const dy=e.clientY-sy0;
+        if(!drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){drag=true;moved=true;box.style.transition='none';try{box.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10){sx=null;return}}
+        if(drag)follow()});
+      const up=e=>{if(sx==null)return;sx=null;if(!drag)return;drag=false;box.style.transition='';const cur=top.style.transform,cb=bk.style.transform;top.style.transform=bk.style.transform='';
+        const fast=Math.abs(dx)/Math.max(1,e.timeStamp-t0)>.45&&Math.abs(dx)>20;
+        if(Math.abs(dx)>50||fast)go(dx<0?1:-1,cur);
+        else if(top.animate){top.animate([{transform:cur},{transform:FR}],{duration:360,easing:SPR});bk.animate([{transform:cb},{transform:BK}],{duration:360,easing:SPR})}};
       box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
-      box.addEventListener('click',e=>{const b=e.target.closest('.pn');if(b){e.preventDefault();go(b.classList.contains('n')?1:-1);return}if(moved){e.preventDefault();moved=false}});
+      box.addEventListener('click',e=>{const b=e.target.closest('.pn');if(b){e.preventDefault();go(b.classList.contains('n')?1:-1);return}if(moved||busy){e.preventDefault();moved=false}});
       box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}})}}
   // doodles: hand-drawn line art after Tina's two pictures (lemons, umbrella, sun, deckchair, citrus sprig, coffee, paper plane, hills)
   const o='class="o"',R='<g filter="url(#rough)">',E='</g>';
