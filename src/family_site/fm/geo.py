@@ -149,7 +149,9 @@ _gaz: dict = {}
 
 
 def _ascii(s: str) -> str:
-    return unicodedata.normalize("NFKD", s.replace("Đ", "D").replace("đ", "d")).encode("ascii", "ignore").decode()
+    # GeoNames spells Đ two ways: U+0110 and the look-alike U+00D0 (Ð, "Ðà Nẵng Museum of Cham Culture"); both are D.
+    s = s.replace("Đ", "D").replace("đ", "d").replace("Ð", "D").replace("ð", "d")
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
 
 
 def geonames_file(name: str) -> Path:
