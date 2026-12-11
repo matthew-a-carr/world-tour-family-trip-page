@@ -22,6 +22,7 @@ video-1080 = "family_site.videos:main"
 photo-hq = "family_site.photos_hq:main"
 doodle-sheet = "family_site.doodle_sheet:main"
 notify-photos = "family_site.notify:main"
+live-photos = "family_site.live:main"
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.14"]

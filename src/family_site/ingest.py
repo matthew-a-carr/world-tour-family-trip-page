@@ -25,6 +25,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 from family_site import album, r2
+from family_site import live as LV
 from family_site import photolist as PL
 from family_site.paths import DATA, REPO
 from family_site.photos_hq import LONG_SIDE, QUALITY
@@ -107,6 +108,7 @@ def main() -> None:
     new = [mid for mid in live if mid not in known]
     print(f"album {len(live)} items, page list {len(photos)}, new {len(new)}, removed {len(gone)}")
     hq, v1080 = _ids(HQ), _ids(V1080)
+    lives = LV.load()
     added, fails = [], 0
     now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ")
     for mid in new[:limit]:
@@ -137,6 +139,11 @@ def main() -> None:
                     v1080.add(e["pv"])
                 r2.put(pf, e["p"], "image/webp")
                 hq.add(e["p"])
+            if LV.has_clip(mst):  # Live Photo: its ~3 s clip too (silent; plays while the photo is pressed)
+                try:
+                    lives[mid] = LV.clip(mst)
+                except Exception as ex:  # the still is still added; uv run live-photos fills the gap later
+                    print(f"FAILED one live clip: {type(ex).__name__}: {str(ex)[:120]}")
             e = {k: v for k, v in e.items() if v not in (None, "")}
             if PL.is_reupload(e, photos):
                 e["hide"] = True
@@ -149,6 +156,7 @@ def main() -> None:
     if dry:
         return
     PL.save(photos)
+    LV.save({k: v for k, v in (LV.load() | lives).items() if k in live})
     PL.TRAIL.write_text(json.dumps(PL.trail(pts), indent=1) + "\n")
     HQ.write_text(json.dumps(sorted(hq | _ids(HQ))))  # union: photo-hq/video-1080 may have written meanwhile
     V1080.write_text(json.dumps(sorted(v1080 | _ids(V1080))))

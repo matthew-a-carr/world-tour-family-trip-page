@@ -205,6 +205,7 @@ def build_nodes(route, P, today):
 
 
 def assign_photos(nodes, photos, today, hq, v1080):
+    LIVE = _load("live.json", {})
     for n in nodes:
         n["photos"] = []
     for ph in sorted(photos, key=lambda p: p.get("taken", "")):
@@ -241,6 +242,8 @@ def assign_photos(nodes, photos, today, hq, v1080):
         e["pf"] = "webp"
         if ph.get("pv"):
             e["pv"] = ph["pv"]
+        elif LIVE.get(ph.get("id", "")):
+            e["lv"] = LIVE[ph["id"]]  # Live Photo clip (familymap/live.json, uv run live-photos)
         if d < today and ph.get("place"):
             e["place"] = ph["place"]
         tgt["photos"].append(e)
