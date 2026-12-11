@@ -338,7 +338,7 @@ h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
 .pol img.ld{opacity:1}
 /* photo of the day album: swipe the Polaroid (Matt 11 Dec) */
 /* the next photo waits on a card behind; a swipe flicks the top card round to the back (Matt 11 Dec) */
-.potd .pc.bk{position:absolute;inset:0;z-index:1;transform:rotate(-5deg) translate(-6px,4px) scale(.98);box-shadow:0 6px 16px rgb(30 25 10/.18)}
+.potd .pc.bk{position:absolute;inset:0;z-index:1;transform:translate(-6px,4px) rotate(-5deg) scale(.98);box-shadow:0 6px 16px rgb(30 25 10/.18)}
 .potd .pc.bk .tape,.potd .pc.bk .dst{opacity:0;transition-delay:.25s}.potd .pc .tape,.potd .pc .dst{transition:opacity .3s}.potd .pc.gone{visibility:hidden}
 .potd{touch-action:pan-y;-webkit-user-select:none;user-select:none}.potd img{-webkit-user-drag:none;pointer-events:none}
 .potd .pn{position:absolute;bottom:4px;width:32px;height:30px;display:flex;align-items:center;justify-content:center;font:500 22px/1 var(--sans);color:#2b2a26;border-radius:6px;cursor:pointer;z-index:3}
@@ -757,8 +757,8 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
     // put one photo of the day on a card: blur placeholder first; the photo is decoded off the main thread before it goes in (no stutter)
     const put1=(c,x)=>{const f=c.querySelector('.pol'),im=f.querySelector('img'),st=f.querySelector('.dst'),[y,m,d]=x.date.split('-');c._x=x;f.dataset.k=x.k;f.dataset.v=x.v||'';
       const lq=x.lq&&LQ.test(x.lq)?x.lq:'';f.style.backgroundImage=lq?'url('+lq+')':'';st.textContent="'"+y.slice(2)+' '+m+' '+d;stampFit(lq,st);
-      im.classList.remove('ld');im.removeAttribute('src');PK.get(x.k,x.v,PK.feed()).then(s=>{if(!s||c._x!==x)return;const n=new Image();n.src=s;
-        (n.decode?n.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(c._x!==x)return;im.decoding='async';im.onload=()=>im.classList.add('ld');im.src=s})})};
+      return PK.get(x.k,x.v,PK.feed()).then(s=>{if(!s||c._x!==x)return;const n=new Image();n.src=s;
+        return (n.decode?n.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(c._x!==x)return;im.decoding='async';im.onload=()=>im.classList.add('ld');if(im.getAttribute('src')!==s)im.src=s})})};
     // the orange date stamp must read on every photo (Matt 11 Dec). Measured on the tiny blur placeholder (cheap, no big decode):
     // only a dark patch keeps the plain film glow; anything lighter or warm gets a thin dark outline + halo (class lt)
     function stampFit(lq,st){st.classList.add('lt');if(!lq)return;const i=new Image();i.onload=()=>{try{const W=i.naturalWidth,H=i.naturalHeight,q=Math.min(W,H),ox=(W-q)/2,oy=(H-q)/2;
@@ -789,24 +789,33 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
       const zs=(el,a,b,at,dur)=>el.animate([{zIndex:a},{zIndex:a,offset:at},{zIndex:b,offset:at},{zIndex:b}],{duration:dur,fill:'forwards'});
       // dir +1 = older: the top card flies out the way it was thrown, tucks behind, and the card behind lifts to the front.
       // dir -1 = newer: the newer photo comes out from behind, swings round and lands on top.
-      const go=(dir,from,fromBk,v)=>{if(busy)busy.forEach(a=>a.finish());const j=pi+dir;
-        if(!PS[j]){top.animate([{transform:from||FR},{transform:T(-dir*14,0,-dir*1.5,1)},{transform:FR}],{duration:420,easing:SPR});if(fromBk)bk.animate([{transform:fromBk},{transform:BK}],{duration:420,easing:SPR});return}
-        const W=top.offsetWidth||260,D=680,turn=.4,sp=Math.min(1.12,Math.max(1,Math.abs(v||0)/1.2));
+      // one continuous path per card (Matt 11 Dec: no pause at the turn, no jump at the end): a spring from pose to pose plus a smooth
+      // out-and-back bump to the side, sampled into keyframes so the speed never drops to a standstill mid-way; the z order flips at the far point
+      const spr=t=>{const z=.8,w=9,wd=w*Math.sqrt(1-z*z);return t>=1?1:1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))};
+      const PK2={x:0,y:0,r:0,s:1},BKp={x:-6,y:4,r:-5,s:.98},UP=1-Math.pow(.5,1/2.2);
+      const path=(p0,p1,O,soft)=>{const k=[];for(let i=0;i<=48;i++){const u=i/48,e=spr(u),q0=1-Math.pow(1-u,2.2),bm=Math.sin(Math.PI*(soft?q0*q0*(3-2*q0):q0)),L=q=>p0[q]+(p1[q]-p0[q])*e;
+        k.push({offset:u,transform:T(L('x')+O.x*bm,L('y')+O.y*bm,L('r')+O.r*bm,L('s').toFixed(4))})}return k};
+      // dir +1 = older: the top card swings out the way it was thrown, tucks behind, and the card behind lifts to the front.
+      // dir -1 = newer: the newer photo swings out from behind and lands on top.
+      const go=(dir,from,fromBk,v)=>{if(busy){if(!busy.length)return;busy.forEach(a=>a.finish())}const j=pi+dir,f0=from||PK2;
+        if(!PS[j]){top.animate([{transform:T(f0.x,f0.y,f0.r,1)},{transform:T(-dir*14,0,-dir*1.5,1)},{transform:FR}],{duration:420,easing:SPR});if(fromBk)bk.animate([{transform:fromBk},{transform:BK}],{duration:420,easing:SPR});return}
+        const W=top.offsetWidth||260,D=760,sp=Math.min(1.12,Math.max(1,Math.abs(v||0)/1.2));
         // only far enough to clear the pile (Matt 11 Dec: off the page was too big), a light tilt, no grow
-        const out=s=>T(s*W*.68*sp,-W*.03,s*6,1),done=()=>{busy=null;pi=j;bk.getAnimations().concat(top.getAnimations()).forEach(a=>a.cancel());behind();ui();pre(pi+2);pre(pi-1)};
+        const O=s=>({x:s*W*.6*sp,y:-W*.03,r:s*6}),done=()=>{busy=null;pi=j;bk.getAnimations().concat(top.getAnimations()).forEach(a=>a.cancel());behind();ui();pre(pi+2);pre(pi-1)};
         if(VRM||!top.animate){if(dir<0)put1(bk,PS[j]);swap();done();return}
-        let a,b;
-        if(dir>0){a=top;b=bk;swap();
-          busy=[a.animate([{transform:from||FR,easing:'cubic-bezier(.25,.6,.4,1)'},{transform:out(-1),offset:turn,easing:SPR},{transform:BK}],{duration:D,fill:'forwards'}),zs(a,3,0,turn,D),
-            b.animate([{transform:fromBk||BK},{transform:FR}],{duration:D-80,delay:40,easing:SPR,fill:'both'})]}
-        else{a=bk;b=top;put1(a,PS[j]);a.classList.remove('gone');swap();
-          busy=[a.animate([{transform:BK,easing:'cubic-bezier(.25,.6,.4,1)'},{transform:out(1),offset:turn,easing:SPR},{transform:FR}],{duration:D,fill:'forwards'}),zs(a,0,3,turn,D),
-            b.animate([{transform:from||FR},{transform:BK}],{duration:D-80,delay:40,easing:SPR,fill:'both'})]}
-        busy[0].finished.then(done,()=>{})};
+        busy=[];
+        if(dir>0){const a=top,b=bk;swap();
+          busy=[a.animate(path(f0,BKp,O(-1),!v),{duration:D,fill:'forwards'}),zs(a,3,0,UP,D),
+            b.animate([{transform:fromBk||BK},{transform:FR}],{duration:D-100,delay:60,easing:SPR,fill:'both'})];busy[0].finished.then(done,()=>{})}
+        else{const a=bk,b=top;
+          // wait (briefly) until the newer photo is decoded, so the card that comes out already shows it
+          Promise.race([put1(a,PS[j]),new Promise(r=>setTimeout(r,180))]).then(()=>{a.classList.remove('gone');swap();
+            busy=[a.animate(path(BKp,PK2,O(1),!v),{duration:D,fill:'forwards'}),zs(a,0,3,UP,D),
+              b.animate([{transform:T(f0.x,f0.y,f0.r,1)},{transform:BK}],{duration:D-100,delay:60,easing:SPR,fill:'both'})];busy[0].finished.then(done,()=>{})})}};
       // hold: the top card sticks to the finger (both ways, tilting from where it was picked up); the card behind lifts as it uncovers.
       // Let go past a quarter of the card, or throw it, to turn the page; otherwise it springs back.
       let sx=null,sy0=0,dx=0,dy=0,gy=0,W0=260,drag=false,moved=false,raf=0,trk=[];box.draggable=false;box.addEventListener('dragstart',e=>e.preventDefault());
-      const paint=()=>{raf=0;const r=dx/W0*16*(gy>.15?-.6:1);top.style.transform=T(dx,dy*.4,r,1);const k=Math.min(1,Math.abs(dx)/(W0*.9));
+      const rot=()=>dx/W0*16*(gy>.15?-.6:1),paint=()=>{raf=0;top.style.transform=T(dx,dy*.4,rot(),1);const k=Math.min(1,Math.abs(dx)/(W0*.9));
         bk.style.transform=T(-6*(1-k),4*(1-k),-5*(1-k),(.98+.02*k).toFixed(4))};
       box.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.pn'))return;if(busy)busy.forEach(a=>a.finish());const R=top.getBoundingClientRect();
         sx=e.clientX;sy0=e.clientY;dx=dy=0;W0=R.width||260;gy=(e.clientY-R.top)/R.height-.5;drag=false;moved=false;trk=[[e.timeStamp,e.clientX]]});
@@ -816,7 +825,7 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
       const up=e=>{if(sx==null)return;sx=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!drag)return;drag=false;box.classList.remove('drag');if(dx||dy)paint();
         const cur=top.style.transform,cb=bk.style.transform;top.style.transform=bk.style.transform='';
         const t0=trk[0],v=t0&&e.timeStamp>t0[0]?(e.clientX-t0[1])/(e.timeStamp-t0[0]):0,thrown=Math.abs(v)>.35&&Math.sign(v)===Math.sign(dx);
-        if(Math.abs(dx)>W0*.25||thrown)go(dx<0?1:-1,cur,cb,v);
+        if(Math.abs(dx)>W0*.25||thrown)go(dx<0?1:-1,{x:dx,y:dy*.4,r:rot(),s:1},cb,v);
         else if(top.animate){top.animate([{transform:cur},{transform:FR}],{duration:560,easing:SPR});bk.animate([{transform:cb},{transform:BK}],{duration:560,easing:SPR})}};
       box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
       box.addEventListener('click',e=>{const b=e.target.closest('.pn');if(b){e.preventDefault();go(b.classList.contains('n')?1:-1);return}if(moved){e.preventDefault();moved=false}});
