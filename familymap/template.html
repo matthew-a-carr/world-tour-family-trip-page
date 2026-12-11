@@ -350,7 +350,9 @@ h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
 .pol::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.32;mix-blend-mode:overlay;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 .pol .dst{position:absolute;right:9%;bottom:7%;z-index:2;font:700 15px/1 "Courier New",ui-monospace,monospace;letter-spacing:.12em;color:#ff8a2a;
-  text-shadow:0 0 3px rgb(255 100 20/.9),0 0 8px rgb(255 80 0/.5);opacity:.92}
+  text-shadow:0 0 1px rgb(40 12 0/.55),0 0 3px rgb(255 100 20/.9),0 0 8px rgb(255 80 0/.5);opacity:.95}
+/* on a light or warm patch of photo: deeper red-orange with a soft dark halo so the date still reads */
+.pol .dst.lt{color:#ff6a1a;opacity:1;text-shadow:1px 0 0 rgb(45 12 0/.85),-1px 0 0 rgb(45 12 0/.85),0 1px 0 rgb(45 12 0/.85),0 -1px 0 rgb(45 12 0/.85),0 1px 4px rgb(20 6 0/.7),0 0 10px rgb(20 6 0/.45)}
 .potl{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8a8579;padding:12px 2px 0}
 .potc{display:block;font:600 15px/1.3 var(--serif);padding:5px 2px 14px;min-height:2.6em}
 /* washi tape on photo posts and cards */
@@ -754,7 +756,16 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
     // put one photo of the day on a card: low-res blur first, then the photo
     const put1=(c,x)=>{const f=c.querySelector('.pol'),im=f.querySelector('img'),[y,m,d]=x.date.split('-');c._x=x;f.dataset.k=x.k;f.dataset.v=x.v||'';
       f.style.backgroundImage=x.lq&&LQ.test(x.lq)?'url('+x.lq+')':'';f.querySelector('.dst').textContent="'"+y.slice(2)+' '+m+' '+d;
-      im.classList.remove('ld');im.removeAttribute('src');PK.get(x.k,x.v,PK.feed()).then(s=>{if(s&&c._x===x){im.onload=()=>im.classList.add('ld');im.src=s}})};
+      const st=f.querySelector('.dst');st.classList.remove('lt');
+      im.classList.remove('ld');im.removeAttribute('src');PK.get(x.k,x.v,PK.feed()).then(s=>{if(s&&c._x===x){im.onload=()=>{im.classList.add('ld');if(c._x===x)stampFit(im,st)};im.src=s}})};
+    // the orange date stamp must read on every photo (Matt 11 Dec): measure the photo under it; light or warm (sand, sunset, skin) -> deeper stamp with a dark halo
+    // only a dark patch keeps the plain film glow; anything lighter, warm or busy gets the stamp with a dark halo (class lt)
+    const stampFit=(im,st)=>{try{const W=im.naturalWidth,H=im.naturalHeight,R=im.getBoundingClientRect(),T=st.getBoundingClientRect();if(!W||!H||!R.width)return;
+      const k=Math.max(R.width/W,R.height/H),ox=(W*k-R.width)/2,oy=(H*k-R.height)/2,sx=(T.left-R.left+ox)/k,sy=(T.top-R.top+oy)/k;
+      const cv=document.createElement('canvas');cv.width=48;cv.height=8;const g=cv.getContext('2d',{willReadFrequently:true});
+      g.drawImage(im,sx,sy,T.width/k,T.height/k,0,0,48,8);const px=g.getImageData(0,0,48,8).data;let lit=0,n=0;
+      for(let i=0;i<px.length;i+=4){const r=px[i]/255,gg=px[i+1]/255,b=px[i+2]/255,l=.2126*r+.7152*gg+.0722*b;if(l>.3||r>.45&&r-b>.18)lit++;n++}
+      st.classList.toggle('lt',lit/n>.12)}catch(e){st.classList.add('lt')}};
     let top=box.querySelector('.pc');put1(top,P);box.href='#p-'+P.node+'-'+P.date;box.hidden=false;
     // earlier photos of the day as an album (Matt 11 Dec): swipe the Polaroid (or ‹ ›, ←/→) to flip back through every pick; tap = that day.
     // The next photo waits on a card behind; swiping flicks the top card out and round to the back while the next one lifts to the front.
