@@ -1045,19 +1045,44 @@ function draw(){if(!vw)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.
   if(prog>ci){ctx.strokeStyle=K.here;ctx.lineWidth=2.4/k;ctx.setLineDash([6/k,5/k]);for(let i=ci+1;i<=fl;i++)line(N[i].pts);if(fr>0&&N[fl+1])line(N[fl+1].pts,fr);ctx.setLineDash([])}
   if(touring&&N[fl+1]&&N[fl+1].pts&&N[fl+1].pts.length>1&&fr>0){const pts=N[fl+1].pts,m=fr*(pts.length-1),j=Math.min(pts.length-2,Math.floor(m)),u=m-j,hx=pts[j][0]+(pts[j+1][0]-pts[j][0])*u,hy=pts[j][1]+(pts[j+1][1]-pts[j][1])*u;ctx.beginPath();ctx.arc(hx,hy,5/k,0,7);ctx.fillStyle=K.here;ctx.fill()}
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  {const S0=p=>[p[0]*k+x,p[1]*k+y];ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='14px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';
-   for(let i=1;i<N.length;i++){const n=N[i],pr=N[i-1];if(pr.kind==='transit'||!n.pts||n.pts.length<2)continue;const md=n.mode||(n.km>1500?'flight':null),m=MODE[md];if(!m)continue;
-     const a0=S0(n.pts[0]),b0=S0(n.pts[n.pts.length-1]);if(Math.hypot(a0[0]-b0[0],a0[1]-b0[1])<(n.kind==='transit'?40:70))continue;
-     const q=S0(n.pts[n.kind==='transit'?n.pts.length-1:Math.floor(n.pts.length/2)]);if(q[0]<0||q[0]>vw||q[1]<60||q[1]>vh)continue;
-     const im=mimg(md);ctx.beginPath();ctx.arc(q[0],q[1],im?13:11,0,7);ctx.fillStyle=K.halo;ctx.globalAlpha=n.i<=prog?.95:.75;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=K.edge;ctx.stroke();ctx.globalAlpha=n.i<=prog?1:.6;if(im)ctx.drawImage(im,q[0]-10,q[1]-10,20,20);else ctx.fillText(m[0],q[0],q[1]+1);ctx.globalAlpha=1}
-   ctx.textAlign='start'}
-  const S=p=>[p[0]*k+x,p[1]*k+y],boxes=[],ok=b=>!boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1]);
-  N.forEach(n=>{if(n.kind==='transit')return;const [sx,sy]=S(n.p);if(sx<-20||sx>vw+20||sy<-20||sy>vh+20)return;const done=n.i<=prog;ctx.beginPath();ctx.arc(sx,sy,n.kind==='country'?4.2:3.4,0,7);ctx.fillStyle=done?K.ink:K.halo;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=done?K.halo:K.fut;ctx.stroke()});
+  // Town names are placed first, then the journey icons, then everything is drawn: icons, town dots, names on top.
+  const S=p=>[p[0]*k+x,p[1]*k+y],boxes=[],hit=(b,o)=>b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1],ok=b=>!boxes.some(o=>hit(b,o));
   const here=S(cur.p);boxes.push([here[0]-12,here[1]-12,24,24]);boxes.push([0,0,vw,60]);
   const pri=[cur,...N.filter(n=>n!==cur&&n.kind!=='transit').sort((a,b)=>(a.kind==='country')-(b.kind==='country')||Math.abs(a.i-ci)-Math.abs(b.i-ci))];
-  const named=new Set();ctx.textBaseline='middle';ctx.lineJoin='round';
-  for(const n of pri){const nm=n===cur&&n.kind==='transit'?trName(n):n.name;if(named.has(nm))continue;const [sx,sy]=S(n.p);if(sx<0||sx>vw||sy<0||sy>vh)continue;const big=n===cur&&started;ctx.font=(big?'500 15px':'400 12.5px')+' Inter,system-ui,sans-serif';const w=ctx.measureText(nm).width,h=big?20:16,g=big?16:8;
-    for(const [bx,by] of [[sx+g,sy-h/2],[sx-g-w,sy-h/2],[sx-w/2,sy-g-h],[sx-w/2,sy+g]]){const b=[bx-3,by,w+6,h];if(bx<4||bx+w>vw-4||by+h>vh-4||!ok(b))continue;boxes.push(b);named.add(nm);ctx.lineWidth=3.5;ctx.strokeStyle=K.halo;ctx.strokeText(nm,bx,by+h/2);ctx.fillStyle=big?K.here:n.i<=ci?K.ink:K.fut;ctx.fillText(nm,bx,by+h/2);break}}
+  const named=new Set(),labels=[];
+  for(const n of pri){const nm=n===cur&&n.kind==='transit'?trName(n):n.name;if(named.has(nm))continue;const [sx,sy]=S(n.p);if(sx<0||sx>vw||sy<0||sy>vh)continue;const big=n===cur&&started;const font=(big?'500 15px':'400 12.5px')+' Inter,system-ui,sans-serif';ctx.font=font;const w=ctx.measureText(nm).width,h=big?20:16,g=big?16:8;
+    for(const [bx,by] of [[sx+g,sy-h/2],[sx-g-w,sy-h/2],[sx-w/2,sy-g-h],[sx-w/2,sy+g]]){const b=[bx-3,by,w+6,h];if(bx<4||bx+w>vw-4||by+h>vh-4||!ok(b))continue;boxes.push(b);named.add(nm);labels.push({nm,bx,by,h,font,col:big?K.here:n.i<=ci?K.ink:K.fut});break}}
+  // Every journey with a mode gets its icon (Matt 11 Dec: the booked Saigon → Phnom Penh bus had none, because legs under
+  // 70 px on screen were skipped). Shortest legs first (but legs under 26 px last), each at the first spot on its line
+  // (middle, then towards the ends) or just beside it that is clear of town dots, names and other icons; then one that only
+  // overlaps a name; then one further out, with a short tick back to its line.
+  // Legs under 70 px get a smaller icon. A leg 26 px or longer always gets one; a shorter one only where there is room (zoom
+  // in for it). There and back between the same towns by the same mode share one icon. window.__mapIcons: for the layout test.
+  const dots=N.filter(n=>n.kind!=='transit').map(n=>S(n.p)),put=[],seen={drawn:[],shared:[],small:[],legs:[]};
+  const free=(q,r,lv)=>q[0]>=r&&q[0]<=vw-r&&q[1]>=60+r&&q[1]<=vh-r&&!put.some(c=>Math.hypot(c.q[0]-q[0],c.q[1]-q[1])<c.r+r)&&(lv>1||!dots.some(d=>Math.hypot(d[0]-q[0],d[1]-q[1])<r+3))&&(lv>0||!boxes.some(o=>hit([q[0]-r,q[1]-r,2*r,2*r],o)));
+  const at=(pts,f)=>{const m=f*(pts.length-1),j=Math.min(pts.length-2,Math.floor(m)),u=m-j;return [pts[j][0]+(pts[j+1][0]-pts[j][0])*u,pts[j][1]+(pts[j+1][1]-pts[j][1])*u]};
+  const doodle=md=>MDK[md]||md,legs=[];
+  for(let i=1;i<N.length;i++){const n=N[i],pr=N[i-1];if(pr.kind==='transit'||!n.pts||n.pts.length<2)continue;const md=n.mode||(n.km>1500?'flight':null);if(!MODE[md])continue;
+    const sp=n.pts.map(S),a=sp[0],z=sp[sp.length-1],len=Math.hypot(a[0]-z[0],a[1]-z[1]);
+    if(Math.max(a[0],z[0])<0||Math.min(a[0],z[0])>vw||Math.max(a[1],z[1])<60||Math.min(a[1],z[1])>vh)continue;
+    seen.legs.push({id:n.id,len:Math.floor(len),mode:md,firm:n.kind!=='country'});
+    legs.push({n,md,sp,a,z,len,k:doodle(md)+'|'+[pr.name,n.name].sort().join('|')})}
+  legs.sort((p,q)=>(p.len<26)-(q.len<26)||p.len-q.len);
+  for(const {n,md,sp,a,z,len,k} of legs){
+    if(put.some(c=>c.k===k)){seen.shared.push(n.id);continue}
+    const r=len<70?10:13,dx=(z[0]-a[0])/(len||1),dy=(z[1]-a[1])/(len||1),cand=[];
+    for(const f of n.kind==='transit'?[1,.75,.5]:[.5,.4,.6,.3,.7,.2,.8]){const q=at(sp,f);cand.push(q);for(const s of [1,-1,2,-2]){const c=[q[0]-dy*(r+7)*s,q[1]+dx*(r+7)*s];c.on=q;c.far=Math.abs(s)>1;cand.push(c)}}
+    const near=cand.filter(c=>!c.far),q=near.find(c=>free(c,r,0))||(len>=26?near.find(c=>free(c,r,1))||cand.find(c=>free(c,r,0))||cand.find(c=>free(c,r,2))||cand[0]:cand.find(c=>free(c,r,0)));
+    if(!q){seen.small.push(n.id);continue}
+    put.push({q,r,md,n,k,on:q.on});seen.drawn.push(n.id)}
+  window.__mapIcons=seen;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const {q,on,n} of put)if(on){const d=Math.hypot(q[0]-on[0],q[1]-on[1]);ctx.beginPath();ctx.moveTo(on[0],on[1]);ctx.lineTo(q[0]+(on[0]-q[0])*10/d,q[1]+(on[1]-q[1])*10/d);ctx.strokeStyle=K.fut;ctx.lineWidth=1;ctx.globalAlpha=n.i<=prog?.9:.6;ctx.stroke();ctx.globalAlpha=1}
+  for(const {q,r,md,n} of put){const m=MODE[md],im=mimg(md),s=r*1.55;ctx.beginPath();ctx.arc(q[0],q[1],r,0,7);ctx.fillStyle=K.halo;ctx.globalAlpha=n.i<=prog?.95:.75;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=K.edge;ctx.stroke();ctx.globalAlpha=n.i<=prog?1:.6;if(im)ctx.drawImage(im,q[0]-s/2,q[1]-s/2,s,s);else{ctx.font=(r<13?11:14)+'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.fillText(m[0],q[0],q[1]+1)}ctx.globalAlpha=1}
+  ctx.textAlign='start';
+  N.forEach(n=>{if(n.kind==='transit')return;const [sx,sy]=S(n.p);if(sx<-20||sx>vw+20||sy<-20||sy>vh+20)return;const done=n.i<=prog;ctx.beginPath();ctx.arc(sx,sy,n.kind==='country'?4.2:3.4,0,7);ctx.fillStyle=done?K.ink:K.halo;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=done?K.halo:K.fut;ctx.stroke()});
+  ctx.lineJoin='round';
+  for(const L of labels){ctx.font=L.font;ctx.lineWidth=3.5;ctx.strokeStyle=K.halo;ctx.strokeText(L.nm,L.bx,L.by+L.h/2);ctx.fillStyle=L.col;ctx.fillText(L.nm,L.bx,L.by+L.h/2)}
   if(started){const ph=reduce?0:(performance.now()%2000)/2000;ctx.beginPath();ctx.arc(here[0],here[1],8+ph*16,0,7);ctx.fillStyle=K.here;ctx.globalAlpha=.35*(1-ph);ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(here[0],here[1],7,0,7);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke()}
 }
 let visible=true;const pulse=()=>{if(visible)draw();requestAnimationFrame(pulse)};

@@ -114,3 +114,28 @@ def test_route_mode_is_picked_up(how, want, mode):
     got = sanitise_route({"stops": [stop]})["stops"][0]["how"]
     assert got == want
     assert modes(got) == mode
+
+
+def test_every_journey_in_the_route_has_a_mode_on_the_map():
+    """Matt, 11 Dec 2026: the booked Saigon → Phnom Penh bus must show as a bus. Every stop whose 'Getting there' has
+    a mode keeps it on the map, and every mode the build knows has a page label and a map doodle."""
+    import re
+
+    from family_site.fm.build import MODES, build_nodes
+    from family_site.paths import DATA
+
+    route = json.loads((DATA / "route.json").read_text(encoding="utf-8"))
+    P = json.loads((DATA / "places.json").read_text(encoding="utf-8"))
+    nodes = {n["id"]: n for n in build_nodes(route, P, "2026-12-02")}
+    for s in route["stops"]:
+        if s.get("how") and s["key"] in nodes:
+            assert nodes[s["key"]]["mode"], f"{s['key']}: '{s['how']}' gave no mode"
+    pnh = [s for s in route["stops"] if s["place"] == "Phnom Penh"]
+    if pnh:
+        assert "bus" in modes(pnh[0]["how"])
+    tpl = (DATA / "template.html").read_text(encoding="utf-8")
+    page = set(re.findall(r"(\w+):\['", re.search(r"const MODE=\{(.*?)\};", tpl).group(1)))
+    doodle = set(re.findall(r"(\w+):'", re.search(r"const MDK=\{(.*?)\}", tpl).group(1)))
+    for _, m in MODES:
+        assert m in page, f"mode {m} has no label in the page's MODE"
+        assert m in doodle, f"mode {m} has no map doodle in MDK"
