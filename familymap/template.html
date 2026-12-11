@@ -776,9 +776,10 @@ const LV=(()=>{
   // hold still a moment to play, play until let go; moving first (scrolling, swiping) cancels
   // hold still a moment to play, play until let go; moving first (scrolling, swiping) cancels. Touch uses touch events: on iPhone a
   // hold inside the swipe strip can end in pointercancel even though the finger is still down (Matt 11 Dec: didn't work in the feed)
-  const hold=(root,find)=>{let t=0,x0=0,y0=0,h=null;
-    const end=()=>{clearTimeout(t);t=0;if(h&&h._lvOn){stop(h);root._lpT=Date.now()}h=null};
-    const start=(f,x,y)=>{x0=x;y0=y;h=f;PK.live(f.dataset.k,f.dataset.v);clearTimeout(t);t=setTimeout(()=>{t=0;if(h===f)play(f)},260)};
+  const hold=(root,find)=>{let t=0,x0=0,y0=0,h=null,fired=false;
+    // a hold that played (even if the clip already finished) never also counts as a tap
+    const end=()=>{clearTimeout(t);t=0;if(h&&h._lvOn)stop(h);if(fired)root._lpT=Date.now();fired=false;h=null};
+    const start=(f,x,y)=>{x0=x;y0=y;h=f;PK.live(f.dataset.k,f.dataset.v);clearTimeout(t);fired=false;t=setTimeout(()=>{t=0;if(h===f){fired=true;play(f)}},260)};
     const move=(x,y)=>{if(!h)return;if(Math.hypot(x-x0,y-y0)>10){if(t){clearTimeout(t);t=0;h=null}else end()}};
     root.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.live,button')){end();return}const f=find(e);if(!f)return;const p=e.touches[0];start(f,p.clientX,p.clientY)},{passive:true});
     root.addEventListener('touchmove',e=>{const p=e.touches[0];if(p)move(p.clientX,p.clientY)},{passive:true});
