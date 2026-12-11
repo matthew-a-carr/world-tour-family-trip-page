@@ -58,8 +58,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stat b{display:block;font:600 clamp(25px,3.4vw,36px)/1.15 var(--serif);white-space:nowrap}
 .stat span{font-size:13px;color:var(--hero-soft)}
 .stat b.j{font-size:clamp(19px,2.4vw,24px);line-height:1.6}
-.stat .si{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-left:.22em}.stat .si svg{width:100%;height:100%;display:block;overflow:visible}
-.stat .fl{font-size:.62em;margin-left:.3em;vertical-align:.12em;letter-spacing:.08em}
+.stat .si{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-right:.22em}.stat .si svg{width:100%;height:100%;display:block;overflow:visible}
+.stat .fl{font-size:.62em;margin-right:.3em;vertical-align:.12em;letter-spacing:.08em}
 .stat b.j{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}.stat b.j .jm{display:inline-flex;align-items:center;gap:3px}.stat b.j .si{width:1.55em;height:1.55em;margin:0}
 
 .prog{height:6px;border-radius:3px;background:var(--hero-line);margin-top:22px;overflow:hidden}
@@ -753,9 +753,9 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   const hw=document.querySelector('.hero .wrap');
   // stats as pictures (Matt 11 Dec): backpack by days, flags by countries, compass by km, transport doodles for journeys
   (()=>{const st=$('stats');if(!st||st.children.length!==4)return;const ic=k=>DD[k]?'<i class="si">'+svg(k)+'</i>':'';const b=[...st.children].map(c=>c.querySelector('b'));
-    b[0].insertAdjacentHTML('beforeend',ic('pack'));
-    const fl=[...countries].map(cc=>(C[cc]||['',''])[1]).filter(Boolean).join(' ');if(fl)b[1].insertAdjacentHTML('beforeend','<span class="fl">'+esc(fl)+'</span>');
-    b[2].insertAdjacentHTML('beforeend',ic('compass'));
+    b[0].insertAdjacentHTML('afterbegin',ic('pack'));
+    const fl=[...countries].map(cc=>(C[cc]||['',''])[1]).filter(Boolean).join(' ');if(fl)b[1].insertAdjacentHTML('afterbegin','<span class="fl">'+esc(fl)+'</span>');
+    b[2].insertAdjacentHTML('afterbegin',ic('compass'));
     const DM={flight:'plane',train:'train',bus:'bus',car:'car',boat:'boat',moto:'moped'},en=Object.entries(legs);
     if(en.length&&en.every(([k])=>DD[DM[k]]))b[3].innerHTML=en.map(([k,v])=>'<span class="jm" role="img" aria-label="'+esc(MODE[k][1]+' '+v)+'">'+ic(DM[k])+'<span aria-hidden="true">'+v+'</span></span>').join('')})();
   const tid=$('tid');if(tid)['sun','us'].forEach(k=>{if(DD[k])tid.insertAdjacentHTML('beforeend','<i class="ti '+k+'">'+svg(k)+'</i>')});  // sun + the two of us in the title
