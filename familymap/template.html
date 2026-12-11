@@ -537,19 +537,23 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 .a2f button{flex:1 1 100%;min-height:46px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);font:600 16px var(--sans)}
 .a2f i{flex:0 0 auto;width:52px;text-align:center;font-style:normal;font-size:36px;line-height:1}#a2n{transform:rotate(.5deg)}#a2n::before{background:var(--t2);left:auto;right:26px;transform:rotate(4deg)}.a2c i{font-style:normal;font-size:26px;flex:0 0 auto}
 .a2c span{font:700 15px/1.25 var(--serif)}.a2c::before{top:-9px;left:16px;width:60px;height:18px;background:var(--t1)}
+/* Android Chrome reports the system nav bar as a bottom safe area even though the page already ends above it, which lifted the
+   floating bar ~50px too high (Matt 11 Dec, Android screenshot). iPhone keeps the real inset. */
+:root{--sab:env(safe-area-inset-bottom)}html.and{--sab:0px}
 /* ---------- phone tab bar floats as see-through glass (Matt, 10 Dec 2026: "hover a bit from the bottom, like Instagram… Liquid Glass… olive a lot lighter, so you can see underneath") ---------- */
 @media (max-width:899px){
-body{padding-bottom:0}footer{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
-.jump{left:12px!important;right:12px!important;bottom:max(22px,calc(env(safe-area-inset-bottom) + 6px))!important;max-width:420px;margin-inline:auto;padding:4px!important;border:1px solid rgb(255 255 255/.55)!important;border-radius:30px;
+body{padding-bottom:0}footer{padding-bottom:calc(118px + var(--sab))}
+.jump{left:12px!important;right:12px!important;bottom:max(22px,calc(var(--sab) + 6px))!important;max-width:420px;margin-inline:auto;padding:4px!important;border:1px solid rgb(255 255 255/.55)!important;border-radius:30px;
   background:linear-gradient(rgb(255 255 255/.42),rgb(255 255 255/.14)),rgb(206 208 150/.46)!important;-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.75),inset 0 -1px 0 rgb(255 255 255/.25),0 8px 26px rgb(30 30 10/.22),0 1px 3px rgb(30 30 10/.12)}
 .jump a,.jump a:first-child{min-height:48px!important;margin:0!important;border:0!important;border-radius:26px;transition:background .2s}
 .jump a[aria-current=true]{background:rgb(255 255 255/.55);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 1px 4px rgb(30 30 10/.12)}
-.a2c{bottom:calc(max(22px,calc(env(safe-area-inset-bottom) + 6px)) + 72px)}}
+.a2c{bottom:calc(max(22px,calc(var(--sab) + 6px)) + 72px)}}
 @media (max-width:899px) and (prefers-color-scheme:dark){
 .jump{background:linear-gradient(rgb(255 255 255/.10),rgb(255 255 255/.02)),rgb(58 59 34/.45)!important;border-color:rgb(255 255 255/.16)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 8px 26px rgb(0 0 0/.45)}
 .jump a[aria-current=true]{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}}
 </style>
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
 </head>
 <body>
 <header class="hero"><div class="wrap">
