@@ -334,23 +334,11 @@ h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
 .pol img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s;
   filter:sepia(.28) saturate(.88) contrast(1.08) brightness(1.04) hue-rotate(-8deg)}
 .pol img.ld{opacity:1}
-/* photos of the day pop-out (Matt 11 Dec) */
+/* photo of the day album: swipe the Polaroid (Matt 11 Dec) */
 .potd.more::before{content:"";position:absolute;inset:0;background:#f4efe2;transform:rotate(-5deg) translate(-6px,4px);box-shadow:0 6px 16px rgb(30 25 10/.18);z-index:-1}
-#pdlg{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;justify-content:center;background:rgb(20 18 16/.5);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);animation:pdin .24s ease-out}
-#pdlg.out{opacity:0;transition:opacity .2s}
-#pdlg .pdh{color:#fff;text-align:center;padding:0 20px}
-#pdlg .pdh b{display:block;font:600 clamp(22px,4vw,30px)/1.2 var(--serif)}
-#pdlg .pdh span{display:block;margin-top:4px;font:400 14px var(--sans);opacity:.85}
-#pdlg .pdx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;height:44px;border-radius:22px;border:1px solid rgb(255 255 255/.25);background:rgb(255 255 255/.16);color:#fff;font:600 15px/42px var(--sans);padding:0 16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#pdlg .pdrow{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:28px max(20px,calc(50% - 135px)) 36px;overscroll-behavior:contain}
-#pdlg .pdrow::-webkit-scrollbar{display:none}
-#pdlg .pdc{flex:0 0 auto;width:min(68vw,270px);scroll-snap-align:center;display:block;background:#fdfbf4;padding:11px 11px 0;color:#2b2a26;text-decoration:none;
-  box-shadow:0 2px 2px rgb(0 0 0/.1),0 16px 34px rgb(0 0 0/.35);transform:rotate(var(--r));animation:pdc .5s var(--d) both cubic-bezier(.2,.8,.2,1);transition:transform .2s}
-#pdlg .pdc:hover,#pdlg .pdc:focus-visible{transform:rotate(0) scale(1.02)}
-#pdlg .pdl{display:block;padding:11px 2px 13px;text-align:center;font:500 13px/1.3 var(--sans)}
-@keyframes pdin{from{opacity:0}}
-@keyframes pdc{from{opacity:0;transform:translateY(40px) rotate(0) scale(.94)}}
-@media (prefers-reduced-motion:reduce){#pdlg,#pdlg .pdc{animation:none}}
+.potd{touch-action:pan-y;-webkit-user-select:none;user-select:none}.potd img{-webkit-user-drag:none;pointer-events:none}
+.potd .pn{position:absolute;bottom:4px;width:32px;height:30px;display:flex;align-items:center;justify-content:center;font:500 22px/1 var(--sans);color:#2b2a26;border-radius:6px;cursor:pointer;z-index:3}
+.potd .pn.p{right:36px}.potd .pn.n{right:4px}.potd .pn:hover{background:rgb(0 0 0/.06)}.potd .pn.off{opacity:.25;pointer-events:none}
 
 .pol::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(70% 55% at 100% 0%,rgb(255 140 60/.32),transparent 70%),linear-gradient(rgb(255 196 120/.12),rgb(70 100 120/.10)),
@@ -762,21 +750,32 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
     if(P.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(P.lq))f.style.backgroundImage='url('+P.lq+')';
     const[y,m,d]=P.date.split('-');f.querySelector('.dst').textContent="'"+y.slice(2)+' '+m+' '+d;
     box.href='#p-'+P.node+'-'+P.date;box.hidden=false;PK.fill(f);
-    // earlier photos of the day (Matt 11 Dec): tap the Polaroid for a fanned pop-out, newest first; tap one to go to that day
+    // earlier photos of the day as an album (Matt 11 Dec): swipe the Polaroid (or ‹ ›, ←/→) to flip back through every pick; tap = that day
     const PS=(D.potds||[]).filter(x=>x&&x.k&&x.node&&x.date);
-    if(PS.length>1){box.classList.add('more');box.setAttribute('aria-haspopup','dialog');box.addEventListener('click',e=>{e.preventDefault();openPotd(PS)})}}
-  function openPotd(PS){if($('pdlg'))return;const byId={};N.forEach(n=>{byId[n.id]=n});
-    const card=(x,i)=>{const n=byId[x.node],[y,m,d]=x.date.split('-'),lq=x.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(x.lq)?' style="background-image:url('+x.lq+')"':'';
-      return '<a class="pdc" href="#p-'+esc(x.node)+'-'+esc(x.date)+'" style="--r:'+((i%2?1:-1)*(1.5+(i*7%3)))+'deg;--d:'+(i*70)+'ms"><figure class="pol" data-k="'+esc(x.k)+'" data-v="'+esc(x.v||'')+'"'+lq+'><img alt=""><span class="dst">\''+y.slice(2)+' '+m+' '+d+'</span></figure><span class="pdl">'+esc(fmt(x.date,{wd:1}))+(n?' · '+esc(TX(n.name)):'')+'</span></a>'};
-    const dl=document.createElement('div');dl.id='pdlg';dl.setAttribute('role','dialog');dl.setAttribute('aria-modal','true');dl.setAttribute('aria-label',U('Photos of the day'));
-    dl.innerHTML='<button type="button" class="pdx">'+esc(U('✕ Close'))+'</button><div class="pdh"><b>'+esc(U('Photos of the day'))+'</b><span>'+esc(U('Tap one to see that day'))+'</span></div><div class="pdrow">'+PS.map(card).join('')+'</div>';
-    document.body.appendChild(dl);document.documentElement.style.overflow='hidden';dl.querySelectorAll('.pol').forEach(fg=>PK.fill(fg));
-    let gone=false;const close=(pop)=>{if(gone)return;gone=true;removeEventListener('popstate',onPop);removeEventListener('keydown',onKey);document.documentElement.style.overflow='';dl.classList.add('out');setTimeout(()=>dl.remove(),200);if(!pop){try{if(history.state&&history.state.PD)history.back()}catch(e){}}};
-    const onPop=()=>close(true),onKey=e=>{if(e.key==='Escape')close()};
-    try{history.pushState({PD:1},'')}catch(e){}addEventListener('popstate',onPop);addEventListener('keydown',onKey);
-    dl.addEventListener('click',e=>{if(e.target.closest('.pdx')||e.target===dl||e.target.classList.contains('pdrow')||e.target.classList.contains('pdh')){close();return}
-      const a=e.target.closest('.pdc');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);close();setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:VRM?'auto':'smooth',block:'start'})},260)}});
-    dl.querySelector('.pdx').focus({preventScroll:true})}
+    if(PS.length>1){box.classList.add('more');const im=f.querySelector('img'),RT='rotate(2.6deg)';let pi=0,busy=false;
+      box.insertAdjacentHTML('beforeend','<span class="pn p" role="button" tabindex="-1" aria-label="'+esc(U('Previous'))+'">‹</span><span class="pn n" role="button" tabindex="-1" aria-label="'+esc(U('Next'))+'">›</span>');
+      const pv=box.querySelector('.pn.p'),nx=box.querySelector('.pn.n');
+      const load=x=>PK.get(x.k,x.v,PK.feed());
+      const set=i=>{pi=i;const x=PS[i],[y,m,d]=x.date.split('-');f.dataset.k=x.k;f.dataset.v=x.v||'';
+        f.style.backgroundImage=x.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(x.lq)?'url('+x.lq+')':'';
+        im.classList.remove('ld');im.removeAttribute('src');load(x).then(s=>{if(s&&f.dataset.k===x.k){im.onload=()=>im.classList.add('ld');im.src=s}});
+        f.querySelector('.dst').textContent="'"+y.slice(2)+' '+m+' '+d;box.href='#p-'+x.node+'-'+x.date;
+        pv.classList.toggle('off',i===0);nx.classList.toggle('off',i===PS.length-1);[i-1,i+1].forEach(j=>{if(PS[j])load(PS[j])})};
+      const go=(dir,from)=>{const j=pi+dir;if(busy)return;if(!PS[j]){box.animate&&box.animate([{transform:from||RT},{transform:'translateX('+(-dir*14)+'px) '+RT},{transform:RT}],{duration:260,easing:'ease-out'});return}
+        busy=true;const out='translateX('+(-dir*70)+'px) rotate('+(2.6-dir*9)+'deg)',inn='translateX('+(dir*70)+'px) rotate('+(2.6+dir*9)+'deg)';
+        if(!box.animate||VRM){set(j);busy=false;return}
+        box.animate([{transform:from||RT,opacity:1},{transform:out,opacity:0}],{duration:140,easing:'ease-in',fill:'forwards'}).onfinish=a=>{set(j);
+          const b=box.animate([{transform:inn,opacity:0},{transform:RT,opacity:1}],{duration:240,easing:VEASE});box.getAnimations().forEach(x=>{if(x!==b)x.cancel()});b.onfinish=()=>{busy=false}}};
+      set(0);
+      let sx=null,sy0=0,dx=0,drag=false,moved=false;box.draggable=false;box.addEventListener('dragstart',e=>e.preventDefault());
+      box.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.pn'))return;sx=e.clientX;sy0=e.clientY;dx=0;drag=false;moved=false});
+      box.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;const dy=e.clientY-sy0;if(!drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){drag=true;moved=true;try{box.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10){sx=null;return}}
+        if(drag)box.style.transform='translateX('+dx+'px) rotate('+(2.6+dx/30)+'deg)'});
+      const up=()=>{if(sx==null)return;sx=null;if(!drag)return;drag=false;const cur=box.style.transform;box.style.transform='';
+        if(Math.abs(dx)>50)go(dx<0?1:-1,cur);else if(box.animate)box.animate([{transform:cur},{transform:RT}],{duration:200,easing:VEASE})};
+      box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+      box.addEventListener('click',e=>{const b=e.target.closest('.pn');if(b){e.preventDefault();go(b.classList.contains('n')?1:-1);return}if(moved){e.preventDefault();moved=false}});
+      box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}})}}
   // doodles: hand-drawn line art after Tina's two pictures (lemons, umbrella, sun, deckchair, citrus sprig, coffee, paper plane, hills)
   const o='class="o"',R='<g filter="url(#rough)">',E='</g>';
   // the doodle library comes from the repo (familymap/doodles/*.svg + doodles.json), baked in by the build

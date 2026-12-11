@@ -394,7 +394,15 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         sys.exit("DATE CHECK failed: template shows nights (use n.leave)")
     # PRIVACY GUARD: nothing like a booking ref, transport number or price; no coordinates on photos
     guard = json.dumps(
-        dict(data, nodes=[{k: v for k, v in n.items() if k != "photos"} for n in nodes]), ensure_ascii=False
+        dict(
+            data,
+            nodes=[{k: v for k, v in n.items() if k != "photos"} for n in nodes],
+            # photo-of-the-day keys are hex photo file ids (same as the feed's, which aren't scanned either):
+            # "6741791a…" is a hash, not a booking number
+            potd=None,
+            potds=[{k: v for k, v in x.items() if k != "k"} for x in data.get("potds", [])],
+        ),
+        ensure_ascii=False,
     )
     caps = " ".join(p.get("caption", "") for n in nodes for p in n["photos"]) + " " + " ".join(CAPS.values())
     bad = re.findall(r"\b(?:VN|SE|TO|GYG|12GO)\d{2,}|[£$€]\s?\d|\d{6,}", guard + " " + caps)
