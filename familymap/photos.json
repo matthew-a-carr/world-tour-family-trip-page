@@ -5920,6 +5920,123 @@
   "video": "946c53b1fff63e07.mp4"
  },
  {
+  "id": "AVCpvFV4QeLi43j/lHxhNCsZr1IL",
+  "file": "5fb5a302264758b2.jpg",
+  "taken": "2026-12-11T10:22:03",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1080,
+  "h": 1920,
+  "lq": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAAAQBgCdASoUACQAPu1oqE+ppaOiKrgN+TAdiUAWHYDVEc97Y+SHommzwMrhd1C7AnrBmMdyUnlmc8AA9x8YVhGtYu8Ghy7CPfsdLcmDp5zhPxyT995C8mbFAGDFijV60KwLt7kabSGLCi6pg8qaBufhcBTIeZ+rKySyKpuJGQ8+OWp7v/7V+N6AHRZ/BobbRG4O422bBiRKZ0nQBvxDrEAc42koeiG+XPKv0ZAMU833UOp5lkJdItshdaE55ERdcDJiu906zzhFAZQXgu0ojf51QtZOeZNuebqjN7/qKaHQ/+/4kjbacnjdAK7KW26p4AA=",
+  "dhash": "69bc9cf3f0f0e2c3",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "near Hoi An",
+  "p": "467594a0bee82333b2e38bdeec01e706",
+  "v": "467594a0",
+  "dur": 7,
+  "pv": "1cf6126bb8e41f46ed7f288f67693c8f",
+  "video": "5fb5a302264758b2.mp4"
+ },
+ {
+  "id": "AQ0sT9oenpFAYcUbOAscSfwKUx28",
+  "file": "8aaca3ab469fd177.jpg",
+  "taken": "2026-12-11T10:22:24",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoUABsAPu1srFCppiQiqAqpMB2JYwDMWDMa68ctf5FMDmZBKRJLdgv70IAA99et/ZfOdcm50Phbp3nkp8iQTspNCx6ixv0hUiTCgDAjy2v7sp75OxdlknFBwf5zRCnHS+Q3FCK3KTgDQPYVWFkOrAd/3bhhbpSBzUnt1XmnE4Q0cXiRBb+D6rJzGHEAdGAC48mO8WAA",
+  "dhash": "dc33dccc839881bc",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "near Hoi An",
+  "p": "262476b1977216ab73c68c2c46160834",
+  "v": "262476b1"
+ },
+ {
+  "id": "AQI+cj4MlIxAoGxBkAQURVjmil+D",
+  "file": "596db38af2febeb9.jpg",
+  "taken": "2026-12-11T10:28:46",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAADwBACdASoUABsAPu1srlCppiQiqAqpMB2JQBYdgVOj7mGbpp6t4fjr+/6/ePu42jQA/qku/WQ5kNUmwHRw5qp2wA64WlPt7rAC4EQQPTupNIlMWjp5UFAultjkq/7wosPKoT/hsrUfCUnueLxJ4V663AstAVuUDKWFpTXuvimOipbmDEpglZ166yXPuuqTZbMzLgqKKuzeTMP7MUg1eIK39Wibx3FUmeXIa77bH2Kb5mskrL3hWAJ8FXkuVkiuHEpYkHslTjTdBNAA",
+  "dhash": "303b868cb064d070",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "Hoi Quan Quang Dong",
+  "p": "90014e84a113e5a727ccc27209f3a45d",
+  "v": "90014e84"
+ },
+ {
+  "id": "ART+zBK0fWMAHkrRI6QBxE3lDeaF",
+  "file": "3df11450de709f72.jpg",
+  "taken": "2026-12-11T10:40:46",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBACdASoUABsAPu1qq08ppiOiMBgIATAdiUAToADZdGtsQihv76csT3xLH1piAAD+sfYvfD9I7va1qT6/BXqGw5Af0eFQN9GNu/WLiZoVc56IkW1C6lra9rJYK+rbatbV/FMCOg5qCM4WaXIj3EKmqM3k7MdeLPPrhsFuSO2jiT8QUlyglYTZnf/fJplu2KLjfsjzKbNrAf8Yh3l83QaDAAA=",
+  "dhash": "59e8f8d9e3e7f79e",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "Phuoc Kien Assembly Hall",
+  "p": "f1da5af0f94ac6d20f03c0754b38bd48",
+  "v": "f1da5af0"
+ },
+ {
+  "id": "Ad5IC8zofALm67MryMxRDk609XsS",
+  "file": "a262f9c1f26b9712.jpg",
+  "taken": "2026-12-11T10:54:48",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBQCdASoUABsAPu1qrVCppaQiqAqpMB2JZAC2yBBagdMiOJmBxcUmYBUCbXe88oQ0W48AAAD45e2Ty/26MhJaqiulb08PHthSEKVFqMXvC0+RccdGYp3g4T6OqYwh5AAYl7JdyvyRsCRafUCAyUIiZCYSuyvlks42STQN/eBCu8PT05EfFzkR0Lvn9O+FR3AEwrETb0br+9FTXdTosxhALmDokLHRZ9Kvg8/RSBHaxSnHkOVySxhqrf5RReXFAC3xih3mAAA=",
+  "dhash": "3ce14117363c3234",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "near Hoi An",
+  "p": "b0ba515628f580e50ee1961de2302921",
+  "v": "b0ba5156"
+ },
+ {
+  "id": "AUBtCfZnp5wN0TiwFG+xB8eSen28",
+  "file": "3e9c31f986eafdcf.jpg",
+  "taken": "2026-12-11T10:54:53",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAwBQCdASoUABsAPu1qsFAppaUiqAqpMB2JaAC7IMgAzjc+Mvzb/tQo9fP6goWmdZ98AAD+ycf7QksFrDEoSPFZBYNs9w/Z4jn4oiVumHt3Ff83RVvxcoScc0WBWnzCzuWMfk/2H35M3r6r1wkqjuOwJDxHmOpveXAau4n0xZVJY3YEhD0mTaLF7HZdYIaSKuJEriBwwPMEC9YcwQu6sSPoNhAf98/KIbdDP440slHisaWnFSZlaJKHZJtcDkaveP0RgAAA",
+  "dhash": "c38f3963133a787e",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "near Hoi An",
+  "p": "c23fdd28d299568e0de16dfa686ccf7c",
+  "v": "c23fdd28"
+ },
+ {
   "id": "AT8h6g9+8drNgjeEW+34W7g8HLIy",
   "file": "091014c14186369c.jpg",
   "taken": "2026-12-11T10:54:59",
@@ -5958,6 +6075,101 @@
   "v": "1d36cb47"
  },
  {
+  "id": "Ab0n0RBAs0GnZkMQFD+RpFJN4KyY",
+  "file": "58ecca00c454ed0b.jpg",
+  "taken": "2026-12-11T11:33:12",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBACdASoUABsAPu1kqk2ppaQiMAgBMB2JZAC2yCHRV45lv+CfgRQL3CJIJNclRQAA/m5nL8cLjQfmdAC582pZ91vUON4pfE5VBPXAP853CTeoJeah92eqf+7Dgrz3Yxhum/pfTYxBCDXEV4x1Ta+oG3WmIXNElI/XIeFiOLOxA4h3Lf3vTFRlojDCv1/ckcOutHv4juIl9mYEGn8xdNdACOFbJ0p7a2L+aH1Qjnu6oOmTnDX3neOS9azZAAAA",
+  "dhash": "e9694ca4b08c5c03",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "Cantonese Assembly Hall",
+  "p": "5162dfc64be654bc02b91e7e42f98474",
+  "v": "5162dfc6"
+ },
+ {
+  "id": "AVtJzDnjkKRw3IfVm1Y5K99Sf1w7",
+  "file": "c7f8fa006b7e513f.jpg",
+  "taken": "2026-12-11T11:33:44",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAAAQBgCdASoUABsAPu1qsFAppaSiqAqpMB2JZgCxHuLHayimj+cHU+Y8ZbdmYkGkD1HjppyxdE32IAAA/oSsoOumhH0C2Ne/cnkpl44i6KMEH85DRmV7hDpwwX2Yh6ZZ6uhL9jAlvwDSKvgRj+U8/0DQo0TTsQEQb4sqvFl674B99voUE41fvlVXNqAC/6c7DE/Tz3Qx6+UyodiA1BpUzMx3chLbREA0/k4Bh3V9sL5t6qA8coVwkTwYcJFeT9BpOxRSsO6gUiZXntEGo4k+yMSN6RvODf3M8JDqHQ0pTuGAPugA",
+  "dhash": "191526363696d4d1",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "Cantonese Assembly Hall",
+  "p": "759166987e342c38c2ac15dc2246248e",
+  "v": "75916698"
+ },
+ {
+  "id": "AdZMlVYlRearEffTk7WxsFHCrNcs",
+  "file": "861e8c626996fd8d.jpg",
+  "taken": "2026-12-11T11:35:15",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAACQBQCdASoUABsAPu1qr1CppaQiqAqpMB2JZAC7AYzkVUf4I6uPMX2QQ4VjsReaSk6ENrAgQAD3h277Xlzbg09ca2KCDWt0C0XqVCSytM7edbO9gfk3JK5+25h80z6l05PC6klVMoVUNTkPvGK+JofpcQiBJJX3JYNhFho0rHeW3Iz+3bdST+Z5FRkJniLSh5ZVe5XvwxqrLQ5YsYW5dBNlm7fn1hvoG2DMQKC8pnY43aG2SGUSYg9SCyeHSns+FVZWSgFYXGh1lBNAAfynaKWZxTtdFLbObLai5zKuZO8oAA==",
+  "dhash": "ea23dcdde3927ffe",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "Old House of Tan Ky",
+  "p": "5f80d8a357f08a18b81072a51ad00d24",
+  "v": "5f80d8a3"
+ },
+ {
+  "id": "AVvh3bGnnJBIV6AbRyUiBW+WjQHN",
+  "file": "e1b592131498e94a.jpg",
+  "taken": "2026-12-11T11:35:18",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBACdASoUABsAPu1kq06ppaQiKA1RMB2JZAC2yAv7V73xpAOPZ+wX3CGZK+n2AADUn0CkZ8gMW+23yif1+ON88AW67S9Fp18sUsOta37qydWYfbKfDCyGP3IE9dAdmb6G8UhtwhnZJBpJU4YSK5p6ueyRrEmpfAaDrw/pxwTOwQGgbI0+3uBrDWCDo7LVNDtuI/jKO7iO1p28iIDMlJLsD2Y7iujCRNX8GPVEv7h7rLP/XmViInIpjuV0ZDtsAAAAAA==",
+  "dhash": "08e6575c34537f73",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "Old House of Tan Ky",
+  "p": "171292e94a87d479723ed1527caa4d42",
+  "v": "171292e9"
+ },
+ {
+  "id": "AY6TgRw8mWLtgnB7fFTE4J5vNjqs",
+  "file": "d09d4ad126787c23.jpg",
+  "taken": "2026-12-11T11:35:42",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABwBQCdASoUABsAPu1mqk+ppSOiMBgIATAdiWwAtRqATl6KzODjU8t19EGR+RZs2DI9DXAAAPjk4t/m+om0098riIP2BqFkdrtjOjVloky7SR1pFNGfbKJcM7HkWYTjTxwn7B06FRLglrzJIB+Qs3j+Fkocx4X6kdu8L8ubaGcpPG9TBQGvizavboKn2eK9TJi+2dv0xgx96boauS7gKbsu18XBoyrndwD4kFwhCCS2kFyq0LKRJ4A/cPqmLoNxIIcfBRxA5OVzZS9ngGj63WzPA0ThULbVUw2r0cnV7pWlkWEEUzw6Thc+gpIgYAAA",
+  "dhash": "9898b191a5a19a1c",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "Old House of Tan Ky",
+  "p": "086b31f0f7e587d3d9e676def6bb93df",
+  "v": "086b31f0"
+ },
+ {
   "id": "AYoC5CarBwQKYg4uXBw0wrYfuolL",
   "file": "36d0bc8212b7f33f.jpg",
   "taken": "2026-12-11T11:37:40",
@@ -5994,6 +6206,25 @@
   "place": "Hoi Quan Quang Dong",
   "p": "5a61aadcbf6f9a9871f86e9d165a905a",
   "v": "5a61aadc"
+ },
+ {
+  "id": "AX4r4tTrQE1sXZS6/6qkdEvgzRl2",
+  "file": "a6c64321a5cc8638.jpg",
+  "taken": "2026-12-11T11:38:12",
+  "off": "+07:00",
+  "date": "2026-12-11",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADwBACdASoUABsAPu1qrlCppaQiqAqpMB2JQBOgAJvWBSn6gnvLtide+z+SwmdTMAAA/RimCfDuWKT8lpPzXMHybcz6LqVXLNRwY4+kZPswDNHHTtSfsO7M7o50paJYKTjYXpR29zxFmncg3rYWPoLiRnq5xobOm0U5Vs6Xwu6JywK+oI1U0WuvtucI0Ste4Ni/0yGrN6upBR8NJCWM6HwPXDxmcoWewTZtNMAA",
+  "dhash": "0c07c3fe9e909808",
+  "added": "2026-12-11T08:31Z",
+  "area": [
+   15.9,
+   108.3
+  ],
+  "place": "Hoi Quan Quang Dong",
+  "p": "e809f323aec96199ceed7d720c84528f",
+  "v": "e809f323"
  },
  {
   "id": "AemJylRnmjliFJSR/sm5lf5H8qbA",
