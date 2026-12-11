@@ -141,7 +141,7 @@ def main() -> None:
                 hq.add(e["p"])
             if LV.has_clip(mst):  # Live Photo: its ~3 s clip too (silent; plays while the photo is pressed)
                 try:
-                    lives[mid] = LV.clip(mst)
+                    lives[mid] = LV.clip(mst, webp)
                 except Exception as ex:  # the still is still added; uv run live-photos fills the gap later
                     print(f"FAILED one live clip: {type(ex).__name__}: {str(ex)[:120]}")
             e = {k: v for k, v in e.items() if v not in (None, "")}

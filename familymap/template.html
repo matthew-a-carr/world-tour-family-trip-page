@@ -152,12 +152,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:600px){.post{margin-left:calc(-1*(max(5vw,16px) + 38px));width:100vw;max-width:none}.car{border-radius:0;max-height:none}.post .dots,.post .pcap{padding:0 16px}.post .pcap{text-align:left}}
 .cnt{position:absolute;top:10px;right:10px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;pointer-events:none}
 .snd{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgb(16 15 14/.62);color:#fff;font-size:15px;line-height:34px;padding:0}
-.live{position:absolute;right:10px;top:40px;z-index:2;display:flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;background:rgb(16 15 14/.45);
+.live{position:absolute;left:10px;top:40px;z-index:2;display:flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;background:rgb(16 15 14/.45);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background .2s}
 .live svg{width:15px;height:15px;display:block}.live b{font:inherit}.live.on{background:rgb(16 15 14/.7)}.live.on .r3{animation:lvspin 2.4s linear infinite;transform-origin:50% 50%}
 @keyframes lvspin{to{transform:rotate(1turn)}}
-.lvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s ease;pointer-events:none;z-index:1}.lvv.on{opacity:1}
-#vw .vs{position:relative}#vw .vs video.lvv{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}#vw .vlive{right:12px;top:calc(var(--vb,56px) + 10px);z-index:3;display:none}
+.lvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:1;transform-origin:50% 50%}.lvv.on{opacity:1;transition-duration:.18s}
+#vw .vs{position:relative}#vw .vs video.lvv{position:absolute;inset:auto;max-width:none;max-height:none;object-fit:fill}#vw .vlive{left:12px;top:calc(var(--vb,56px) + 10px);z-index:3;display:none}
 .vlen{position:absolute;left:10px;top:40px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;pointer-events:none}
 .dots{display:flex;justify-content:center;gap:4px;margin:10px 0 0;min-height:6px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#c9c3b6;transition:background .2s,transform .2s}.dots i.on{background:var(--hi);transform:scale(1.1)}
@@ -642,6 +642,7 @@ const PK=(()=>{const CN='mt-photos-1',mem=new Map();let cp=null;try{if(window.ca
   function get(k,v,sz){const p=PKI[k];let z=String(sz==360?720:(sz||1080));if(p&&p.p&&!p.p[z])z=p.p['1080']?'1080':'720';const L=p&&p.p&&p.p[z];
     if(!L)return Promise.resolve('photos/'+encodeURIComponent(k)+'.jpg');const f=p.pf||'webp';return load('/pk/'+k+'.'+z+'.'+f+'?'+v,L,'image/'+f,v)}
   function vid(k,v){const p=PKI[k];/* /_blob/ answers Range with 200, which iOS won't stream, so videos load as a cached blob too */if(!p||!p.pv)return Promise.resolve(p&&p.video?'photos/'+encodeURIComponent(p.video):'');return load('/pk/'+k+'.mp4?'+v,p.pv,'video/mp4',v)}
+  function lfit(k){const p=PKI[k];return p&&p.lf||null}
   function live(k,v){const p=PKI[k];return p&&p.lv?load('/pk/'+k+'.live.mp4?'+v,p.lv,'video/mp4',v):Promise.resolve('')}
   const feed=()=>Math.min(innerWidth,640)*Math.min(devicePixelRatio||1,2)<=820?720:1080;
   const big=()=>innerWidth*(devicePixelRatio||1)>1400?0:1080;
@@ -652,7 +653,7 @@ const PK=(()=>{const CN='mt-photos-1',mem=new Map();let cp=null;try{if(window.ca
   function gc(){if(!cp)return;const keep=new Set(['/pk/geo.json?'+(D.geov||'')]);N.forEach(n=>(n.photos||[]).forEach(p=>{if(p.v)['720.webp','1080.webp','1080.avif','mp4'].forEach(z=>keep.add('/pk/'+p.file.replace(/\.jpg$/,'')+'.'+z+'?'+p.v))}));
     cp.then(async c=>{if(!c)return;for(const r of await c.keys()){const u=new URL(r.url);if(!keep.has(u.pathname+u.search))c.delete(r)}}).catch(()=>{})}
   setTimeout(()=>(window.requestIdleCallback||setTimeout)(gc),8000);
-  return {get,vid,live,fill,watch,feed,big}})();
+  return {get,vid,live,lfit,fill,watch,feed,big}})();
 
 // ---------- languages (Matt, 6 Dec: Tina's family read Vietnamese). Translations are stored in i18n.json and baked in by build.py. ----------
 const LANGS=D.langs||['en'];let LG='en';
@@ -759,10 +760,15 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
 function LVB(){const LVI='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.3" fill="currentColor"/><circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="r3" cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.3 2.2"/></svg>';return '<span class="live" role="button" tabindex="-1" aria-label="'+esc(U('Live Photo: press and hold to play'))+'">'+LVI+'<b>'+U('LIVE')+'</b></span>'}
 const LV=(()=>{
   const badge=h=>h.querySelector('.live')||h._lvB;
-  const stop=h=>{h._lvOn=false;const vd=h.querySelector('.lvv');if(vd){vd.classList.remove('on');setTimeout(()=>{if(!h._lvOn)vd.pause()},260)}const b=badge(h);if(b)b.classList.remove('on')};
+  const stop=h=>{h._lvOn=false;const vd=h.querySelector('.lvv');if(vd){vd.classList.remove('on');setTimeout(()=>{if(!h._lvOn)vd.pause()},600)}const b=badge(h);if(b)b.classList.remove('on')};
   const play=h=>{let vd=h.querySelector('.lvv');
     if(!vd){vd=document.createElement('video');vd.className='lvv';vd.muted=true;vd.playsInline=true;vd.setAttribute('playsinline','');vd.preload='none';vd.setAttribute('aria-hidden','true');h.appendChild(vd);
-      vd.addEventListener('playing',()=>{if(h._lvOn)vd.classList.add('on')});vd.addEventListener('ended',()=>stop(h))}
+      vd.addEventListener('playing',()=>{if(h._lvOn)vd.classList.add('on')});vd.addEventListener('ended',()=>stop(h));
+      // dissolve back to the still while the clip is still moving (like Photos), not after a frozen last frame
+      vd.addEventListener('timeupdate',()=>{if(h._lvOn&&vd.duration&&vd.duration-vd.currentTime<.45)stop(h)})}
+    // full screen: lay the clip exactly over the photo; everywhere: line the clip's frame up with the still (build: lf = scale, dx, dy)
+    const im=h.querySelector('img');if(h.classList.contains('vs')&&im){Object.assign(vd.style,{left:im.offsetLeft+'px',top:im.offsetTop+'px',width:im.offsetWidth+'px',height:im.offsetHeight+'px'})}
+    const lf=(PK.lfit&&PK.lfit(h.dataset.k))||null;vd.style.transform=lf?'translate('+(lf[1]*100)+'%,'+(lf[2]*100)+'%) scale('+lf[0]+')':'';
     h._lvOn=true;const b=badge(h);if(b)b.classList.add('on');
     PK.live(h.dataset.k,h.dataset.v).then(u=>{if(!u||!h._lvOn){if(!u)stop(h);return}if(vd.getAttribute('src')!==u)vd.src=u;try{vd.currentTime=0}catch(e){}vd.play().catch(()=>stop(h))})};
   // hold still a moment to play, play until let go; moving first (scrolling, swiping) cancels
