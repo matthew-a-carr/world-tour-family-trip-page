@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:600px){.post{margin-left:calc(-1*(max(5vw,16px) + 38px));width:100vw;max-width:none}.car{border-radius:0;max-height:none}.post .dots,.post .pcap{padding:0 16px}.post .pcap{text-align:left}}
 .cnt{position:absolute;top:10px;right:10px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;pointer-events:none}
 .snd{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgb(16 15 14/.62);color:#fff;font-size:15px;line-height:34px;padding:0}
-.sl[data-lv] .nb{top:40px}
+.sl[data-lv] .nb,.sl:has(.vlen) .nb{top:40px}
 .live{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;gap:4px;padding:5.5px 9px 5.5px 6px;border-radius:999px;background:rgb(16 15 14/.45);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background .2s}
 .live svg{width:14px;height:14px;display:block}.live b{font:inherit}.live.on{background:rgb(16 15 14/.7)}.live.on .r3{animation:lvspin 2.4s linear infinite;transform-origin:50% 50%}
@@ -160,7 +160,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sl,#vw .vs{-webkit-user-select:none;user-select:none}.sl img,#vw .vs img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .lvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:1;transform-origin:50% 50%}.lvv.on{opacity:1;transition-duration:.18s}
 #vw .vs{position:relative}#vw .vs video.lvv{position:absolute;inset:auto;max-width:none;max-height:none;object-fit:fill}#vw .vlive{left:12px;top:calc(var(--vb,56px) + 10px);z-index:3;display:none}
-.vlen{position:absolute;left:10px;top:40px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;pointer-events:none}
+.vlen{position:absolute;left:10px;top:10px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;pointer-events:none}
 .dots{display:flex;justify-content:center;gap:4px;margin:10px 0 0;min-height:6px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#c9c3b6;transition:background .2s,transform .2s}.dots i.on{background:var(--hi);transform:scale(1.1)}
 .pcap{font-size:14px;color:var(--soft);margin:6px 0 0;min-height:1.4em}
@@ -765,26 +765,41 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
 // ---------- Live Photos (Matt 11 Dec): LIVE badge top right; press and hold the photo (or hover / tap the badge) plays the clip, like Photos ----------
 function LVB(){const LVI='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.3" fill="currentColor"/><circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="r3" cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.3 2.2"/></svg>';return '<span class="live" role="button" tabindex="-1" aria-label="'+esc(U('Live Photo: press and hold to play'))+'">'+LVI+'<b>'+U('LIVE')+'</b></span>'}
 const LV=(()=>{
+  // ONE shared player, moved to whichever photo is playing (Matt 11 Dec: after a few Live Photos it stopped working: iPhone only
+  // lets a page keep a handful of videos loaded, and each photo had kept its own). When it is done its clip is unloaded.
   const badge=h=>h.querySelector('.live')||h._lvB;
-  const stop=h=>{h._lvOn=false;const vd=h.querySelector('.lvv');if(vd){vd.classList.remove('on');setTimeout(()=>{if(!h._lvOn)vd.pause()},600)}const b=badge(h);if(b)b.classList.remove('on')};
-  const play=h=>{let vd=h.querySelector('.lvv');
-    if(!vd){vd=document.createElement('video');vd.className='lvv';vd.muted=true;vd.playsInline=true;vd.setAttribute('playsinline','');vd.preload='none';vd.setAttribute('aria-hidden','true');h.appendChild(vd);
-      vd.addEventListener('playing',()=>{if(h._lvOn)vd.classList.add('on')});vd.addEventListener('ended',()=>stop(h));
-      // dissolve back to the still while the clip is still moving (like Photos), not after a frozen last frame
-      vd.addEventListener('timeupdate',()=>{if(h._lvOn&&vd.duration&&vd.duration-vd.currentTime<.45)stop(h)})}
+  let cur=null,gen=0;
+  const vd=document.createElement('video');vd.className='lvv';vd.muted=true;vd.defaultMuted=true;vd.playsInline=true;vd.setAttribute('playsinline','');vd.setAttribute('muted','');
+  vd.preload='auto';vd.setAttribute('aria-hidden','true');vd.disablePictureInPicture=true;
+  vd.addEventListener('playing',()=>{if(cur&&cur._lvOn)vd.classList.add('on')});
+  vd.addEventListener('ended',()=>{if(cur)stop(cur)});
+  // dissolve back to the still while the clip is still moving (like Photos), not after a frozen last frame
+  vd.addEventListener('timeupdate',()=>{if(cur&&cur._lvOn&&vd._go&&vd.duration&&vd.duration-vd.currentTime<.45)stop(cur)});
+  // iPhone (Low Power Mode, data saver) only lets a video start from a timer if that same element was once started by a tap. Tapping
+  // LIVE always worked but a hold (a timer) didn't (Matt 11 Dec): so every tap while the player is idle 'unlocks' it for later holds
+  const unlock=()=>{if(cur||vd._ok)return;vd._ok=1;try{const r=vd.play();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+  ['touchend','click','keydown'].forEach(n=>document.addEventListener(n,unlock,{capture:true,passive:true}));
+  const unload=()=>{vd.pause();vd.removeAttribute('src');try{vd.load()}catch(e){}vd._u=''};
+  const stop=h=>{h._lvOn=false;const b=badge(h);if(b)b.classList.remove('on');if(cur!==h)return;vd.classList.remove('on');vd._go=false;
+    const g=++gen;setTimeout(()=>{if(g===gen&&cur===h&&!h._lvOn){unload();if(vd.parentNode)vd.remove();cur=null}},600)};
+  const play=h=>{if(cur&&cur!==h){cur._lvOn=false;const ob=badge(cur);if(ob)ob.classList.remove('on')}
+    gen++;cur=h;h._lvOn=true;const b=badge(h);if(b)b.classList.add('on');
+    if(vd.parentNode!==h){vd.classList.remove('on');vd.style.transition='none';h.appendChild(vd);void vd.offsetWidth;vd.style.transition=''}
     // full screen: lay the clip exactly over the photo; everywhere: line the clip's frame up with the still (build: lf = scale, dx, dy)
-    const im=h.querySelector('img');if(h.classList.contains('vs')&&im){Object.assign(vd.style,{left:im.offsetLeft+'px',top:im.offsetTop+'px',width:im.offsetWidth+'px',height:im.offsetHeight+'px'})}
+    const im=h.querySelector('img');
+    Object.assign(vd.style,h.classList.contains('vs')&&im?{left:im.offsetLeft+'px',top:im.offsetTop+'px',width:im.offsetWidth+'px',height:im.offsetHeight+'px'}:{left:'',top:'',width:'',height:''});
     const lf=(PK.lfit&&PK.lfit(h.dataset.k))||null;vd.style.transform=lf?'translate('+(lf[1]*100)+'%,'+(lf[2]*100)+'%) scale('+lf[0]+')':'';
-    h._lvOn=true;const b=badge(h);if(b)b.classList.add('on');
-    PK.live(h.dataset.k,h.dataset.v).then(u=>{if(!u||!h._lvOn){if(!u)stop(h);return}if(vd.getAttribute('src')!==u)vd.src=u;try{vd.currentTime=0}catch(e){}vd.play().catch(()=>stop(h))})};
-  // hold still a moment to play, play until let go; moving first (scrolling, swiping) cancels
+    vd._go=false;const g=gen;
+    PK.live(h.dataset.k,h.dataset.v).then(u=>{if(g!==gen||cur!==h||!h._lvOn)return;if(!u){stop(h);return}
+      if(vd._u!==u){vd._u=u;vd.src=u}else{try{vd.currentTime=0}catch(e){}}
+      vd.play().then(()=>{if(g===gen)vd._go=true},()=>{if(g===gen)stop(h)})})};
   // hold still a moment to play, play until let go; moving first (scrolling, swiping) cancels. Touch uses touch events: on iPhone a
   // hold inside the swipe strip can end in pointercancel even though the finger is still down (Matt 11 Dec: didn't work in the feed)
   const hold=(root,find)=>{let t=0,x0=0,y0=0,h=null,fired=false;
     // a hold that played (even if the clip already finished) never also counts as a tap
     const end=()=>{clearTimeout(t);t=0;if(h&&h._lvOn)stop(h);if(fired)root._lpT=Date.now();fired=false;h=null};
     const start=(f,x,y)=>{x0=x;y0=y;h=f;PK.live(f.dataset.k,f.dataset.v);clearTimeout(t);fired=false;t=setTimeout(()=>{t=0;if(h===f){fired=true;play(f)}},260)};
-    const move=(x,y)=>{if(!h)return;if(Math.hypot(x-x0,y-y0)>10){if(t){clearTimeout(t);t=0;h=null}else end()}};
+    const move=(x,y)=>{if(!h)return;const d=Math.hypot(x-x0,y-y0);if(t?d>10:d>36){if(t){clearTimeout(t);t=0;h=null}else end()}};
     root.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.live,button')){end();return}const f=find(e);if(!f)return;const p=e.touches[0];start(f,p.clientX,p.clientY)},{passive:true});
     root.addEventListener('touchmove',e=>{const p=e.touches[0];if(p)move(p.clientX,p.clientY)},{passive:true});
     root.addEventListener('touchend',end);root.addEventListener('touchcancel',end);

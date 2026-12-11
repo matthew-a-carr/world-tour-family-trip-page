@@ -3,6 +3,8 @@
 //  2. Press and hold in the feed plays the clip while held and stops on release; a hold never opens the full-screen view
 //     (also when held longer than the clip); a quick tap still opens it; tapping the badge plays once; laptop hover plays;
 //     the full-screen view plays it on arrival; real video posts still autoplay (the clip <video> is never taken for one).
+//     Playing many Live Photos one after another keeps working and never leaves more than ONE clip player on the page
+//     (iPhone only lets a page keep a few videos loaded; Matt 11 Dec: it stopped working after a few).
 //  3. Android: the floating tab bar ignores the bottom safe-area inset Android Chrome reports for its own nav bar (it sat
 //     ~50 px too high); iPhone keeps it. Both float 22 px above the bottom.
 // The clip is a tiny test video made with ffmpeg at run time (no media in the repo); photos are served as 404s.
@@ -61,7 +63,7 @@ test('there are Live Photos on the page', () => {
   assert.ok(KEYS.size > 0, 'no photo has a Live Photo clip (familymap/live.json)');
 });
 
-test('LIVE badge sits top left, level with the photo counter', async () => {
+test('LIVE badge and video timer sit top left, level with the photo counter', async () => {
   const srv = await serve();
   const b = await chromium.launch();
   const bad = [];
@@ -72,16 +74,17 @@ test('LIVE badge sits top left, level with the photo counter', async () => {
         const out = [];
         for (const post of document.querySelectorAll('#story .post')) {
           const c = post.querySelector('.cnt');
-          for (const f of post.querySelectorAll('.sl[data-lv]')) {
-            const a = f.querySelector('.live');
+          for (const f of post.querySelectorAll('.sl[data-lv],.sl:has(.vlen)')) {
+            const a = f.querySelector('.live') || f.querySelector('.vlen');
             if (!a) { out.push('no badge on a Live Photo'); continue; }
+            const what = a.classList.contains('live') ? 'LIVE badge' : 'video timer';
             // the photo frame is tilted half a degree (scrapbook), so compare untransformed layout offsets, not screen boxes
-            if (Math.abs(a.offsetLeft - 10) > 1 || Math.abs(a.offsetTop - 10) > 1) out.push(`badge not top left (${a.offsetLeft},${a.offsetTop})`);
+            if (Math.abs(a.offsetLeft - 10) > 1 || Math.abs(a.offsetTop - 10) > 1) out.push(`${what} not top left (${a.offsetLeft},${a.offsetTop})`);
             if (c) { const car = f.parentElement, d = (car.offsetTop + a.offsetTop + a.offsetHeight / 2) - (c.offsetTop + c.offsetHeight / 2);
-              if (Math.abs(d) > 1.5) out.push(`badge middle ${d.toFixed(1)} px off the counter`); }
+              if (Math.abs(d) > 1.5) out.push(`${what} middle ${d.toFixed(1)} px off the counter`); }
             const ar = a.getBoundingClientRect();
             const nb = f.querySelector('.nb');
-            if (nb) { const nr = nb.getBoundingClientRect(); if (nr.top < ar.bottom && nr.bottom > ar.top && nr.left < ar.right && nr.right > ar.left) out.push('NEW overlaps LIVE'); }
+            if (nb) { const nr = nb.getBoundingClientRect(); if (nr.top < ar.bottom && nr.bottom > ar.top && nr.left < ar.right && nr.right > ar.left) out.push(`NEW overlaps the ${what}`); }
           }
           if (out.length > 4) break;
         }
@@ -132,6 +135,43 @@ test('press and hold plays the clip; a hold never opens the full-screen view', {
     assert.deepStrictEqual(v, { open: true, badge: 'flex', on: true });
     assert.deepStrictEqual(p.errs, []);
   } finally { await b.close(); srv.close(); }
+});
+
+test('many Live Photos in a row all play, with one shared player', { skip: !CLIP && 'no ffmpeg' }, async () => {
+  const srv = await serve();
+  const b = await chromium.launch();
+  const bad = [];
+  try {
+    const p = await page(b, srv, devices['iPhone 13']);
+    const cdp = await p.ctx.newCDPSession(p);
+    const ids = await p.evaluate(() => [...document.querySelectorAll('#story .post')].filter((post) => post.querySelector('.car').children[0].dataset.lv).slice(0, 8).map((x) => x.id));
+    assert.ok(ids.length >= 4, 'need a few posts that open on a Live Photo');
+    for (const [i, id] of ids.entries()) {
+      // scroll until it stays put (posts above settle their height as they come into view)
+      for (let k = 0; k < 4; k++) {
+        await p.evaluate((id) => document.querySelector('#' + id + ' .sl').scrollIntoView({ block: 'center' }), id);
+        await p.waitForTimeout(400);
+      }
+      const bb = await p.locator('#' + id + ' .sl').first().boundingBox();
+      const pt = [{ x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 }];
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt });
+      await p.waitForTimeout(900);
+      const s = await state(p, id);
+      if (!s.on) bad.push(`Live Photo ${i + 1} did not play`);
+      // the 2nd, 4th… are let go early (mid-clip), the others play to the end
+      await p.waitForTimeout(i % 2 ? 0 : 1800);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await p.waitForTimeout(250);
+      const n = await p.evaluate(() => document.querySelectorAll('video.lvv').length);
+      if (n > 1) bad.push(`${n} clip players on the page after Live Photo ${i + 1}`);
+      if ((await state(p, id)).viewer) bad.push(`Live Photo ${i + 1} opened the full-screen view`);
+    }
+    await p.waitForTimeout(800);
+    const left = await p.evaluate(() => { const v = document.querySelector('video.lvv'); return v ? (v.getAttribute('src') || '') : ''; });
+    if (left) bad.push('the clip stayed loaded after it finished');
+    if (p.errs.length) bad.push('page error ' + p.errs[0]);
+  } finally { await b.close(); srv.close(); }
+  assert.deepStrictEqual(bad, []);
 });
 
 test('laptop: hovering LIVE plays; real video posts still autoplay', { skip: !CLIP && 'no ffmpeg' }, async () => {
