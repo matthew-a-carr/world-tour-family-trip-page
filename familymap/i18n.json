@@ -514,6 +514,9 @@
   "Photos": {
    "vi": "Ảnh"
   },
+  "Photos of the day": {
+   "vi": "Những bức ảnh của ngày"
+  },
   "Phu Quoc": {
    "vi": "Phú Quốc"
   },
@@ -630,6 +633,9 @@
   },
   "Tap View More, then Add to Home Screen": {
    "vi": "Chạm Xem thêm, rồi Thêm vào MH chính"
+  },
+  "Tap one to see that day": {
+   "vi": "Chạm vào một ảnh để xem ngày hôm đó"
   },
   "Tap the Share button at the bottom of the screen": {
    "vi": "Chạm vào nút Chia sẻ ở cuối màn hình"

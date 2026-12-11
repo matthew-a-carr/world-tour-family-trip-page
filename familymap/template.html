@@ -136,6 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .heart.go{animation:hb .9s ease-out}
 #vw{position:fixed;inset:0;z-index:50;background:#000;display:none;touch-action:none}
 #vw.on{display:block}
+#vw{background:rgb(24 22 20/var(--va,1))}#vw .vbg{position:absolute;inset:-60px;background:#1a1816 center/cover no-repeat;filter:blur(36px) saturate(1.25) brightness(.62);transform:scale(1.08);opacity:var(--va,1);transition:background-image .3s}#vw .vtop,#vw .vnav,#vw .vsnd{opacity:var(--va,1)}#vw.anim,#vw.anim .vtop,#vw.anim .vnav,#vw.anim .vsnd{transition:background-color .26s,opacity .26s}#vw .vcar{overscroll-behavior:contain}#vw .vs img,#vw .vs video{will-change:transform}
 #vw .vcar{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:transform .2s,opacity .2s;touch-action:pan-x}
 #vw .vcar::-webkit-scrollbar{display:none}
 #vw .vs{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
@@ -151,7 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:600px){.post{margin-left:calc(-1*(max(5vw,16px) + 38px));width:100vw;max-width:none}.car{border-radius:0;max-height:none}.post .dots,.post .pcap{padding:0 16px}.post .pcap{text-align:left}}
 .cnt{position:absolute;top:10px;right:10px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;pointer-events:none}
 .snd{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgb(16 15 14/.62);color:#fff;font-size:15px;line-height:34px;padding:0}
-.vlen{position:absolute;left:10px;top:10px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;pointer-events:none}
+.vlen{position:absolute;left:10px;top:40px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;pointer-events:none}
 .dots{display:flex;justify-content:center;gap:4px;margin:10px 0 0;min-height:6px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#c9c3b6;transition:background .2s,transform .2s}.dots i.on{background:var(--hi);transform:scale(1.1)}
 .pcap{font-size:14px;color:var(--soft);margin:6px 0 0;min-height:1.4em}
@@ -244,7 +245,7 @@ html{scroll-padding-top:56px;scroll-behavior:smooth}
 @media (max-width:420px){.jump a{padding:0 9px;font-size:14px;gap:4px}.jump a:first-child{margin-left:-9px}}
 /* viewer: title + place in a solid bar above the photo, nothing over the picture (9 Dec, Matt) */
 #vw{--vb:calc(64px + env(safe-area-inset-top))}
-#vw .vtop{height:var(--vb);background:#000;padding-bottom:8px}
+#vw .vtop{height:var(--vb);background:rgb(20 18 16/.28);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgb(255 255 255/.08);padding-bottom:8px}
 #vw .vcar{top:var(--vb)}
 #vw .vbot{display:none}
 #vw .vtop small{font-size:13px;opacity:.85;margin-top:2px}#vw .vtop .vh{display:block;font-size:12px;opacity:.7}
@@ -333,6 +334,24 @@ h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
 .pol img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s;
   filter:sepia(.28) saturate(.88) contrast(1.08) brightness(1.04) hue-rotate(-8deg)}
 .pol img.ld{opacity:1}
+/* photos of the day pop-out (Matt 11 Dec) */
+.potd.more::before{content:"";position:absolute;inset:0;background:#f4efe2;transform:rotate(-5deg) translate(-6px,4px);box-shadow:0 6px 16px rgb(30 25 10/.18);z-index:-1}
+#pdlg{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;justify-content:center;background:rgb(20 18 16/.5);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);animation:pdin .24s ease-out}
+#pdlg.out{opacity:0;transition:opacity .2s}
+#pdlg .pdh{color:#fff;text-align:center;padding:0 20px}
+#pdlg .pdh b{display:block;font:600 clamp(22px,4vw,30px)/1.2 var(--serif)}
+#pdlg .pdh span{display:block;margin-top:4px;font:400 14px var(--sans);opacity:.85}
+#pdlg .pdx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;height:44px;border-radius:22px;border:1px solid rgb(255 255 255/.25);background:rgb(255 255 255/.16);color:#fff;font:600 15px/42px var(--sans);padding:0 16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#pdlg .pdrow{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:28px max(20px,calc(50% - 135px)) 36px;overscroll-behavior:contain}
+#pdlg .pdrow::-webkit-scrollbar{display:none}
+#pdlg .pdc{flex:0 0 auto;width:min(68vw,270px);scroll-snap-align:center;display:block;background:#fdfbf4;padding:11px 11px 0;color:#2b2a26;text-decoration:none;
+  box-shadow:0 2px 2px rgb(0 0 0/.1),0 16px 34px rgb(0 0 0/.35);transform:rotate(var(--r));animation:pdc .5s var(--d) both cubic-bezier(.2,.8,.2,1);transition:transform .2s}
+#pdlg .pdc:hover,#pdlg .pdc:focus-visible{transform:rotate(0) scale(1.02)}
+#pdlg .pdl{display:block;padding:11px 2px 13px;text-align:center;font:500 13px/1.3 var(--sans)}
+@keyframes pdin{from{opacity:0}}
+@keyframes pdc{from{opacity:0;transform:translateY(40px) rotate(0) scale(.94)}}
+@media (prefers-reduced-motion:reduce){#pdlg,#pdlg .pdc{animation:none}}
+
 .pol::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(70% 55% at 100% 0%,rgb(255 140 60/.32),transparent 70%),linear-gradient(rgb(255 196 120/.12),rgb(70 100 120/.10)),
   radial-gradient(120% 120% at 50% 45%,transparent 55%,rgb(40 22 5/.42));mix-blend-mode:normal}
@@ -594,7 +613,7 @@ body{padding-bottom:0}footer{padding-bottom:calc(118px + env(safe-area-inset-bot
 
 
 
-<div id="vw" role="dialog" aria-modal="true" aria-label="Photos"><div class="vcar"></div><div class="vtop"><div><b></b><small></small></div><button class="vx" type="button" aria-label="Close" data-u>✕ Close</button></div><button class="vnav p" type="button" aria-label="Previous">‹</button><button class="vnav n" type="button" aria-label="Next">›</button><button class="vsnd" type="button" aria-label="Sound">🔊</button><div class="vbot"></div></div>
+<div id="vw" role="dialog" aria-modal="true" aria-label="Photos"><div class="vbg" aria-hidden="true"></div><div class="vcar"></div><div class="vtop"><div><b></b><small></small></div><button class="vx" type="button" aria-label="Close" data-u>✕ Close</button></div><button class="vnav p" type="button" aria-label="Previous">‹</button><button class="vnav n" type="button" aria-label="Next">›</button><button class="vsnd" type="button" aria-label="Sound">🔊</button><div class="vbot"></div></div>
 <script id="data" type="application/json">/*DATA*/null</script>
 <script>
 {
@@ -732,8 +751,8 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   post.addEventListener('click',e=>{const nv=e.target.closest('.nav');if(nv){car.scrollBy({left:(nv.classList.contains('nx')?1:-1)*car.clientWidth,behavior:'smooth'});return}
     const sb=e.target.closest('.snd');if(sb){const v=sb.parentNode.querySelector('video');v.muted=!v.muted;sb.textContent=v.muted?'🔇':'🔊';sb.setAttribute('aria-label',v.muted?U('Sound on'):U('Sound off'));if(!v.muted){posts.forEach(p=>p.querySelectorAll('video').forEach(o=>{if(o!==v){o.muted=true;const b=o.parentNode.querySelector('.snd');if(b)b.textContent='🔇'}}));v.play().catch(()=>{})}return}
     const f=e.target.closest('.sl');if(!f)return;const now=Date.now(),v=f.querySelector('video');
-    if(now-(post._tap||0)<320){post._tap=0;clearTimeout(post._tt);const h=f.querySelector('.heart');h.classList.remove('go');void h.offsetWidth;h.classList.add('go');return}
-    post._tap=now;post._tt=setTimeout(()=>openV(post,[...car.children].indexOf(f)),300)});
+    if(now-(post._tap||0)<260){post._tap=0;clearTimeout(post._tt);const h=f.querySelector('.heart');h.classList.remove('go');void h.offsetWidth;h.classList.add('go');return}
+    post._tap=now;post._tt=setTimeout(()=>openV(post,[...car.children].indexOf(f)),250)});
   car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();car.scrollBy({left:(e.key==='ArrowRight'?1:-1)*car.clientWidth,behavior:'smooth'})}})});
 // ---------- scrapbook (9 Dec): theme colours for countries, photo of the day (Polaroid), small doodles ----------
 (()=>{
@@ -742,7 +761,22 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   if(P&&box&&PK){const f=box.querySelector('.pol');f.dataset.k=P.k;f.dataset.v=P.v||'';
     if(P.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(P.lq))f.style.backgroundImage='url('+P.lq+')';
     const[y,m,d]=P.date.split('-');f.querySelector('.dst').textContent="'"+y.slice(2)+' '+m+' '+d;
-    box.href='#p-'+P.node+'-'+P.date;box.hidden=false;PK.fill(f)}
+    box.href='#p-'+P.node+'-'+P.date;box.hidden=false;PK.fill(f);
+    // earlier photos of the day (Matt 11 Dec): tap the Polaroid for a fanned pop-out, newest first; tap one to go to that day
+    const PS=(D.potds||[]).filter(x=>x&&x.k&&x.node&&x.date);
+    if(PS.length>1){box.classList.add('more');box.setAttribute('aria-haspopup','dialog');box.addEventListener('click',e=>{e.preventDefault();openPotd(PS)})}}
+  function openPotd(PS){if($('pdlg'))return;const byId={};N.forEach(n=>{byId[n.id]=n});
+    const card=(x,i)=>{const n=byId[x.node],[y,m,d]=x.date.split('-'),lq=x.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(x.lq)?' style="background-image:url('+x.lq+')"':'';
+      return '<a class="pdc" href="#p-'+esc(x.node)+'-'+esc(x.date)+'" style="--r:'+((i%2?1:-1)*(1.5+(i*7%3)))+'deg;--d:'+(i*70)+'ms"><figure class="pol" data-k="'+esc(x.k)+'" data-v="'+esc(x.v||'')+'"'+lq+'><img alt=""><span class="dst">\''+y.slice(2)+' '+m+' '+d+'</span></figure><span class="pdl">'+esc(fmt(x.date,{wd:1}))+(n?' · '+esc(TX(n.name)):'')+'</span></a>'};
+    const dl=document.createElement('div');dl.id='pdlg';dl.setAttribute('role','dialog');dl.setAttribute('aria-modal','true');dl.setAttribute('aria-label',U('Photos of the day'));
+    dl.innerHTML='<button type="button" class="pdx">'+esc(U('✕ Close'))+'</button><div class="pdh"><b>'+esc(U('Photos of the day'))+'</b><span>'+esc(U('Tap one to see that day'))+'</span></div><div class="pdrow">'+PS.map(card).join('')+'</div>';
+    document.body.appendChild(dl);document.documentElement.style.overflow='hidden';dl.querySelectorAll('.pol').forEach(fg=>PK.fill(fg));
+    let gone=false;const close=(pop)=>{if(gone)return;gone=true;removeEventListener('popstate',onPop);removeEventListener('keydown',onKey);document.documentElement.style.overflow='';dl.classList.add('out');setTimeout(()=>dl.remove(),200);if(!pop){try{if(history.state&&history.state.PD)history.back()}catch(e){}}};
+    const onPop=()=>close(true),onKey=e=>{if(e.key==='Escape')close()};
+    try{history.pushState({PD:1},'')}catch(e){}addEventListener('popstate',onPop);addEventListener('keydown',onKey);
+    dl.addEventListener('click',e=>{if(e.target.closest('.pdx')||e.target===dl||e.target.classList.contains('pdrow')||e.target.classList.contains('pdh')){close();return}
+      const a=e.target.closest('.pdc');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);close();setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:VRM?'auto':'smooth',block:'start'})},260)}});
+    dl.querySelector('.pdx').focus({preventScroll:true})}
   // doodles: hand-drawn line art after Tina's two pictures (lemons, umbrella, sun, deckchair, citrus sprig, coffee, paper plane, hills)
   const o='class="o"',R='<g filter="url(#rough)">',E='</g>';
   // the doodle library comes from the repo (familymap/doodles/*.svg + doodles.json), baked in by the build
@@ -818,7 +852,7 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
 const VW=$('vw'),vcar=VW.querySelector('.vcar');let vPost=null,vOpen=false;
 const vItems=()=>[...vcar.children];
 function vIdx(){return Math.round(vcar.scrollLeft/(vcar.clientWidth||1))}
-function vSync(){const k=vIdx(),it=vItems(),f=it[k];if(!f)return;VW.querySelector('.vtop small').innerHTML=(f.dataset.place?'📍 '+esc(f.dataset.place)+' · ':'')+(k+1)+' of '+it.length+(vHint?'<span class="vh">'+U('Swipe sideways for more · swipe down to close')+'</span>':'');
+function vSync(){const k=vIdx(),it=vItems(),f=it[k];if(!f)return;{const m=f.querySelector('img'),v=f.querySelector('video'),s=m&&(m.currentSrc||m.getAttribute('src'))||v&&v.getAttribute('poster');const bg=VW.querySelector('.vbg');if(bg&&s&&bg._s!==s){bg._s=s;bg.style.backgroundImage='url("'+s.replace(/["\\]/g,'')+'")'}}VW.querySelector('.vtop small').innerHTML=(f.dataset.place?'📍 '+esc(f.dataset.place)+' · ':'')+(k+1)+' of '+it.length+(vHint?'<span class="vh">'+U('Swipe sideways for more · swipe down to close')+'</span>':'');
   VW.querySelector('.vbot').innerHTML='';VW.querySelector('.vnav.p').disabled=k===0;VW.querySelector('.vnav.n').disabled=k===it.length-1;
   it.forEach((x,i)=>{const v=x.querySelector('video');if(v){if(i===k){if(!v.getAttribute('src')&&!v._ld){v._ld=1;PK.vid(x.dataset.k,x.dataset.v).then(u=>{if(u){v.src=u;if(vOpen&&vIdx()===i)v.play().catch(()=>{})}else v._ld=0})}else v.play().catch(()=>{})}else v.pause()}});
   const cv_=f.querySelector('video'),sb=VW.querySelector('.vsnd');sb.style.display=cv_?'block':'none';if(cv_)sb.textContent=cv_.muted?'🔇':'🔊'}
@@ -826,11 +860,28 @@ let vHint=true;function openV(post,k){setTimeout(()=>{vHint=false;if(vOpen)vSync
   const head=post.querySelector('.ph .dayh');
   const h4=post.closest('li').querySelector('h3');VW.querySelector('.vtop b').textContent=(head&&head.tagName==='H4'?head.childNodes[0].textContent:'')||(h4?h4.childNodes[0].textContent.trim():'');
   const fs_=[...post.querySelector('.car').children];vcar.innerHTML=fs_.map(f=>{const i=f.querySelector('img'),v=f.querySelector('video'),ps=v&&v.getAttribute('poster'),is=i&&i.getAttribute('src');return '<div class="vs" data-place="'+esc(f.dataset.place||'')+'" data-k="'+esc(f.dataset.k||'')+'" data-v="'+esc(f.dataset.v||'')+'">'+(v?'<video playsinline loop preload="metadata"'+(ps?' poster="'+esc(ps)+'"':'')+(v.getAttribute('src')?' src="'+esc(v.getAttribute('src'))+'"':'')+'></video>':'<img'+(is?' src="'+esc(is)+'"':'')+' alt="'+esc(i.alt)+'">')+'</div>'}).join('');
-  fs_.forEach((f,j)=>{const el=vcar.children[j].firstElementChild;if(!f.dataset.k)return;const sz=el.tagName==='VIDEO'?PK.feed():PK.big();PK.get(f.dataset.k,f.dataset.v,sz).then(s=>{if(el.tagName==='VIDEO')el.poster=s;else el.src=s})});
-  VW.classList.add('on');vOpen=true;document.documentElement.style.overflow='hidden';vcar.style.transform='';vcar.style.opacity='';
-  requestAnimationFrame(()=>{vcar.scrollLeft=k*vcar.clientWidth;vSync()});try{history.pushState({VW:1},'')}catch(e){}VW.querySelector('.vx').focus({preventScroll:true})}
-function closeV(fromPop){if(!vOpen)return;vOpen=false;const k=vIdx();vItems().forEach(x=>{const v=x.querySelector('video');if(v)v.pause()});VW.classList.remove('on');vcar.innerHTML='';document.documentElement.style.overflow='';
-  if(vPost){const car=vPost.querySelector('.car');car.scrollLeft=k*car.clientWidth;setIdx(vPost);playIn(vPost)}if(!fromPop){try{if(history.state&&history.state.VW)history.back()}catch(e){}}}
+  fs_.forEach((f,j)=>{const el=vcar.children[j].firstElementChild;if(!f.dataset.k)return;const sz=el.tagName==='VIDEO'?PK.feed():PK.big();PK.get(f.dataset.k,f.dataset.v,sz).then(s=>{if(el.tagName==='VIDEO')el.poster=s;else el.src=s;if(vOpen&&j===vIdx())vSync()})});
+  const src=vThumb(post,k);VW.style.setProperty('--va','0');VW.classList.add('on');vOpen=true;document.documentElement.style.overflow='hidden';vcar.style.transform='';vcar.style.opacity='';
+  vcar.scrollLeft=k*vcar.clientWidth;vSync();try{history.pushState({VW:1},'')}catch(e){}VW.querySelector('.vx').focus({preventScroll:true});
+  const el=vcar.children[k]&&vcar.children[k].firstElementChild;
+  vReady(el).then(()=>{if(!vOpen)return;requestAnimationFrame(()=>{VW.classList.add('anim');VW.style.setProperty('--va','1');
+    const L=el&&vLay(el);if(VRM||!src||!L||!L.width){vcar.animate&&!VRM&&vcar.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:220,easing:VEASE});return}
+    if(el.animate)el.animate([{transform:vFit(L,src)},{transform:'none'}],{duration:300,easing:VEASE})})})}
+// zoom helpers (Matt 11 Dec: the viewer felt clunky): the photo grows out of / shrinks back into its spot in the feed
+const VEASE='cubic-bezier(.2,.8,.2,1)',VRM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function vThumb(post,k){const s=post&&post.querySelector('.car').children[k],r=s&&s.getBoundingClientRect();return r&&r.width&&r.bottom>0&&r.top<innerHeight?r:null}
+function vLay(el){const tr=el.style.transform;el.style.transform='none';const r=el.getBoundingClientRect();el.style.transform=tr;return r}
+function vFit(L,R){return 'translate('+(R.left+R.width/2-L.left-L.width/2)+'px,'+(R.top+R.height/2-L.top-L.height/2)+'px) scale('+Math.max(.05,R.width/L.width)+')'}
+function vReady(el){if(!el)return Promise.resolve();const ok=el.tagName==='IMG'?(el.decode?el.decode().catch(()=>{}):Promise.resolve()):Promise.resolve();return Promise.race([ok,new Promise(r=>setTimeout(r,160))])}
+function closeV(fromPop){if(!vOpen)return;vOpen=false;const k=vIdx();vItems().forEach(x=>{const v=x.querySelector('video');if(v)v.pause()});
+  if(vPost){const car=vPost.querySelector('.car');car.scrollLeft=k*car.clientWidth;setIdx(vPost)}
+  if(!fromPop){try{if(history.state&&history.state.VW)history.back()}catch(e){}}
+  const el=vcar.children[k]&&vcar.children[k].firstElementChild,src=vThumb(vPost,k),done=()=>{if(vOpen)return;VW.classList.remove('on','anim');VW.style.removeProperty('--va');vcar.innerHTML='';vcar.style.transform='';document.documentElement.style.overflow='';if(vPost)playIn(vPost)};
+  VW.classList.add('anim');VW.style.setProperty('--va','0');
+  if(VRM||!el||!el.animate){done();return}
+  const L=vLay(el),cur=getComputedStyle(el).transform,from=cur&&cur!=='none'?cur:'none';
+  const a=src&&L.width?el.animate([{transform:from},{transform:vFit(L,src)}],{duration:260,easing:VEASE,fill:'forwards'}):el.animate([{transform:from,opacity:1},{transform:from+' scale(.94)',opacity:0}],{duration:200,easing:VEASE,fill:'forwards'});
+  a.onfinish=done;setTimeout(done,400)}
 addEventListener('popstate',()=>closeV(true));
 let vt;vcar.addEventListener('scroll',()=>{clearTimeout(vt);vt=setTimeout(vSync,60)},{passive:true});
 VW.querySelector('.vx').addEventListener('click',()=>closeV());
@@ -845,8 +896,12 @@ addEventListener('keydown',e=>{if(!vOpen)return;if(e.key==='Escape')closeV();if(
 // swipe down to close (Instagram / Photos style)
 let sy=null,sx=0,dy=0,vert=null;
 vcar.addEventListener('touchstart',e=>{if(e.touches.length!==1){sy=null;return}sy=e.touches[0].clientY;sx=e.touches[0].clientX;dy=0;vert=null},{passive:true});
-vcar.addEventListener('touchmove',e=>{if(sy==null)return;const y=e.touches[0].clientY-sy,x=e.touches[0].clientX-sx;if(vert==null&&(Math.abs(y)>8||Math.abs(x)>8))vert=Math.abs(y)>Math.abs(x)&&y>0;if(!vert)return;e.preventDefault();dy=Math.max(0,y);vcar.style.transition='none';vcar.style.transform='translateY('+dy+'px) scale('+(1-Math.min(dy,400)/2000)+')';VW.style.background='rgb(0 0 0/'+(1-Math.min(dy,300)/400)+')'},{passive:false});
-vcar.addEventListener('touchend',()=>{if(sy==null)return;vcar.style.transition='';if(vert&&dy>110){closeV()}else{vcar.style.transform=''}VW.style.background='';sy=null});
+let dx=0,dEl=null,dRaf=0;
+vcar.addEventListener('touchmove',e=>{if(sy==null)return;const y=e.touches[0].clientY-sy,x=e.touches[0].clientX-sx;if(vert==null&&(Math.abs(y)>8||Math.abs(x)>8)){vert=Math.abs(y)>Math.abs(x)&&y>0;if(vert){const s=vItems()[vIdx()];dEl=s&&s.firstElementChild;VW.classList.remove('anim')}}if(!vert||!dEl)return;e.preventDefault();dy=Math.max(0,y);dx=x;
+  if(!dRaf)dRaf=requestAnimationFrame(()=>{dRaf=0;if(!dEl)return;dEl.style.transform='translate('+dx*.5+'px,'+dy+'px) scale('+(1-Math.min(dy,500)/1400)+')';VW.style.setProperty('--va',String(Math.max(0,1-dy/420)))})},{passive:false});
+vcar.addEventListener('touchend',()=>{if(sy==null)return;sy=null;cancelAnimationFrame(dRaf);dRaf=0;const el=dEl;dEl=null;if(!vert||!el)return;
+  if(dy>100){closeV();return}
+  VW.classList.add('anim');VW.style.setProperty('--va','1');const cur=el.style.transform;el.style.transform='';if(el.animate&&cur)el.animate([{transform:cur},{transform:'none'}],{duration:240,easing:VEASE})});
 // ---------- map ----------
 const box=$('mapbox'),cv=$('cv'),ctx=cv.getContext('2d');
 let paths=[],vw=0,vh=0,dpr=1,view={k:1,x:0,y:0},prog=ci,anim=0;
