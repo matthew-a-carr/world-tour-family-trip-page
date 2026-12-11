@@ -36,6 +36,14 @@ phone width from 320 to 460 px (all iPhones and Android phones), tablets and lap
 of any doodle touches visible text. Run it locally after `uv run build-site` before pushing a template change. Fix a
 failure by reserving space (padding beside the text) rather than nudging the doodle a few pixels.
 
+## Stat pictures
+
+The hero stats show a doodle (or flag) to the left of each number: `pack` by days, the flags of countries visited,
+`compass` by km, and one transport doodle per journey type (`plane`, `bus`, `car`, `boat`, `moped`, `train`; emoji if one is
+missing). Syne's figures are old-style, so each icon is centred on the short figures (baseline to the top of "0") with a
+`translateY(.064em)`. `tests/layout/stats-align.test.cjs` (CI, same sizes as above) fails if an icon is more than 1.5 px off
+that centre, touches its number, or a stat spills out of its column. Shared sizes and server: `tests/layout/common.cjs`.
+
 ## Adding a doodle (nightly job step 1b3, or by hand)
 
 1. If nothing in `doodles.json` fits a new place, food, animal or activity (temples at Angkor, elephants or yoga in

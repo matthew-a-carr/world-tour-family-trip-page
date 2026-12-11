@@ -58,9 +58,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stat b{display:block;font:600 clamp(25px,3.4vw,36px)/1.15 var(--serif);white-space:nowrap}
 .stat span{font-size:13px;color:var(--hero-soft)}
 .stat b.j{font-size:clamp(19px,2.4vw,24px);line-height:1.6}
-.stat .si{display:inline-block;width:var(--si,30px);height:var(--si,30px);vertical-align:-3px;margin-right:6px}.stat .si svg{width:100%;height:100%;display:block;overflow:visible}
-.stat .fl{display:inline-block;font-size:calc(var(--si,30px)*.8);line-height:1;margin-right:6px;vertical-align:-3px}
-.stat b.j{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 16px;align-items:center;font:600 clamp(20px,2.4vw,26px)/1.15 var(--serif)}.stat b.j .jm{display:inline-flex;align-items:center;white-space:nowrap}.stat b.j .si{margin-right:3px;vertical-align:0}.stat b span{font:inherit;color:inherit;opacity:1}
+.stat b:has(.si,.fl){display:flex;align-items:center}.stat .si{flex:none;display:inline-block;width:var(--si,30px);height:var(--si,30px);margin-right:8px;transform:translateY(.064em)}.stat .si svg{width:100%;height:100%;display:block;overflow:visible}
+.stat .fl{flex:none;display:inline-block;font-size:calc(var(--si,30px)*.8);line-height:1;margin-right:8px;transform:translateY(.064em)}
+.stat b.j{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 16px;align-items:center;font:600 clamp(20px,2.4vw,26px)/1.15 var(--serif)}.stat b.j .jm{display:inline-flex;align-items:center;white-space:nowrap}.stat b.j .si{margin-right:4px}.stat b span{font:inherit;color:inherit;opacity:1}
 @media (max-width:700px){.stat{--si:26px}}
 
 .prog{height:6px;border-radius:3px;background:var(--hero-line);margin-top:22px;overflow:hidden}
@@ -753,12 +753,12 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
   document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>');
   const hw=document.querySelector('.hero .wrap');
   // stats as pictures (Matt 11 Dec): backpack by days, flags by countries, compass by km, transport doodles for journeys
-  (()=>{const st=$('stats');if(!st||st.children.length!==4)return;const ic=k=>DD[k]?'<i class="si">'+svg(k)+'</i>':'';const b=[...st.children].map(c=>c.querySelector('b'));
+  (()=>{const st=$('stats');if(!st||st.children.length!==4)return;const ic=k=>DD[k]?'<i class="si">'+svg(k)+'</i>':'';const b=[...st.children].map(c=>c.querySelector('b'));b.slice(0,3).forEach(x=>{x.innerHTML='<span class="n">'+x.innerHTML+'</span>'});
     b[0].insertAdjacentHTML('afterbegin',ic('pack'));
     const fl=[...countries].map(cc=>(C[cc]||['',''])[1]).filter(Boolean).join(' ');if(fl)b[1].insertAdjacentHTML('afterbegin','<span class="fl">'+esc(fl)+'</span>');
     b[2].insertAdjacentHTML('afterbegin',ic('compass'));
     const DM={flight:'plane',train:'train',bus:'bus',car:'car',boat:'boat',moto:'moped'},en=Object.entries(legs);
-    if(en.length&&en.every(([k])=>DD[DM[k]]))b[3].innerHTML=en.map(([k,v])=>'<span class="jm" role="img" aria-label="'+esc(MODE[k][1]+' '+v)+'">'+ic(DM[k])+'<span aria-hidden="true">'+v+'</span></span>').join('')})();
+    if(en.length&&en.every(([k])=>DD[DM[k]]))b[3].innerHTML=en.map(([k,v])=>'<span class="jm" role="img" aria-label="'+esc(MODE[k][1]+' '+v)+'">'+ic(DM[k])+'<span class="n" aria-hidden="true">'+v+'</span></span>').join('')})();
   const tid=$('tid');if(tid)['sun','us'].forEach(k=>{if(DD[k])tid.insertAdjacentHTML('beforeend','<i class="ti '+k+'">'+svg(k)+'</i>')});  // sun + the two of us in the title
   put(hw,'pack','--s:50px;bottom:30px;left:-6px;--r:-6deg','packpos');
   put(hw,'roo','--s:54px;bottom:30px;right:4px;--r:0deg','roopos');

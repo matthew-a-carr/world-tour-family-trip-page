@@ -31,11 +31,11 @@ jobs:
         env:
           ALBUM_TOKEN: ${{ secrets.ALBUM_TOKEN }}
         run: uv run check-site
-      - name: Doodles never cover text (every phone width 320-460 px, tablets, laptops)
+      - name: Doodles never cover text; stat pictures centred (every phone width 320-460 px, tablets, laptops)
         run: |
           npm i --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
-          node --test tests/layout/doodles-clear.test.cjs
+          node --test tests/layout/doodles-clear.test.cjs tests/layout/stats-align.test.cjs
       - uses: actions/upload-artifact@v4
         with: { name: site, path: site/, include-hidden-files: true, retention-days: 7 }
       - name: Function and Worker
