@@ -152,10 +152,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:600px){.post{margin-left:calc(-1*(max(5vw,16px) + 38px));width:100vw;max-width:none}.car{border-radius:0;max-height:none}.post .dots,.post .pcap{padding:0 16px}.post .pcap{text-align:left}}
 .cnt{position:absolute;top:10px;right:10px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;pointer-events:none}
 .snd{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgb(16 15 14/.62);color:#fff;font-size:15px;line-height:34px;padding:0}
-.live{position:absolute;left:10px;top:40px;z-index:2;display:flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;background:rgb(16 15 14/.45);
+.sl[data-lv] .nb{top:40px}
+.live{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;gap:4px;padding:5.5px 9px 5.5px 6px;border-radius:999px;background:rgb(16 15 14/.45);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background .2s}
-.live svg{width:15px;height:15px;display:block}.live b{font:inherit}.live.on{background:rgb(16 15 14/.7)}.live.on .r3{animation:lvspin 2.4s linear infinite;transform-origin:50% 50%}
+.live svg{width:14px;height:14px;display:block}.live b{font:inherit}.live.on{background:rgb(16 15 14/.7)}.live.on .r3{animation:lvspin 2.4s linear infinite;transform-origin:50% 50%}
 @keyframes lvspin{to{transform:rotate(1turn)}}
+.sl,#vw .vs{-webkit-user-select:none;user-select:none}.sl img,#vw .vs img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .lvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:1;transform-origin:50% 50%}.lvv.on{opacity:1;transition-duration:.18s}
 #vw .vs{position:relative}#vw .vs video.lvv{position:absolute;inset:auto;max-width:none;max-height:none;object-fit:fill}#vw .vlive{left:12px;top:calc(var(--vb,56px) + 10px);z-index:3;display:none}
 .vlen{position:absolute;left:10px;top:40px;background:rgb(16 15 14/.62);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;pointer-events:none}
@@ -733,7 +735,7 @@ const newStop=n=>!!(lastSeen&&been(n)&&n.kind!=='start'&&n.kind!=='transit'&&n.f
 // ---------- story ----------
 $('story').innerHTML=N.filter(n=>(n.kind!=='start'||(n.photos||[]).length)&&been(n)).reverse().map(n=>{const here=n===cur,m=MODE[n.mode];
   if(n.kind==='transit')return '<li class="tr'+(here?' here':'')+'"><div class="when">'+esc(fmt(n.first,{wd:1}))+'</div><h3>'+(m?m[0]+' ':'')+esc(TX(n.line))+'</h3></li>';
-  const card=p=>{const v=!!p.video,src='photos/'+encodeURIComponent(p.file),ar=p.w?' width="'+(+p.w)+'" height="'+(+p.h)+'"':'';return '<figure class="sl" data-place="'+esc(TX(p.place||''))+'" data-k="'+esc(p.file.replace(/\.jpg$/,''))+'" data-v="'+esc(p.v||'')+'"'+(p.lv&&!v?' data-lv="1"':'')+(p.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(p.lq)?' style="background-image:url('+p.lq+')"':'')+'><span class="heart" aria-hidden="true">❤️</span>'+(isNew(p)?'<span class="nb">'+U('NEW')+'</span>':'')+(v?'<video muted playsinline loop preload="none"'+ar+'></video><span class="vlen">▶ '+(p.dur?Math.floor(p.dur/60)+':'+String(p.dur%60).padStart(2,'0'):'')+'</span><button type="button" class="snd" aria-label="'+U('Sound on')+'">🔇</button>':'<img decoding="async" alt=""'+esc(p.caption||U('Photo from {p}',{p:n.name}))+'"'+ar+'>'+(p.lv?LVB():''))+'</figure>'};
+  const card=p=>{const v=!!p.video,src='photos/'+encodeURIComponent(p.file),ar=p.w?' width="'+(+p.w)+'" height="'+(+p.h)+'"':'';return '<figure class="sl" data-place="'+esc(TX(p.place||''))+'" data-k="'+esc(p.file.replace(/\.jpg$/,''))+'" data-v="'+esc(p.v||'')+'"'+(p.lv&&!v?' data-lv="1"':'')+(p.lq&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(p.lq)?' style="background-image:url('+p.lq+')"':'')+'><span class="heart" aria-hidden="true">❤️</span>'+(isNew(p)?'<span class="nb">'+U('NEW')+'</span>':'')+(v?'<video muted playsinline loop preload="none"'+ar+'></video><span class="vlen">▶ '+(p.dur?Math.floor(p.dur/60)+':'+String(p.dur%60).padStart(2,'0'):'')+'</span><button type="button" class="snd" aria-label="'+U('Sound on')+'">🔇</button>':'<img decoding="async" draggable="false" alt=""'+esc(p.caption||U('Photo from {p}',{p:n.name}))+'"'+ar+'>'+(p.lv?LVB():''))+'</figure>'};
   const byDay={};(n.photos||[]).forEach(p=>(byDay[p.date||n.first]=byDay[p.date||n.first]||[]).push(p));
   const days=Object.keys(byDay).sort().reverse(),multi=days.length>1||n.first!==n.last;
   const cnt=a=>{const v=a.filter(p=>p.video).length,f=a.length-v,nw=a.filter(isNew).length;return [f?U(f>1?'{n} photos':'{n} photo',{n:f}):'',v?U(v>1?'{n} videos':'{n} video',{n:v}):'',nw?U('{n} new',{n:nw}):''].filter(Boolean).join(' · ')};
@@ -747,7 +749,7 @@ const setIdx=(post)=>{const car=post.querySelector('.car'),sl=car.children,k=Mat
   const pv=post.querySelector('.nav.pv'),nx=post.querySelector('.nav.nx');if(pv){pv.disabled=k===0;nx.disabled=k===sl.length-1}
   const pl=sl[k].dataset.place;post.querySelector('.pcap').textContent=pl?'📍 '+pl:'';playIn(post)};
 const vsrc=(v,f)=>{if(v.getAttribute('src')||v._ld)return Promise.resolve();v._ld=1;return PK.vid(f.dataset.k,f.dataset.v).then(u=>{if(u)v.src=u;else v._ld=0})};
-const playIn=post=>{const k=post._k||0;[...post.querySelector('.car').children].forEach((f,i)=>{const v=f.querySelector('video:not(.lvv)');if(!v)return;if(i===k&&post._vis){vsrc(v,f).then(()=>{if(post._vis&&(post._k||0)===i)v.play().catch(()=>{})})}else v.pause()})};
+const playIn=post=>{const k=post._k||0;[...post.querySelector('.car').children].forEach((f,i)=>{if(i===k&&post._vis&&f.dataset.lv)PK.live(f.dataset.k,f.dataset.v);const v=f.querySelector('video:not(.lvv)');if(!v)return;if(i===k&&post._vis){vsrc(v,f).then(()=>{if(post._vis&&(post._k||0)===i)v.play().catch(()=>{})})}else v.pause()})};
 const vis=new IntersectionObserver(es=>es.forEach(e=>{const post=e.target;post._vis=e.intersectionRatio>=.6;if(!post._vis)post.querySelectorAll('video:not(.lvv)').forEach(v=>{v.pause();v.muted=true;const b=v.parentNode.querySelector('.snd');if(b)b.textContent='🔇'});playIn(post)}),{threshold:[0,.6]});
 posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>setIdx(post),60)},{passive:true});vis.observe(post);
   post.addEventListener('click',e=>{if(car._lpT&&Date.now()-car._lpT<450)return;const lb=e.target.closest('.live');if(lb){const f=lb.closest('.sl');if(f&&!f._lvOn)LV.play(f);return}const nv=e.target.closest('.nav');if(nv){car.scrollBy({left:(nv.classList.contains('nx')?1:-1)*car.clientWidth,behavior:'smooth'});return}
@@ -772,12 +774,20 @@ const LV=(()=>{
     h._lvOn=true;const b=badge(h);if(b)b.classList.add('on');
     PK.live(h.dataset.k,h.dataset.v).then(u=>{if(!u||!h._lvOn){if(!u)stop(h);return}if(vd.getAttribute('src')!==u)vd.src=u;try{vd.currentTime=0}catch(e){}vd.play().catch(()=>stop(h))})};
   // hold still a moment to play, play until let go; moving first (scrolling, swiping) cancels
+  // hold still a moment to play, play until let go; moving first (scrolling, swiping) cancels. Touch uses touch events: on iPhone a
+  // hold inside the swipe strip can end in pointercancel even though the finger is still down (Matt 11 Dec: didn't work in the feed)
   const hold=(root,find)=>{let t=0,x0=0,y0=0,h=null;
     const end=()=>{clearTimeout(t);t=0;if(h&&h._lvOn){stop(h);root._lpT=Date.now()}h=null};
-    root.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.live,button'))return;const f=find(e);if(!f)return;x0=e.clientX;y0=e.clientY;h=f;t=setTimeout(()=>{t=0;play(f)},280)});
-    root.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>8){clearTimeout(t);t=0;h=null}});
-    ['pointerup','pointercancel','pointerleave'].forEach(n=>root.addEventListener(n,end));
-    root.addEventListener('contextmenu',e=>{if(find(e))e.preventDefault()})};
+    const start=(f,x,y)=>{x0=x;y0=y;h=f;PK.live(f.dataset.k,f.dataset.v);clearTimeout(t);t=setTimeout(()=>{t=0;if(h===f)play(f)},260)};
+    const move=(x,y)=>{if(!h)return;if(Math.hypot(x-x0,y-y0)>10){if(t){clearTimeout(t);t=0;h=null}else end()}};
+    root.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.live,button')){end();return}const f=find(e);if(!f)return;const p=e.touches[0];start(f,p.clientX,p.clientY)},{passive:true});
+    root.addEventListener('touchmove',e=>{const p=e.touches[0];if(p)move(p.clientX,p.clientY)},{passive:true});
+    root.addEventListener('touchend',end);root.addEventListener('touchcancel',end);
+    root.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button||e.target.closest('.live,button'))return;const f=find(e);if(f)start(f,e.clientX,e.clientY)});
+    root.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')move(e.clientX,e.clientY)});
+    ['pointerup','pointerleave'].forEach(n=>root.addEventListener(n,e=>{if(e.pointerType==='mouse')end()}));
+    root.addEventListener('contextmenu',e=>{if(find(e))e.preventDefault()});
+    root.addEventListener('dragstart',e=>{if(find(e))e.preventDefault()})};
   // laptops: hovering the badge plays, like Photos on a Mac
   const hover=(root,host)=>{root.addEventListener('pointerover',e=>{const b=e.target.closest('.live');if(b&&e.pointerType==='mouse'){const h=host(b);if(h&&!h._lvOn)play(h)}});
     root.addEventListener('pointerout',e=>{const b=e.target.closest('.live');if(b&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget)){const h=host(b);if(h)stop(h)}})};
