@@ -58,9 +58,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stat b{display:block;font:600 clamp(25px,3.4vw,36px)/1.15 var(--serif);white-space:nowrap}
 .stat span{font-size:13px;color:var(--hero-soft)}
 .stat b.j{font-size:clamp(19px,2.4vw,24px);line-height:1.6}
-.stat .si{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-right:.22em}.stat .si svg{width:100%;height:100%;display:block;overflow:visible}
-.stat .fl{font-size:.62em;margin-right:.3em;vertical-align:.12em;letter-spacing:.08em}
-.stat b.j{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}.stat b.j .jm{display:inline-flex;align-items:center;gap:3px}.stat b.j .si{width:1.55em;height:1.55em;margin:0}
+.stat .si{display:inline-block;width:var(--si,30px);height:var(--si,30px);vertical-align:-3px;margin-right:6px}.stat .si svg{width:100%;height:100%;display:block;overflow:visible}
+.stat .fl{display:inline-block;font-size:calc(var(--si,30px)*.8);line-height:1;margin-right:6px;vertical-align:-3px}
+.stat b.j{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 16px;align-items:center;font:600 clamp(20px,2.4vw,26px)/1.15 var(--serif)}.stat b.j .jm{display:inline-flex;align-items:center;white-space:nowrap}.stat b.j .si{margin-right:3px;vertical-align:0}.stat b span{font:inherit;color:inherit;opacity:1}
+@media (max-width:700px){.stat{--si:26px}}
 
 .prog{height:6px;border-radius:3px;background:var(--hero-line);margin-top:22px;overflow:hidden}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--hi));border-radius:3px}
