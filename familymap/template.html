@@ -791,8 +791,9 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
       // dir -1 = newer: the newer photo comes out from behind, swings round and lands on top.
       const go=(dir,from,fromBk,v)=>{if(busy)busy.forEach(a=>a.finish());const j=pi+dir;
         if(!PS[j]){top.animate([{transform:from||FR},{transform:T(-dir*14,0,-dir*1.5,1)},{transform:FR}],{duration:420,easing:SPR});if(fromBk)bk.animate([{transform:fromBk},{transform:BK}],{duration:420,easing:SPR});return}
-        const W=top.offsetWidth||260,D=720,turn=.36,sp=Math.min(1.6,Math.max(1,Math.abs(v||0)/.8));
-        const out=s=>T(s*W*.9*sp,-W*.05,s*12,1.02),done=()=>{busy=null;pi=j;bk.getAnimations().concat(top.getAnimations()).forEach(a=>a.cancel());behind();ui();pre(pi+2);pre(pi-1)};
+        const W=top.offsetWidth||260,D=680,turn=.4,sp=Math.min(1.12,Math.max(1,Math.abs(v||0)/1.2));
+        // only far enough to clear the pile (Matt 11 Dec: off the page was too big), a light tilt, no grow
+        const out=s=>T(s*W*.68*sp,-W*.03,s*6,1),done=()=>{busy=null;pi=j;bk.getAnimations().concat(top.getAnimations()).forEach(a=>a.cancel());behind();ui();pre(pi+2);pre(pi-1)};
         if(VRM||!top.animate){if(dir<0)put1(bk,PS[j]);swap();done();return}
         let a,b;
         if(dir>0){a=top;b=bk;swap();
