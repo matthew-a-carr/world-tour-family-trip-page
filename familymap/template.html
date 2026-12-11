@@ -757,7 +757,7 @@ posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.a
     b[0].insertAdjacentHTML('afterbegin',ic('pack'));
     const fl=[...countries].map(cc=>(C[cc]||['',''])[1]).filter(Boolean).join(' ');if(fl)b[1].insertAdjacentHTML('afterbegin','<span class="fl">'+esc(fl)+'</span>');
     b[2].insertAdjacentHTML('afterbegin',ic('compass'));
-    const DM={flight:'plane',train:'train',bus:'bus',car:'car',boat:'boat',moto:'moped'},en=Object.entries(legs);
+    const DM={flight:'aeroplane',train:'train',bus:'bus',car:'car',boat:'boat',moto:'moped'},en=Object.entries(legs);
     if(en.length&&en.every(([k])=>DD[DM[k]]))b[3].innerHTML=en.map(([k,v])=>'<span class="jm" role="img" aria-label="'+esc(MODE[k][1]+' '+v)+'">'+ic(DM[k])+'<span class="n" aria-hidden="true">'+v+'</span></span>').join('')})();
   const tid=$('tid');if(tid)['sun','us'].forEach(k=>{if(DD[k])tid.insertAdjacentHTML('beforeend','<i class="ti '+k+'">'+svg(k)+'</i>')});  // sun + the two of us in the title
   put(hw,'pack','--s:50px;bottom:30px;left:-6px;--r:-6deg','packpos');
@@ -860,6 +860,11 @@ const allView=()=>fit(N.map(n=>n.p),0);
 function fly(to,ms){cancelAnimationFrame(anim);if(reduce||!ms){view=to;draw();return}const from={...view},t0=performance.now();const c0=[(vw/2-from.x)/from.k,(vh/2-from.y)/from.k],c1=[(vw/2-to.x)/to.k,(vh/2-to.y)/to.k];
   const step=now=>{const t=Math.min(1,(now-t0)/ms),e=t<.5?4*t*t*t:1-(-2*t+2)**3/2;const k=Math.exp(Math.log(from.k)+(Math.log(to.k)-Math.log(from.k))*e);const cx=c0[0]+(c1[0]-c0[0])*e,cy=c0[1]+(c1[1]-c0[1])*e;view={k,x:vw/2-cx*k,y:vh/2-cy*k};draw();if(t<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 function line(pts,f){ctx.beginPath();const n=pts.length-1,m=f==null?n:f*n;ctx.moveTo(pts[0][0],pts[0][1]);for(let j=1;j<=Math.floor(m);j++)ctx.lineTo(pts[j][0],pts[j][1]);if(m<n){const j=Math.floor(m),u=m-j;ctx.lineTo(pts[j][0]+(pts[j+1][0]-pts[j][0])*u,pts[j][1]+(pts[j+1][1]-pts[j][1])*u)}ctx.stroke()}
+// map journey icons: the same transport doodles as the stats (Matt 11 Dec), drawn as images; emoji if a doodle is missing
+const MDK={flight:'aeroplane',train:'train',bus:'bus',van:'bus',car:'car',boat:'boat',moto:'moped'},MIMG={};
+function mimg(md){const k=MDK[md],d=k&&(D.doodles||{})[k];if(!d)return null;const key=md+K.ink;if(key in MIMG)return MIMG[key];MIMG[key]=null;
+  const s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><style>.o{stroke:'+K.ink+'}.o.in,.o[style*="--dwhite"]{stroke:#1d2a21}</style>'+d.s+'</svg>';
+  const im=new Image();im.onload=()=>{MIMG[key]=im;draw()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return null}
 function draw(){if(!vw)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.sea;ctx.fillRect(0,0,vw,vh);
   const {k,x,y}=view;ctx.setTransform(dpr*k,0,0,dpr*k,dpr*x,dpr*y);
   const pb=Math.min(prog,ci);const ccBeen=new Set(),ccPlan=new Set();N.forEach(n=>{if(n.i<=pb)ccBeen.add(n.cc);else{ccPlan.add(n.cc);if(n.cc2)ccPlan.add(n.cc2)}});
@@ -878,7 +883,7 @@ function draw(){if(!vw)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.
    for(let i=1;i<N.length;i++){const n=N[i],pr=N[i-1];if(pr.kind==='transit'||!n.pts||n.pts.length<2)continue;const md=n.mode||(n.km>1500?'flight':null),m=MODE[md];if(!m)continue;
      const a0=S0(n.pts[0]),b0=S0(n.pts[n.pts.length-1]);if(Math.hypot(a0[0]-b0[0],a0[1]-b0[1])<(n.kind==='transit'?40:70))continue;
      const q=S0(n.pts[n.kind==='transit'?n.pts.length-1:Math.floor(n.pts.length/2)]);if(q[0]<0||q[0]>vw||q[1]<60||q[1]>vh)continue;
-     ctx.beginPath();ctx.arc(q[0],q[1],11,0,7);ctx.fillStyle=K.halo;ctx.globalAlpha=n.i<=prog?.95:.75;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=K.edge;ctx.stroke();ctx.globalAlpha=n.i<=prog?1:.6;ctx.fillText(m[0],q[0],q[1]+1);ctx.globalAlpha=1}
+     const im=mimg(md);ctx.beginPath();ctx.arc(q[0],q[1],im?13:11,0,7);ctx.fillStyle=K.halo;ctx.globalAlpha=n.i<=prog?.95:.75;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=K.edge;ctx.stroke();ctx.globalAlpha=n.i<=prog?1:.6;if(im)ctx.drawImage(im,q[0]-10,q[1]-10,20,20);else ctx.fillText(m[0],q[0],q[1]+1);ctx.globalAlpha=1}
    ctx.textAlign='start'}
   const S=p=>[p[0]*k+x,p[1]*k+y],boxes=[],ok=b=>!boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1]);
   N.forEach(n=>{if(n.kind==='transit')return;const [sx,sy]=S(n.p);if(sx<-20||sx>vw+20||sy<-20||sy>vh+20)return;const done=n.i<=prog;ctx.beginPath();ctx.arc(sx,sy,n.kind==='country'?4.2:3.4,0,7);ctx.fillStyle=done?K.ink:K.halo;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=done?K.halo:K.fut;ctx.stroke()});

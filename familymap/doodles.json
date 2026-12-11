@@ -1,5 +1,6 @@
 {
  "_about": "One entry per familymap/doodles/<name>.svg. countries: ISO codes from places.json, or [\"*\"] for anywhere. words: lower-case words or phrases that, found in a day's caption, day name, stop name, stop line or photo places, make this doodle fit that day. anim: wob (default), spin, fly, hop, sway. days: optional YYYY-MM-DD list of days whose photos show this thing (the nightly job adds them after looking at the photos); it then always appears on those days. rough: false turns off the hand-drawn wobble (for detailed illustrations). pick: false keeps a doodle out of the daily picks (placed by the template only, e.g. us, the two of us by the sun). Drawn by the doodles skill (docs/doodles.md).",
+ "aeroplane": {"countries": ["*"], "words": ["flight", "flew", "fly", "airport", "plane", "landed", "take off"]},
  "banhmi":   {"countries": ["vn"], "words": ["banh mi", "bánh mì", "street food", "lunch", "hoi an", "saigon", "hanoi", "old quarter"]},
  "bao":      {"countries": ["vn", "th", "my", "sg"], "words": ["bao", "dumpling", "dim sum", "street food", "dinner", "market"]},
  "beers":    {"countries": ["*"], "words": ["beer", "beers", "bia", "bar", "cheers", "drinks", "pub", "sundowner"], "days": ["2026-12-03", "2026-12-10"], "anim": "hop"},
