@@ -23,7 +23,10 @@ try {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'lv-')), 'c.mp4');
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=360x480:rate=30:duration=2', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-movflags', '+faststart', f]);
   CLIP = fs.readFileSync(f);
-} catch (e) { /* no ffmpeg: the playback checks are skipped, the layout checks still run */ }
+} catch (e) {
+  // no ffmpeg: locally the playback checks are skipped; in CI that must not pass quietly
+  if (process.env.CI) throw new Error('ffmpeg is needed for the Live Photo playback tests');
+}
 
 async function page(b, srv, dev) {
   const ctx = await b.newContext(dev);
