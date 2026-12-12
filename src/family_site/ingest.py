@@ -116,9 +116,7 @@ def main() -> None:
     now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ")
     for mid in new[:limit]:
         local, off, g = info[mid]
-        if (
-            not dry and time.monotonic() - listed > LINK_LIFE
-        ):  # big batch: links expired (12 Dec, 10 of 60)
+        if not dry and time.monotonic() - listed > LINK_LIFE:  # big batch: links expired (12 Dec, 10 of 60)
             try:
                 masters = masters | album.all_records(token)[1]
                 listed = time.monotonic()

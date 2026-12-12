@@ -105,3 +105,11 @@ slides are built when the post is within two screens of the viewport and stays t
 if the day is tapped, opened in the viewer or holds photos that are new since the last visit. The same copy now opens in
 ~1.7 s. Nothing is archived or moved: every photo is on the one page at full quality (Matt's rule).
 Regression: `tests/layout/lazy-feed.test.cjs`.
+
+## Album sync must push what it processed (12 Dec 2026)
+
+`ingest` writes `photos.json`, `trail.json`, `live.json`, `live-fit.json`, `media-hq.json` and `media-1080.json`. The
+workflow stages all six, pulls with `--autostash` and **fails the run** if the push to `main` does not happen. Before,
+the two Live Photo files were left unstaged, the pull refused, nothing was pushed and the run still went green, so a
+morning's photos never reached the page (`test_album_sync_commits_every_file_ingest_writes`). The album's download links
+expire after ~20 minutes, so `ingest` lists the album again every 10 minutes during a big batch.
