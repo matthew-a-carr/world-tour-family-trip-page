@@ -1,0 +1,30 @@
+name: Deploy the page
+description: Deploy site/ to Cloudflare Pages (production on main, preview on any other branch), then tell subscribed phones about new photos.
+# Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the job's env, Node and uv already set up, and site/ built.
+runs:
+  using: composite
+  steps:
+    - name: Deploy to Cloudflare Pages
+      id: deploy
+      shell: bash
+      run: |
+        out=$(npx --yes wrangler@4 pages deploy site --project-name world-tour-family-trip-page --branch "${GITHUB_REF_NAME}" --commit-hash "${GITHUB_SHA}" --commit-dirty=true 2>&1 | tee /dev/stderr)
+        url=$(printf '%s\n' "$out" | grep -Eo 'https://[a-z0-9.-]+\.pages\.dev' | tail -1)
+        echo "url=$url" >> "$GITHUB_OUTPUT"
+    - name: Link
+      shell: bash
+      env:
+        PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+      run: |
+        if [ "${GITHUB_REF_NAME}" = main ]; then echo "### Live: https://world-tour.matthewcarr.dev" >> "$GITHUB_STEP_SUMMARY"
+        else echo "### Preview: ${PREVIEW_URL}" >> "$GITHUB_STEP_SUMMARY"; fi
+    # New-photo notifications (docs/notifications.md): after the live deploy, so the photos are there when people tap.
+    # Sends only on runs started by album sync (workflow_dispatch); other runs just report. Never fails the deploy.
+    - name: Tell subscribed phones about new photos
+      if: github.ref == 'refs/heads/main'
+      shell: bash
+      env:
+        SEND: ${{ github.event_name == 'workflow_dispatch' && '--send' || '' }}
+      run: |
+        uv sync --locked --no-dev || true
+        uv run --no-sync notify-photos $SEND | tee -a "$GITHUB_STEP_SUMMARY" || true

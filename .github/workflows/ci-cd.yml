@@ -1,10 +1,20 @@
 name: CI/CD
-# One pipeline: check (lint, tests, build site/ from familymap/, privacy check) → terraform (plan on branches, apply on main) → deploy (preview on branches, production on main). The album watcher Worker is Terraform (infra/worker.tf).
+# One pipeline: check (lint, tests, build site/ from familymap/, privacy check) → deploy (preview on branches, production on main).
+# Kept short on purpose (12 Dec 2026: the private repo's Actions minutes were on course to run out):
+# - Layout + Live Photos browser tests run when the design or build code changed, on the daily 00:05 rebuild and on a
+#   hand-started run with "full"; NOT on pushes that only change data (photo list, captions, route) or on album sync.
+# - Terraform (plan on branches, apply on main) runs only when infra/, worker/ or a workflow changed (or "full").
+#   Then the deploy waits for it in a job of its own; otherwise the check job deploys directly (one job, not three).
 on:
   push:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run the browser layout tests and Terraform too
+        type: boolean
+        default: false
   schedule:
-    - cron: '5 17 * * *'  # 00:05 ICT: rebuild so "today" moves on even when nothing was pushed
+    - cron: '5 17 * * *'  # 00:05 ICT: rebuild so "today" moves on even when nothing was pushed (+ the daily layout tests)
 permissions:
   contents: read
 concurrency:
@@ -14,8 +24,33 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      infra: ${{ steps.scope.outputs.infra }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }  # the scope step compares with the commit before this push
+      - name: What changed (which of the slow parts this run needs)
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          FULL: ${{ inputs.full }}
+        run: |
+          # Data-only files: a change to these alone needs no browser layout tests (the daily run covers them).
+          data='^(familymap/(photos|trail|live|live-fit|route|km-cache|captions|i18n|days|potd|places|geo)\.json|media-[a-z0-9-]+\.json|docs/|[^/]+\.md$)'
+          layout=true; infra=true
+          if [ "$EVENT" = workflow_dispatch ] && [ "$FULL" != true ]; then layout=false; infra=false
+          elif [ "$EVENT" = schedule ]; then infra=false
+          elif [ "$EVENT" = push ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+            printf '%s\n' "$files" | grep -v '^$' | grep -qvE "$data" || layout=false
+            printf '%s\n' "$files" | grep -qE '^(infra/|worker/|\.github/)' || infra=false
+          fi  # a new branch or a forced push has no "before": run everything
+          echo "layout=$layout" >> "$GITHUB_OUTPUT"; echo "infra=$infra" >> "$GITHUB_OUTPUT"
+          echo "Layout tests: $layout · Terraform: $infra" >> "$GITHUB_STEP_SUMMARY"
       - uses: astral-sh/setup-uv@v10.4.2  # no floating v10 tag upstream
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
@@ -31,19 +66,35 @@ jobs:
         env:
           ALBUM_TOKEN: ${{ secrets.ALBUM_TOKEN }}
         run: uv run check-site
+      - name: Function and Worker
+        run: node --check "functions/_blob/[id].js" && node --check functions/api/push.js && node --check site/sw.js && node --check worker/src/index.js && node --test worker/watcher.test.mjs functions/push.test.mjs
+      - name: Browser for the layout tests (kept between runs)
+        if: steps.scope.outputs.layout == 'true'
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.63.0-${{ runner.os }}
       - name: Layout + Live Photos regression (doodles off text, stat pictures centred, LIVE badge, hold to play, Android bar, map journey icons)
+        if: steps.scope.outputs.layout == 'true'
+        env:
+          PW_CACHED: ${{ steps.pw.outputs.cache-hit }}
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           npm i --no-save --no-package-lock playwright@1.63.0
-          npx playwright install --with-deps chromium
+          if [ "$PW_CACHED" = true ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
           node --test tests/layout/doodles-clear.test.cjs tests/layout/stats-align.test.cjs tests/layout/live-photos.test.cjs tests/layout/map-icons.test.cjs
-      - uses: actions/upload-artifact@v4
+      - name: Keep site/ for the deploy job (only when Terraform runs first)
+        if: steps.scope.outputs.infra == 'true'
+        uses: actions/upload-artifact@v4
         with: { name: site, path: site/, include-hidden-files: true, retention-days: 7 }
-      - name: Function and Worker
-        run: node --check "functions/_blob/[id].js" && node --check functions/api/push.js && node --check site/sw.js && node --check worker/src/index.js && node --test worker/watcher.test.mjs functions/push.test.mjs
+      - name: Deploy
+        if: steps.scope.outputs.infra != 'true'
+        uses: ./.github/actions/deploy
 
   infra:
     needs: check
+    if: needs.check.outputs.infra == 'true'
     runs-on: ubuntu-latest
     # One terraform run at a time across all branches (the R2 state has no lock).
     concurrency: { group: terraform, cancel-in-progress: false }
@@ -85,7 +136,7 @@ jobs:
           { echo '### Terraform outputs'; echo '```'; terraform output; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
-    needs: infra
+    needs: infra  # runs only when Terraform ran (and passed); otherwise the check job has already deployed
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -96,23 +147,5 @@ jobs:
         with: { name: site, path: site/ }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - name: Deploy to Cloudflare Pages
-        id: deploy
-        run: |
-          out=$(npx --yes wrangler@4 pages deploy site --project-name world-tour-family-trip-page --branch "${GITHUB_REF_NAME}" --commit-hash "${GITHUB_SHA}" --commit-dirty=true 2>&1 | tee /dev/stderr)
-          url=$(printf '%s\n' "$out" | grep -Eo 'https://[a-z0-9.-]+\.pages\.dev' | tail -1)
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-      - name: Link
-        run: |
-          if [ "${GITHUB_REF_NAME}" = main ]; then echo "### Live: https://world-tour.matthewcarr.dev" >> "$GITHUB_STEP_SUMMARY"
-          else echo "### Preview: ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"; fi
-      # New-photo notifications (docs/notifications.md): after the live deploy, so the photos are there when people tap.
-      # Sends only on runs started by album sync (workflow_dispatch); other runs just report. Never fails the deploy.
       - uses: astral-sh/setup-uv@v10.4.2
-        if: github.ref == 'refs/heads/main'
-      - name: Tell subscribed phones about new photos
-        if: github.ref == 'refs/heads/main'
-        continue-on-error: true
-        run: |
-          uv sync --locked --no-dev
-          uv run --no-sync notify-photos ${{ github.event_name == 'workflow_dispatch' && '--send' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: ./.github/actions/deploy

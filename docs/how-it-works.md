@@ -11,7 +11,7 @@ GitHub Actions album-sync.yml: uv run ingest
   │  new items → 2048 px WebP / 1080p video (no EXIF/GPS) → R2 bucket family-trip-media
   │  familymap/photos.json + trail.json (no exact GPS) → commit to main → start CI/CD
   ▼
-GitHub Actions ci-cd.yml: check → build site/ from familymap/ → privacy check → Terraform → Cloudflare Pages
+GitHub Actions ci-cd.yml: check → build site/ from familymap/ → privacy check → (Terraform when infra changed) → Cloudflare Pages
 
 Claude nightly job (23:03 ICT): captions + Vietnamese in the Claude project → uv run sync-inputs → familymap/ → push
 ```
@@ -53,11 +53,17 @@ photo's own "taken" time and offset, so a photo uploaded days later goes on the 
 `.github/workflows/ci-cd.yml`, on every push, on `workflow_dispatch` (album sync starts it) and daily at 00:05 ICT
 (so "today" moves on):
 
-| Job | Branch | Main |
-|---|---|---|
-| **check** | `uv sync --locked`, ruff, pytest, `uv run build-site`, `uv run check-site`, Worker tests; uploads `site/` | same |
-| **infra** | `terraform plan` | `terraform plan` then `apply` |
-| **deploy** | `wrangler pages deploy --branch <branch>` → preview URL in the run summary | production: `world-tour.matthewcarr.dev` |
+One `check` job does the lot on an ordinary run (trimmed 12 Dec 2026 to save Actions minutes; the repo is private):
+
+| Step | When |
+|---|---|
+| `uv sync --locked`, ruff, pytest, `uv run build-site`, `uv run check-site`, Function and Worker tests | every run |
+| Browser layout + Live Photos tests (`tests/layout/`) | when anything but data changed (template, doodles, build code, tests, workflows), on the daily 00:05 rebuild, on a new branch, or a hand-started run with **full** ticked. Not on data-only pushes (photo list, captions, Vietnamese, route, places, docs) or album sync |
+| Deploy (`.github/actions/deploy`): preview on a branch (URL in the run summary), production on `main`, then `notify-photos` | every run, in the `check` job |
+| Terraform (`infra` job: plan on branches, apply on `main`), then a separate `deploy` job | only when `infra/`, `worker/` or `.github/` changed, on a new branch, or **full** |
+
+The first step of the run ("What changed") decides and writes "Layout tests: … · Terraform: …" in the run summary.
+A photo update costs about 2 billed minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
 
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
   in the run summary (`https://<branch-with-dashes>.world-tour-family-trip-page.pages.dev`). Merge to `main` after Matt says go.
