@@ -139,3 +139,18 @@ def test_every_journey_in_the_route_has_a_mode_on_the_map():
     for _, m in MODES:
         assert m in page, f"mode {m} has no label in the page's MODE"
         assert m in doodle, f"mode {m} has no map doodle in MDK"
+
+
+def test_album_sync_commits_every_file_ingest_writes():
+    """12 Dec 2026: ingest wrote live.json / live-fit.json, the workflow did not stage them, the pull then refused and
+    two days of photos never reached the page while every run went green."""
+    from family_site import live as LV
+    from family_site import photolist as PL
+    from family_site.ingest import HQ, V1080
+    from family_site.paths import REPO
+
+    wf = (REPO / ".github/workflows/album-sync.yml").read_text()
+    add = next(line for line in wf.splitlines() if line.strip().startswith("git add "))
+    for f in (PL.PHOTOS, PL.TRAIL, LV.LIVE, LV.FIT, HQ, V1080):
+        assert f.relative_to(REPO).as_posix() in add.split(), f"album-sync.yml does not commit {f.name}"
+    assert "--autostash" in wf and "exit 1" in wf, "a push that fails must fail the run"

@@ -19,6 +19,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -33,6 +34,7 @@ from family_site.videos import encode
 
 HQ = REPO / "media-hq.json"
 V1080 = REPO / "media-1080.json"
+LINK_LIFE = 600  # s: the album's download links die after ~20 min (HTTP 410), so list the album again every 10
 
 
 def _get(url: str, timeout: int = 300) -> bytes:
@@ -84,6 +86,7 @@ def main() -> None:
     route = json.loads((DATA / "route.json").read_text())
     places = json.loads((DATA / "places.json").read_text())
     assets, masters = album.all_records(token)
+    listed = time.monotonic()
     live = {}
     for a in assets.values():
         m = album.master_of(a)
@@ -113,6 +116,14 @@ def main() -> None:
     now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ")
     for mid in new[:limit]:
         local, off, g = info[mid]
+        if (
+            not dry and time.monotonic() - listed > LINK_LIFE
+        ):  # big batch: links expired (12 Dec, 10 of 60)
+            try:
+                masters = masters | album.all_records(token)[1]
+                listed = time.monotonic()
+            except Exception as ex:
+                print(f"could not refresh the album links: {type(ex).__name__}")
         mst = masters[mid]
         if dry:
             print("would add", local.date().isoformat() if local else "?", "video" if album.is_video(mst) else "photo")
