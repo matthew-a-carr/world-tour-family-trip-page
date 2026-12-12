@@ -752,7 +752,9 @@ $('built').textContent=U('Last updated {d}.',{d:fmt(D.built,{y:1})});
 // ---------- posts: Instagram-style swipe, in place ----------
 const posts=[...document.querySelectorAll('#story .post')];posts.forEach(p=>p.querySelectorAll('.sl').forEach(PK.watch));
 const hyd=post=>{const mk=post&&LZ[post.id];if(!mk)return;delete LZ[post.id];const car=post.querySelector('.car'),n0=car.children.length;car.insertAdjacentHTML('beforeend',mk());[...car.children].slice(n0).forEach(PK.watch)};
-{const hio=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hio.unobserve(e.target);hyd(e.target)}}),{rootMargin:'200% 0px'}):null;
+// A day is built only if it is still near the screen a moment later, so a jump right down the page (the Coming up / Stamps tabs
+// scroll smoothly past every day) does not build the whole trip on the way.
+{const hio=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{const p=e.target;p._near=e.isIntersecting;if(p._near)setTimeout(()=>{if(p._near&&LZ[p.id]){hio.unobserve(p);hyd(p)}},250)}),{rootMargin:'200% 0px'}):null;
  posts.forEach(p=>{if(LZ[p.id]){if(hio)hio.observe(p);else hyd(p)}})}
 const setIdx=(post)=>{const car=post.querySelector('.car'),sl=car.children,k=Math.max(0,Math.min(sl.length-1,Math.round(car.scrollLeft/(car.clientWidth||1))));if(post._k===k)return;post._k=k;
   const c=post.querySelector('.cnt');if(c)c.textContent=(k+1)+'/'+sl.length;post.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i===k));

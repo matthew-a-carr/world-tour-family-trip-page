@@ -101,7 +101,7 @@ stored; today's photos show no place. The iCloud album link and token never appe
 
 At about 36 photos a day the trip ends near 14,000. Built all at once, a page that size took ~19 s to open on a mid-range
 phone (measured with a 12,565-photo copy). So each day's post starts with only its first photo; the rest of that day's
-slides are built when the post comes within two screens of the viewport (`LZ` / `hyd()` in `template.html`), and at once
+slides are built when the post is within two screens of the viewport and stays there for a quarter of a second (`LZ` / `hyd()` in `template.html`; a jump down the page does not build the days it passes), and at once
 if the day is tapped, opened in the viewer or holds photos that are new since the last visit. The same copy now opens in
 ~1.7 s. Nothing is archived or moved: every photo is on the one page at full quality (Matt's rule).
 Regression: `tests/layout/lazy-feed.test.cjs`.

@@ -44,6 +44,16 @@ test('days far from the screen wait, and every photo is there once you get to th
       assert.ok(v.open, `${w}px: viewer opened`);
       assert.strictEqual(v.inViewer, v.want, `${w}px: viewer holds ${v.inViewer} of ${v.want} photos (day had ${v.before} built)`);
       await fresh.close();
+      // jumping to the bottom of the page (the Stamps tab) must not build every day on the way past
+      const jump = await b.newPage({ viewport: { width: w, height: h } });
+      await jump.goto(`http://127.0.0.1:${s.address().port}/`);
+      await jump.addStyleTag({ content: '#story .post{margin-bottom:8000px}' }); // as long as the feed will be after a few months
+      await jump.waitForTimeout(800);
+      await jump.evaluate(() => document.getElementById('stamps').scrollIntoView());
+      await jump.waitForTimeout(2500);
+      const still = await jump.evaluate((id) => document.getElementById(id).querySelector('.car').children.length, st.mid);
+      assert.strictEqual(still, 1, `${w}px: a day in the middle (${st.mid}) was built while the page scrolled past it`);
+      await jump.close();
       await p.close();
     }
   } finally { await b.close(); s.close(); }
