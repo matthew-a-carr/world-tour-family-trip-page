@@ -96,3 +96,12 @@ and "Whole trip") and `test_every_journey_in_the_route_has_a_mode_on_the_map`.
 No hotels, refs, flight/bus numbers, times, prices or third-party names; towns only once fixed/started; photos are
 re-encoded without EXIF/GPS; exact GPS is used in memory during ingest only (place name, area, trail km) and never
 stored; today's photos show no place. The iCloud album link and token never appear in the repo (CI blocks them).
+
+## The feed builds days as you reach them (12 Dec 2026)
+
+At about 36 photos a day the trip ends near 14,000. Built all at once, a page that size took ~19 s to open on a mid-range
+phone (measured with a 12,565-photo copy). So each day's post starts with only its first photo; the rest of that day's
+slides are built when the post comes within two screens of the viewport (`LZ` / `hyd()` in `template.html`), and at once
+if the day is tapped, opened in the viewer or holds photos that are new since the last visit. The same copy now opens in
+~1.7 s. Nothing is archived or moved: every photo is on the one page at full quality (Matt's rule).
+Regression: `tests/layout/lazy-feed.test.cjs`.
