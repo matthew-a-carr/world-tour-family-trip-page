@@ -82,6 +82,9 @@
   "Cambodia": {
    "vi": "Campuchia"
   },
+  "Cantonese Assembly Hall": {
+   "vi": "Hội quán Quảng Đông"
+  },
   "Can’t see Add to Home Screen? Open this page in Safari first.": {
    "vi": "Không thấy Thêm vào Màn hình chính? Hãy mở trang này bằng Safari trước."
   },
@@ -247,6 +250,9 @@
   "Hoi An · Day trip to Hoi An": {
    "vi": "Hội An · Đi Hội An trong ngày"
   },
+  "Hoi Quan Quang Dong": {
+   "vi": "Hội Quán Quảng Đông"
+  },
   "House handed over, bags on our backs, one very long flight to Hanoi.": {
    "vi": "Nhà đã giao, ba lô trên vai, và một chuyến bay rất dài tới Hà Nội."
   },
@@ -370,11 +376,17 @@
   "Mexico City, Oaxaca and the Yucatán.": {
    "vi": "Thành phố Mexico, Oaxaca và Yucatán."
   },
+  "Moped to Hoi An for banh mi and lanterns, then cocktails back in Da Nang.": {
+   "vi": "Chạy xe máy vào Hội An ăn bánh mì, ngắm đèn lồng, rồi về Đà Nẵng nhâm nhi cocktail."
+  },
   "Moped to Hoi An for banh mi and lanterns, then rooftop beers back in Da Nang.": {
    "vi": "Đi xe máy ra Hội An ăn bánh mì, ngắm đèn lồng, tối về Đà Nẵng uống bia trên sân thượng."
   },
   "Morning arrival in Da Nang": {
    "vi": "Sáng đến Đà Nẵng"
+  },
+  "Museum of Trade Ceramics": {
+   "vi": "Bảo tàng Gốm sứ Mậu dịch"
   },
   "NEW": {
    "vi": "MỚI"
@@ -454,6 +466,9 @@
   "Off from Heathrow on the long flight to Hanoi.": {
    "vi": "Cất cánh từ Heathrow, chuyến bay dài đến Hà Nội."
   },
+  "Old House of Tan Ky": {
+   "vi": "Nhà cổ Tấn Ký"
+  },
   "On the night bus to {to}": {
    "vi": "Trên xe đêm đi {to}"
   },
@@ -486,6 +501,9 @@
   },
   "Overnight on the sleeper train to Da Nang.": {
    "vi": "Qua đêm trên tàu giường nằm đến Đà Nẵng."
+  },
+  "Overnight train down the coast, Da Nang by moped (beach, café cats, hotpot), Hoi An's old town and Son Tra's Lady Buddha.": {
+   "vi": "Tàu đêm xuôi theo bờ biển, dạo Đà Nẵng bằng xe máy (biển, mèo quán cà phê, lẩu), phố cổ Hội An và tượng Phật Bà ở Sơn Trà."
   },
   "Overnight train south, arriving in Da Nang.": {
    "vi": "Đi tàu đêm vào Nam, đến Đà Nẵng."
@@ -531,6 +549,9 @@
   },
   "Phu Quoc": {
    "vi": "Phú Quốc"
+  },
+  "Phuoc Kien Assembly Hall": {
+   "vi": "Hội quán Phúc Kiến"
   },
   "Play": {
    "vi": "Phát"
@@ -724,6 +745,9 @@
   "To Ha Giang · Pick-up for the loop": {
    "vi": "Đến Hà Giang · Lên đường đi cung đường"
   },
+  "To Saigon · The long one south": {
+   "vi": "Đến Sài Gòn · Chặng dài vào Nam"
+  },
   "Tomorrow": {
    "vi": "Ngày mai"
   },
@@ -762,6 +786,9 @@
   },
   "Waved at China from Lung Cu, then held on tight over Ma Pi Leng.": {
    "vi": "Vẫy tay chào Trung Quốc từ Lũng Cú, rồi bám chặt khi vượt đèo Mã Pí Lèng."
+  },
+  "Waved bye to Da Nang from the Lady Buddha, then noodles and the bus south.": {
+   "vi": "Chào Đà Nẵng từ chỗ tượng Phật Bà, ăn bún xong lên xe vào Nam."
   },
   "What’s next": {
    "vi": "Chặng tiếp theo"
@@ -870,6 +897,9 @@
   },
   "near Hoan Kiem": {
    "vi": "gần Hoàn Kiếm"
+  },
+  "near Hoi An": {
+   "vi": "gần Hội An"
   },
   "near Hue": {
    "vi": "gần Huế"
