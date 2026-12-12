@@ -58,7 +58,7 @@ One `check` job does the lot on an ordinary run (trimmed 12 Dec 2026 to save Act
 | Step | When |
 |---|---|
 | `uv sync --locked`, ruff, pytest, `uv run build-site`, `uv run check-site`, Function and Worker tests | every run |
-| Browser layout + Live Photos tests (`tests/layout/`) | when anything but data changed (template, doodles, build code, tests, workflows), on the daily 00:05 rebuild, on a new branch, or a hand-started run with **full** ticked. Not on data-only pushes (photo list, captions, Vietnamese, route, places, docs) or album sync |
+| Browser layout + Live Photos tests (`tests/layout/`) | when anything but data changed (template, doodles, build code, tests, workflows, and the words on the page: captions, Vietnamese, day names, place lines, so the nightly push is tested before it deploys), on the daily 00:05 rebuild, on a new branch, or a hand-started run with **full** ticked. Not on data-only pushes (photo list, Live Photo lists, route, km cache, photo of the day, docs) or album sync |
 | Deploy (`.github/actions/deploy`): preview on a branch (URL in the run summary), production on `main`, then `notify-photos` | every run, in the `check` job |
 | Terraform (`infra` job: plan on branches, apply on `main`), then a separate `deploy` job | only when `infra/`, `worker/` or `.github/` changed, on a new branch, or **full** |
 

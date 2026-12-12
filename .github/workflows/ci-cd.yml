@@ -2,7 +2,7 @@ name: CI/CD
 # One pipeline: check (lint, tests, build site/ from familymap/, privacy check) → deploy (preview on branches, production on main).
 # Kept short on purpose (12 Dec 2026: the private repo's Actions minutes were on course to run out):
 # - Layout + Live Photos browser tests run when the design or build code changed, on the daily 00:05 rebuild and on a
-#   hand-started run with "full"; NOT on pushes that only change data (photo list, captions, route) or on album sync.
+#   hand-started run with "full"; NOT on pushes that only change data (photo list, route) or on album sync.
 # - Terraform (plan on branches, apply on main) runs only when infra/, worker/ or a workflow changed (or "full").
 #   Then the deploy waits for it in a job of its own; otherwise the check job deploys directly (one job, not three).
 on:
@@ -40,7 +40,9 @@ jobs:
           FULL: ${{ inputs.full }}
         run: |
           # Data-only files: a change to these alone needs no browser layout tests (the daily run covers them).
-          data='^(familymap/(photos|trail|live|live-fit|route|km-cache|captions|i18n|days|potd|places|geo)\.json|media-[a-z0-9-]+\.json|docs/|[^/]+\.md$)'
+          # Words on the page (captions, Vietnamese, day names, place lines) are NOT data: a longer line can push a doodle
+          # onto text, so the nightly push runs the layout tests before it deploys (Matt, 12 Dec 2026).
+          data='^(familymap/(photos|trail|live|live-fit|route|km-cache|potd|geo)\.json|media-[a-z0-9-]+\.json|docs/|[^/]+\.md$)'
           layout=true; infra=true
           if [ "$EVENT" = workflow_dispatch ] && [ "$FULL" != true ]; then layout=false; infra=false
           elif [ "$EVENT" = schedule ]; then infra=false
