@@ -79,6 +79,12 @@ Other emoji for the same thing are mapped to the page's own (🚍→🚌, 🚄�
 falls back to words (bus, coach, train, flight, ferry, minibus, taxi, motorbike). A stop with text but no mode prints
 `MODE?`. The route reaches the page twice a day: the 6:41 brief (`--route`) and the 23:03 nightly (full sync).
 
+On the map every journey gets its transport icon (11 Dec 2026; before, legs under 70 px on screen had none, so the booked
+Saigon → Phnom Penh bus showed no bus). Icons sit on or just beside their line, clear of town dots, names and other icons;
+short legs get a smaller one; a leg under 26 px on screen shows one only where there is room. There and back between the
+same towns by the same mode share one. Regression: `tests/layout/map-icons.test.cjs` (phones to laptops, "Where we are"
+and "Whole trip") and `test_every_journey_in_the_route_has_a_mode_on_the_map`.
+
 ## Privacy
 
 No hotels, refs, flight/bus numbers, times, prices or third-party names; towns only once fixed/started; photos are
