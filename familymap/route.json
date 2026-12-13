@@ -123,7 +123,7 @@
    "place": "Don Det",
    "first": "2027-01-03",
    "last": "2027-01-05",
-   "firm": "planned",
+   "firm": "fixed",
    "how": "🚐"
   },
   {
@@ -140,17 +140,17 @@
    "leg": "Laos",
    "place": "Luang Prabang",
    "first": "2027-01-07",
-   "last": "2027-01-09",
-   "firm": "planned",
+   "last": "2027-01-08",
+   "firm": "fixed",
    "how": "🚆"
   },
   {
    "key": "vang-vieng",
    "leg": "Laos",
    "place": "Vang Vieng",
-   "first": "2027-01-10",
+   "first": "2027-01-09",
    "last": "2027-01-10",
-   "firm": "planned",
+   "firm": "fixed",
    "how": "🚆"
   },
   {
@@ -168,26 +168,98 @@
    "place": "Bangkok",
    "first": "2027-01-12",
    "last": "2027-01-14",
+   "firm": "fixed",
+   "how": "🚆"
+  },
+  {
+   "key": "sleeper-9",
+   "leg": "Thailand",
+   "place": "Night train",
+   "first": "2027-01-15",
+   "last": "2027-01-15",
    "firm": "planned",
    "how": "🚆"
   },
   {
-   "key": "thailand-rest",
+   "key": "chiang-mai",
    "leg": "Thailand",
-   "place": "Thailand (rest)",
-   "first": "2027-01-15",
-   "last": "2027-02-19",
-   "firm": "rough",
-   "how": ""
+   "place": "Chiang Mai",
+   "first": "2027-01-16",
+   "last": "2027-01-19",
+   "firm": "planned",
+   "how": "🚆"
+  },
+  {
+   "key": "pai",
+   "leg": "Thailand",
+   "place": "Pai",
+   "first": "2027-01-20",
+   "last": "2027-01-23",
+   "firm": "planned",
+   "how": "🚐"
+  },
+  {
+   "key": "sleeper-10",
+   "leg": "Thailand",
+   "place": "Night train",
+   "first": "2027-01-24",
+   "last": "2027-01-24",
+   "firm": "planned",
+   "how": "🚐🚆"
+  },
+  {
+   "key": "bangkok-2",
+   "leg": "Thailand",
+   "place": "Bangkok",
+   "first": "2027-01-25",
+   "last": "2027-01-26",
+   "firm": "planned",
+   "how": "🚆"
+  },
+  {
+   "key": "sleeper-85",
+   "leg": "Thailand",
+   "place": "Night train",
+   "first": "2027-01-27",
+   "last": "2027-01-27",
+   "firm": "planned",
+   "how": "🚆"
+  },
+  {
+   "key": "koh-samui",
+   "leg": "Thailand",
+   "place": "Koh Samui",
+   "first": "2027-01-28",
+   "last": "2027-01-31",
+   "firm": "planned",
+   "how": "⛴"
+  },
+  {
+   "key": "krabi",
+   "leg": "Thailand",
+   "place": "Krabi (Ao Nang)",
+   "first": "2027-02-01",
+   "last": "2027-02-04",
+   "firm": "planned",
+   "how": "⛴"
+  },
+  {
+   "key": "koh-lipe",
+   "leg": "Thailand",
+   "place": "Koh Lipe",
+   "first": "2027-02-05",
+   "last": "2027-02-08",
+   "firm": "planned",
+   "how": "⛴"
   },
   {
    "key": "malaysia",
    "leg": "Malaysia",
    "place": "Malaysia",
-   "first": "2027-02-20",
+   "first": "2027-02-09",
    "last": "2027-03-05",
    "firm": "rough",
-   "how": ""
+   "how": "⛴"
   },
   {
    "key": "singapore",
