@@ -8325,6 +8325,25 @@
   "v": "9fddcfd4"
  },
  {
+  "id": "AbvuXFOvSU4H/63q1Iwdkwz69ZbT",
+  "file": "3bf1d8b56cb10384.jpg",
+  "taken": "2026-12-13T19:48:24",
+  "off": "+07:00",
+  "date": "2026-12-13",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAADwBACdASoUABsAPu1qsFAppiUiqAqpMB2JYwDBzAhBX73S1BjguePNqEUrc6xBxfAA/sBX0wiS49vVStZjUsrriAoJHBeITZQMljRa7FNxs3/LD40NkGFFY1FvllXvb8vU+ihAD8z3IgkkaHVWx6j4PDX4f6PbTREyJiYsgKmKmVQTtoZx29T0AGsOLcKMKqZt5DzLyr8kCrjv0S3zVQ4mPvKO5+pi4nFFA/KsyEYYlVNwr05yxYEAAAA=",
+  "dhash": "1c7cf0c4cc58e0c0",
+  "added": "2026-12-13T15:31Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Binh Thanh",
+  "p": "ef51a6f7a9f67dd7c6ad7d076ee966bb",
+  "v": "ef51a6f7"
+ },
+ {
   "id": "AX0d7X6OMobknsBtHU+/dbGCDTPM",
   "file": "d1a5b56d09e871e6.jpg",
   "taken": "2026-12-13T19:49:09",
@@ -8342,6 +8361,25 @@
   "place": "near Binh Thanh",
   "p": "936e4b54f0e0b7ab6f4211e747251499",
   "v": "936e4b54"
+ },
+ {
+  "id": "ASX6/XB+JSK68yFjZZfik6mnoM5v",
+  "file": "4b5c6709f6669877.jpg",
+  "taken": "2026-12-13T19:49:23",
+  "off": "+07:00",
+  "date": "2026-12-13",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBQCdASoUABsAPu1qrlCppaQiqAqpMB2JZACdMzLjbCEn7YniBzsMNwROOs8OjMeZD51GAADyigblrKCvLCvYKlvoP7Y3YL6xXnggp9QbX9kqw53tATyqXRK7z/y3OYZUVjYPFdXJLJf1YXl6X572Y0dRHpSaj//qqQ1Mdh/EWymD8gk/dtTuRxjrzs8CrC4I0UBYDumzXv04lXvIfBgO4OiX5Q1XtT1xIm/czujfk+6wyPmk+XzkXWc+/8AA",
+  "dhash": "5eb23a1834b434af",
+  "added": "2026-12-13T15:31Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Binh Thanh",
+  "p": "a0dc0e0b384e80249fb4faf9e3ebf664",
+  "v": "a0dc0e0b"
  },
  {
   "id": "AcGpX5N/8VRbfKzgZ6ggY4o2V7tu",
