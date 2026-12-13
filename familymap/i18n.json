@@ -385,6 +385,9 @@
   "Morning arrival in Da Nang": {
    "vi": "Sáng đến Đà Nẵng"
   },
+  "Morning in Saigon": {
+   "vi": "Buổi sáng ở Sài Gòn"
+  },
   "Museum of Trade Ceramics": {
    "vi": "Bảo tàng Gốm sứ Mậu dịch"
   },
@@ -465,6 +468,12 @@
   },
   "Off from Heathrow on the long flight to Hanoi.": {
    "vi": "Cất cánh từ Heathrow, chuyến bay dài đến Hà Nội."
+  },
+  "Off the night bus and into Saigon. Phở, matcha, broken rice, then cake.": {
+   "vi": "Xuống xe đêm là vào Sài Gòn. Phở, matcha, cơm tấm, rồi bánh ngọt."
+  },
+  "Off the sleeper bus for one day of Saigon: phở for breakfast, matcha, a street dinner of broken rice, then cake.": {
+   "vi": "Xuống xe giường nằm, một ngày ở Sài Gòn: sáng ăn phở, uống matcha, tối cơm tấm vỉa hè, rồi bánh ngọt."
   },
   "Old House of Tan Ky": {
    "vi": "Nhà cổ Tấn Ký"
@@ -906,6 +915,9 @@
   },
   "near Lang Co": {
    "vi": "gần Lăng Cô"
+  },
+  "near Lien Chieu": {
+   "vi": "gần Liên Chiểu"
   },
   "near Meo Vac": {
    "vi": "gần Mèo Vạc"
