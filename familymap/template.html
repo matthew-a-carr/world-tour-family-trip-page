@@ -348,7 +348,7 @@ h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
 /* the next photo waits on a card behind; a swipe flicks the top card round to the back (Matt 11 Dec) */
 .potd .pc.bk{position:absolute;inset:0;z-index:1;transform:translate(-6px,4px) rotate(-5deg) scale(.98);box-shadow:0 6px 16px rgb(30 25 10/.18)}
 .potd .pc.bk .tape,.potd .pc.bk .dst{opacity:0;transition-delay:.25s}.potd .pc .tape,.potd .pc .dst{transition:opacity .3s}.potd .pc.gone{visibility:hidden}
-.potd{touch-action:pan-y;-webkit-user-select:none;user-select:none}.potd img{-webkit-user-drag:none;pointer-events:none}
+.potd{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.potd img{-webkit-user-drag:none;pointer-events:none}
 .potd .pn{position:absolute;bottom:4px;width:32px;height:30px;display:flex;align-items:center;justify-content:center;font:500 22px/1 var(--sans);color:#2b2a26;border-radius:6px;cursor:pointer;z-index:3}
 .potd .pn.p{right:36px}.potd .pn.n{right:4px}.potd .pn:hover{background:rgb(0 0 0/.06)}.potd .pn.off{opacity:.25;pointer-events:none}
 
@@ -890,17 +890,33 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
       let sx=null,sy0=0,dx=0,dy=0,gy=0,W0=260,drag=false,moved=false,raf=0,trk=[];box.draggable=false;box.addEventListener('dragstart',e=>e.preventDefault());
       const rot=()=>dx/W0*16*(gy>.15?-.6:1),paint=()=>{raf=0;top.style.transform=T(dx,dy*.4,rot(),1);const k=Math.min(1,Math.abs(dx)/(W0*.9));
         bk.style.transform=T(-6*(1-k),4*(1-k),-5*(1-k),(.98+.02*k).toFixed(4))};
-      box.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.pn'))return;if(busy)busy.forEach(a=>a.finish());const R=top.getBoundingClientRect();
-        sx=e.clientX;sy0=e.clientY;dx=dy=0;W0=R.width||260;gy=(e.clientY-R.top)/R.height-.5;drag=false;moved=false;trk=[[e.timeStamp,e.clientX]]});
-      box.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;dy=e.clientY-sy0;
-        if(!drag){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){drag=true;moved=true;box.classList.add('drag');try{box.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10){sx=null;return}}
-        if(!drag)return;trk.push([e.timeStamp,e.clientX]);while(trk.length>2&&e.timeStamp-trk[0][0]>90)trk.shift();if(!raf)raf=requestAnimationFrame(paint)});
-      const up=e=>{if(sx==null)return;sx=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!drag)return;drag=false;box.classList.remove('drag');if(dx||dy)paint();
+      // Touch runs on touch events, not pointer events (Matt 13 Dec, iPhone Chrome: jittery, and in the home-screen app the whole page
+      // moved): iOS WebKit ignores touch-action on the link and pans the page under the card. The first move decides: sideways claims the
+      // gesture and every touchmove after it is preventDefault'ed, so the page stays still; up/down lets the page scroll as normal.
+      const dn=(x,y,ts)=>{if(busy)busy.forEach(a=>a.finish());const R=top.getBoundingClientRect();
+        sx=x;sy0=y;dx=dy=0;W0=R.width||260;gy=(y-R.top)/R.height-.5;drag=false;moved=false;trk=[[ts,x]]};
+      // returns true while the card owns the gesture
+      const mv=(x,y,ts,touch)=>{if(sx==null)return false;dx=x-sx;dy=y-sy0;
+        if(!drag){const ax=Math.abs(dx),ay=Math.abs(dy);if(touch?ax+ay<3:ax<=6)return false;
+          if(ax>ay){drag=true;moved=true;box.classList.add('drag')}else if(touch||ay>10){sx=null;return false}else return false}
+        trk.push([ts,x]);while(trk.length>2&&ts-trk[0][0]>90)trk.shift();if(!raf)raf=requestAnimationFrame(paint);return true};
+      const up=(x,ts)=>{if(sx==null)return;sx=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!drag)return;drag=false;box.classList.remove('drag');if(dx||dy)paint();
         const cur=top.style.transform,cb=bk.style.transform;top.style.transform=bk.style.transform='';
-        const t0=trk[0],v=t0&&e.timeStamp>t0[0]?(e.clientX-t0[1])/(e.timeStamp-t0[0]):0,thrown=Math.abs(v)>.35&&Math.sign(v)===Math.sign(dx);
+        const t0=trk[0],v=t0&&ts>t0[0]?(x-t0[1])/(ts-t0[0]):0,thrown=Math.abs(v)>.35&&Math.sign(v)===Math.sign(dx);
         if(Math.abs(dx)>W0*.25||thrown)go(dx<0?1:-1,{x:dx,y:dy*.4,r:rot(),s:1},cb,v);
         else if(top.animate){top.animate([{transform:cur},{transform:FR}],{duration:560,easing:SPR});bk.animate([{transform:cb},{transform:BK}],{duration:560,easing:SPR})}};
-      box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+      let tch=null;
+      box.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.pn')){if(sx!=null){const t=e.changedTouches[0];up(t?t.clientX:sx+dx,e.timeStamp)}tch=null;return}
+        const t=e.touches[0];tch=t.identifier;dn(t.clientX,t.clientY,e.timeStamp)},{passive:true});
+      box.addEventListener('touchmove',e=>{if(tch==null)return;const t=[...e.touches].find(q=>q.identifier===tch);if(!t)return;
+        if(mv(t.clientX,t.clientY,e.timeStamp,true)&&e.cancelable)e.preventDefault()},{passive:false});
+      const tend=e=>{if(tch==null)return;const t=[...e.changedTouches].find(q=>q.identifier===tch);if(!t)return;tch=null;up(t.clientX,e.timeStamp)};
+      box.addEventListener('touchend',tend);box.addEventListener('touchcancel',tend);
+      // mouse and pen keep pointer events
+      box.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button||e.target.closest('.pn'))return;dn(e.clientX,e.clientY,e.timeStamp)});
+      box.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||sx==null)return;const was=drag;if(mv(e.clientX,e.clientY,e.timeStamp,false)&&!was)try{box.setPointerCapture(e.pointerId)}catch(_){}});
+      const pup=e=>{if(e.pointerType!=='touch')up(e.clientX,e.timeStamp)};box.addEventListener('pointerup',pup);box.addEventListener('pointercancel',pup);
+      box.addEventListener('contextmenu',e=>{if(moved||drag)e.preventDefault()});
       box.addEventListener('click',e=>{const b=e.target.closest('.pn');if(b){e.preventDefault();go(b.classList.contains('n')?1:-1);return}if(moved){e.preventDefault();moved=false}});
       box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}})}}
   // doodles: hand-drawn line art after Tina's two pictures (lemons, umbrella, sun, deckchair, citrus sprig, coffee, paper plane, hills)
