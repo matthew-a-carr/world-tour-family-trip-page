@@ -875,20 +875,24 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
         const W=top.offsetWidth||260,D=760,sp=Math.min(1.12,Math.max(1,Math.abs(v||0)/1.2));
         // only far enough to clear the pile (Matt 11 Dec: off the page was too big), a light tilt, no grow
         const O=s=>({x:s*W*.6*sp,y:-W*.03,r:s*6}),done=()=>{busy=null;pi=j;bk.getAnimations().concat(top.getAnimations()).forEach(a=>a.cancel());behind();ui();pre(pi+2);pre(pi-1)};
-        if(VRM||!top.animate){if(dir<0)put1(bk,PS[j]);swap();done();return}
+        if(VRM||!top.animate){if(bk._x!==PS[j])put1(bk,PS[j]);bk.classList.remove('gone');swap();done();return}
         busy=[];
-        if(dir>0){const a=top,b=bk;swap();
-          busy=[a.animate(path(f0,BKp,O(-1),!v),{duration:D,fill:'forwards'}),zs(a,3,0,UP,D),
-            b.animate([{transform:fromBk||BK},{transform:FR}],{duration:D-100,delay:60,easing:SPR,fill:'both'})];busy[0].finished.then(done,()=>{})}
-        else{const a=bk,b=top;
-          // wait (briefly) until the newer photo is decoded, so the card that comes out already shows it
-          Promise.race([put1(a,PS[j]),new Promise(r=>setTimeout(r,180))]).then(()=>{a.classList.remove('gone');swap();
-            busy=[a.animate(path(BKp,PK2,O(1),!v),{duration:D,fill:'forwards'}),zs(a,0,3,UP,D),
-              b.animate([{transform:T(f0.x,f0.y,f0.r,1)},{transform:BK}],{duration:D-100,delay:60,easing:SPR,fill:'both'})];busy[0].finished.then(done,()=>{})})}};
+        // Both ways work the same (Matt 13 Dec: going back "double jumped"): the top card flies out the way it was pushed and tucks
+        // behind the pile, and the card behind, already holding the photo we are going to, lifts to the front. Going back, the card
+        // behind is switched to the newer photo while the finger is still down (see want()), so nothing changes after letting go.
+        const run=()=>{const a=top,b=bk;b.classList.remove('gone');swap();
+          busy=[a.animate(path(f0,BKp,O(dir>0?-1:1),!v),{duration:D,fill:'forwards'}),zs(a,3,0,UP,D),
+            b.animate([{transform:fromBk||BK},{transform:FR}],{duration:D-100,delay:60,easing:SPR,fill:'both'})];busy[0].finished.then(done,()=>{})};
+        if(bk._x===PS[j])run();
+        else{// the ‹ button: hold the card where it is until the newer photo is decoded on the card behind (at most 180 ms)
+          if(from)top.style.transform=T(f0.x,f0.y,f0.r,1);
+          Promise.race([put1(bk,PS[j]),new Promise(r=>setTimeout(r,180))]).then(()=>{top.style.transform='';run()})}};
       // hold: the top card sticks to the finger (both ways, tilting from where it was picked up); the card behind lifts as it uncovers.
       // Let go past a quarter of the card, or throw it, to turn the page; otherwise it springs back.
       let sx=null,sy0=0,dx=0,dy=0,gy=0,W0=260,drag=false,moved=false,raf=0,trk=[];box.draggable=false;box.addEventListener('dragstart',e=>e.preventDefault());
-      const rot=()=>dx/W0*16*(gy>.15?-.6:1),paint=()=>{raf=0;top.style.transform=T(dx,dy*.4,rot(),1);const k=Math.min(1,Math.abs(dx)/(W0*.9));
+      // the card behind shows where the drag is heading: dragging right (back) shows the newer photo, left the older one
+      const want=()=>{const x=dx>0&&pi>0?PS[pi-1]:PS[pi+1];bk.classList.toggle('gone',!x);if(x&&bk._x!==x)put1(bk,x)};
+      const rot=()=>dx/W0*16*(gy>.15?-.6:1),paint=()=>{raf=0;want();top.style.transform=T(dx,dy*.4,rot(),1);const k=Math.min(1,Math.abs(dx)/(W0*.9));
         bk.style.transform=T(-6*(1-k),4*(1-k),-5*(1-k),(.98+.02*k).toFixed(4))};
       // Touch runs on touch events, not pointer events (Matt 13 Dec, iPhone Chrome: jittery, and in the home-screen app the whole page
       // moved): iOS WebKit ignores touch-action on the link and pans the page under the card. The first move decides: sideways claims the
@@ -904,7 +908,7 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
         const cur=top.style.transform,cb=bk.style.transform;top.style.transform=bk.style.transform='';
         const t0=trk[0],v=t0&&ts>t0[0]?(x-t0[1])/(ts-t0[0]):0,thrown=Math.abs(v)>.35&&Math.sign(v)===Math.sign(dx);
         if(Math.abs(dx)>W0*.25||thrown)go(dx<0?1:-1,{x:dx,y:dy*.4,r:rot(),s:1},cb,v);
-        else if(top.animate){top.animate([{transform:cur},{transform:FR}],{duration:560,easing:SPR});bk.animate([{transform:cb},{transform:BK}],{duration:560,easing:SPR})}};
+        else if(top.animate){top.animate([{transform:cur},{transform:FR}],{duration:560,easing:SPR});bk.animate([{transform:cb},{transform:BK}],{duration:560,easing:SPR}).finished.then(()=>{if(!busy&&sx==null)behind()},()=>{})}else behind()};
       let tch=null;
       box.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.pn')){if(sx!=null){const t=e.changedTouches[0];up(t?t.clientX:sx+dx,e.timeStamp)}tch=null;return}
         const t=e.touches[0];tch=t.identifier;dn(t.clientX,t.clientY,e.timeStamp)},{passive:true});
