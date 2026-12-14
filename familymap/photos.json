@@ -9251,5 +9251,62 @@
   "place": "near Duong Dong",
   "p": "f93955a8ba7f10fb87ae20bb6107f57a",
   "v": "f93955a8"
+ },
+ {
+  "id": "AcwB3/lK9LJxDUplBA4slr0x5hJD",
+  "file": "a3963aafa7374e6a.jpg",
+  "taken": "2026-12-14T17:39:06",
+  "off": "+07:00",
+  "date": "2026-12-14",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACwBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JagCdM1jsmn/AeTjGBi8otMqR9C6s6kqQzrTznQgA/I6P+jIBrgcxdSjOnXZlCJABK+vjUFSD0aC4y6hLTHIU8KN7I4/aCjZCnYccJN4tm613Qcaqf8FRMMujSu+g4eCeW/9NtOc2tqYYhWhkUD7/JY8GtbE2BF399c6oNJhkVDVSf1Ma7k0X5orha/fU8m8ZJnVjaZWlLrNAtDPnsXHXaY5FWILutJatY3AZrUXmGjKrLkviQFFFWoXs+SRzYYAAAA==",
+  "dhash": "1b9fa33b1a8a0f9e",
+  "added": "2026-12-14T11:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "3e281eebbb28be739d46a4a6504c6061",
+  "v": "3e281eeb"
+ },
+ {
+  "id": "AYyMUZ4kGTLFo18nqah4kjBBmAR1",
+  "file": "7640883e19ffcebe.jpg",
+  "taken": "2026-12-14T17:39:12",
+  "off": "+07:00",
+  "date": "2026-12-14",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAADQBQCdASoUABsAPu1qrVCppaQiqAqpMB2JQBAALuYF/3PL9g4XIeQpe3RRrFvTVke0VsX62gGAAMlQuKph5Kak5SygPAnzdH1qNJ0/gxPOnO4aJ8LfVhjL3j74HrkpD5Xwvm4Ix2RE0saKIoOxQvwbj/i14aY/Rd7u9VupeBgxcWQ9UIo9mYzf5Ploys93/tnLG6Q7pK8UeDyI9T8mosA8WCnWGvrU5xvi69uhwA05mM8f8+xXJXqFcXW3mqu78+OYV0q0eOsbZouxi/BUGAAA",
+  "dhash": "98e1c494c5bd75e2",
+  "added": "2026-12-14T11:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "89666e21e453955d01de5380f61fdfd2",
+  "v": "89666e21"
+ },
+ {
+  "id": "AQVRiudkSW5r+wF1qsMjrZ7h32QC",
+  "file": "8e77112667a1d488.jpg",
+  "taken": "2026-12-14T17:40:06",
+  "off": "+07:00",
+  "date": "2026-12-14",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAAAwBgCdASoUABsAPu1oq08ppiOiMBgIATAdiWYAnTKDJ2FosSNtKgCkE1Ml2VdXcI9UOlxLca7jW0aAAPzxDEn7y+DTBre0vAncFprPKwR6I/03f3WH1z5KMKpGaK9R0GXHpBM9IUWNU/Yr33oRoPgNAkhJJBn1IwVdsuDf6/QbJRt41FNpkZ4U0YvEcxlcz+23bfMteQ+SslCU1OnjDPsMeycAsy7lJKONpSPTUyVWF+QkTReDO7eCU3UYB2nuwKQesXXLSYxMG34HybxFtDWo59A3kLvk78KLwwXKdL+lyhjg2ywMSIy5XYpjnA917JniK4AA",
+  "dhash": "198d0b19197b3b9a",
+  "added": "2026-12-14T11:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "5460a9bdd47c3742199548c80aca9f29",
+  "v": "5460a9bd"
  }
 ]
