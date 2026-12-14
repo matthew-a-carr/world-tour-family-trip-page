@@ -480,7 +480,7 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
   .post{padding-bottom:30px}
   .dd.fd:not(.wd){top:auto!important;bottom:-2px!important;right:10px!important;left:auto!important}
   .dd.fc,.dd.fc.cl,.dd.fc.cr{top:auto!important;bottom:-20px;left:12px!important;right:auto!important;--s:36px!important}}
-@media (max-width:699px){.progl{justify-content:center}.dd.packpos{bottom:18px;left:2px;--s:36px!important}.dd.roopos{bottom:18px;--s:40px!important}}
+@media (max-width:699px){.progl{justify-content:center}.dd.packpos{bottom:18px;left:2px;--s:38px!important}.dd.roopos{bottom:18px;right:2px!important;--s:38px!important}}
 /* nav icons are doodles too (Matt 10 Dec); phone tab bar slimmer */
 .jump .ni{display:inline-flex;width:26px;height:26px;flex:0 0 auto}
 .jump .ni svg{width:100%;height:100%;overflow:visible}
@@ -494,7 +494,8 @@ footer .wrap{padding-right:64px}.dd.ftc{top:-4px!important;right:4px!important}
 @media (max-width:899px){.dd.ftc{top:auto!important;bottom:-38px!important;right:12px!important;--s:34px!important}footer{padding-bottom:56px}}
 /* keep-clear rules (Matt 10 Dec): corner doodles get reserved space; tests/layout/doodles-clear.test.cjs checks every width */
 #stampsec h2,#stampsec .sub,#coming h2,#photos h2{padding-right:60px}
-@media (min-width:700px){.prog,.progl{margin-right:54px}.dd.roopos{bottom:18px!important;right:0!important;--s:46px!important}}
+/* backpack and kangaroo mirror each other either side of the bar at every width (Matt 14 Dec: the kangaroo sat too far out on laptops) */
+@media (min-width:700px){.prog,.progl{margin-inline:max(0px,calc(52px - max(5vw,16px)))}.dd.roopos{bottom:30px!important;right:-6px!important;--s:50px!important}}
 /* the sun and the two of us sit in the title where the aeroplane was (Matt 10 Dec): inline, so they flow with the words */
 .tid{white-space:nowrap}.tid .ti{display:inline-block;vertical-align:baseline;margin:-1em 0 -.1em .16em;transform-origin:50% 90%}
 .tid .ti svg{width:100%;height:100%;display:block;overflow:visible}
