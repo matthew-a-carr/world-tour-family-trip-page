@@ -7,6 +7,11 @@ on:
   repository_dispatch:
     types: [album-changed]
   workflow_dispatch:
+    inputs:
+      confirm_removals:
+        description: Exact number of removals to allow after verifying a large deletion
+        type: string
+        required: false
 permissions:
   contents: write  # commit the photo list
   actions: write   # start CI/CD (pushes made with GITHUB_TOKEN don't trigger workflows)
@@ -38,6 +43,8 @@ jobs:
           restore-keys: geonames-v1-
       - run: uv sync --locked
       - name: Ingest new album items
+        env:
+          CONFIRM_REMOVALS: ${{ inputs.confirm_removals }}
         run: uv run ingest
       - name: Commit and push
         id: push

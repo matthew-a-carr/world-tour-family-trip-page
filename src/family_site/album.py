@@ -57,8 +57,7 @@ def lookup(token: str, record_names: list[str]) -> dict[str, dict]:
     return out
 
 
-def status(token: str) -> dict:
-    base, qs, zone = resolve(token)
+def _count(base: str, qs: str, zone: dict) -> int:
     count_q = {
         "recordType": "HyperionIndexCountLookup",
         "filterBy": [
@@ -70,13 +69,18 @@ def status(token: str) -> dict:
         ],
     }
     count = _post(f"{base}/records/query?{qs}", {"query": count_q, "zoneID": zone})["records"][0]["fields"]
+    return int(count["itemCount"]["value"])
+
+
+def status(token: str) -> dict:
+    base, qs, zone = resolve(token)
+    n = _count(base, qs, zone)
     newest_q = {
         "recordType": "CPLAssetAndMasterByAddedDate",
         "filterBy": [_flt("direction", "DESCENDING", "STRING"), _flt("startRank", 0, "INT64")],
     }
     recs = _post(f"{base}/records/query?{qs}", {"query": newest_q, "zoneID": zone, "resultsLimit": 2})["records"]
     asset = next(x for x in recs if x["recordType"] == "CPLAsset")
-    n = int(count["itemCount"]["value"])
     added = asset["fields"].get("addedDate", {}).get("value", 0)
     return {
         "count": n,
@@ -88,6 +92,7 @@ def status(token: str) -> dict:
 def all_records(token: str) -> tuple[dict, dict]:
     """Every item in the album: ({asset recordName: CPLAsset}, {master recordName: CPLMaster})."""
     base, qs, zone = resolve(token)
+    expected = _count(base, qs, zone)
     assets: dict[str, dict] = {}
     masters: dict[str, dict] = {}
     rank = 0
@@ -96,7 +101,12 @@ def all_records(token: str) -> tuple[dict, dict]:
             "recordType": "CPLAssetAndMasterByAddedDate",
             "filterBy": [_flt("direction", "ASCENDING", "STRING"), _flt("startRank", rank, "INT64")],
         }
-        recs = _post(f"{base}/records/query?{qs}", {"query": q, "zoneID": zone, "resultsLimit": 100}).get("records", [])
+        page = _post(f"{base}/records/query?{qs}", {"query": q, "zoneID": zone, "resultsLimit": 100})
+        recs = page.get("records")
+        if "serverErrorCode" in page or not isinstance(recs, list) or any("serverErrorCode" in r for r in recs):
+            raise RuntimeError("Incomplete album: invalid records page")
+        if not recs:
+            break
         new = 0
         for r in recs:
             if r.get("recordType") == "CPLAsset" and r["recordName"] not in assets:
@@ -105,8 +115,16 @@ def all_records(token: str) -> tuple[dict, dict]:
             elif r.get("recordType") == "CPLMaster":
                 masters[r["recordName"]] = r
         if not new:
-            break
+            raise RuntimeError("Incomplete album: pagination stalled")
         rank += new
+    else:
+        raise RuntimeError("Incomplete album: pagination limit reached")
+    # The index counts visible assets, not masters. Never infer deletions from a partial or changing listing.
+    visible = [a for a in assets.values() if is_live(a)]
+    if len(visible) != expected or _count(base, qs, zone) != expected:
+        raise RuntimeError("Incomplete album: visible count changed or does not match the listing")
+    if any(master_of(a) not in masters for a in visible):
+        raise RuntimeError("Incomplete album: missing master")
     return assets, masters
 
 

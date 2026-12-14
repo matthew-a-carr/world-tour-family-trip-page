@@ -48,6 +48,11 @@ Each album item has a permanent iCloud master record id. `photos.json` lists the
 album that isn't listed is new, anything listed that isn't in the album any more is dropped. The date comes from the
 photo's own "taken" time and offset, so a photo uploaded days later goes on the right day.
 
+Before changing the list, ingest checks every visible item has a master and the visible count matches iCloud both
+before and after pagination. An incomplete read stops the run. Removing 10 or more items or at least 10% of the list
+also stops automatic sync. Check the album first, then run **Album sync** manually with the exact removal count
+in `confirm_removals` (locally, set `CONFIRM_REMOVALS`). This never overrides an incomplete read.
+
 ## CI/CD
 
 `.github/workflows/ci-cd.yml`, on every push, on `workflow_dispatch` (album sync starts it) and daily at 00:05 ICT

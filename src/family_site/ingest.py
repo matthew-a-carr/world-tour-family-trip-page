@@ -95,6 +95,9 @@ def main() -> None:
     photos = PL.load()
     known = {p["id"] for p in photos}
     gone = [p for p in photos if p["id"] not in live]
+    if not dry and gone and (len(gone) >= 10 or len(gone) * 10 >= len(photos)):
+        if os.environ.get("CONFIRM_REMOVALS") != str(len(gone)):
+            sys.exit(f"Stopped {len(gone)} removals. Check the album, then confirm this count in a manual Album sync.")
     photos = [p for p in photos if p["id"] in live]
 
     # per-day trail from every album item's exact location (memory only); also the place/time for new items
