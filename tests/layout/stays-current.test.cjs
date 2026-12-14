@@ -56,6 +56,23 @@ test('reloads only when a newer build is live, never under the viewer', async ()
     ]);
     assert.ok(!(await same(p)), 'reloaded for a newer build');
 
+    // left open in the background, then switched back to (Matt 14 Dec: "even if the app hasn't been closed?")
+    live = V;
+    p = await open(b, srv, () => live);
+    await p.evaluate(() => {
+      window.__vs = 'hidden';
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => window.__vs });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    live = 'dddddddddddd'; // a new build goes live while the app sits in the background
+    await p.waitForTimeout(300);
+    assert.ok(await same(p), 'no reload while hidden');
+    await Promise.all([
+      p.waitForEvent('load', { timeout: 5000 }),
+      p.evaluate(() => { window.__vs = 'visible'; document.dispatchEvent(new Event('visibilitychange')); }),
+    ]);
+    assert.ok(!(await same(p)), 'reloaded when switched back to');
+
     // viewer open: waits, then reloads once it closes
     live = V;
     p = await open(b, srv, () => live);
