@@ -56,6 +56,23 @@ def test_built_page_has_no_photo_coordinates(tmp_path):
     assert '"area"' not in json.dumps(photos)
 
 
+def test_overnight_photos_stay_with_departure_town_even_without_location():
+    from family_site.fm.build import assign_photos
+
+    date = "2026-12-08"
+    nodes = [
+        {"kind": "start"},
+        {"kind": "town", "first": "2026-12-07", "last": "2026-12-07"},
+        {"kind": "transit", "first": date, "last": date},
+        {"kind": "town", "first": "2026-12-09", "last": "2026-12-10"},
+    ]
+    photos = [{"date": date, "p": "still"}, {"date": date, "p": "poster", "area": [16.0, 108.2], "pv": "video"}]
+    assign_photos(nodes, photos, date, set(), set())
+    assert [p["p"]["1080"] for p in nodes[1]["photos"]] == ["still", "poster"]
+    assert all(p["date"] == date for p in nodes[1]["photos"])
+    assert not nodes[2]["photos"]
+
+
 def test_every_page_text_is_marked_and_translated():
     """Matt 9 Dec 2026: no English left on the Vietnamese page. Fails CI (and previews) if the template has text that
     isn't marked for translation, or a UI string with no Vietnamese. Fix: mark it (data-u / U('...')), then translate

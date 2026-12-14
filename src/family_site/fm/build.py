@@ -223,8 +223,11 @@ def assign_photos(nodes, photos, today, hq, v1080):
             for i, n in enumerate(nodes):
                 if n["kind"] != "start" and n["first"] <= d <= n["last"]:
                     tgt, ti = n, i
+            # Overnight journeys have no gallery. Boarding-day photos stay with the departure stop, even without GPS.
+            if tgt and tgt["kind"] == "transit":
+                tgt = nodes[ti - 1]
             # travel days: a photo may belong to the stop we just left (rounded area is plenty to tell two towns apart)
-            if tgt and ph.get("area"):
+            elif tgt and ph.get("area"):
                 prev = next((nodes[j] for j in range(ti - 1, 0, -1) if nodes[j]["kind"] in ("town", "country")), None)
                 if prev and prev["last"] >= (dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat():
                     la, lo = ph["area"]
@@ -232,7 +235,7 @@ def assign_photos(nodes, photos, today, hq, v1080):
                     def dist(n, la=la, lo=lo):
                         return (n["lat"] - la) ** 2 + ((n["lon"] - lo) * math.cos(math.radians(la))) ** 2
 
-                    if tgt["kind"] == "transit" or dist(prev) < dist(tgt):
+                    if dist(prev) < dist(tgt):
                         tgt = prev
         if not tgt:
             continue
