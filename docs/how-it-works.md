@@ -53,6 +53,11 @@ before and after pagination. An incomplete read stops the run. Removing 10 or mo
 also stops automatic sync. Check the album first, then run **Album sync** manually with the exact removal count
 in `confirm_removals` (locally, set `CONFIRM_REMOVALS`). This never overrides an incomplete read.
 
+If individual uploads or Live Photo clips fail, `ingest` saves successes and exits with code 3. Album sync tries
+once more after 15 seconds with fresh links, skipping completed items. If failures remain, the workflow pushes
+successful changes, starts CI/CD for them and marks the sync failed. A daily run at 03:17 ICT catches missed
+changes and missing clips even when nobody adds another photo.
+
 ## CI/CD
 
 `.github/workflows/ci-cd.yml`, on every push, on `workflow_dispatch` (album sync starts it) and daily at 00:05 ICT

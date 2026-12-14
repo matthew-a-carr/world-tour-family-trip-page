@@ -8,7 +8,8 @@
    1080p H.264 (metadata stripped, checked). Both go to R2 under sha256(content)[:32]. The entry gets its date and time
    taken (so late uploads land on the right day), a rounded area and a place name; the exact location is never stored.
 4. trail.json (km of day trips per day) is recomputed from the exact locations, in memory.
-Failures are skipped and retried next run. Never prints the token, the album address or any location.
+Exit 3 means partial success: saved items are safe to publish, missing items and clips are retried next run.
+Never prints the token, the album address or any location.
 """
 
 import datetime as dt
@@ -93,7 +94,7 @@ def main() -> None:
         if m in masters and album.is_live(a):
             live[m] = a
     photos = PL.load()
-    known = {p["id"] for p in photos}
+    known = {p["id"]: p for p in photos}
     gone = [p for p in photos if p["id"] not in live]
     if not dry and gone and (len(gone) >= 10 or len(gone) * 10 >= len(photos)):
         if os.environ.get("CONFIRM_REMOVALS") != str(len(gone)):
@@ -115,9 +116,10 @@ def main() -> None:
     print(f"album {len(live)} items, page list {len(photos)}, new {len(new)}, removed {len(gone)}")
     hq, v1080 = _ids(HQ), _ids(V1080)
     lives = LV.load()
+    missing_clips = [mid for mid in live if mid in known and mid not in lives and LV.has_clip(masters[mid])]
     added, fails = [], 0
     now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ")
-    for mid in new[:limit]:
+    for mid in (new + missing_clips)[:limit]:
         local, off, g = info[mid]
         if not dry and time.monotonic() - listed > LINK_LIFE:  # big batch: links expired (12 Dec, 10 of 60)
             try:
@@ -127,9 +129,13 @@ def main() -> None:
                 print(f"could not refresh the album links: {type(ex).__name__}")
         mst = masters[mid]
         if dry:
-            print("would add", local.date().isoformat() if local else "?", "video" if album.is_video(mst) else "photo")
+            kind = "live clip" if mid in known else "video" if album.is_video(mst) else "photo"
+            print("would add", local.date().isoformat() if local else "?", kind)
             continue
         try:
+            if mid in known:
+                lives[mid] = LV.clip(mst, r2.get(known[mid]["p"]))
+                continue
             webp, img = photo(mst)
             stem = hashlib.sha1(mid.encode()).hexdigest()[:16]
             e = {"id": mid, "file": stem + ".jpg", "taken": local.isoformat() if local else "", "off": off}
@@ -154,8 +160,9 @@ def main() -> None:
             if LV.has_clip(mst):  # Live Photo: its ~3 s clip too (silent; plays while the photo is pressed)
                 try:
                     lives[mid] = LV.clip(mst, webp)
-                except Exception as ex:  # the still is still added; uv run live-photos fills the gap later
-                    print(f"FAILED one live clip: {type(ex).__name__}: {str(ex)[:120]}")
+                except Exception as ex:  # keep the still and retry only the clip next time
+                    fails += 1
+                    print(f"FAILED one live clip: {type(ex).__name__}")
             e = {k: v for k, v in e.items() if v not in (None, "")}
             if PL.is_reupload(e, photos):
                 e["hide"] = True
@@ -164,7 +171,7 @@ def main() -> None:
             print(f"added {e['date']} {'video' if e.get('video') else 'photo'} {e['p'][:8]}")
         except Exception as ex:  # one bad item must not stop the rest; retried next run
             fails += 1
-            print(f"FAILED one item: {type(ex).__name__}: {str(ex)[:120]}")
+            print(f"FAILED one item: {type(ex).__name__}")
     if dry:
         return
     PL.save(photos)
@@ -183,6 +190,8 @@ def main() -> None:
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write(f"### Album sync\n{line}\n")
+    if fails:
+        sys.exit(3)
 
 
 if __name__ == "__main__":

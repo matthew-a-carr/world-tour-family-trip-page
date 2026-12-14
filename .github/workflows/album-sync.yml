@@ -1,9 +1,11 @@
 name: Album sync
 # New album photos and videos onto the page, on the day they were taken (late uploads too).
-# Started by the album watcher Worker (worker/, every 30 min) when the shared iCloud album changes, or by hand.
+# Started by the album watcher Worker when the album changes, daily for recovery, or by hand.
 # ingest: list album → new items → 2048 px WebP / 1080p video → R2 → familymap/photos.json (no exact GPS) → commit →
 # start CI/CD, which builds and deploys the page. Captions and Vietnamese stay with the nightly Claude job (Matt, 9 Dec).
 on:
+  schedule:
+    - cron: '17 20 * * *'  # 03:17 ICT, catch missed changes even if the album stays quiet
   repository_dispatch:
     types: [album-changed]
   workflow_dispatch:
@@ -43,9 +45,20 @@ jobs:
           restore-keys: geonames-v1-
       - run: uv sync --locked
       - name: Ingest new album items
+        id: ingest
         env:
           CONFIRM_REMOVALS: ${{ inputs.confirm_removals }}
-        run: uv run ingest
+        run: |
+          # Only exit 3 means a partial batch was saved. Any other error must stop before git add.
+          for attempt in 1 2; do
+            if uv run ingest; then exit 0; else status=$?; fi
+            if [ "$status" -ne 3 ]; then exit "$status"; fi
+            if [ "$attempt" -eq 1 ]; then
+              unset CONFIRM_REMOVALS
+              sleep 15
+            fi
+          done
+          echo "partial=true" >> "$GITHUB_OUTPUT"
       - name: Commit and push
         id: push
         run: |
@@ -70,3 +83,8 @@ jobs:
           curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/ci-cd.yml/dispatches" -d '{"ref":"main"}'
           echo "Started CI/CD on main." >> "$GITHUB_STEP_SUMMARY"
+      - name: Report remaining failures
+        if: steps.ingest.outputs.partial == 'true'
+        run: |
+          echo "::error::Some album items or Live Photo clips still failed after retry. The next sync will retry them."
+          exit 1
