@@ -11,3 +11,6 @@
 
 /sw.js
   Cache-Control: no-cache
+
+/v.json
+  Cache-Control: no-store

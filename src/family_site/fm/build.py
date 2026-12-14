@@ -417,9 +417,16 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         sys.exit("PRIVACY GUARD: photo coordinates in page data")
     if bad:
         sys.exit(f"PRIVACY GUARD tripped: {bad[:5]}")
+    # BUILD VERSION (Matt 14 Dec: the installed app kept showing an old feed). The installed app resumes the page it
+    # already has instead of reloading it, so the page compares its own version with v.json when it comes back into
+    # view and reloads if a newer build is live. Hash of the template + data, so any change to the page changes it.
+    data.pop("ver", None)
+    body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    data["ver"] = hashlib.sha256((tpl + body).encode("utf-8")).hexdigest()[:12]
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(tpl.replace("/*DATA*/null", blob), encoding="utf-8")
+    (out / "v.json").write_text(json.dumps({"v": data["ver"]}) + "\n", encoding="utf-8")
     shutil.copy2(DATA / "geo.json", out / "geo.json")
     print(
         "built",

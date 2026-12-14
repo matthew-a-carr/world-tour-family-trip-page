@@ -16,3 +16,4 @@ infra/.terraform/
 .cache/
 site/index.html
 site/geo.json
+site/v.json

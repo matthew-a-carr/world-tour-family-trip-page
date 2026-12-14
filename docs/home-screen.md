@@ -19,3 +19,17 @@ What browsers allow (checked 10 Dec 2026, re-check before changing):
 - All text goes through `U()` and needs Vietnamese like the rest of the page.
 - Chrome 158's `navigator.install()` is desktop only so far and Safari has declined it; a configuration-profile web clip
   was ruled out (Settings, passcode, "not signed" warning).
+
+## Keeping the installed app current
+
+An installed app (Chrome or Edge "Install", or an iPhone home-screen app) is rarely reloaded: reopening it brings back the
+page it already had, with that day's feed baked into `index.html`, so new photos didn't show until someone reloaded by hand
+(Matt, 14 Dec 2026). The server side was fine (`/` is `no-cache`; the service worker caches nothing).
+
+- Every build writes `site/v.json` (`{"v": <12-hex hash of template + page data>}`, served `no-store`) and puts the same
+  value in the page as `D.ver`.
+- The page fetches `/v.json` when it comes back into view (`visibilitychange`, `focus`, back from the bfcache, back online;
+  at most every 30 s) and every 10 min while it is on screen. A different value means a newer build is live: it reloads.
+- It never reloads while the full-screen viewer is open or a text box has focus; it waits and reloads once they're closed.
+- Tapping a new-photo notification focuses the open app, which triggers the same check.
+- Test: `tests/layout/stays-current.test.cjs`.

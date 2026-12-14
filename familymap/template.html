@@ -1269,6 +1269,21 @@ try{(()=>{
   (dbg&&!navigator.serviceWorker?Promise.resolve(null):navigator.serviceWorker.getRegistration().then(r=>r&&r.pushManager.getSubscription()))
     .then(s=>{on=!!s;if(s)api('POST',{sub:s.toJSON(),lang:LG}).catch(()=>{});draw();setTimeout(offer,dbg?0:3000)}).catch(()=>draw());
 })()}catch(e){}
+// Keep an open copy current (Matt 14 Dec: the installed Chrome app didn't always show new photos). An installed app is
+// rarely reloaded: it resumes the page it already had, with that day's feed baked in. Each build writes v.json; when the
+// page comes back into view (and every 10 min while it is on screen) it compares, and reloads if a newer build is live.
+// Never while the full-screen viewer is open or someone is typing: then it waits until they're done.
+try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
+  const vis=()=>document.visibilityState==='visible';
+  const busy=()=>{const a=document.activeElement;return $('vw').classList.contains('on')||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
+  const go=()=>{if(!vis())return;if(busy()){want=true;return}location.reload()};
+  const check=async f=>{if(!vis())return;if(want)return go();if(!f&&Date.now()-t<30e3)return;t=Date.now();
+    try{const r=await fetch('/v.json?t='+t,{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==V)go()}catch(e){}};
+  document.addEventListener('visibilitychange',()=>check());
+  addEventListener('pageshow',e=>{if(e.persisted)check(true)});
+  addEventListener('focus',()=>check());addEventListener('online',()=>check(true));
+  setInterval(()=>{if(want)go()},5e3);setInterval(()=>check(true),10*60e3);
+})()}catch(e){}
 }
 
 </script>

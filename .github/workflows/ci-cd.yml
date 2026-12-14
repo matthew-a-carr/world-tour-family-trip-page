@@ -85,7 +85,7 @@ jobs:
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           npm i --no-save --no-package-lock playwright@1.63.0
           if [ "$PW_CACHED" = true ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
-          node --test tests/layout/doodles-clear.test.cjs tests/layout/stats-align.test.cjs tests/layout/live-photos.test.cjs tests/layout/map-icons.test.cjs tests/layout/lazy-feed.test.cjs
+          node --test tests/layout/doodles-clear.test.cjs tests/layout/stats-align.test.cjs tests/layout/live-photos.test.cjs tests/layout/map-icons.test.cjs tests/layout/lazy-feed.test.cjs tests/layout/stays-current.test.cjs
       - name: Keep site/ for the deploy job (only when Terraform runs first)
         if: steps.scope.outputs.infra == 'true'
         uses: actions/upload-artifact@v4
