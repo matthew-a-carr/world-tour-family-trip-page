@@ -554,11 +554,34 @@ body{padding-bottom:0}footer{padding-bottom:calc(118px + var(--sab))}
 @media (max-width:899px) and (prefers-color-scheme:dark){
 .jump{background:linear-gradient(rgb(255 255 255/.10),rgb(255 255 255/.02)),rgb(58 59 34/.45)!important;border-color:rgb(255 255 255/.16)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 8px 26px rgb(0 0 0/.45)}
 .jump a[aria-current=true]{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}}
+/* ---------- laptop sidebar folds away (Matt 14 Dec, like Instagram): a slim strip of icons with the two of us at the top;
+   hover or keyboard focus slides it open over the page with the labels and language switch, and it slides shut again.
+   Only where there is a real mouse (hover:hover): touch laptops and iPads keep the full sidebar. ---------- */
+.jump .brand{display:none}
+@media (min-width:900px){
+.jump .brand{display:flex;min-height:60px;margin-bottom:22px!important;padding:0 10px!important;background:none!important;box-shadow:none!important}
+.jump .brand .ni{width:44px;height:44px}
+}
+@media (min-width:900px) and (hover:hover){
+body{padding-left:84px}
+.jump{width:84px;overflow:hidden;z-index:30;transition:width .32s cubic-bezier(.22,.8,.24,1),box-shadow .32s ease}
+.jump .wrap{width:220px;padding:28px 14px}
+.jump a span[data-u]{opacity:0;transform:translateX(-6px);transition:opacity .18s ease,transform .25s ease}
+.lang{opacity:0;visibility:hidden;transform:translateX(-8px);z-index:31;transition:opacity .18s ease,transform .25s ease,visibility 0s linear .25s}
+body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .jump{width:220px;box-shadow:6px 0 28px rgb(30 30 10/.16)}
+body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .jump a span[data-u]{opacity:1;transform:none;transition-delay:.08s}
+body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease .1s,transform .25s ease .1s,visibility 0s}
+}
+@media (min-width:900px) and (hover:hover) and (prefers-reduced-motion:reduce){.jump,.jump a span[data-u],.lang{transition:none!important}}
+/* feed arrows smaller and see-through, like Instagram's (Matt 14 Dec); no green focus ring after a click */
+@media (hover:hover){.nav{width:28px;height:28px;font-size:17px;line-height:26px;background:rgb(255 255 255/.55);color:rgb(30 30 30/.8);box-shadow:0 1px 3px rgb(0 0 0/.12);opacity:.8;transition:opacity .15s,background .15s}
+.nav:hover{opacity:1;background:rgb(255 255 255/.8)}.frame .nav{top:calc(50% - 14px)!important}
+.nav:focus:not(:focus-visible){outline:none}.nav:focus-visible{outline:2px solid rgb(255 255 255/.9);outline-offset:1px}}
 </style>
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
 </head>
 <body>
-<header class="hero"><div class="wrap">
+<header class="hero" id="top"><div class="wrap">
   <div class="lang" id="lang" role="group" aria-label="Language"></div>
   <div class="htop"><div class="htxt">
   <h1><span data-u>Matt and Tina’s Race Across the World</span><span class="tid" id="tid" aria-hidden="true"></span></h1>
@@ -574,6 +597,7 @@ body{padding-bottom:0}footer{padding-bottom:calc(118px + var(--sab))}
 </div></header>
 
 <nav class="jump" id="jump" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Matt and Tina’s Race Across the World"><span class="ni" aria-hidden="true" data-d="us"></span></a>
   <a href="#mapbox"><span class="ni" aria-hidden="true" data-d="map"></span> <span data-u>Map</span></a>
   <a href="#photos"><span class="ni" aria-hidden="true" data-d="camera"></span> <span data-u>Photos</span></a>
   <a href="#coming"><span class="ni" aria-hidden="true" data-d="plane"></span> <span data-u>Coming up</span></a>
@@ -722,9 +746,12 @@ $('moments').innerHTML=D.moments.map(m=>{const d=Math.round(day(m.d)-T),done=d<0
 $('ahead').innerHTML=N.slice(ci+1).filter(n=>n.kind!=='transit').map(n=>'<li><span>'+flag(n)+'</span><span><b>'+esc(TX(n.name))+'</b><small>'+esc(TX(n.line))+'</small></span><span>'+esc(n.kind==='country'?mon(n.first):range(n.first,n.leave||n.last))+'</span></li>').join('');
 // ---------- laptop side panel + jump bar (9 Dec) ----------
 (()=>{
-  const jl=[...document.querySelectorAll('#jump a')],secs=jl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const jl=[...document.querySelectorAll('#jump a:not(.brand)')],secs=jl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const spy=()=>{const y=innerHeight*.35;let k=-1,best=-1e9;secs.forEach((s,i)=>{const t=s.getBoundingClientRect().top;if(t<y&&t>best){best=t;k=i}});jl.forEach((a,i)=>a.setAttribute('aria-current',i===k?'true':'false'))};
-  addEventListener('scroll',spy,{passive:true});spy()})();
+  addEventListener('scroll',spy,{passive:true});spy();
+  // laptops: the language switch lives in the sidebar (inside the hero it sat under the menu's layer and could not be clicked)
+  const lg=document.getElementById('lang'),home=lg&&lg.parentNode,mq=matchMedia('(min-width:900px)'),place=()=>{if(!lg)return;if(mq.matches)$('jump').appendChild(lg);else if(lg.parentNode!==home)home.insertBefore(lg,home.firstChild)};
+  place();mq.addEventListener('change',place)})();
 // ---------- stamps ----------
 const order=[],firstIn={};N.forEach(n=>{if(n.kind==='start')return;[n.cc,n.cc2].forEach(c=>{if(c&&C[c]&&!order.includes(c)){order.push(c);firstIn[c]=n.first}})});
 let seen=[];try{seen=JSON.parse(localStorage.getItem('lwr-stamps')||'[]')}catch(e){}
