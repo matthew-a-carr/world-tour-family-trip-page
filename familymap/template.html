@@ -213,7 +213,7 @@ body{background:var(--bg)}
 .wk{background:none}
 .stat span{color:var(--ink);opacity:.75}
 .prog{height:8px;border-radius:0;background:var(--line)}
-.prog i{border-radius:0;background:repeating-linear-gradient(90deg,var(--matcha) 0 12px,var(--khaki) 12px 24px)}
+.prog i{border-radius:0;background:var(--matcha)}
 .wkl li{position:relative;padding-left:20px}
 .wkl li::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;background:var(--matcha)}
 .wkl li:nth-child(5n+2)::before{background:var(--p3)}.wkl li:nth-child(5n+3)::before{background:var(--khaki)}.wkl li:nth-child(5n+4)::before{background:var(--p2)}.wkl li:nth-child(5n+5)::before{background:var(--p4)}
@@ -325,7 +325,7 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
   filter:drop-shadow(0 3px 2px rgb(0 0 0/.12));position:relative;z-index:2;margin-bottom:-14px}
 .stat span{color:var(--soft);opacity:1}
 .prog{background:color-mix(in srgb,var(--ink) 12%,transparent)}
-.prog i{background:repeating-linear-gradient(90deg,var(--acc) 0 12px,var(--d2) 12px 24px)}
+.prog i{background:var(--acc)}/* one solid colour, no stripes (Matt 14 Dec: the orange stripe read as a second meaning) */
 /* hero top: words left, Polaroid right (phones: Polaroid under the words) */
 .htop{display:flex;gap:18px 36px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .htxt{flex:1 1 380px}
@@ -554,11 +554,46 @@ body{padding-bottom:0}footer{padding-bottom:calc(118px + var(--sab))}
 @media (max-width:899px) and (prefers-color-scheme:dark){
 .jump{background:linear-gradient(rgb(255 255 255/.10),rgb(255 255 255/.02)),rgb(58 59 34/.45)!important;border-color:rgb(255 255 255/.16)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 8px 26px rgb(0 0 0/.45)}
 .jump a[aria-current=true]{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}}
+/* ---------- laptop sidebar folds away (Matt 14 Dec, like Instagram): a slim strip of icons with the two of us at the top;
+   hover or keyboard focus slides it open over the page with the labels and language switch, and it slides shut again.
+   Only where there is a real mouse (hover:hover): touch laptops and iPads keep the full sidebar. ---------- */
+.jump .brand{display:none}
+@media (min-width:900px){
+.jump .brand{display:flex;min-height:60px;margin-bottom:22px!important;padding:0 10px!important;background:none!important;box-shadow:none!important}
+.jump .brand .ni{width:44px;height:44px}
+}
+@media (min-width:900px) and (hover:hover){
+body{padding-left:84px}
+.jump{width:84px;overflow:hidden;z-index:30;transition:width .32s cubic-bezier(.22,.8,.24,1),box-shadow .32s ease}
+.jump .wrap{width:220px;padding:28px 14px}
+.jump a span[data-u]{opacity:0;transform:translateX(-6px);transition:opacity .18s ease,transform .25s ease}
+.lang{opacity:0;visibility:hidden;transform:translateX(-8px);z-index:31;transition:opacity .18s ease,transform .25s ease,visibility 0s linear .25s}
+body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .jump{width:220px;box-shadow:6px 0 28px rgb(30 30 10/.16)}
+body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .jump a span[data-u]{opacity:1;transform:none;transition-delay:.08s}
+body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease .1s,transform .25s ease .1s,visibility 0s}
+}
+@media (min-width:900px) and (hover:hover) and (prefers-reduced-motion:reduce){.jump,.jump a span[data-u],.lang{transition:none!important}}
+/* "what's new" pill (Matt 14 Dec: too wide, no space around it, too wordy): short, centred, a peek of the new photos */
+#wknew{display:flex;justify-content:center;padding:18px 16px 20px}#wknew:empty{display:none}
+#wknew .newbar{display:inline-flex;align-items:center;gap:10px;width:auto;max-width:100%;margin:0;padding:6px 16px 6px 6px;border:0;border-radius:999px;
+  background:var(--card);color:var(--ink);font:600 15px/1.2 var(--sans);box-shadow:0 3px 12px rgb(30 25 10/.12);text-align:left;flex-wrap:nowrap}
+#wknew div.newbar{padding-left:14px}
+#wknew button.newbar{cursor:pointer;transition:transform .15s,box-shadow .15s}
+#wknew button.newbar:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgb(30 25 10/.16)}
+#wknew .nbt{display:inline-flex;flex:0 0 auto}
+#wknew .nbt img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--card);background:var(--line);margin-left:-12px}
+#wknew .nbt img:first-child{margin-left:0}
+#wknew .nba{font-weight:700;color:var(--acc)}
+@media (max-width:480px){#wknew .newbar{font-size:14px;gap:8px}#wknew .nbt img{width:30px;height:30px}}
+/* feed arrows smaller and see-through, like Instagram's (Matt 14 Dec); no green focus ring after a click */
+@media (hover:hover){.nav{width:28px;height:28px;font-size:17px;line-height:26px;background:rgb(255 255 255/.55);color:rgb(30 30 30/.8);box-shadow:0 1px 3px rgb(0 0 0/.12);opacity:.8;transition:opacity .15s,background .15s}
+.nav:hover{opacity:1;background:rgb(255 255 255/.8)}.frame .nav{top:calc(50% - 14px)!important}
+.nav:focus:not(:focus-visible){outline:none}.nav:focus-visible{outline:2px solid rgb(255 255 255/.9);outline-offset:1px}}
 </style>
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
 </head>
 <body>
-<header class="hero"><div class="wrap">
+<header class="hero" id="top"><div class="wrap">
   <div class="lang" id="lang" role="group" aria-label="Language"></div>
   <div class="htop"><div class="htxt">
   <h1><span data-u>Matt and Tina’s Race Across the World</span><span class="tid" id="tid" aria-hidden="true"></span></h1>
@@ -574,6 +609,7 @@ body{padding-bottom:0}footer{padding-bottom:calc(118px + var(--sab))}
 </div></header>
 
 <nav class="jump" id="jump" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Matt and Tina’s Race Across the World"><span class="ni" aria-hidden="true" data-d="us"></span></a>
   <a href="#mapbox"><span class="ni" aria-hidden="true" data-d="map"></span> <span data-u>Map</span></a>
   <a href="#photos"><span class="ni" aria-hidden="true" data-d="camera"></span> <span data-u>Photos</span></a>
   <a href="#coming"><span class="ni" aria-hidden="true" data-d="plane"></span> <span data-u>Coming up</span></a>
@@ -722,9 +758,12 @@ $('moments').innerHTML=D.moments.map(m=>{const d=Math.round(day(m.d)-T),done=d<0
 $('ahead').innerHTML=N.slice(ci+1).filter(n=>n.kind!=='transit').map(n=>'<li><span>'+flag(n)+'</span><span><b>'+esc(TX(n.name))+'</b><small>'+esc(TX(n.line))+'</small></span><span>'+esc(n.kind==='country'?mon(n.first):range(n.first,n.leave||n.last))+'</span></li>').join('');
 // ---------- laptop side panel + jump bar (9 Dec) ----------
 (()=>{
-  const jl=[...document.querySelectorAll('#jump a')],secs=jl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const jl=[...document.querySelectorAll('#jump a:not(.brand)')],secs=jl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const spy=()=>{const y=innerHeight*.35;let k=-1,best=-1e9;secs.forEach((s,i)=>{const t=s.getBoundingClientRect().top;if(t<y&&t>best){best=t;k=i}});jl.forEach((a,i)=>a.setAttribute('aria-current',i===k?'true':'false'))};
-  addEventListener('scroll',spy,{passive:true});spy()})();
+  addEventListener('scroll',spy,{passive:true});spy();
+  // laptops: the language switch lives in the sidebar (inside the hero it sat under the menu's layer and could not be clicked)
+  const lg=document.getElementById('lang'),home=lg&&lg.parentNode,mq=matchMedia('(min-width:900px)'),place=()=>{if(!lg)return;if(mq.matches)$('jump').appendChild(lg);else if(lg.parentNode!==home)home.insertBefore(lg,home.firstChild)};
+  place();mq.addEventListener('change',place)})();
 // ---------- stamps ----------
 const order=[],firstIn={};N.forEach(n=>{if(n.kind==='start')return;[n.cc,n.cc2].forEach(c=>{if(c&&C[c]&&!order.includes(c)){order.push(c);firstIn[c]=n.first}})});
 let seen=[];try{seen=JSON.parse(localStorage.getItem('lwr-stamps')||'[]')}catch(e){}
@@ -991,7 +1030,11 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
   // new since your last visit
   const nwPh=N.reduce((a,n)=>a+(n.photos||[]).filter(isNew).length,0),nwSt=N.filter(newStop);
   if(nwPh||nwSt.length){posts.forEach(p=>{if(p.dataset.nw)hyd(p)});const first=document.querySelector('#story .sl .nb');
-    $('wknew').innerHTML='<div class="newbar"><span>✨ '+U('Since you last looked:')+' '+[nwSt.length?U(nwSt.length>1?'{n} new stops':'{n} new stop',{n:nwSt.length})+' ('+nwSt.map(n=>esc(TX(n.name))).join(', ')+')':'',nwPh?U(nwPh>1?'{n} new photos and videos':'{n} new photo',{n:nwPh}):''].filter(Boolean).join(' '+U('and')+' ')+'</span>'+(first?'<button type="button" id="shownew">'+U('Show me')+'</button>':'')+'</div>';
+    // Matt 14 Dec: just what's new, short, a little peek of the photos, the whole pill is the button
+    const nwList=N.flatMap(n=>(n.photos||[]).filter(isNew)).slice(-3).reverse(),
+      what=[nwPh?U(nwPh>1?'{n} new photos and videos':'{n} new photo',{n:nwPh}):'',nwSt.length?'📍 '+esc(TX(nwSt[nwSt.length-1].name)):''].filter(Boolean).join(' · ');
+    $('wknew').innerHTML='<'+(first?'button type="button" id="shownew"':'div')+' class="newbar">'+(nwList.length?'<span class="nbt" aria-hidden="true">'+nwList.map(p=>'<img alt="" data-k="'+esc(p.file.replace(/\.jpg$/,''))+'" data-v="'+esc(p.v||'')+'">').join('')+'</span>':'✨ ')+'<span>'+what+'</span>'+(first?'<span class="nba" aria-hidden="true">→</span></button>':'</div>');
+    $('wknew').querySelectorAll('img[data-k]').forEach(i=>PK.get(i.dataset.k,i.dataset.v,120).then(s=>i.src=s).catch(()=>i.remove()));
     if(first)$('shownew').onclick=()=>{const post=first.closest('.post'),car=post.querySelector('.car'),k=[...car.children].indexOf(first.closest('.sl'));post.scrollIntoView({behavior:'smooth',block:'center'});car.scrollLeft=k*car.clientWidth}}
   $('week').hidden=true;  // section dropped 9 Dec (Matt); only the 'since you last looked' bar stays
   $('wkth').addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(!b)return;const post=document.getElementById(b.dataset.post);if(post)openV(post,0)});
