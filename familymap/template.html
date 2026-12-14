@@ -573,6 +573,18 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .jump a 
 body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease .1s,transform .25s ease .1s,visibility 0s}
 }
 @media (min-width:900px) and (hover:hover) and (prefers-reduced-motion:reduce){.jump,.jump a span[data-u],.lang{transition:none!important}}
+/* "what's new" pill (Matt 14 Dec: too wide, no space around it, too wordy): short, centred, a peek of the new photos */
+#wknew{display:flex;justify-content:center;padding:18px 16px 20px}#wknew:empty{display:none}
+#wknew .newbar{display:inline-flex;align-items:center;gap:10px;width:auto;max-width:100%;margin:0;padding:6px 16px 6px 6px;border:0;border-radius:999px;
+  background:var(--card);color:var(--ink);font:600 15px/1.2 var(--sans);box-shadow:0 3px 12px rgb(30 25 10/.12);text-align:left;flex-wrap:nowrap}
+#wknew div.newbar{padding-left:14px}
+#wknew button.newbar{cursor:pointer;transition:transform .15s,box-shadow .15s}
+#wknew button.newbar:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgb(30 25 10/.16)}
+#wknew .nbt{display:inline-flex;flex:0 0 auto}
+#wknew .nbt img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--card);background:var(--line);margin-left:-12px}
+#wknew .nbt img:first-child{margin-left:0}
+#wknew .nba{font-weight:700;color:var(--acc)}
+@media (max-width:480px){#wknew .newbar{font-size:14px;gap:8px}#wknew .nbt img{width:30px;height:30px}}
 /* feed arrows smaller and see-through, like Instagram's (Matt 14 Dec); no green focus ring after a click */
 @media (hover:hover){.nav{width:28px;height:28px;font-size:17px;line-height:26px;background:rgb(255 255 255/.55);color:rgb(30 30 30/.8);box-shadow:0 1px 3px rgb(0 0 0/.12);opacity:.8;transition:opacity .15s,background .15s}
 .nav:hover{opacity:1;background:rgb(255 255 255/.8)}.frame .nav{top:calc(50% - 14px)!important}
@@ -1018,7 +1030,11 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
   // new since your last visit
   const nwPh=N.reduce((a,n)=>a+(n.photos||[]).filter(isNew).length,0),nwSt=N.filter(newStop);
   if(nwPh||nwSt.length){posts.forEach(p=>{if(p.dataset.nw)hyd(p)});const first=document.querySelector('#story .sl .nb');
-    $('wknew').innerHTML='<div class="newbar"><span>✨ '+U('Since you last looked:')+' '+[nwSt.length?U(nwSt.length>1?'{n} new stops':'{n} new stop',{n:nwSt.length})+' ('+nwSt.map(n=>esc(TX(n.name))).join(', ')+')':'',nwPh?U(nwPh>1?'{n} new photos and videos':'{n} new photo',{n:nwPh}):''].filter(Boolean).join(' '+U('and')+' ')+'</span>'+(first?'<button type="button" id="shownew">'+U('Show me')+'</button>':'')+'</div>';
+    // Matt 14 Dec: just what's new, short, a little peek of the photos, the whole pill is the button
+    const nwList=N.flatMap(n=>(n.photos||[]).filter(isNew)).slice(-3).reverse(),
+      what=[nwPh?U(nwPh>1?'{n} new photos and videos':'{n} new photo',{n:nwPh}):'',nwSt.length?'📍 '+esc(TX(nwSt[nwSt.length-1].name)):''].filter(Boolean).join(' · ');
+    $('wknew').innerHTML='<'+(first?'button type="button" id="shownew"':'div')+' class="newbar">'+(nwList.length?'<span class="nbt" aria-hidden="true">'+nwList.map(p=>'<img alt="" data-k="'+esc(p.file.replace(/\.jpg$/,''))+'" data-v="'+esc(p.v||'')+'">').join('')+'</span>':'✨ ')+'<span>'+what+'</span>'+(first?'<span class="nba" aria-hidden="true">→</span></button>':'</div>');
+    $('wknew').querySelectorAll('img[data-k]').forEach(i=>PK.get(i.dataset.k,i.dataset.v,120).then(s=>i.src=s).catch(()=>i.remove()));
     if(first)$('shownew').onclick=()=>{const post=first.closest('.post'),car=post.querySelector('.car'),k=[...car.children].indexOf(first.closest('.sl'));post.scrollIntoView({behavior:'smooth',block:'center'});car.scrollLeft=k*car.clientWidth}}
   $('week').hidden=true;  // section dropped 9 Dec (Matt); only the 'since you last looked' bar stays
   $('wkth').addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(!b)return;const post=document.getElementById(b.dataset.post);if(post)openV(post,0)});
