@@ -123,6 +123,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tl>li.here::before{background:var(--hi);box-shadow:0 0 0 4px var(--bg),0 0 0 7px color-mix(in srgb,var(--hi) 30%,transparent)}
 .tl>li.tr{padding-bottom:20px}.tl>li.tr::before{width:10px;height:10px;left:-6px;top:8px;background:var(--bg);border:2px solid var(--soft)}
 .tl .when{font-size:13px;color:var(--soft)}
+/* the first place line sits under the section's corner camera doodle: keep it clear on narrow phones (14 Dec) */
+#story>li:first-child>.when{padding-right:46px}
 .tl h3{font:600 23px/1.25 var(--serif);margin:2px 0 4px}
 .tl li.tr h3{font:400 15px/1.45 var(--sans);color:var(--soft)}
 .tl p{margin:0;max-width:62ch}
