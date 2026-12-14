@@ -39,7 +39,7 @@
  "moped":    {"countries": ["vn", "kh", "la", "th", "id"], "words": ["bike", "bikes", "loop", "pillion", "motorbike", "ride", "riding", "scooter", "ha giang", "easy rider", "moped"], "days": ["2026-12-10", "2026-12-11"], "anim": "fly"},
  "mountains": {"countries": ["*"], "words": ["mountain", "mountains", "pass", "peak", "hike", "trek", "climb", "loop", "ha giang", "mua cave", "patagonia", "andes"], "days": ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"]},
  "pack":     {"countries": ["*"], "words": ["packed", "bags", "flight", "flew", "bus", "train", "arrival", "landed", "left", "house"]},
- "palm":     {"days": ["2026-12-09", "2026-12-10"], "countries": ["*"], "words": ["beach", "island", "palm", "coast", "phu quoc", "bali", "tropical"], "anim": "sway"},
+ "palm":     {"days": ["2026-12-09", "2026-12-10", "2026-12-14"], "countries": ["*"], "words": ["beach", "island", "palm", "coast", "phu quoc", "bali", "tropical"], "anim": "sway"},
  "plane":    {"countries": ["*"], "words": ["flight", "flew", "fly", "plane", "landed", "airport"], "anim": "fly"},
  "roo":      {"countries": ["au"], "words": ["australia", "kangaroo", "sydney", "melbourne"], "anim": "hop"},
  "sleeper":  {"countries": ["*"], "words": ["sleeper", "night bus", "night train", "overnight", "bunk", "sleeper bus"], "days": ["2026-12-04", "2026-12-08", "2026-12-12"]},

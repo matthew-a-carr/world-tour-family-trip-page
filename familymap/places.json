@@ -32,12 +32,12 @@
   "saigon-1": {
    "lat": 10.78,
    "lon": 106.7,
-   "line": "Off the sleeper bus for one day of Saigon: phở for breakfast, matcha, a street dinner of broken rice, then cake."
+   "line": "Off the sleeper bus for a day and a bit of Saigon: phở, matcha, a street dinner of broken rice, then cake."
   },
   "phu-quoc": {
    "lat": 10.22,
    "lon": 103.96,
-   "line": "Six nights of beach on Vietnam's island in the Gulf of Thailand."
+   "line": "Flew in, found the pool, watched the sun go down behind the palms with a beer, then sushi."
   },
   "saigon-2": {
    "lat": 10.78,
@@ -83,6 +83,42 @@
    "lat": 13.75,
    "lon": 100.5,
    "line": "Temples, Chinatown and the river in Bangkok."
+  },
+  "chiang-mai": {
+   "lat": 18.79,
+   "lon": 98.985,
+   "line": "",
+   "auto": true
+  },
+  "pai": {
+   "lat": 19.362,
+   "lon": 98.44,
+   "line": "",
+   "auto": true
+  },
+  "bangkok-2": {
+   "lat": 13.754,
+   "lon": 100.501,
+   "line": "",
+   "auto": true
+  },
+  "koh-samui": {
+   "lat": 9.536,
+   "lon": 99.936,
+   "line": "",
+   "auto": true
+  },
+  "krabi": {
+   "lat": 8.073,
+   "lon": 98.911,
+   "line": "",
+   "auto": true
+  },
+  "koh-lipe": {
+   "lat": 6.49,
+   "lon": 99.309,
+   "line": "",
+   "auto": true
   }
  },
  "legs": {

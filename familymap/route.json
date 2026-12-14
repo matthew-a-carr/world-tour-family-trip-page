@@ -132,8 +132,8 @@
    "place": "Night bus",
    "first": "2027-01-06",
    "last": "2027-01-06",
-   "firm": "planned",
-   "how": "⛴🚌"
+   "firm": "fixed",
+   "how": "🚐🚌"
   },
   {
    "key": "luang-prabang",
@@ -160,7 +160,7 @@
    "first": "2027-01-11",
    "last": "2027-01-11",
    "firm": "planned",
-   "how": "🚆"
+   "how": "🚐🚆"
   },
   {
    "key": "bangkok",

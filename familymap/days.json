@@ -139,7 +139,7 @@
   "s": "River day"
  },
  "2027-01-06": {
-  "t": "Don Det to Pakse",
+  "t": "Don Det to Vientiane",
   "s": "North by road"
  },
  "2027-01-07": {
@@ -151,16 +151,16 @@
   "s": "Alms, Kuang Si and temples"
  },
  "2027-01-09": {
-  "t": "Luang Prabang",
-  "s": "A slow day in town"
- },
- "2027-01-10": {
   "t": "To Vang Vieng",
   "s": "Karsts and lagoons"
  },
+ "2027-01-10": {
+  "t": "Vang Vieng",
+  "s": "Lagoons and peaks"
+ },
  "2027-01-11": {
   "t": "To Bangkok",
-  "s": "The sleeper train"
+  "s": "Van, bridge and night train"
  },
  "2027-01-12": {
   "t": "Bangkok",
