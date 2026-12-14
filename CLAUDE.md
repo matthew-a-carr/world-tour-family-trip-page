@@ -29,3 +29,12 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   "no public URL" are Terraform in `infra/worker.tf` (applied on `main`). Never `wrangler deploy` it. Its state lives in R2 under `_state/` (never a 32-hex key). It must never
   log the album token or address.
 - Keep `docs/` current when setup, limits or the pipeline change. UK spelling.
+- **Commit messages: Conventional Commits 1.0.0** (Matt, 14 Dec; https://www.conventionalcommits.org/en/v1.0.0/), for
+  every commit and PR title, by people, Claude sessions, scheduled jobs and workflows. `type(scope): summary`: lower-case
+  type, summary in the imperative, no full stop, about 72 characters at most; `!` after the type/scope (or a
+  `BREAKING CHANGE:` footer) for anything that breaks the page or the pipeline. Allowed types:
+  `feat` (something new on the page or in the tooling), `fix` (a bug), `content` (photos, captions, Vietnamese, route,
+  places: the nightly job and album sync), `docs`, `style` (code formatting only; a design change is `feat` or `fix`),
+  `refactor`, `perf`, `test`, `build` (uv, deps, lockfile), `ci` (Actions workflows), `chore` (anything else), `revert`.
+  Scopes (optional): `page`, `map`, `feed`, `viewer`, `sidebar`, `potd`, `doodles`, `i18n`, `photos`, `ingest`,
+  `worker`, `infra`, `deps`. E.g. `feat(sidebar): fold the laptop sidebar away until hovered`, `content(photos): album sync 2026-12-14T12:03Z`.

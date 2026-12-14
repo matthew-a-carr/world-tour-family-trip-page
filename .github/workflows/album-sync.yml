@@ -47,7 +47,7 @@ jobs:
           git add familymap/photos.json familymap/trail.json familymap/live.json familymap/live-fit.json media-hq.json media-1080.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git -c user.name="album-sync" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Album sync $(date -u +%Y-%m-%dT%H:%MZ)"
+            commit -q -m "content(photos): album sync $(date -u +%Y-%m-%dT%H:%MZ)"
           pushed=false
           for i in 1 2 3 4; do
             if git pull -q --rebase --autostash origin main && git push -q origin HEAD:main; then pushed=true; break; fi
