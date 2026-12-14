@@ -213,7 +213,7 @@ body{background:var(--bg)}
 .wk{background:none}
 .stat span{color:var(--ink);opacity:.75}
 .prog{height:8px;border-radius:0;background:var(--line)}
-.prog i{border-radius:0;background:repeating-linear-gradient(90deg,var(--matcha) 0 12px,var(--khaki) 12px 24px)}
+.prog i{border-radius:0;background:var(--matcha)}
 .wkl li{position:relative;padding-left:20px}
 .wkl li::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;background:var(--matcha)}
 .wkl li:nth-child(5n+2)::before{background:var(--p3)}.wkl li:nth-child(5n+3)::before{background:var(--khaki)}.wkl li:nth-child(5n+4)::before{background:var(--p2)}.wkl li:nth-child(5n+5)::before{background:var(--p4)}
@@ -325,7 +325,7 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
   filter:drop-shadow(0 3px 2px rgb(0 0 0/.12));position:relative;z-index:2;margin-bottom:-14px}
 .stat span{color:var(--soft);opacity:1}
 .prog{background:color-mix(in srgb,var(--ink) 12%,transparent)}
-.prog i{background:repeating-linear-gradient(90deg,var(--acc) 0 12px,var(--d2) 12px 24px)}
+.prog i{background:var(--acc)}/* one solid colour, no stripes (Matt 14 Dec: the orange stripe read as a second meaning) */
 /* hero top: words left, Polaroid right (phones: Polaroid under the words) */
 .htop{display:flex;gap:18px 36px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .htxt{flex:1 1 380px}
