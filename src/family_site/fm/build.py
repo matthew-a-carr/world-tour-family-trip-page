@@ -368,8 +368,8 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         moments=moments,
         weather=weather,
     )
-    # photo of the day (Tina 9 Dec): latest day in potd.json whose pick is on the page; the day's standout shot
-    # (Matt 14 Dec: not just selfies), so the nightly Claude job picks it (never random). No pick, no Polaroid.
+    # photo of the day (Tina 9 Dec): latest day in potd.json whose pick is on the page; Matt: it must show a person, so
+    # the nightly Claude job picks it (never random). No pick, no Polaroid.
     potd = _load("potd.json", {})
     on_page = {p["file"]: (n["id"], p) for n in nodes for p in n["photos"] if not p.get("video")}
     # every earlier pick too, newest first, for the "photos of the day" pop-out (Matt 11 Dec)

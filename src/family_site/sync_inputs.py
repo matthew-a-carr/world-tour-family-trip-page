@@ -25,7 +25,7 @@ from family_site.fm.build import MODES
 from family_site.paths import DATA, FAMILY_MAP
 
 COPY = ("places.json", "captions.json", "i18n.json", "geo.json", "km-cache.json")
-OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job (the day's standout shot, Matt 14 Dec)
+OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job (must show a person)
 EMOJI = {e for e, _ in MODES}
 
 # Other emoji people type for the same kind of journey -> the page's own emoji (MODES).
