@@ -775,7 +775,10 @@ $('stampsub').textContent=U('{a} of {b} countries stamped so far. Each one inks 
 // ---------- new since your last visit (kept in this browser only) ----------
 let lastSeen='';try{const v=JSON.parse(localStorage.getItem('lwr-visit')||'{}'),now=Date.now();
   if(!v.cur||now-v.cur>30*60e3){v.last=v.cur||0;v.cur=now}localStorage.setItem('lwr-visit',JSON.stringify(v));if(v.last)lastSeen=new Date(v.last).toISOString().slice(0,16)+'Z'}catch(e){}
-const isNew=p=>!!(lastSeen&&p.added&&p.added>lastSeen);
+// A new-photo notification opens the page at /#new=<when that batch was added> (Matt 15 Dec: go straight to the new photos,
+// not the start): those photos count as new even on a phone that has never visited, and the page opens on the first of them.
+const HS=(/^#new=(\d{4}-\d\d-\d\dT\d\d:\d\dZ)$/.exec(location.hash)||[])[1]||'';
+const isNew=p=>!!(p.added&&((lastSeen&&p.added>lastSeen)||(HS&&p.added>=HS)));
 const lastDay=lastSeen.slice(0,10);
 const newStop=n=>!!(lastSeen&&been(n)&&n.kind!=='start'&&n.kind!=='transit'&&n.first>lastDay);
 // ---------- story ----------
@@ -798,6 +801,14 @@ const hyd=post=>{const mk=post&&LZ[post.id];if(!mk)return;delete LZ[post.id];con
 // scroll smoothly past every day) does not build the whole trip on the way.
 {const hio=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{const p=e.target;p._near=e.isIntersecting;if(p._near)setTimeout(()=>{if(p._near&&LZ[p.id]){hio.unobserve(p);hyd(p)}},250)}),{rootMargin:'200% 0px'}):null;
  posts.forEach(p=>{if(LZ[p.id]){if(hio)hio.observe(p);else hyd(p)}})}
+// Open a day's post at photo k: the post scrolls to the middle of the screen and its carousel sits on that photo. The carousel
+// is set again once the page has scrolled, because iPhone Safari can drop a scrollLeft set while the page is still moving.
+const jumpTo=(post,k)=>{if(!post)return;hyd(post);const car=post.querySelector('.car');
+  const set=()=>{const w=car.clientWidth;if(w&&Math.round(car.scrollLeft/w)!==k)car.scrollLeft=k*w};
+  post.scrollIntoView({behavior:VRM?'auto':'smooth',block:'center'});set();requestAnimationFrame(set);setTimeout(set,450);setTimeout(set,1100)};
+// The first photo, in feed order (newest day first, a day's photos oldest first), added at or after `since`.
+const firstAdded=since=>{for(const n of N.filter(n=>n.kind!=='transit'&&been(n)).reverse()){const byDay={};(n.photos||[]).forEach(p=>(byDay[p.date||n.first]=byDay[p.date||n.first]||[]).push(p));
+  for(const d of Object.keys(byDay).sort().reverse()){const k=byDay[d].findIndex(p=>p.added&&p.added>=since);if(k>=0)return [document.getElementById('p-'+n.id+'-'+d),k]}}return null};
 const setIdx=(post)=>{const car=post.querySelector('.car'),sl=car.children,k=Math.max(0,Math.min(sl.length-1,Math.round(car.scrollLeft/(car.clientWidth||1))));if(post._k===k)return;post._k=k;
   const c=post.querySelector('.cnt');if(c)c.textContent=(k+1)+'/'+sl.length;post.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i===k));
   const pv=post.querySelector('.nav.pv'),nx=post.querySelector('.nav.nx');if(pv){pv.disabled=k===0;nx.disabled=k===sl.length-1}
@@ -1036,10 +1047,16 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
       what=[nwPh?U(nwPh>1?'{n} new photos and videos':'{n} new photo',{n:nwPh}):'',nwSt.length?'📍 '+esc(TX(nwSt[nwSt.length-1].name)):''].filter(Boolean).join(' · ');
     $('wknew').innerHTML='<'+(first?'button type="button" id="shownew"':'div')+' class="newbar">'+(nwList.length?'<span class="nbt" aria-hidden="true">'+nwList.map(p=>'<img alt="" data-k="'+esc(p.file.replace(/\.jpg$/,''))+'" data-v="'+esc(p.v||'')+'">').join('')+'</span>':'✨ ')+'<span>'+what+'</span>'+(first?'<span class="nba" aria-hidden="true">→</span></button>':'</div>');
     $('wknew').querySelectorAll('img[data-k]').forEach(i=>PK.get(i.dataset.k,i.dataset.v,120).then(s=>i.src=s).catch(()=>i.remove()));
-    if(first)$('shownew').onclick=()=>{const post=first.closest('.post'),car=post.querySelector('.car'),k=[...car.children].indexOf(first.closest('.sl'));post.scrollIntoView({behavior:'smooth',block:'center'});car.scrollLeft=k*car.clientWidth}}
+    if(first)$('shownew').onclick=()=>{const post=first.closest('.post');jumpTo(post,[...post.querySelector('.car').children].indexOf(first.closest('.sl')))}}
   $('week').hidden=true;  // section dropped 9 Dec (Matt); only the 'since you last looked' bar stays
   $('wkth').addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(!b)return;const post=document.getElementById(b.dataset.post);if(post)openV(post,0)});
 })();
+// Opened from a new-photo notification: go to the first new photo. A tap while the page is already open only changes the hash.
+// The hash stays a minute, so the reload that fetches a newer build (stays-current, below) lands there too, then it is dropped.
+{const go=()=>{const m=/^#new=(\d{4}-\d\d-\d\dT\d\d:\d\dZ)$/.exec(location.hash);if(!m)return;const t=firstAdded(m[1]);
+  if(t&&t[0])setTimeout(()=>jumpTo(t[0],t[1]),120);else{const ph=document.getElementById('photos');if(ph)ph.scrollIntoView()}
+  setTimeout(()=>{if(location.hash===m[0])history.replaceState(null,'',location.pathname+location.search)},60e3)};
+ go();addEventListener('hashchange',go)}
 // ---------- full-screen viewer: swipe sideways, swipe down / ✕ / back / Esc to close ----------
 const VW=$('vw'),vcar=VW.querySelector('.vcar');let vPost=null,vOpen=false;
 const vItems=()=>[...vcar.children];

@@ -13,7 +13,7 @@ Added 10 Dec 2026 (Matt). No app store, no accounts: it is standard Web Push.
 | Piece | Where | What it does |
 |---|---|---|
 | Switch | `familymap/template.html` (end of the script) | "Get a ping when we add photos" note at the bottom of the page, plus a small card on the first two opens of the home-screen app. Asks the phone's permission only after a tap. `?push=show` previews it anywhere. |
-| Service worker | `site/sw.js` | Shows the pushed notification and opens the page at the photos when tapped. Caches nothing. |
+| Service worker | `site/sw.js` | Shows the pushed notification and opens the page when tapped, at `/#new=<when the batch was added>`: the page scrolls to the first of those photos (Matt, 15 Dec; test `tests/layout/new-photos-jump.test.cjs`). Caches nothing. |
 | Subscriptions | `functions/api/push.js` (`/api/push`) | Gives the public key, stores or forgets a subscription. Only real push services (Google, Apple, Mozilla, Microsoft) are accepted, only from our own page, 300 at most. |
 | Sender | `uv run notify-photos` (`src/family_site/notify.py`), last step of the main deploy in `ci-cd.yml` | Compares `familymap/photos.json` with the ids already announced and sends one notification for the rest, in each phone's language. |
 
