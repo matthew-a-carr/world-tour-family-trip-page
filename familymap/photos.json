@@ -9636,6 +9636,82 @@
   "v": "1b98687f"
  },
  {
+  "id": "AWMfH0vzaDGFr3yOD1w1tOzTrKeJ",
+  "file": "2f326285d301f339.jpg",
+  "taken": "2026-12-15T08:35:22",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAACwBQCdASoUABsAPu1gq1AppKOisBgIATAdiWYAnTKBr8wB6l1mg5t6q6w3i6J+g7aVw5TdJtwA/s23AjKpnboPgo8vJQzWD/Bdc98Geh9Cqrts/fYNBVGKjlUZh8i+jrwf7hHiidMUJY6IdgHB5D0FytUfgnXhlN3CoHsfgxIwmKp22yhC/P+V9Trmh+DGyjSh1AQrtVXSfkCrvh6F23fwLVda0LCVOWZvn8Mie5u6bMEm2KSSP50aPWcZKEeDJIQxnhEmFznMgTp/RJVhxfz3xcAAAA==",
+  "dhash": "8ec66606b2b1e466",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "ad65bab39fbe0384cc4b2d72d95b4ee1",
+  "v": "ad65bab3"
+ },
+ {
+  "id": "AZgD1XwkmJW1NlLBnNtywzDG0A4E",
+  "file": "d4fafdb3a9ef3a74.jpg",
+  "taken": "2026-12-15T09:16:59",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBQCdASoUABsAPu1ipk4ppaMiMBgMATAdiWUAwNwNmS+fL4E/KQIRw3fETeJTBjkAAO5N8xJUwEnSYZL23IhwFHuPY++2lBisTGf4M1U15xKsowRh7usLylOftL4Spt+PCQTUE5XVK87MZouPchjJvHguuaDLn6m7zYZWIOnWziCtDF7rpoOshkyAAA==",
+  "dhash": "c0c0c0c84038b040",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "af6d148a81be6167e7fbd039c9930076",
+  "v": "af6d148a"
+ },
+ {
+  "id": "Acv4pin3M5/d1vv2jEKsS59rdkhN",
+  "file": "e5ebdbd3fb834096.jpg",
+  "taken": "2026-12-15T10:10:52",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABQBQCdASoUABsAPu1orlCppaQiqAqpMB2JZAC1G0LA1VDBd0gXw7dUWEOypxXaGa4WuAAA/q79lDNnpKtDp1s44VyRhuAy9jqmmN3HBAj9Es3UnYsYOXYPPB3U+Ode2sQjs8Efp9knWyDPg63vB4a445fyrVxBF6y4A4ge+rIGvM2TrsEQo3zzR0sADddH0cKrvzN/aBtObUxq2iA1OlA0XcSP0gWDHXQgWaVuiUhYqu+1J9RCGuzb1hl3MYsnrqAAAA==",
+  "dhash": "ef77b7dad4d3f3ff",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "d23139d9bf4a65efe0c607580b73affb",
+  "v": "d23139d9"
+ },
+ {
+  "id": "AYwl7DUNyVK1wZ+D3Q03ADMwcQNZ",
+  "file": "7e14cd8c105a18ca.jpg",
+  "taken": "2026-12-15T11:01:02",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAAAQBgCdASoUABsAPu1qq08ppiOiMBgIATAdiUAYVnAUt8GLV1bSwSKTYhLZeLWZp7BzTLr8hOva64AA9rgWMJu22Xpfh9hj2RhUGgieON5P0FOGIux43Z1Ebb5rjMuUI0eMcgQWeq89z+UfOn9osAENCRmID3q72KWtrXzhAvKO+h9T2ESIaUekcwA+HEoDJEMXUm+0ibN8qh2QIlNOpBBSpTkfr+tLAzCi2NcWVcLEkTZp/cS4ZLjhFLo19yAMpI7LNne2TIyixeuAkPO+653+tFOPQWacf4XQYeuc9JlMaAAA",
+  "dhash": "30ede079b072c2d2",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "9409f9f9bf559186aa4c769084569d57",
+  "v": "9409f9f9"
+ },
+ {
   "id": "AVJeCGTqhyim8tTphUdAWGq0VlLC",
   "file": "9cdd3b39c73c772c.jpg",
   "taken": "2026-12-15T11:05:15",
@@ -9655,6 +9731,44 @@
   "v": "8ee3c8ac"
  },
  {
+  "id": "ARw748VH+MD4c4YG0FIo9gvSvkkF",
+  "file": "d957c73de7cd3d66.jpg",
+  "taken": "2026-12-15T11:06:13",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABQBQCdASoUABsAPuVipE2pJaMiMAwBIByJZgCnJf/3ccBMEEoQDuZX+D8v5yX8Z/XHzIAAxP0DPWZn8eTZni7byoN9I44D78GohxTGk1ML6R+KHmPq5/QY3VyzNbYN01VhWWBfesJWBSQ1juJrdJHGyK/uIOVUuqNKJzzih0JqWFPAKYHNTJI3uCwxiS7WXNro2gu219floIflycKNkoQZykHMBItW2CclaI/4BamhhdKhH9VgAAAA",
+  "dhash": "ccb0314d2c3e9f3f",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "fe7316b0c332ce47b43248c779e2a0c8",
+  "v": "fe7316b0"
+ },
+ {
+  "id": "AYGtSZilWcK6jO0coqTTgCOoNBeV",
+  "file": "3050e50dcb989ebd.jpg",
+  "taken": "2026-12-15T11:07:37",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACwBQCdASoUABsAPulgok2pJaMiMAwBIB0JbACdOUE8AAbJ+XA05zdVMuPcUMsCkATBJyGI8QAA0N3Y6+mfodm/stJQB5d/V14n5GZlhtAvBwh69lg28BcQNs/XF9iYocqA+wnGVqQXxAYN8xUgqLXemAhdYFY4tb0lL4EcfnN6GDUFtOYPxZHT/RWLtY1WiXKfgntAFxNvvkQFkX+QkOD61Oz4To0UocdxA9cJOntxrAGsnwgnkZwAAAA=",
+  "dhash": "333a7236190d071b",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "50eb2f981e3e22f5e00d31515a016b74",
+  "v": "50eb2f98"
+ },
+ {
   "id": "AeKKmKA1IClQAuDvEgAxXRvNkify",
   "file": "b8759c8d4b6880d1.jpg",
   "taken": "2026-12-15T11:08:00",
@@ -9672,6 +9786,25 @@
   "place": "near Ham Ninh",
   "p": "3c1635151a7fc80708cf171c23eead27",
   "v": "3c163515"
+ },
+ {
+  "id": "AeFmTJpASi3DxFptfd61VXt0WI0L",
+  "file": "ff3e17c8e610b397.jpg",
+  "taken": "2026-12-15T11:08:02",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBQCdASoUABsAPu1ep06ppKMiMBgMATAdiWgAsR9Xb/4FfpLi+FIspdLgLMx1+9eU2kNRGMAA7onRZnDvRW8CF/rtzv5eMK5CDNIJWBBb/8UN+AbXcyydF9cJfmPlNDudDYJtyAtQQJDGvg2GtAOSW56zxEpI3fqy6Zum//jyyAH0BS81lkGFCYLCo9Y07fXjFQ/CDSfJBGrvBwZJFB7iu1Bk9KbEwIAAAA==",
+  "dhash": "5158d0e03c5f3f7f",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "37b7ceb5454184fa13e795e8f6813746",
+  "v": "37b7ceb5"
  },
  {
   "id": "AYSVnv88lgy5I4Z0H5LSAqogC9JW",
@@ -9712,6 +9845,44 @@
   "v": "0c088c7c"
  },
  {
+  "id": "AcMOZ4IcnRy2qMxtJdna7QGEv0JY",
+  "file": "bae0ec3a11577160.jpg",
+  "taken": "2026-12-15T11:09:12",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBACdASoUABsAPu1mqU2ppaOiMAgBMB2JbACsMtCCmBkM3c2StsvrSnaG8NAektAA/owhkYzsbfsK+YrI6N4vMGQULx5iGRR/A9G+58ithXHoG6UE6UmZORhAsg3McpCCmjdiC73IP9+xMMev+0FGURPZq7kkajKFbjwTZ6FpwwM07WwEVorqo91XXiX81Buzrjpcxf0zb+EPAfgtqwHKUFk16EoRQRAAAA==",
+  "dhash": "030dcf4b2feddbff",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "050b8171c1e847ff3b83b2bcd9cc383b",
+  "v": "050b8171"
+ },
+ {
+  "id": "AYBRL0W7YPgPKiYWQCy9nfgu9Pia",
+  "file": "45883c6d4cf08117.jpg",
+  "taken": "2026-12-15T11:10:59",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoUABsAPuVgpU2pJaOiMAwBIByJbACdMuz7KBzKm18uSoV8FO7C806Jx96UAAD+SAEyjKC+ARSSutozPCviAwFEpTsjr0An/fkROvTUWothzR3dR8djQGqo5dUZWW+TqVOZHRvuLPgRqqJb7TFc9UlW/Z6FJyGZVODUjVKIS6X7e/rYI/OFTv+ZGy28lQWr+veWQiuE1RAq2cNo+MLnUGMSyPpgHgAA",
+  "dhash": "63630626242c2c10",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "a2bffdbf91d478afca6c736b460e1e1f",
+  "v": "a2bffdbf"
+ },
+ {
   "id": "AcGN9qeVvLAJIRwQrdCjRUK5A43F",
   "file": "26b2491703ab469b.jpg",
   "taken": "2026-12-15T11:16:19",
@@ -9729,6 +9900,25 @@
   "place": "near Ham Ninh",
   "p": "be48ac0ee251216302b6105666d33a3a",
   "v": "be48ac0e"
+ },
+ {
+  "id": "AW/OaeI1T62HpR1Wkxg7ZSoNTgCl",
+  "file": "8252fbedf144635c.jpg",
+  "taken": "2026-12-15T11:16:38",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADQBQCdASoUABsAPu1gqE4ppSOiMBgMATAdiWwAnTNaQpgVvHVaXH/TKBlGLy63Z4sp1eNAidwAAP7O7HgXzrVEYyJ+GpQjyH5DH7GeWGzBWlkdP7Va+7enql2c7r2G9mqQ/GY2clddOTATnfHkV3wPftihjqDsO09VGBQXEy4QFyWgP4lhi6Jk0kJzDPGg6r92XrTOQD0ze8nHa6gAAA==",
+  "dhash": "791899f830dad255",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "f575e9a3bd5d89514b1b24c96855865c",
+  "v": "f575e9a3"
  },
  {
   "id": "ARaLE5S5QZtFBqqbgqUGnPaOrJKc",
@@ -9753,6 +9943,50 @@
   "video": "2b4eb616f20bcc7a.mp4"
  },
  {
+  "id": "ATLHDnPEIQu6nCAoXXCVsYnJ/BDW",
+  "file": "946ee1b433b8a070.jpg",
+  "taken": "2026-12-15T11:17:30",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1080,
+  "h": 1920,
+  "lq": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAAAwBwCdASoUACQAPu1urlGppiQipWsxMB2JbACdMvZ8qQxC+JhFyc/8Xe0paL3+A8FXNP+lsgS3N4AiXb01j40uM4AA/uwAs5WYp0t9oyEPIpZhUt0GYkao8q46lN9V4AK1RNWPXmXoUPN3frvEaT38AxepmWB9HksvRZWiO1wPgl/yJpoh+SLi+w/cTAqv8+hjDCDduSM8tV4ZL9mSUPjMH1ZmpSzDWWL6pM/qfpkjp2KBxsKCai3LGrJ9S0+VXrBX9C7jmFHptRSj9lglx31xEbLpJ0FcaaoeN27JBQB5MD8ssGgDXcLMKQyd6dSoeOm6mQQAAAA=",
+  "dhash": "1b1bcfa3e4e50b4a",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "e686ec3411f792d15cbe405a2a711500",
+  "v": "e686ec34",
+  "dur": 10,
+  "pv": "5b7c01d65a43137480737f90dd777f7f",
+  "video": "946ee1b433b8a070.mp4"
+ },
+ {
+  "id": "Ad+6DIdPd1Pi67QuKPUKnNSNp1Yn",
+  "file": "05ecc40fc5c7fdef.jpg",
+  "taken": "2026-12-15T11:19:34",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1080,
+  "h": 1920,
+  "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAADwBgCdASoUACQAPu1qqlAppiOiqrgMATAdiWoAuyGLakAXRxRHHL0I7hSCpiQeovgnasxNARDhwMvBMkjMvFAAAP5xyluuNbUH6461irek5Ww61qborPd/DnOjsRq+0p+DBf2lAih9YnV0XsfagLy+/ojHliAj1NPuoClAF+9av8cuOTvH64SKwAMlOHDEyhSXBlwG2GzntVMk9WddBXqd+2SaLix7He12sxrvvnYQOEcSW8l8Zz/hhmq4ACaOSnfkxlJtelXM4h4ptD0wamEYK6W64qpvQKtNlmZ/gQZOAAAA",
+  "dhash": "221b73533d501c1f",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "4a145e6adb9defcadf95ea7c77e33017",
+  "v": "4a145e6a",
+  "dur": 12,
+  "pv": "c67330ef000fda98a69e31fef1e0ad2e",
+  "video": "05ecc40fc5c7fdef.mp4"
+ },
+ {
   "id": "ASGygACy7B4lcH5NnB3Q+Gh5GdXR",
   "file": "f83c08afee52ad9d.jpg",
   "taken": "2026-12-15T11:28:20",
@@ -9770,6 +10004,20 @@
   "place": "near Ham Ninh",
   "p": "c2dcce7d91bc4fff696073e5d08c04a2",
   "v": "c2dcce7d"
+ },
+ {
+  "id": "AdrP8cp7hWR9SHfS+Cf2vCmDjDDD",
+  "file": "eb377864946e7a62.jpg",
+  "taken": "2026-12-15T11:29:22",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBQCdASoUABsAPuFcqU2opSQiMAwBEBwJZgCsAB+C+mjBzIMUdZISzQQ0gdXHIkngAP7ytDEeP7j+ZW8cmwoMVkhVkjFjhjiM7WVpDZVoFz9ntpvg8aoKPFpu41Yb1m6uebAbGRX9vqp5d3BDMoop0kXxN0zcw8AoN5SkHpRY3gEQPUYMpJpvz7oefgAA",
+  "dhash": "204cc8b0303232f0",
+  "added": "2026-12-15T11:31Z",
+  "p": "79a8d8bf5eea6d6dc7f8b1da3dbade29",
+  "v": "79a8d8bf"
  },
  {
   "id": "ASyV5enWrGt+ktsC8EOUUBTC0Oc9",
@@ -9827,6 +10075,25 @@
   "place": "near Ham Ninh",
   "p": "46e2113c87bfb19750fb5fc9ecf26ba2",
   "v": "46e2113c"
+ },
+ {
+  "id": "AcljUvlvfui2dtiywkodvOANG+oQ",
+  "file": "b5b32451f8cac683.jpg",
+  "taken": "2026-12-15T11:31:39",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAABQBgCdASoUABsAPu1qq08ppiOiMBgIATAdiWYAsR9nOgPqmtnHEOl5VY9U4LAdg837X/C5ieGF+cIAAACcHJrg8RPMAtcKvZBpT8XwBDgbLPttqcr1tG+UYElrsVLes/Fp3/TW4G9a03hz4/YnhbuXsmQmH8o0Nh3QjmzDzSucfw7oL1ZspaRhwTNCTcYetgC8NF0BHqWrbUKIdIcMwoFuFY1wYEWosqhJl4fg8dP0ueESMhT+FE4IYuBARNzFfmY57OoF3H3OcffOCIQjmSTPuwvLExh+m0fJMhhSJXZBsAAA",
+  "dhash": "f3736c2491963139",
+  "added": "2026-12-15T11:31Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "cd87f40aa7c355e137f3cfede7575c61",
+  "v": "cd87f40a"
  },
  {
   "id": "AS6HjEdrpSpfWcLV6oi8JRvVIVZh",
