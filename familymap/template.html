@@ -686,7 +686,13 @@ const PK=(()=>{const CN='mt-photos-1',mem=new Map();let cp=null;try{if(window.ca
     mem.set(id,pr);return pr}
   function get(k,v,sz){const p=PKI[k];let z=String(sz==360?720:(sz||1080));if(p&&p.p&&!p.p[z])z=p.p['1080']?'1080':'720';const L=p&&p.p&&p.p[z];
     if(!L)return Promise.resolve('photos/'+encodeURIComponent(k)+'.jpg');const f=p.pf||'webp';return load('/pk/'+k+'.'+z+'.'+f+'?'+v,L,'image/'+f,v)}
-  function vid(k,v){const p=PKI[k];/* /_blob/ answers Range with 200, which iOS won't stream, so videos load as a cached blob too */if(!p||!p.pv)return Promise.resolve(p&&p.video?'photos/'+encodeURIComponent(p.video):'');return load('/pk/'+k+'.mp4?'+v,p.pv,'video/mp4',v)}
+  // Videos STREAM from /_blob/<id> (it answers Range with 206 and the files are faststart), so a clip starts in a moment instead of
+  // after the whole 5–10 MB has downloaded (Matt 15 Dec: videos didn't start straight away). One already kept in the cache from an
+  // earlier visit plays from there. Old pack entries ([pack,off,len]) still load whole.
+  async function vid(k,v){const p=PKI[k];if(!p||!p.pv)return p&&p.video?'photos/'+encodeURIComponent(p.video):'';const id='/pk/'+k+'.mp4?'+v;
+    if(typeof p.pv!=='string'||mem.has(id))return load(id,p.pv,'video/mp4',v);
+    try{const c=cp&&await cp;if(c&&v&&await c.match(id))return load(id,p.pv,'video/mp4',v)}catch(e){}
+    return '/_blob/'+p.pv}
   function lfit(k){const p=PKI[k];return p&&p.lf||null}
   function live(k,v){const p=PKI[k];return p&&p.lv?load('/pk/'+k+'.live.mp4?'+v,p.lv,'video/mp4',v):Promise.resolve('')}
   const feed=()=>Math.min(innerWidth,640)*Math.min(devicePixelRatio||1,2)<=820?720:1080;
@@ -814,7 +820,7 @@ const setIdx=(post)=>{const car=post.querySelector('.car'),sl=car.children,k=Mat
   const pv=post.querySelector('.nav.pv'),nx=post.querySelector('.nav.nx');if(pv){pv.disabled=k===0;nx.disabled=k===sl.length-1}
   const pl=sl[k].dataset.place;post.querySelector('.pcap').textContent=pl?'📍 '+pl:'';playIn(post)};
 const vsrc=(v,f)=>{if(v.getAttribute('src')||v._ld)return Promise.resolve();v._ld=1;return PK.vid(f.dataset.k,f.dataset.v).then(u=>{if(u)v.src=u;else v._ld=0})};
-const playIn=post=>{const k=post._k||0;[...post.querySelector('.car').children].forEach((f,i)=>{if(i===k&&post._vis&&f.dataset.lv)PK.live(f.dataset.k,f.dataset.v);const v=f.querySelector('video:not(.lvv)');if(!v)return;if(i===k&&post._vis){vsrc(v,f).then(()=>{if(post._vis&&(post._k||0)===i)v.play().catch(()=>{})})}else v.pause()})};
+const playIn=post=>{const k=post._k||0;[...post.querySelector('.car').children].forEach((f,i)=>{if(i===k&&post._vis&&f.dataset.lv)PK.live(f.dataset.k,f.dataset.v);const v=f.querySelector('video:not(.lvv)');if(!v)return;if(i===k&&post._vis&&!vOpen){vsrc(v,f).then(()=>{if(post._vis&&!vOpen&&(post._k||0)===i&&v.isConnected){posts.forEach(o=>{if(o!==post)o.querySelectorAll('video:not(.lvv)').forEach(x=>x.pause())});v.play().catch(()=>{})}})}else v.pause()})};
 const vis=new IntersectionObserver(es=>es.forEach(e=>{const post=e.target;post._vis=e.intersectionRatio>=.6;if(!post._vis)post.querySelectorAll('video:not(.lvv)').forEach(v=>{v.pause();v.muted=true;const b=v.parentNode.querySelector('.snd');if(b)b.textContent='🔇'});playIn(post)}),{threshold:[0,.6]});
 posts.forEach(post=>{post._k=0;const car=post.querySelector('.car');let tm;car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>setIdx(post),60)},{passive:true});vis.observe(post);
   post.addEventListener('click',e=>{hyd(post);if(car._lpT&&Date.now()-car._lpT<450)return;const lb=e.target.closest('.live');if(lb){const f=lb.closest('.sl');if(f&&!f._lvOn)LV.play(f);return}const nv=e.target.closest('.nav');if(nv){car.scrollBy({left:(nv.classList.contains('nx')?1:-1)*car.clientWidth,behavior:'smooth'});return}
@@ -1066,10 +1072,10 @@ function vSync(){const k=vIdx(),it=vItems(),f=it[k];if(!f)return;{const m=f.quer
   // iPhone. It cross-fades to the next photo's colours instead of snapping.
   const bs=lq&&/^url\(/.test(lq)?lq:s?'url("'+s.replace(/["\\]/g,'')+'")':'';if(bg&&bs&&bg._s!==bs){const was=bg._s;bg._s=bs;bg.style.backgroundImage=bs;if(was&&bg.animate&&!VRM)bg.animate([{opacity:.6},{opacity:1}],{duration:380,easing:'ease-out',composite:'multiply'})}}VW.querySelector('.vtop small').innerHTML=(f.dataset.place?'📍 '+esc(f.dataset.place)+' · ':'')+(k+1)+' of '+it.length+(vHint?'<span class="vh">'+U('Swipe sideways for more · swipe down to close')+'</span>':'');
   VW.querySelector('.vbot').innerHTML='';VW.querySelector('.vnav.p').disabled=k===0;VW.querySelector('.vnav.n').disabled=k===it.length-1;
-  it.forEach((x,i)=>{const v=x.querySelector('video:not(.lvv)');if(v){if(i===k){if(!v.getAttribute('src')&&!v._ld){v._ld=1;PK.vid(x.dataset.k,x.dataset.v).then(u=>{if(u){v.src=u;if(vOpen&&vIdx()===i)v.play().catch(()=>{})}else v._ld=0})}else v.play().catch(()=>{})}else v.pause()}});
+  it.forEach((x,i)=>{const v=x.querySelector('video:not(.lvv)');if(v){if(i===k){if(!v.getAttribute('src')&&!v._ld){v._ld=1;PK.vid(x.dataset.k,x.dataset.v).then(u=>{if(!v.isConnected)return;if(u){v.src=u;if(vOpen&&vIdx()===i)v.play().catch(()=>{})}else v._ld=0})}else v.play().catch(()=>{})}else v.pause()}});
   vLive(it,k,f);
   const cv_=f.querySelector('video:not(.lvv)'),sb=VW.querySelector('.vsnd');sb.style.display=cv_?'block':'none';if(cv_)sb.textContent=cv_.muted?'🔇':'🔊'}
-let vHint=true;function openV(post,k){hyd(post);setTimeout(()=>{vHint=false;if(vOpen)vSync()},3500);vPost=post;post.querySelectorAll('video:not(.lvv)').forEach(v=>v.pause());
+let vHint=true;function openV(post,k){hyd(post);setTimeout(()=>{vHint=false;if(vOpen)vSync()},3500);vPost=post;posts.forEach(p=>p.querySelectorAll('video:not(.lvv)').forEach(v=>v.pause()));
   const head=post.querySelector('.ph .dayh');
   const h4=post.closest('li').querySelector('h3');VW.querySelector('.vtop b').textContent=(head&&head.tagName==='H4'?head.childNodes[0].textContent:'')||(h4?h4.childNodes[0].textContent.trim():'');
   const fs_=[...post.querySelector('.car').children];vcar.innerHTML=fs_.map(f=>{const i=f.querySelector('img'),v=f.querySelector('video:not(.lvv)'),ps=v&&v.getAttribute('poster'),is=i&&i.getAttribute('src');return '<div class="vs" data-place="'+esc(f.dataset.place||'')+'" data-k="'+esc(f.dataset.k||'')+'" data-v="'+esc(f.dataset.v||'')+'"'+(f.dataset.lv?' data-lv="1"':'')+'>'+(v?'<video playsinline loop preload="metadata"'+(ps?' poster="'+esc(ps)+'"':'')+(v.getAttribute('src')?' src="'+esc(v.getAttribute('src'))+'"':'')+'></video>':'<img'+(is?' src="'+esc(is)+'"':'')+' alt="'+esc(i.alt)+'">')+'</div>'}).join('');
