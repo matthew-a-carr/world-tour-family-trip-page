@@ -48,7 +48,10 @@ def message(new: list[dict], lang: str, days: dict, tr: dict) -> dict:
     day = (days.get(max(p.get("date", "") for p in new)) or {}).get("s", "")
     if lang != "en":
         day = (tr.get(day) or {}).get(lang, "") if day else ""
-    return {"title": title.format(n=n), "body": day or t["body"], "url": "/#photos", "tag": "photos"}
+    # Matt 15 Dec: a tap opens the page at the first of these photos, not the start (the page reads #new=<added>)
+    added = min((p["added"] for p in new if p.get("added")), default="")
+    url = f"/#new={added}" if added else "/#photos"
+    return {"title": title.format(n=n), "body": day or t["body"], "url": url, "tag": "photos"}
 
 
 def plan(photos: list[dict], state: dict | None, now: dt.datetime) -> tuple[str, list[dict]]:

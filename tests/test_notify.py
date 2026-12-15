@@ -37,3 +37,9 @@ def test_message_counts_and_names_the_day_in_both_languages():
         "title": "📸 1 new photo", "body": "Matt and Tina’s Race Across the World", "url": "/#photos", "tag": "photos"
     }  # fmt: skip
     assert message(P[2:], "vi", {}, {})["title"] == "🎬 1 video mới"
+
+
+def test_a_tap_opens_the_page_at_the_first_of_the_new_photos():
+    new = [{**P[1], "added": "2026-12-15T11:01Z"}, {**P[2], "added": "2026-12-15T09:01Z"}]
+    assert message(new, "en", DAYS, TR)["url"] == "/#new=2026-12-15T09:01Z"
+    assert message(P[1:], "en", DAYS, TR)["url"] == "/#photos"  # older items with no "added" still open the photos
