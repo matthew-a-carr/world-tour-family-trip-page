@@ -9848,6 +9848,44 @@
   "v": "cf9e3b05"
  },
  {
+  "id": "AcEe/3enNJUiGmwTInHWCRcmJD6U",
+  "file": "475eb7789b141a06.jpg",
+  "taken": "2026-12-15T11:41:47",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAABQBQCdASoUABsAPu1irFAppSQisBgIATAdiWoAtOgHxB0jNx/JqyZVRP2/fbSxfsS7kAAAws2ZXyY16AyDEIgpukvdP+fqXhqpdFs0xEbzzFcLpCqHyLl9s75FkHea1nNJ7k4uDroXZdqoUC2sEm6RNT3vcogiJ14/2qXC+oXXVEHBXtQveYZ4sKPzYzrbfXNQaCbNF9EuEo0yRS8UB8fAOnB/ZTZoNH9rZxDywZIewjfokDvLsHzBTuifnEDNjk8YAQFeMbSW0ZX+1TzUNIRHy67+9sHYWaU9ACVxo/ZwAAAA",
+  "dhash": "ae949ccc8e1c9cb0",
+  "added": "2026-12-15T09:01Z",
+  "area": [
+   10.1,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "45a02d3c66f33f39a931c644137ed0e6",
+  "v": "45a02d3c"
+ },
+ {
+  "id": "ARbTxM5QHDoeZn/TWIHyAEU1j+ve",
+  "file": "4480019eac42f5af.jpg",
+  "taken": "2026-12-15T12:35:10",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAADQBQCdASoUABsAPu1oqVAppaOiqA1RMB2JZAC06/JXgC4nzf6gVGfKrGqqBdbglCyHrLMlM/UAAP6zvpP/w5vInIyaaGxW0R5jtaGWt5k373SKKQwKjumkwnvJx1g0vVmJLztwKmgWNGKSaNZyne/j63UcxbtRaziRvCmBN3cGdo3qGJoSCiIllif5fCb7W/I2rHUJ2dfqWTzifNULKxuD/ycmKip9f8J37gc9snjTLHc4PmM7kt3fnoVJqAXU1pSkNfUBxIozy7Z9hzrFRci5hBQ3/jd/RTcrlECLYkRBS4EiTjSLftAJpcdtJL0/HsSmzOK0AAA=",
+  "dhash": "359b9999d325656d",
+  "added": "2026-12-15T09:01Z",
+  "area": [
+   10.0,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "c43ae428851ce37cb0298dcaa5030693",
+  "v": "c43ae428"
+ },
+ {
   "id": "AS+1YxWL7hz/jxhvBzKHZEB/b6yp",
   "file": "bf79f081e577347e.jpg",
   "taken": "2026-12-15T12:40:14",
@@ -9905,6 +9943,25 @@
   "v": "ffe23be7"
  },
  {
+  "id": "AZ80lbu2cpJxTgTgQGdtJ2eOQWBA",
+  "file": "4e303bf5b3376835.jpg",
+  "taken": "2026-12-15T12:59:28",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBQCdASoUABsAPu1kp04ppaMiMBgMATAdiWYAsR9VxHr/nB9yIbCznygr/ozRb3Y0PzOJAAD97GK7Z7iMDIrCl+xpt8K+nsB/X3uoS7h9JQH28v0LxSQuHLH7zVmJLAImiRvN/+zVlRGRo/7HdiVMofRqeD2dnihNHareybmGHMoCJ4qIoGj+d8TPg0mBWW2jS1dc0YFsnth6IRbmIhtlWakP6sSfS6nSeD/f4KCHNsLgAAA=",
+  "dhash": "61437ef6eeff9fff",
+  "added": "2026-12-15T09:01Z",
+  "area": [
+   10.0,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "e34a496a1618a08b962b1255882352dd",
+  "v": "e34a496a"
+ },
+ {
   "id": "AZzFAdYuGbMDYeXR+6J7GXVOJYS0",
   "file": "f4475af353af1dca.jpg",
   "taken": "2026-12-15T13:01:06",
@@ -9960,5 +10017,43 @@
   "place": "near Ham Ninh",
   "p": "c5580af0f5911680e3e2a26fdb38fb13",
   "v": "c5580af0"
+ },
+ {
+  "id": "AYPPFBHmD1RXhLYDfbBxktAs0yiy",
+  "file": "cc999d6f4e4f535c.jpg",
+  "taken": "2026-12-15T13:15:12",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABQBQCdASoUABsAPu1mp02ppiOiMBgMATAdiUAU4uXXdECCTbthQ7/Xf+pt5G8JRpXXbAAAy0pY6u6n+KQSjcfNV1iFG5QGNOpz0rCN6ARE1/1Rjkba5LxpBtxOZtxoRo3Yr96J2izUyNbEVv5RZBuYV1Y5bT0O4ap61Jum9XCcjvDOceWbkIsGNmpFQcqc2wCRBP7v3NoQnw25kx6i5OdJniL4MSbJc5a/nsf+OchTXJcQe/n/GRPvAOWaVICvDDXIpmRR71wAAA==",
+  "dhash": "458f8386c6630584",
+  "added": "2026-12-15T09:01Z",
+  "area": [
+   10.0,
+   104.0
+  ],
+  "place": "near Ham Ninh",
+  "p": "be93bf94c7fa7514f1b262a406b2f3f1",
+  "v": "be93bf94"
+ },
+ {
+  "id": "Ac2g1OsZBRXN6gT/fqO+6sgMjah5",
+  "file": "3184a559b3ef8bdf.jpg",
+  "taken": "2026-12-15T15:46:48",
+  "off": "+07:00",
+  "date": "2026-12-15",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAABQBQCdASoUABsAPu1qrE8ppiQiMBgIATAdiWMApxQOnef1TZcbuFlNMOvKTqnOtgXZdAAA/eIjXFimI7tb8AfoanIjbg65l+Z1fH31voHkQ57bR/RBCOjECdywDkqqKSkKrJiaEWHFIV9SeDZ/Bhr5wk4Fdqkc6VSzLFn0DAHP3CiAwpYwmjSGKoGTOOE6S3jnUAXxI9xyLqfJbndusfQTACkCcU20NW0YgdSbvKi57ZjJiXnXEpg6a03UvMVV/fqvfM3M5A/NEPOwybsxXn+O/C8tbHW0jTNZKYXAAAA=",
+  "dhash": "1c2ca0c34f0d9d7c",
+  "added": "2026-12-15T09:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "c61946521c43ae70b4c80930e4c3939c",
+  "v": "c6194652"
  }
 ]
