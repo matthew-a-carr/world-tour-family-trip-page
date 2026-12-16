@@ -676,7 +676,13 @@ const PK=(()=>{const CN='mt-photos-1',mem=new Map();let cp=null;try{if(window.ca
   // 8 Dec: photos live inside a few big "pack" files (the artifact may hold only 512 files); each photo is one Range request.
   const PKI={};N.forEach(n=>(n.photos||[]).forEach(p=>{PKI[p.file.replace(/\.jpg$/,'')]=p}));
   // 8 Dec: each photo/video is an artifact asset served at /_blob/<id> (old [pack,off,len] entries still read by Range).
-  async function slice(L,type){if(typeof L==='string'){const r=await fetch('/_blob/'+L);if(!r.ok)throw 0;return new Blob([await r.arrayBuffer()],{type})}
+  // A download that stalls (no bytes for 20 s, common on bad signal) is given up so the photo can be tried again (Matt 16 Dec).
+  // The clock restarts with every piece that arrives, so a slow but moving download is never cut off.
+  const STALL=(window.PK_STALL||20000);
+  async function slice(L,type){if(typeof L==='string'){const ac=window.AbortController?new AbortController():null;let t=0;const kick=()=>{clearTimeout(t);if(ac)t=setTimeout(()=>ac.abort(),STALL)};kick();
+      try{const r=await fetch('/_blob/'+L,ac?{signal:ac.signal}:{});if(!r.ok)throw 0;kick();
+        if(!r.body||!r.body.getReader)return new Blob([await r.arrayBuffer()],{type});
+        const rd=r.body.getReader(),parts=[];for(;;){const c=await rd.read();if(c.done)break;parts.push(c.value);kick()}return new Blob(parts,{type})}finally{clearTimeout(t)}}
     const r=await fetch('packs/'+L[0],{headers:{Range:'bytes='+L[1]+'-'+(L[1]+L[2]-1)}});if(!r.ok)throw 0;
     let b=await r.arrayBuffer();if(r.status===200)b=b.slice(L[1],L[1]+L[2]);if(b.byteLength!==L[2])throw 0;return new Blob([b],{type})}
   function load(id,L,type,v){if(mem.has(id))return mem.get(id);

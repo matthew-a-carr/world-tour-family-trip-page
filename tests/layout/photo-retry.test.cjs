@@ -1,6 +1,6 @@
 // A photo whose download fails must not stay a blur (Matt 16 Dec 2026: a Live Photo on Phu Quoc showed only the blurred
 // placeholder after a bad connection). The feed retries a failed photo, and a photo that arrives broken (won't decode) is
-// fetched again straight from /_blob/<id>. Also checks the photo-of-the-day stamp reads day, month, year (Matt 16 Dec).
+// fetched again straight from /_blob/<id>; a download that stalls with no bytes is given up and tried again. Also checks the photo-of-the-day stamp reads day, month, year (Matt 16 Dec).
 // Run: node --test tests/layout/photo-retry.test.cjs  (after build-site)
 const test = require('node:test');
 const assert = require('node:assert');
@@ -14,8 +14,9 @@ test('a failed or broken photo download is tried again until the photo shows', a
   const s = await serve();
   const b = await chromium.launch();
   try {
-    for (const mode of ['fail', 'broken']) {
+    for (const mode of ['fail', 'broken', 'stall']) {
       const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+      await p.addInitScript(() => { window.PK_STALL = 1500; }); // the page gives a silent download 20 s; the test, 1.5 s
       const seen = new Map();
       await p.route('**/_blob/*', (r) => {
         const id = r.request().url().split('/_blob/')[1];
@@ -23,6 +24,7 @@ test('a failed or broken photo download is tried again until the photo shows', a
         seen.set(id, n);
         if (n === 1) { // every photo's first download goes wrong
           if (mode === 'fail') return r.abort('connectionreset');
+          if (mode === 'stall') return new Promise(() => {}); // the server never answers
           return r.fulfill({ status: 200, contentType: 'image/webp', body: Buffer.from('not a picture at all, just bytes '.repeat(20)) });
         }
         return r.fulfill({ status: 200, contentType: 'image/webp', body: WEBP });
