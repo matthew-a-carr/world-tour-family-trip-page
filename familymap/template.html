@@ -681,7 +681,7 @@ const PK=(()=>{const CN='mt-photos-1',mem=new Map();let cp=null;try{if(window.ca
     let b=await r.arrayBuffer();if(r.status===200)b=b.slice(L[1],L[1]+L[2]);if(b.byteLength!==L[2])throw 0;return new Blob([b],{type})}
   function load(id,L,type,v){if(mem.has(id))return mem.get(id);
     const pr=(async()=>{const c=cp&&await cp;
-      try{if(c&&v){const hit=await c.match(id);if(hit)return URL.createObjectURL(await hit.blob())}
+      try{if(c&&v){const hit=await c.match(id);if(hit){const hb=await hit.blob();if(hb.size>256)return URL.createObjectURL(hb);c.delete(id).catch(()=>{})}}
         const b=await slice(L,type);if(c&&v)c.put(id,new Response(b,{headers:{'content-type':type}})).catch(()=>{});return URL.createObjectURL(b)}catch(e){mem.delete(id);return ''}})();
     mem.set(id,pr);return pr}
   function get(k,v,sz){const p=PKI[k];let z=String(sz==360?720:(sz||1080));if(p&&p.p&&!p.p[z])z=p.p['1080']?'1080':'720';const L=p&&p.p&&p.p[z];
@@ -697,9 +697,17 @@ const PK=(()=>{const CN='mt-photos-1',mem=new Map();let cp=null;try{if(window.ca
   function live(k,v){const p=PKI[k];return p&&p.lv?load('/pk/'+k+'.live.mp4?'+v,p.lv,'video/mp4',v):Promise.resolve('')}
   const feed=()=>Math.min(innerWidth,640)*Math.min(devicePixelRatio||1,2)<=820?720:1080;
   const big=()=>innerWidth*(devicePixelRatio||1)>1400?0:1080;
-  function fill(f){if(!f||f._pk||!f.dataset||!f.dataset.k)return;f._pk=1;const i=f.querySelector('img'),vd=f.querySelector('video:not(.lvv)');
-    get(f.dataset.k,f.dataset.v,feed()).then(s=>{if(!s){f._pk=0;return}if(i){i.onload=()=>i.classList.add('ld');i.src=s}else if(vd)vd.poster=s})}
-  const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);fill(e.target);fill(e.target.nextElementSibling)}),{rootMargin:'200% 60%'}):null;
+  // A photo whose download failed or wouldn't decode stayed a blur for good (Matt 16 Dec, a Live Photo on Phu Quoc, poor signal): the
+  // feed only asked once. Now a failed load is forgotten (memory and cache) and tried again with a growing wait, then straight from
+  // /_blob/<id>; coming back online or scrolling it into view again also retries.
+  function drop(f){const p=PKI[f.dataset.k];if(!p||!p.p)return;Object.keys(p.p).forEach(z=>['webp','avif'].forEach(x=>{const id='/pk/'+f.dataset.k+'.'+z+'.'+x+'?'+f.dataset.v;mem.delete(id);if(cp)cp.then(c=>c&&c.delete(id)).catch(()=>{})}))}
+  function direct(f){const p=PKI[f.dataset.k],z=p&&p.p&&(p.p['1080']||p.p['720']);return typeof z==='string'?'/_blob/'+z:''}
+  function retry(f){const n=f._pkN=(f._pkN||0)+1;f._pk=0;drop(f);if(n>4)return;setTimeout(()=>{if(f.isConnected)fill(f)},[1500,4000,10000,25000][n-1])}
+  function fill(f){if(!f||f._pk||!f.dataset||!f.dataset.k)return;const i=f.querySelector('img'),vd=f.querySelector('video:not(.lvv)');if(i&&i.classList.contains('ld'))return;f._pk=1;
+    const go=s=>{if(!s){retry(f);return}if(i){i.onload=()=>{i.classList.add('ld');f._pkN=0};i.onerror=()=>{if(s.startsWith('/_blob/'))retry(f);else{drop(f);go(direct(f))}};i.src=s}else if(vd)vd.poster=s};
+    get(f.dataset.k,f.dataset.v,feed()).then(s=>go(s||((f._pkN||0)>=2?direct(f):'')))}
+  addEventListener('online',()=>document.querySelectorAll('.sl[data-k]').forEach(f=>{if(!f._pk&&f._pkN){f._pkN=0;fill(f)}}));
+  const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const f=e.target;fill(f);fill(f.nextElementSibling);const i=f.querySelector('img');if(!i||i.classList.contains('ld')||f.querySelector('video:not(.lvv)'))io.unobserve(f)}),{rootMargin:'200% 60%'}):null;
   function watch(f){if(io)io.observe(f);else fill(f)}
   function gc(){if(!cp)return;const keep=new Set(['/pk/geo.json?'+(D.geov||'')]);N.forEach(n=>(n.photos||[]).forEach(p=>{if(p.v)['720.webp','1080.webp','1080.avif','mp4'].forEach(z=>keep.add('/pk/'+p.file.replace(/\.jpg$/,'')+'.'+z+'?'+p.v))}));
     cp.then(async c=>{if(!c)return;for(const r of await c.keys()){const u=new URL(r.url);if(!keep.has(u.pathname+u.search))c.delete(r)}}).catch(()=>{})}
@@ -888,7 +896,7 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
     // put one photo of the day on a card: low-res blur first, then the photo
     // put one photo of the day on a card: blur placeholder first; the photo is decoded off the main thread before it goes in (no stutter)
     const put1=(c,x)=>{const f=c.querySelector('.pol'),im=f.querySelector('img'),st=f.querySelector('.dst'),[y,m,d]=x.date.split('-');c._x=x;f.dataset.k=x.k;f.dataset.v=x.v||'';
-      const lq=x.lq&&LQ.test(x.lq)?x.lq:'';f.style.backgroundImage=lq?'url('+lq+')':'';st.textContent="'"+y.slice(2)+' '+m+' '+d;stampFit(lq,st);
+      const lq=x.lq&&LQ.test(x.lq)?x.lq:'';f.style.backgroundImage=lq?'url('+lq+')':'';st.textContent=d+' '+m+" '"+y.slice(2);stampFit(lq,st);
       return PK.get(x.k,x.v,PK.feed()).then(s=>{if(!s||c._x!==x)return;const n=new Image();n.src=s;
         return (n.decode?n.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(c._x!==x)return;im.decoding='async';im.onload=()=>im.classList.add('ld');if(im.getAttribute('src')!==s)im.src=s})})};
     // the orange date stamp must read on every photo (Matt 11 Dec). Measured on the tiny blur placeholder (cheap, no big decode):
