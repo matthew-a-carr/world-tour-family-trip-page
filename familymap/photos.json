@@ -8548,25 +8548,6 @@
   "v": "ef51a6f7"
  },
  {
-  "id": "AX0d7X6OMobknsBtHU+/dbGCDTPM",
-  "file": "d1a5b56d09e871e6.jpg",
-  "taken": "2026-12-13T19:49:09",
-  "off": "+07:00",
-  "date": "2026-12-13",
-  "w": 1536,
-  "h": 2048,
-  "lq": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAABQBQCdASoUABsAPu1srFEppaQiqAqpMB2JQBOmZfgjnK9DdWu90fQdJ5soD6gE2sjgzEAA/dpVhGJAsAwxHydX833DBoL4h4UA5UNbYVv9Pdwa7S1yuQM2ZF+nt3UYpm48mYWHOE9PJEXTnraoVxbbXI4Q1kKYmgfBvCCUsHP+52u9mN+0mxS37KOjI9CwwUONL4IDVyCTOg+BhpwSIf6whHJUCFnQsvGG7BE5BsMlNt0wB/c5L/JKm3zyawPDz9FrolYi9bIq6aAvcgqwPuzZsPCv9lpv3YQePtu6wUQsJdXcAAA=",
-  "dhash": "69e1d55837add9d9",
-  "added": "2026-12-13T14:01Z",
-  "area": [
-   10.8,
-   106.7
-  ],
-  "place": "near Binh Thanh",
-  "p": "936e4b54f0e0b7ab6f4211e747251499",
-  "v": "936e4b54"
- },
- {
   "id": "ASX6/XB+JSK68yFjZZfik6mnoM5v",
   "file": "4b5c6709f6669877.jpg",
   "taken": "2026-12-13T19:49:23",
@@ -11333,6 +11314,25 @@
   "video": "900b12b8cb495a20.mp4"
  },
  {
+  "id": "AZkdu/R3eFqOcsvKDMyr5pfsKLHB",
+  "file": "29db53cd852830b8.jpg",
+  "taken": "2026-12-16T18:35:13",
+  "off": "+07:00",
+  "date": "2026-12-16",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAACwBACdASoUABsAPu1mrE+ppSQiMBgIATAdiUAVw4XT3VVMl86D5PYBs8/DxGYAANbXvJp9KMYEJwWJb2Ht2YG+1jWTMdOHo01w7zOS8rJwJa5NfNgmuKMWRJ+PkG2AmfXpvWXEHpEltqSNxijq6HZIt6CJgyGkbplg2GOazmxfexYpV+iCBZabLhixEFXuEelzeSI+5ULexlTKEfvttq+0o9gKf6YJbtTZan1HJUM7DjE73c0AAA==",
+  "dhash": "c4064f876e61e168",
+  "added": "2026-12-16T14:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "efad49a5b4208bda6793838d3766c475",
+  "v": "efad49a5"
+ },
+ {
   "id": "AXdPWHaLrnR2Jh/lftKPZq7bbJS4",
   "file": "cc45339246f3c651.jpg",
   "taken": "2026-12-16T18:36:01",
@@ -11369,5 +11369,62 @@
   "place": "near Duong Dong",
   "p": "50a81d8ac28c3efdfab56f214b352b3d",
   "v": "50a81d8a"
+ },
+ {
+  "id": "AbbqDWqCnSHHB4ywpYH26mz9iKIp",
+  "file": "72bd8268f56633c2.jpg",
+  "taken": "2026-12-16T19:12:47",
+  "off": "+07:00",
+  "date": "2026-12-16",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACwBgCdASoUABsAPu1urlKppiQiqAgBMB2JYgCuTzLunNABUBF2nULg0UHr550D4CF51/GY3wlKDnfefdskAAD+fj07zP2A5n2h/KkPsDnIXirgb+1x0ncBEbx/bYL8oID5+g4Hz2DY58V0xazXbVj0UF/hrmXigXFJ0Nj4Gvd7654bELEJIt6/S3rnrmJqu7g8OMpPMdGCmWkQBnyVp5SLg5Go5/nWBvPJFuCnM4QoZ78sOqjWV8l9/48wNWx80wDHiSl/ukPkBoPAAAA=",
+  "dhash": "f038397097980767",
+  "added": "2026-12-16T14:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "eb3747f8629ce875a924ef27081494e5",
+  "v": "eb3747f8"
+ },
+ {
+  "id": "AecoZboZRUG6cMA0NAvg0/TPYqh9",
+  "file": "b58c7704919f240e.jpg",
+  "taken": "2026-12-16T19:12:51",
+  "off": "+07:00",
+  "date": "2026-12-16",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAACwBQCdASoUABsAPu1iqU2ppaOiMAgBMB2JYgCdMuI0kn/AWHrtezuQ4clsZyOSrJMgkUE9uqAA+f4Z8n44vfCmjn3o4y91bt1CP2tE4GMeuEcPdamyV07DOAvZn5uvK3DlEhoQeDvuzscX1eMAOYO12wEQO9LPO27BYJ2hX9SUgqaTTVXpV75Dw4ONwS4Rmf/WqgHiwLIlkAKZMgnFWHuFn+gk+olK63j3taSS23EBKff3ia+xi3q90XAK2F851D+Z8AuXIREiQnUFaHItIaLquA9jCZBRKvl9GAAA",
+  "dhash": "38783a069686a32f",
+  "added": "2026-12-16T14:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "a46e1c890fa0ac92a1178116b3f95bf6",
+  "v": "a46e1c89"
+ },
+ {
+  "id": "ATy5UViAyNxtCUqLGzb0SOg3ORUY",
+  "file": "60c4c1e3d498cf51.jpg",
+  "taken": "2026-12-16T20:20:05",
+  "off": "+07:00",
+  "date": "2026-12-16",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACQBQCdASoUABsAPu1srVEppaQiqAqpMB2JQBUfNZrYAOfbX3SddjZMUBQvTplkt2PhElXuAAD+5mj1WTHj5x//zridcefhm6yC5ie2o/nG9t5gAFJ3kiATSOZXQeFRv5q/87cXZlGmgnaY5mpSd/eytyV9LgqMM9NO6mencpUQa6/cIpNziR9oe7/1lcbqqUtC3JZPTICoVqIhLZORUW8UYuS6I/dlw3uuUYrFKYK1ijnep6ME3w2JqJwU4sa1GAA=",
+  "dhash": "4f4e27ad353c7cd6",
+  "added": "2026-12-16T14:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "8475bec21cf0eb55d4be3fc23884bdc0",
+  "v": "8475bec2"
  }
 ]
