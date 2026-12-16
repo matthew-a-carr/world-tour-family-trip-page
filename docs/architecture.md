@@ -113,6 +113,11 @@ sequenceDiagram
   end
 ```
 
+A photo whose download fails or won't decode is dropped from memory and Cache Storage and tried again (1.5 s, 4 s, 10 s,
+25 s, then straight from `/_blob/<id>`), when the phone comes back online, and whenever it is scrolled into view again. A
+download that gets no bytes for 20 s is given up and counts as failed (the clock restarts with each piece that arrives),
+so a bad connection never leaves a photo as the blurred placeholder (16 Dec 2026, `tests/layout/photo-retry.test.cjs`).
+
 ## 5. Infrastructure (Terraform `infra/`)
 
 ```mermaid
