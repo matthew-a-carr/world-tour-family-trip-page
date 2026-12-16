@@ -79,10 +79,16 @@ jobs:
           key: playwright-1.63.0-${{ runner.os }}
       - name: Layout + Live Photos regression (doodles off text, stat pictures centred, LIVE badge, hold to play, Android bar, map journey icons)
         if: steps.scope.outputs.layout == 'true'
+        # 15 Dec 2026: twice a silent `apt-get update` hung for 25+ min and held the deploy. The step normally takes ~5 min,
+        # apt gives up on a stuck mirror after 30 s (3 tries), and the step stops after 20 min instead of 6 hours.
+        timeout-minutes: 20
         env:
           PW_CACHED: ${{ steps.pw.outputs.cache-hit }}
         run: |
-          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          echo "::group::ffmpeg"
+          APT='-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30'
+          command -v ffmpeg || (sudo apt-get $APT update -qq && sudo apt-get $APT install -y -qq ffmpeg)
+          echo "::endgroup::"
           npm i --no-save --no-package-lock playwright@1.63.0
           if [ "$PW_CACHED" = true ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
           node --test tests/layout/doodles-clear.test.cjs tests/layout/stats-align.test.cjs tests/layout/live-photos.test.cjs tests/layout/map-icons.test.cjs tests/layout/lazy-feed.test.cjs tests/layout/stays-current.test.cjs tests/layout/new-photos-jump.test.cjs tests/layout/video-switch.test.cjs
