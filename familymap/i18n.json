@@ -190,6 +190,9 @@
   "Dubai": {
    "vi": "Dubai"
   },
+  "East coast": {
+   "vi": "Bờ biển phía đông"
+  },
   "Ecuador": {
    "vi": "Ecuador"
   },
@@ -204,6 +207,9 @@
   },
   "First day on the bikes: Heaven's Gate, Twin Mountains, pine forests.": {
    "vi": "Ngày đầu ngồi xe máy: Cổng Trời, núi Đôi, rừng thông."
+  },
+  "Flew in, found the pool, mopeded to a seaside pagoda, cable car to Hon Thom, sunset beers, then a lazy pool morning.": {
+   "vi": "Bay tới, tìm ra hồ bơi, chạy xe máy ra ngôi chùa bên biển, đi cáp treo sang Hòn Thơm, bia lúc hoàng hôn, rồi một buổi sáng lười bên hồ bơi."
   },
   "Flew in, found the pool, mopeded to a seaside pagoda, rode the cable car to Hon Thom, then sunset beers and curry.": {
    "vi": "Bay tới nơi, tìm ngay hồ bơi, chạy xe máy ra ngôi chùa bên biển, đi cáp treo ra Hòn Thơm, rồi bia ngắm hoàng hôn và cà ri."
@@ -366,6 +372,9 @@
   },
   "Last updated {d}.": {
    "vi": "Cập nhật lần cuối {d}."
+  },
+  "Lazy morning by the pool: palms, loungers and Tina waving from the water.": {
+   "vi": "Buổi sáng lười bên hồ bơi: hàng dừa, ghế nằm và Tina vẫy tay dưới nước."
   },
   "Leaving home · Off we go": {
    "vi": "Rời nhà · Lên đường"
