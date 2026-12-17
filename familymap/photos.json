@@ -11542,23 +11542,23 @@
   "v": "93786477"
  },
  {
-  "id": "AU2XLSb2h/KkmFhIP8CnCDwcOqL7",
-  "file": "59605750f816df41.jpg",
-  "taken": "2026-12-17T13:39:17",
+  "id": "ASTfTPvoDm4tVovhljWr3TjAEX0P",
+  "file": "80186d2ba5c6dd5c.jpg",
+  "taken": "2026-12-17T13:39:16",
   "off": "+07:00",
   "date": "2026-12-17",
   "w": 1536,
   "h": 2048,
-  "lq": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACwBQCdASoUABsAPu1grVAppSQisBgIATAdiWUAygHdGGPKN+1DgVQJwBJCQFbmhQBGSLTCBrgA/mfTwu9seJYK1BSL30yHiVamvKleGVADDGCdqFITfiQyZP8bP1yjeM4MtTfnd6D6UvvOEknCx9iYECqXcKK8Rcl7JWcA6uIdxqyGLQS62u6yx65tjUxrNWPl+7p/AA2SYvE77sWZjShRt/LZEgTfOzjB7Amkz/j5AAO44gXuxPfyQcKxwPwCCTYo/MorgK0KANvT0Zw9X8EAAAA=",
-  "dhash": "ce36766cd45ed26b",
-  "added": "2026-12-17T08:32Z",
+  "lq": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACwBQCdASoUABsAPu1irVAppSQisBgIATAdiWUAygMsAGEoC2722+A14NH+Pd4S9zpMehwAUiAA/mFKCJSrpMCIE0SIMrKc4Oc6YNoYm6VkZJ0Ofl/hrTJ32GeQ6nXZIv3+S7PICi5T47S0Nnu/KsfC92+LULXYkivJzOVwG1oApNGzE8KnyafKk37aMRZqt37JJjdBWJlVkfkVLkDvwIZhsbnpyYFhlJV95eI6a8HmiVYLNvPKaSyK+Ag0qjXs1DzoxwgAAAA=",
+  "dhash": "ce4e5c6c9adcf6cb",
+  "added": "2026-12-17T11:02Z",
   "area": [
    10.2,
    104.0
   ],
   "place": "near Duong Dong",
-  "p": "72248343f717d8f1b72c0247f9e5d06c",
-  "v": "72248343"
+  "p": "37c6a3bfc3c2e51c52979228c2984212",
+  "v": "37c6a3bf"
  },
  {
   "id": "AXwazpKnCxryh74XhG9OjAUO6+C7",
@@ -11578,5 +11578,27 @@
   "place": "near Duong Dong",
   "p": "e2a092efb0adc550e442232978618a9a",
   "v": "e2a092ef"
+ },
+ {
+  "id": "AXKocH4EHmGVlfaUxSzcWAhRgeBT",
+  "file": "a72091064da0e7e0.jpg",
+  "taken": "2026-12-17T17:57:53",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBgCdASoUACQAPu1kqU+ppSOiKrgN+TAdiWMAv0n/43oV/Ktg+2x8r9uPMtN11kotJ6mKW4Q+ZZYMrOQAAP7FbzQ3Irx/Rxnn1MyeLRVpLuDM293/Yw10BHI6attxAptfwX+zuJFIkSL2gRBlCtCl1Q94tDKKnkPUSPqTlvkmQBv5VaAQga43UJaUn4/lV1QMzuA6DOJE3Epl0xOFF5XDV49UKF9i36Gx6tXTmftRhqlmoa/qJr/L9IP52Lqy4pkd1qkeJFpgsNq9vB5c0cAA",
+  "dhash": "16feb6fede3421df",
+  "added": "2026-12-17T11:02Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "10cc4c092076eecd3158a5d2d6447de3",
+  "v": "10cc4c09",
+  "dur": 18,
+  "pv": "205040460379e01a162416c257168ab2",
+  "video": "a72091064da0e7e0.mp4"
  }
 ]
