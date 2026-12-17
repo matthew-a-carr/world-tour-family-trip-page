@@ -28,6 +28,8 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
 - **Album watcher Worker**: code in `worker/src/index.js` (JS, no build step); the script, bindings, secrets, cron and
   "no public URL" are Terraform in `infra/worker.tf` (applied on `main`). Never `wrangler deploy` it. Its state lives in R2 under `_state/` (never a 32-hex key). It must never
   log the album token or address.
+- **The nightly job's steps are `jobs/family-page.md`** (instructions only, 25 KB at most; change them by pull request,
+  never in the Claude project folder, whose `travel-plan/jobs/family-page.md` is only a pointer here).
 - Keep `docs/` current when setup, limits or the pipeline change. UK spelling.
 - **Commit messages: Conventional Commits 1.0.0** (Matt, 14 Dec; https://www.conventionalcommits.org/en/v1.0.0/), for
   every commit and PR title, by people, Claude sessions, scheduled jobs and workflows. `type(scope): summary`: lower-case

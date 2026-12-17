@@ -72,7 +72,8 @@ A photo update costs about 2 billed minutes instead of 8. If the daily layout ru
 
 ## Nightly Claude job (captions and Vietnamese stay in Claude, Matt 9 Dec 2026)
 
-`travel-plan/jobs/family-page.md`, under the job's lock: captions and photo of the day for new days, `uv run i18n-todo`
+Its steps are `jobs/family-page.md` in this repo (the scheduled task names a pointer file in the Claude project
+folder, which sends the session here). Under the job's lock: captions and photo of the day for new days, `uv run i18n-todo`
 (page text and place names with no Vietnamese, from the repo build) → translate into the project's i18n.json →
 `uv run sync-inputs` → pytest (includes the translation check) → commit `familymap/` → push to `main`. New photos show with no caption and in English
 until that night's run.
