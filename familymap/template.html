@@ -35,6 +35,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg) linear-gradient(180deg,var(--g1) 0,var(--g2) 900px,var(--g3) 1800px,var(--g2) 2800px,var(--g1) 3800px,var(--g3) 5000px,var(--g2) 7000px,var(--g1) 9000px,var(--g3) 12000px,var(--g2) 16000px,var(--g1) 22000px) no-repeat;color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* the page never pans sideways: only the photo carousels and the map move under a sideways swipe. Clipped on the root
+   as well as body, because iOS (most of all as a home-screen app) pans the viewport past what body clips */
+html{overflow-x:clip;overscroll-behavior-x:none}
 h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5.4vw,54px);line-height:1.05;max-width:18ch}h1 em{color:var(--hi)}
 h2{font-weight:600;font-size:clamp(23px,2.8vw,28px);line-height:1.2}
@@ -485,7 +488,8 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
    and hanging off the photo's left and right edges */
 .dd.fp{display:none}
 @media (min-width:900px){.dd.fd.wd{translate:var(--x,0) 0}}
-@media (max-width:899px){.dd.fp{display:block;--s:36px!important}.dd.fp.s1,.dd.fp.s3,.dd.fp.s4,.dd.fp.s5{z-index:4}
+/* every feed doodle sits above the timeline line: the line is the day's left border, which paints over z-index -1 */
+@media (max-width:899px){.dd.fp{display:block;--s:36px!important;z-index:4}
   .dd.fp.s0{bottom:-2px;right:10px}
   .dd.fp.s1{bottom:-20px;left:12px}
   .dd.fp.s2{top:2px;left:-44px}
