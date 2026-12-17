@@ -11426,5 +11426,24 @@
   "place": "near Duong Dong",
   "p": "8475bec21cf0eb55d4be3fc23884bdc0",
   "v": "8475bec2"
+ },
+ {
+  "id": "AZgAiTKwM/tURhE2ug6fHRUF3U/y",
+  "file": "da4b09c9cea78948.jpg",
+  "taken": "2026-12-17T10:49:17",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAACQBQCdASoUABsAPu1qq08ppiOiMBgIATAdiWwAnTlBVau/8AhXr4w222GTuG9ZiEHhUkGmgAD9zo1mNMZYmPj0JUpsoZJSNejWN+8cQ1kVpbAQG0v0xjWk7pizUiACPBEBtND5Ngp++WDoZ9d2adK9oCxXwtzLhxoias1gjlAEVtrU8dYUlduJrEjFe/EIAz3De6sR0iuTZFYIqShA3FA+Hp6Nc2FrMPRnzB+Kh5Km016tN5//j8K2Sh1gKA56arcAi0J8CZb655K3B+ztvoMa02LrSoIAAAA=",
+  "dhash": "70c03e366358fa3b",
+  "added": "2026-12-17T04:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "9378647733f7ffd772dc661ea338012e",
+  "v": "93786477"
  }
 ]
