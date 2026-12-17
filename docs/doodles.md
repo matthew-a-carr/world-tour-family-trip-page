@@ -11,7 +11,7 @@ repo, are tagged by place and theme, and the build picks the ones that match wha
   words or phrases that make it fit a day), optional `anim` (`wob` default, `spin`, `fly`, `hop`, `sway`) and optional
   `days` (dates whose photos show the thing: a doodle with `days` always appears on those days and otherwise only where
   its words match).
-- `src/family_site/fm/doodles.py`: `library()` loads and checks them; `pick()` chooses up to 4 per photo day.
+- `src/family_site/fm/doodles.py`: `library()` loads and checks them; `pick()` chooses 4 per photo day, up to 6 on a busy one.
 
 ## House style
 
@@ -27,7 +27,13 @@ repo, are tagged by place and theme, and the build picks the ones that match wha
 For each photo day the build folds the caption, day name, stop name and line, photo place names and the country name,
 then scores each doodle: +20 if the day is in its `days`, +3 per matching word, +2 if it is tied to that country, −5 if
 it was used the day before. Doodles tied to other countries are never used. Ties break on a stable hash, so the same
-build gives the same page. The sidebar/tab-bar icons are doodles too (`map`, `camera`, `plane`, `stamp`).
+build gives the same page.
+
+How many: at least 4 a day (Matt, 17 Dec: "3–4 minimum, maybe more dependent on what we've done"). Each doodle whose
+words appear in the day's caption or day name, or whose `days` include it, counts as something we did; a day with more
+than 4 of those gets one doodle per match, up to 6. Laptops show them all down both margins at spread heights; phones
+and tablets put them in six fixed spots (`.fp.s0`–`.s5`): under the post on the right, the photo's bottom-left corner,
+the gutter by the day's heading, and hanging off the photo's left and right edges. The sidebar/tab-bar icons are doodles too (`map`, `camera`, `plane`, `stamp`).
 
 ## Never over text
 

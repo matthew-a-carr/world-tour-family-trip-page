@@ -480,6 +480,19 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
   .post{padding-bottom:30px}
   .dd.fd:not(.wd){top:auto!important;bottom:-2px!important;right:10px!important;left:auto!important}
   .dd.fc,.dd.fc.cl,.dd.fc.cr{top:auto!important;bottom:-20px;left:12px!important;right:auto!important;--s:36px!important}}
+/* feed doodles (4 a day, up to 6 on a busy day): laptops spread them down both margins; phones and tablets put them in six
+   spots that never hold text: under the post on the right, the photo's bottom-left corner, the gutter by the heading,
+   and hanging off the photo's left and right edges */
+.dd.fp{display:none}
+@media (min-width:900px){.dd.fd.wd{translate:var(--x,0) 0}}
+@media (max-width:899px){.dd.fp{display:block;--s:36px!important}.dd.fp.s1,.dd.fp.s3,.dd.fp.s4,.dd.fp.s5{z-index:4}
+  .dd.fp.s0{bottom:-2px;right:10px}
+  .dd.fp.s1{bottom:-20px;left:12px}
+  .dd.fp.s2{top:2px;left:-44px}
+  .dd.fp.s3{top:34%;left:-14px;--s:34px!important}
+  .dd.fp.s4{top:62%;right:-14px;--s:34px!important}
+  .dd.fp.s5{top:16%;right:-14px;--s:32px!important}}
+@media (max-width:600px){.dd.fp.s2{left:8px}.dd.fp.s3{left:-8px}.dd.fp.s4,.dd.fp.s5{right:-8px}}
 @media (max-width:699px){.progl{justify-content:center}.dd.packpos{bottom:18px;left:2px;--s:38px!important}.dd.roopos{bottom:18px;right:2px!important;--s:38px!important}}
 /* nav icons are doodles too (Matt 10 Dec); phone tab bar slimmer */
 .jump .ni{display:inline-flex;width:26px;height:26px;flex:0 0 auto}
@@ -1024,17 +1037,16 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
   put(sw,'bowl','--s:50px;bottom:-30px;right:3%;--r:-10deg');
   put(document.querySelector('#photos .wrap'),'camera','--s:50px;top:-4px;right:3%;--r:12deg');
   put(document.querySelector('footer .wrap'),'chair','--s:46px;top:-6px;right:4%;--r:4deg','ftc');
-  // the photo feed: one small doodle every few posts, in the margin beside the centred feed (laptops only)
-  // doodles through the photo feed (Matt 9 Dec: a few around every photo day, like a scrapbook, all moving).
-  // Laptops: three per day in the margins at different heights. Phones: two per day around the photo corners.
-  // each day's doodles are picked by the build to match what we did (fm/doodles.py); a day with none gets the general ones
+  // doodles through the photo feed: every doodle the build picked for the day (fm/doodles.py: 4 on a quiet day, up to 6 on a
+  // busy one), each placed twice: laptops in the margins either side at spread heights, phones and tablets in six fixed
+  // spots around the photo (under it, its corners and edges, and the gutter by the day's heading). A day with no picks
+  // (old data) gets the general ones.
   const ks=Object.keys(DD);let q=0;
-  [...document.querySelectorAll('#story .post')].forEach((p,i)=>{const f=p.querySelector('.frame'),side=i%2,mine=(p.dataset.dd||'').split(' ').filter(k=>DD[k]);let m=0;
-    const nx=()=>m<mine.length?mine[m++]:ks[(q++)%ks.length],sz=()=>'--s:'+(38+(((i+m)*7)%18))+'px;--r:'+(((i*3+m)*13)%26-13)+'deg;';
-    put(p,nx(),sz()+'--t:6%','fd '+(side?'fr':'fl'));
-    if(f)put(f,nx(),sz(),'fc '+(side?'cl':'cr'));
-    put(p,nx(),sz()+'--t:46%','fd'+' wd '+(side?'fl':'fr'));
-    put(p,nx(),sz()+'--t:80%','fd'+' wd '+(side?'fr':'fl'))});
+  [...document.querySelectorAll('#story .post')].forEach((p,i)=>{const f=p.querySelector('.frame'),side=i%2,mine=(p.dataset.dd||'').split(' ').filter(k=>DD[k]).slice(0,6);
+    while(mine.length<4)mine.push(ks[(q++)%ks.length]);
+    const n=mine.length,sz=m=>'--s:'+(38+(((i+m)*7)%18))+'px;--r:'+(((i*3+m)*13)%26-13)+'deg;';
+    mine.forEach((k,m)=>{put(p,k,sz(m)+'--t:'+Math.round(4+m*80/(n-1))+'%;--x:'+((((i+m)*11)%5)*8-16)+'px','fd wd '+((m+side)%2?'fr':'fl'));
+      put(m===1||m>2?f:p,k,'--r:'+(((i*3+m)*13)%26-13)+'deg','fp s'+m)})});
   document.querySelectorAll('.stk').forEach(e=>e.classList.add('ani'));
   const io2=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('vis',e.isIntersecting);if(e.isIntersecting)e.target.classList.add('go')}),{threshold:.5}):null;
   document.querySelectorAll('.ani').forEach(e=>io2?io2.observe(e):e.classList.add('go','vis'));

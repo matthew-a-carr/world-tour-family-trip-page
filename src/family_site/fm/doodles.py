@@ -4,9 +4,10 @@ familymap/doodles/<name>.svg   whole SVG, 64x64 viewBox; the page uses its insid
 familymap/doodles.json   {name: {countries: [cc] or ["*"], words: [...], days?: [dates], anim?: wob|spin|fly|hop|sway}}
 
 library() -> {name: {"s": svg, "a": anim}}, embedded in the page data as D.doodles.
-pick(nodes, countries, caps) adds node["dd"] = {date: [names]}: up to PER_DAY doodles per photo day, best match first
-(words found in that day's caption, day name, stop name/line and photo places, then the country), never one tied to
-another country, the same pick every build (stable hash), and not the same set as the day before.
+pick(nodes, countries, caps) adds node["dd"] = {date: [names]}: MIN_PER_DAY doodles per photo day, more on a busy day
+(one per extra doodle that matches what we did, up to MAX_PER_DAY), best match first (words found in that day's caption,
+day name, stop name/line and photo places, then the country), never one tied to another country, the same pick every
+build (stable hash), and not the same set as the day before.
 """
 
 import hashlib
@@ -15,7 +16,8 @@ import re
 import unicodedata
 from pathlib import Path
 
-PER_DAY = 4
+MIN_PER_DAY = 4
+MAX_PER_DAY = 6
 ANIMS = {"wob", "spin", "fly", "hop", "sway"}
 
 
@@ -70,6 +72,7 @@ def pick(nodes: list, countries: dict, caps: dict, folder: Path) -> None:
                     + [(countries.get(cc) or [""])[0]]
                 )
             )
+            did = _fold(" ".join([caps.get(d, ""), (n.get("days") or {}).get(d, "")]))  # what we did that day
             scored = []
             for k, m in meta.items():
                 if m.get("pick") is False:
@@ -79,10 +82,12 @@ def pick(nodes: list, countries: dict, caps: dict, folder: Path) -> None:
                     continue
                 s = sum(3 for w in words[k] if w and f" {w} " in ctx) + (2 if cc in cs else 0) - (5 if k in prev else 0)
                 s += 20 if d in m.get("days", []) else 0
+                hit = d in m.get("days", []) or any(w and f" {w} " in did for w in words[k])
                 if m.get("days") and s <= 0:
                     continue  # a doodle tied to things seen in photos only goes where it was seen or named
                 tie = hashlib.sha256((d + k).encode()).hexdigest()
-                scored.append((-s, tie, k))
-            chosen = [k for _, _, k in sorted(scored)[:PER_DAY]]
+                scored.append((-s, tie, k, hit))
+            busy = sum(1 for *_, h in scored if h)  # doodles that match the caption, day name or a photo seen that day
+            chosen = [k for _, _, k, _ in sorted(scored)[: min(MAX_PER_DAY, max(MIN_PER_DAY, busy))]]
             n.setdefault("dd", {})[d] = chosen
             prev = set(chosen)

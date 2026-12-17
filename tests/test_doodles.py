@@ -21,4 +21,17 @@ def test_picks_follow_the_day_and_country():
     vn, au = nodes[0]["dd"]["2027-03-05"], nodes[1]["dd"]["2028-01-08"]
     assert "moped" in vn and "roo" not in vn
     assert "roo" in au and not {"banhmi", "moped"} & set(au)
-    assert len(vn) == doodles.PER_DAY
+    assert doodles.MIN_PER_DAY <= len(vn) <= doodles.MAX_PER_DAY
+
+
+def test_busy_days_get_more_doodles():
+    def day(cap):
+        nodes = [
+            {"cc": "vn", "first": "2027-03-04", "name": "Somewhere", "line": "", "photos": [{"date": "2027-03-05"}]}
+        ]
+        doodles.pick(nodes, {"vn": ["Vietnam"]}, {"2027-03-05": cap}, DATA)
+        return nodes[0]["dd"]["2027-03-05"]
+
+    assert len(day("")) == doodles.MIN_PER_DAY
+    busy = day("Moped up the mountains, a waterfall swim, banh mi, coffee, beers and a temple.")
+    assert len(busy) == doodles.MAX_PER_DAY
