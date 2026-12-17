@@ -42,6 +42,13 @@ phone width from 320 to 460 px (all iPhones and Android phones), tablets and lap
 of any doodle touches visible text. Run it locally after `uv run build-site` before pushing a template change. Fix a
 failure by reserving space (padding beside the text) rather than nudging the doodle a few pixels.
 
+## Over the timeline line
+
+Feed doodles that hang into the gutter cross the timeline line, which is each day's left border. They sit at z-index 4 so they
+draw over it (a negative z-index puts them under it). `tests/layout/feed-layers.test.cjs` fails if one crossing the line is
+under it, or if the page is wider than the screen (a wider page pans sideways in the home-screen app; `html` and `body` clip
+sideways overflow, so doodles may hang off the edges).
+
 ## Stat pictures
 
 The hero stats show a doodle (or flag) to the left of each number: `pack` by days, the flags of countries visited,
