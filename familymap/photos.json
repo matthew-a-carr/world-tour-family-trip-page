@@ -11447,6 +11447,63 @@
   "v": "a9570a95"
  },
  {
+  "id": "ARo06RUMBgIUewWKsx9+M9fLA70K",
+  "file": "d5f18c48499fb0c7.jpg",
+  "taken": "2026-12-17T10:05:34",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 2048,
+  "h": 1536,
+  "lq": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JagCdMoMjbC+nVVcb5Q2QCy3gAP25VDxxUeZ+OvUwnVI7q98ryEGo1oStdThRq614yXhVsETyHDmq3L+p0G+gtKMl4hf+7YPcrDXuM1CGDKgc8ZBLzZTLH7bDjJJmOe7wHgCFIgvJ+0NQKqhZcgxhINdlfZBN4+BSkToic/QAAA==",
+  "dhash": "63bb39636373e189",
+  "added": "2026-12-17T05:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "eadd05df4c307ff137d00ae0f1d99e3d",
+  "v": "eadd05df"
+ },
+ {
+  "id": "AeZjM67ldPv2Lvoh5fcjr4fFWBFH",
+  "file": "dc6d512a28fbc88b.jpg",
+  "taken": "2026-12-17T10:43:50",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAAAQBgCdASoUABsAPu1irFAppSQisBgIATAdiWYAnSFNibYCBb0cZK1zuOFk55MOgfHRwNZKa2QtoQAA+W6BGlFkPLuTCAFJpzweblucAHBEVUsZ3/1lep4csmGghVG/fDrVvx3YZ+HE/X0W+dTv75PM8EFf1pB4SW0PT5Wv2w9D+EIcNXvgOuYV0Zlr1TfMfOnDqMN0XJOrFbf2ax2lTkIyGPTGVoAZQI9YHE3uAYiPiPbstQDBfUyDcp/59yEs7LCS7tRZ177Jzfkq4Gg5w7Wn7B8mJNRAWWczuvHHLVc2gslRrlcyoOLD2VQ1Gw0xETSqAAAA",
+  "dhash": "73e3a04472631612",
+  "added": "2026-12-17T05:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "c57a18784cbdad7817231af01606d45e",
+  "v": "c57a1878"
+ },
+ {
+  "id": "AdCJ6T6aCMXfsjx9w2RiM3fJ3x22",
+  "file": "1c3c4e897e1aba90.jpg",
+  "taken": "2026-12-17T10:43:53",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACwBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JZACdMoMrk0AA35UrdkJ3erOu7DdrulY4/fu1egAA/rdbVb3uOFraXDVLh5Pxabk5wRqR6Nj2Ia5+ed5NhTBe/JAXdEWwDwQ+s8JteQNzfcxgv01c73KiYVz1mOdO0vE8MLKfXgQClCNIb5G6/ICU5O4xTg54nSsopoXWOZQRJawd4UfCHldFwFFbbZ5F3hQtafNSNFDKXK67Go1J886n9tAAAA==",
+  "dhash": "8ca44c72e6a5a6f0",
+  "added": "2026-12-17T05:31Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Duong Dong",
+  "p": "b72cc0543adf79e0c6376215f584604c",
+  "v": "b72cc054"
+ },
+ {
   "id": "AddHe0zbr2wfrtamxQpFJFOU4uLO",
   "file": "030c2186c1416644.jpg",
   "taken": "2026-12-17T10:49:08",
