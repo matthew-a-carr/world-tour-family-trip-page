@@ -11739,5 +11739,81 @@
   "place": "near Duong Dong",
   "p": "67c39182b5e55e54f14cc7a307edb532",
   "v": "67c39182"
+ },
+ {
+  "id": "ATU+8VydmpXMwrNUQDYzWv0yWS/U",
+  "file": "06ddaef67a5b8b20.jpg",
+  "taken": "2026-12-17T19:48:49",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAQBgCdASoUABsAPu1mqk+ppSOiMBgIATAdiWIAwoMua6cE+9o/5fXdBd0N0guotjfLWKUGCfgrHQAA/pN8ez9bgmzzGUFeIp7m205eWkEw/toWkVXMqW9HbJ0/3tOhubyLbi8/7IMZTP/HIZs7ogQdgF/RMuzIClvQSO4xb+AK9zunqC3prOtfxobNg84grEB+z+7r+UzSXGrUNHZmlGnqd6nBiVh2jIDuUrblPnWK6fpRr1W/04F0KvJnm46RVuVVLX0+cLTz5K+QAAA=",
+  "dhash": "e4e1c9d97974beff",
+  "added": "2026-12-17T16:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Phu Quoc",
+  "p": "9a48247961e85777aae9f7f4cb3805c3",
+  "v": "9a482479"
+ },
+ {
+  "id": "AYgM/EdLfz/2cMY/+rI/0E38ryme",
+  "file": "08459ded388861b5.jpg",
+  "taken": "2026-12-17T19:51:27",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAABwBQCdASoUABsAPu1qrlCppaQiqAqpMB2JYgCdIP8BZ/8zXeTa1spYHAYreBXHNNh7u5aAAMm2joYn6UPQ6rqKbla911o7OKbMy/SOQPZtjLaJLG9teoaEkWkrIzdmVYiuiu+VxN3t6upBVD867lOi+phA3c/nJYEi0Ud0KM1JH4ZmN0FDb0zvCDzNXHeAcn16nMx/LPYn0B0enjBiRGThUCGPsMA1iKyFNMNrgirCRvemUJtfsOeg9H0/RP4IHRfjqq8UpaqnvwsdCmMPUW3ZQxZFHYAA",
+  "dhash": "816c6ecf76b8e4ce",
+  "added": "2026-12-17T16:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Phu Quoc",
+  "p": "6b645342c6c5b09911292bd7b81da367",
+  "v": "6b645342"
+ },
+ {
+  "id": "Ae+JpHJJs4WfP5DaG6wQlbzjwa+x",
+  "file": "9f7a5391ee5eb176.jpg",
+  "taken": "2026-12-17T19:51:31",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAABwBQCdASoUABsAPu1kq06ppaQiKA1RMB2JQBb3AX1Vj04Q0WMmxuWZ+mTLErhhvVNqM0GgAP6HNigZxBBYDszPUchwl0kovvC/dCvN8ki5LMVpmSMsh0eXZq3NFtg4sqIhyUv79nzmmYGCCiENfv9c/gY7pReVoaG+qLgtEsCxjzsdjfzUTekhrj8Rf8GygfAcbdMDTGFP4faI6Vxr+yVfcJkzjtvlnf0QHmeV15Uffs8D03VTiI7A9yjGXglxvRy6cpyf3etM4adKHcZ3x0V7ex3xXEsbF6qWG3KwAHn7kBAA",
+  "dhash": "c9f644e972725b3c",
+  "added": "2026-12-17T16:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Phu Quoc",
+  "p": "ad5cf4c0d34a1c1a65ccf2c788dc4609",
+  "v": "ad5cf4c0"
+ },
+ {
+  "id": "ARzIOBQnMFMj01wz13ggsnDEQSij",
+  "file": "f4e58621738a65da.jpg",
+  "taken": "2026-12-17T20:36:53",
+  "off": "+07:00",
+  "date": "2026-12-17",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoUABsAPu1mq0+ppSOiMBgIATAdiUAYZoaM0UbovcDOGAXIQIoyGLDwAP7ysi5JQk3mEvv0adcVQv6KsbN4/9FKTLMloeBIp0Ab6IoxmlA5u51CGOGAwJ66Q6Ej49bIXN0b2I3hVDE8mSXm6cSd+AOCBy6bf8E8inxzAAAA",
+  "dhash": "4f777f2ad6cf0f0f",
+  "added": "2026-12-17T16:01Z",
+  "area": [
+   10.2,
+   104.0
+  ],
+  "place": "near Phu Quoc",
+  "p": "ea37f2c8024f7485222d7eee3e5cc4be",
+  "v": "ea37f2c8"
  }
 ]
