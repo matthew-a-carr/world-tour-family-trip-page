@@ -154,3 +154,16 @@ def test_album_sync_commits_every_file_ingest_writes():
     for f in (PL.PHOTOS, PL.TRAIL, LV.LIVE, LV.FIT, HQ, V1080):
         assert f.relative_to(REPO).as_posix() in add.split(), f"album-sync.yml does not commit {f.name}"
     assert "--autostash" in wf and "exit 1" in wf, "a push that fails must fail the run"
+
+
+def test_album_sync_can_rebase_onto_a_moved_main():
+    """The rebase in `git pull --rebase` re-commits the sync commit, so the bot identity must be in the repo config
+    (not only `git -c` on the commit), and a half-done rebase must be aborted before the next try."""
+    from family_site.paths import REPO
+
+    wf = (REPO / ".github/workflows/album-sync.yml").read_text()
+    lines = [line.strip() for line in wf.splitlines()]
+    pull = next(i for i, line in enumerate(lines) if "git pull" in line)
+    for key in ("user.name", "user.email"):
+        assert any(line.startswith(f"git config {key} ") for line in lines[:pull]), f"set {key} before the pull"
+    assert "git rebase --abort" in wf

@@ -46,11 +46,15 @@ jobs:
           # nothing was pushed and the run still went green; tests/test_pipeline.py checks this list).
           git add familymap/photos.json familymap/trail.json familymap/live.json familymap/live-fit.json media-hq.json media-1080.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git -c user.name="album-sync" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "content(photos): album sync $(date -u +%Y-%m-%dT%H:%MZ)"
+          # identity in the repo config, not just on the commit: when main has moved on, the rebase in the pull below
+          # re-commits our change and needs it too (otherwise it stops half-way and every retry fails)
+          git config user.name "album-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "content(photos): album sync $(date -u +%Y-%m-%dT%H:%MZ)"
           pushed=false
           for i in 1 2 3 4; do
             if git pull -q --rebase --autostash origin main && git push -q origin HEAD:main; then pushed=true; break; fi
+            git rebase --abort 2>/dev/null || true
             sleep $((i * 5))
           done
           if [ "$pushed" != true ]; then echo "::error::New photos were processed but could not be pushed to main"; exit 1; fi
