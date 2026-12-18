@@ -26,7 +26,7 @@ flowchart LR
   subgraph Claude["Claude project (nightly 23:03 ICT)"]
     C[captions + Vietnamese<br/>route, template]
     SI[uv run sync-inputs]
-    AR[Old artifact link<br/>"we have moved" button]
+    AR["Old artifact link<br/>'we have moved' button"]
   end
   V[Vercel DNS<br/>world-tour CNAME]
   FAM[👪 Family<br/>world-tour.matthewcarr.dev]
