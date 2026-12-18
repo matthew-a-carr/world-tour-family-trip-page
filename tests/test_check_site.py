@@ -49,3 +49,9 @@ def test_location_tags_detected():
 
     assert has_location({"format": {"tags": {"com.apple.quicktime.location.ISO6709": "+1"}}, "streams": []})
     assert not has_location({"format": {"tags": {"encoder": "x"}}, "streams": [{"tags": {"language": "und"}}]})
+
+
+def test_any_email_address_fails(tmp_path):
+    site = _site(tmp_path, "write to someone.else@example.com")
+    _, errs = check(site)
+    assert any("email address" in e for e in errs)
