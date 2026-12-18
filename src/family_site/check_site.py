@@ -6,7 +6,7 @@ Checks: required files exist; every file is under Cloudflare Pages' 25 MiB limit
 20,000; no media files committed (they belong in R2;
 only small site/icons/*.png app icons are allowed); and a privacy guard for things that must never be on a
 public page (the iCloud album link, the album token from the ALBUM_TOKEN env var/secret, GPS EXIF tags,
-booking-site links, personal email addresses).
+booking-site links, email addresses).
 """
 
 import os
@@ -26,7 +26,7 @@ FORBIDDEN: list[tuple[str, str]] = [
     (r"ckdatabasews\.icloud\.com|sharedstreams", "iCloud album API address"),
     (r"GPSLatitude|GPSLongitude", "GPS EXIF tag"),
     (r"booking\.com/|agoda\.com/|airbnb\.[a-z.]+/", "booking site link"),
-    (r"tinaly50|carr\.matty", "personal email address"),
+    (r"[\w.%+-]+@[\w-]+(\.[\w-]+)*\.(com|net|org|dev|uk|co|me|io|vn|au)\b", "email address"),
 ]
 
 
