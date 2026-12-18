@@ -208,6 +208,9 @@
   "First day on the bikes: Heaven's Gate, Twin Mountains, pine forests.": {
    "vi": "Ngày đầu ngồi xe máy: Cổng Trời, núi Đôi, rừng thông."
   },
+  "Flew in, found the pool, mopeded to a seaside pagoda, cable car to Hon Thom, street pho, then Vietnam's biggest theme park.": {
+   "vi": "Bay tới, tìm ra hồ bơi, chạy xe máy ra ngôi chùa bên biển, đi cáp treo sang Hòn Thơm, ăn phở vỉa hè, rồi tới công viên giải trí lớn nhất Việt Nam."
+  },
   "Flew in, found the pool, mopeded to a seaside pagoda, cable car to Hon Thom, sunset beers, then a lazy pool morning.": {
    "vi": "Bay tới, tìm ra hồ bơi, chạy xe máy ra ngôi chùa bên biển, đi cáp treo sang Hòn Thơm, bia lúc hoàng hôn, rồi một buổi sáng lười bên hồ bơi."
   },
@@ -802,6 +805,9 @@
   "The whole plan, country by country": {
    "vi": "Toàn bộ kế hoạch, từng quốc gia"
   },
+  "Theme park day": {
+   "vi": "Một ngày ở công viên giải trí"
+  },
   "This browser can’t add pages to the home screen. Open the page in Safari, then tap this again.": {
    "vi": "Trình duyệt này không thêm được trang vào Màn hình chính. Hãy mở trang bằng Safari rồi chạm lại vào đây."
   },
@@ -864,6 +870,9 @@
   },
   "Vietnam": {
    "vi": "Việt Nam"
+  },
+  "Vietnam's biggest theme park: castles, a big wheel, a house-sized turtle.": {
+   "vi": "Công viên giải trí lớn nhất Việt Nam: lâu đài, vòng quay lớn, và chú rùa to bằng cái nhà."
   },
   "Vietnam's central coast: beaches, the Marble Mountains and Hoi An's lantern-lit old town next door.": {
    "vi": "Bờ biển miền Trung Việt Nam: bãi biển, Ngũ Hành Sơn và phố cổ Hội An lung linh đèn lồng ngay bên cạnh."
@@ -1011,6 +1020,9 @@
   },
   "near Phu Nhuan": {
    "vi": "gần Phú Nhuận"
+  },
+  "near Phu Quoc": {
+   "vi": "gần Phú Quốc"
   },
   "near Son Tra": {
    "vi": "gần Sơn Trà"
