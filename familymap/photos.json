@@ -11817,69 +11817,316 @@
   "v": "ea37f2c8"
  },
  {
-  "id": "ATvKjI4OAljqrVzpC3Nkxf7gdbP8",
-  "file": "ac22da920bf2e2e5.jpg",
+  "id": "AZ8/f5gZXHUaEsc+G/h/lPcMui6F",
+  "file": "30b0126fbd9e0821.jpg",
   "taken": "2026-12-18T10:17:39",
   "off": "+07:00",
   "date": "2026-12-18",
-  "w": 311,
-  "h": 554,
-  "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBgCdASoUACQAPu1gqk2ppSQiMBqqqTAdiWMAyNQWbNMbte0GMWUkOmmMB1dUvAcmxFFSU2CW18AA/sO08jhCw5e7csq+5e1LZ+oAAyp+VqWoNKKiADH/jdSkj1CKVDaghtuKoYLR87sfwvMPEXO4WJbD7WGboPIiehVMx+rj8dTQMQ8sFNudknTvMR/CMIr4WjnYA9UMENOFVIARHIAA",
-  "dhash": "5687037683ddffff",
-  "added": "2026-12-18T08:32Z",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBQCdASoUACQAPu1erE2ppKSiMBqqqTAdiUAWnQLNmliZumcc0rUJNR6XSLzVoMMbCAuruyhoAP7TcbGalhzMoT2AJcmIVLHIF7kYzs5uCsx2QQ/ZTXH/zoaF9G2PVrY5XQ9G9kucjS9nifRj1gZTuDXVkk+YUP3Tj7HavbHZwkgXYRLc5a504RN/9bG+x3JQ8KKfPtA8ftd8+rY+y6ekpMesAAAA",
+  "dhash": "568f0b7483d9ffff",
+  "added": "2026-12-18T09:31Z",
   "area": [
    10.3,
    103.9
   ],
   "place": "near Duong Dong",
-  "p": "73745262d23aa39c6d9a9a5ed88b1153",
-  "v": "73745262",
+  "p": "5c4fec30872d6630ca057f802aba4e46",
+  "v": "5c4fec30",
   "dur": 10,
-  "pv": "921c4132030b6ded17d94350de9d30dd",
-  "video": "ac22da920bf2e2e5.mp4"
+  "pv": "52d979f573b2e310c615d93c7f3f3b4f",
+  "video": "30b0126fbd9e0821.mp4"
  },
  {
-  "id": "AXdSmLbvamoB663intArnYyAk6p7",
-  "file": "90ac4a0eafb9f11d.jpg",
+  "id": "AS49j3wh5pz7MnGiEVPzhbiZNRpE",
+  "file": "e9b47bb6878f7e37.jpg",
+  "taken": "2026-12-18T10:17:48",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBQCdASoUACQAPt1apE2opSOiOrZoARAbiWMAvsASOiqBODJ9CREVF/1PU9/c1VSybOcUAP7v14tsS5fGleAy9DidCtf57vGk0o8r1JDWMQVLKROY9OahlBgnhvh4kw7BfNzmw51xaPAr6+rR5r9vw0KUeacBDsL8J6VrrtN9RGu3SngYgIYolVNQu5ggyICzzB3QAAA=",
+  "dhash": "ffedfef0226cffff",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "498cda0ca27e0bd3a3ee796b7cbd7167",
+  "v": "498cda0c"
+ },
+ {
+  "id": "AXu+wkjtbeo+U1w81F8UGAGjkEi+",
+  "file": "2d95e51a6d4aeed3.jpg",
+  "taken": "2026-12-18T10:18:34",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 2048,
+  "h": 1536,
+  "lq": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JZACdIExDFNpeFNNcPiQA/ouA7YGa1JqHqJPG/IJguQ2RtxuzhaUJGHsWqqtr4gWR30hj1E/TKOIDGCAAAA==",
+  "dhash": "8800e08b8cf4ff7f",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "65b2aa34fd318e73b72073344096ad56",
+  "v": "65b2aa34"
+ },
+ {
+  "id": "Aabjd9Ghk2l1Y89rWqNtgXw84clC",
+  "file": "c1ef448cfb6b0368.jpg",
+  "taken": "2026-12-18T10:20:27",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBQCdASoUABsAPu1qr1CppaQiqAqpMB2JZwC/Od2keJ4NY/+QQlmU+4WUNvpO58XBECfwAP7WpKvBY4na1whglvU5FxQGum5NesKF+qs1TSXWYtqM4pChH4rTF28CT2JkuEkbaUYiCIH5dkzZOZaGMTs7SecEsg+SMtkrGkA38d2cYx3vuVVV4BcnVZ9sbSB4JBk1JzotVJw7YGfmBjZc1dqQlBaThoZ/TJk0AAA=",
+  "dhash": "0c1838aae49ecee8",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "64adbb1a4694428d2c8d79ce134c2416",
+  "v": "64adbb1a"
+ },
+ {
+  "id": "AUdBEK6RgZhuasMeBM5tt67BC3yr",
+  "file": "777819acbf489aea.jpg",
+  "taken": "2026-12-18T10:28:28",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABQBQCdASoUABsAPu1qrVCppaQiqAqpMB2JZQAIEAH4XOkrUEhT0d5uI0vLjbWMt/0XWAAA/rDO7RsPiYpcEpZNcwZ+HsQ3xlekUnJHvvSudZEjuNd76Zh4omS2PrRkTORDPh0GaR6CpofmS4fizNoMWjqOvEu21tDhQOf5sef5hjZttUnymZquBzF1yFhOJ2YK3x3FhrDGTnOqZ7AOhdvaMXJ9wHoeSSQuy/7vUpsn+JMr1KCHZ67N8BiCZl2BIAA=",
+  "dhash": "a617cdcdbc3cbcb3",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "204996e6d64a8899ff54aa63e9f9e545",
+  "v": "204996e6"
+ },
+ {
+  "id": "AUasExeybkYrN0pBqALy7DGr4aUe",
+  "file": "7ee129e7e83bc760.jpg",
+  "taken": "2026-12-18T10:32:37",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBQCdASoUABsAPu1srVEppaQiqAqpMB2JZwDG9DTvsm6543BtEYreZY3a9a5w0QgAAP7wbsgfP4flgzVQtAm/Imecz2TumgfmLHSF1l21DX+QLpnbVnZTrPunHXhfMwVLc53pURnam6asbjy4jHqrKCLjSEp13EKnmHtLCJWiT41u2uUCKjox6Mi0AA==",
+  "dhash": "e1f1134d4df8fcfc",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "d00132965daee346925e5f817ee830fa",
+  "v": "d0013296"
+ },
+ {
+  "id": "AT1GHwHY36Gw8lbEx9fZIOtMGFjV",
+  "file": "066aa44c159213bc.jpg",
+  "taken": "2026-12-18T10:33:23",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 2048,
+  "h": 1536,
+  "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZQAAWqFgPKqanR4ag3pK8AD+5yzgJluywaoI5BUhq5MZgOiExYiVE/+yMmu8ApN2/TpVjbrgyNdtTaAa8KS+QyFKwBT6M/1YGhttu6wPmyIcnIVzcAaWERYRQGfQaMOcAAAA",
+  "dhash": "cd63c3ea96d6f4f8",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "45dc0fa1b6ab2be20f3732fc826627b6",
+  "v": "45dc0fa1"
+ },
+ {
+  "id": "AapZ8RJ98DCnPWRbdgNbxbE1blhr",
+  "file": "87c47ddfc3bed361.jpg",
+  "taken": "2026-12-18T11:45:51",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAACQBQCdASoUABsAPu1qr1CppaQiqAqpMB2JZgC1CNoJ/gEVp8NUCJMDmEIKCqXH2S6VD106AAD3il0XNP6K4bDS3erERDNPnIuWdyS2xHQvDn5mQarUmCqGoGwB/3q8tK2+C1ml43KLTn5SdlD9uor+izzmJJ1c+qJ/A7IuPqLrdhYnn9K28Wa1iEWnPGQnZKCoFOGb2F3fze405JEdI5YVeBWwL6vLKZ+zUD40npv3EykpEXPOiJ4Dus3bizitlonMtstYfXBWsNnxbh1lWO2gD/awXYGeUNIL2wkNW3B/9YAA",
+  "dhash": "4c9b2b2a1b1f09dc",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "826641355f85245913cfb529d0bcb53d",
+  "v": "82664135"
+ },
+ {
+  "id": "AZg3JcCfM6y+Zg3KPMpWGpQwMUkY",
+  "file": "87456e702274a8e5.jpg",
+  "taken": "2026-12-18T11:53:01",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACwBQCdASoUABsAPu1qrlCppaQiqAqpMB2JYwCnFzHI4JA5O/b949ciIY/rQmm82wSKGyjNMAAA9q59wTyKgP9R1JVoJDlKFsbpdsiDRYlbfh1qBs5nkOolJ2DGvASmNCTnA63H5EwdNx4CO5+ykYwxPelTrK+E1iY+12tdYwNkA2m0luNZeYbspS9F+oz+IcradTTCmxmagaH5PE8UAH4H4SsMUgZtus2v7v2HUIgdjOWmPCyaf/Vnm/Pipiwchqn3+wnePLQSzBUKobTDCg5IAAA=",
+  "dhash": "f0e970b0d8d31071",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "ea5db3a6fe83a9ed7bfea4c5bd390a5a",
+  "v": "ea5db3a6"
+ },
+ {
+  "id": "AaOKpdiRs7Cd2JHO8wKcDDJLIjDa",
+  "file": "2538716a5aa9206e.jpg",
+  "taken": "2026-12-18T11:58:20",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABwBQCdASoUABsAPu1orVCppaQiqAqpMB2JQBYj8lj+A8lg+IOHh0waRUuXymHKQGATiUeAAP7x2o5foHuq/yuRK41s70bu8l3d6dGqzreepeWLmbxKMKQJdc5yCeIy2ll8xNj3dKqUkZSu6gqct8bJwv03KWJ2Gt2EFnxgUgQIqwc46faI4YW1S980PtgVrBodB3Fbr5olgXDd8gJZxeIPiCfPDRpgegAAAA==",
+  "dhash": "658b9cf0237fffff",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "a2b0867ebac841fb536415db7d4a245c",
+  "v": "a2b0867e"
+ },
+ {
+  "id": "AdSWGy+V3ejkBKDemAYg2JqbLM7g",
+  "file": "c1782a09f730f4c2.jpg",
+  "taken": "2026-12-18T11:59:29",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAABwBQCdASoUABsAPu1osFAppaSiqAqpMB2JQBgbu53QNq7URdDWmRASG2kKamJtlhXyN8AAAN4T8JcYjOa3etk4lCsVrWywagjOOUqRpBh6KT6s/BE7ApMPfTyOazpYR0PfSS4rs6kF+JsWm1xHA5XSBoMTbYPFnOyItfaJIbbYgPewuoYQXrRhk+oLIpBW6oo/QmfvdxPXVTeM2KWaZeqAIg2sURInEMoUwZsycFDY2UygyUDRHctq8fw9cmuxq+z7CoEnhgUUJuH9Sv/MuYyAM5h5P7mHlAAAAA==",
+  "dhash": "e54df998b60e119f",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "e1e4e94dc0b5d78dd5f7bc1342f6bc09",
+  "v": "e1e4e94d"
+ },
+ {
+  "id": "AVAO47go97VzRA5JVyioCLR0hlgZ",
+  "file": "d563bf65659182f5.jpg",
   "taken": "2026-12-18T12:31:32",
   "off": "+07:00",
   "date": "2026-12-18",
-  "w": 311,
-  "h": 554,
-  "lq": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBgCdASoUACQAPu1mrk8ppaSiKqoBMB2JZQC8pBZtbbY7pFJ5ApSu5RPE3PEtUOj0bypbjrsNOAAA/tNzT58tSXkN9AzsJlKAeyAktVsde/nIDwxh+gsF+2KEfVQGZPw8LQg83ztgjQTxyIcdvLglKPlJUnx4x1D/XOaxuvkt2r3Ay6azJlKfA+FrHVcQ1zUI2lmaYeYl4BtvMW/X+XiTg4AAAA==",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBQCdASoUACQAPu1mr08ppaSiKqoBMB2JZQDImBYOCJDcGPCrlmiyyWq0NXIRXj8R7phwCgAA/tMs2NZqoDp5Lkx2EZLt0DrXGwPwgqYnNhMhbd5XLqdQs9URLe6CHVC/6vp/RirjcqDsLh9Ayf5DrJUkBN+cUjEMGrOkdx8jWiBtisZOufHaVDvrIC8FZ26VJkEpesZIdg0nK1wDl3Bg31+h+qMAAAA=",
   "dhash": "3373b64cef2f1dff",
-  "added": "2026-12-18T08:32Z",
+  "added": "2026-12-18T09:31Z",
   "area": [
    10.3,
    103.9
   ],
   "place": "near Duong Dong",
-  "p": "3b8fde05bc6e794c33ef9623dc022347",
-  "v": "3b8fde05",
+  "p": "58760dbbb2cfe7d7e02560665828594d",
+  "v": "58760dbb",
   "dur": 9,
-  "pv": "5e870963b1fd4639fc3675a3ce0bea42",
-  "video": "90ac4a0eafb9f11d.mp4"
+  "pv": "e89ecf777767aa132b0d4a2d00941dee",
+  "video": "d563bf65659182f5.mp4"
  },
  {
-  "id": "ASNSAX+bvxgFgmLfGuFoWdY/uEO3",
-  "file": "ecd563054ec11449.jpg",
+  "id": "ATSywtE4zaa7tSu6FYJ6En1MMDZl",
+  "file": "0dbfe8f3055dd307.jpg",
+  "taken": "2026-12-18T12:32:57",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBQCdASoUABsAPu1cqU6ppKOiMBgMATAdiWUAwNwQ728G7/Ye8J9FN+cnTi+8Pg2UwwAA/uqMzpqACXkcWal4FvtjIRvLFg91OeH3dGCpT/5RbxWvctk3fBX/g0zushllpm5y22dafxDuMwAVuuv19NYrV3qA6fPUGsC7vgyFtQAAAAA=",
+  "dhash": "b53e1b5c169bffdf",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "c0ba893585fc302cf4375105c5e5a5c0",
+  "v": "c0ba8935"
+ },
+ {
+  "id": "AfGsexSyAweD9HjxyFgZaf9N2Pjg",
+  "file": "f0a9fc43b33d7dbc.jpg",
   "taken": "2026-12-18T12:33:02",
   "off": "+07:00",
   "date": "2026-12-18",
-  "w": 311,
-  "h": 554,
-  "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACQBQCdASoUACQAPu1mq04ppaQiKqwBMB2JZQDG9BI+qfb63JT/R4mGhX6u8+qS6vx+4SXxAAD+05U1z2knm7e1WPr0t+Rs/0TIZ6aZzlSDgTw4Nws8+BKLlmLk2RwIaRFBBxA3yBkTQ+Bo2wsOReb/fFS6kDOAg86e0QLA/M3DeAWfNkAQzQlt9us6gHDDgg0ZYI7cRy+YFqljxdoAAAAA",
-  "dhash": "8d29e7b6b882c6ff",
-  "added": "2026-12-18T08:32Z",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBQCdASoUACQAPu1mq04ppaQiKqwBMB2JZQDDcBZtl1h+8VhoJJQnRLEZ7V8z4pn+AydXPDYwAAD+03IMOD3MvbqULu0DXTr3V0THZVCA9hPuf1aHIY5tkGVOTu/sND/4AfL88XdLjJtAQkUyOeqvN266+HABTK/+SovrX+qjQobFuHFIA5C/A6NiAp3QHIOp52ILa2IvJLrLP5UI0AAA",
+  "dhash": "8d29e7b7b882c6ff",
+  "added": "2026-12-18T09:31Z",
   "area": [
    10.3,
    103.9
   ],
   "place": "near Duong Dong",
-  "p": "b973aa57a96175d3df44b7c13a9d5fed",
-  "v": "b973aa57",
+  "p": "708c6e1aaf8b11de7d9da82439dd67d5",
+  "v": "708c6e1a",
   "dur": 5,
-  "pv": "44d6460dae2b310596d93fd7fe2cd71a",
-  "video": "ecd563054ec11449.mp4"
+  "pv": "e426dc80f52f0a95351c2f1e755746b1",
+  "video": "f0a9fc43b33d7dbc.mp4"
+ },
+ {
+  "id": "AS9YcUrvHEj/o6kK4kAvC8Z8ZkLo",
+  "file": "51f09690fabb107f.jpg",
+  "taken": "2026-12-18T12:33:39",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASoUABsAPu1qrlCppaQiqAqpMB2JYwAAj/XGYjOR4Nul+r7c3hPn2xsYYAAAAP7zdSofQ/qRP6D/a+KyizirIlxOcGx2/LTdTD/WJ9FHzxp75nm3k8CXnaFetciOjTHQ06GqseePgQuRBWGyWGHfuwiEPs2M52jDXkBylPS/ayjyQt8I6i/oT1XxkeENodfzVNB+owMsSOnwAA==",
+  "dhash": "8e03452f13dfffff",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "7c46856f762617b2e55b7cdd38bcc45e",
+  "v": "7c46856f"
+ },
+ {
+  "id": "AUgwcQVK5thyije1bSOxv/v4ERlG",
+  "file": "36807227eb443891.jpg",
+  "taken": "2026-12-18T12:52:27",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAACwBQCdASoUABsAPu1krE+ppSQiMBgIATAdiWwAnTKEcAAUKMlRFk8hVXpDnklsHH92ekR6FwAA/n4RuFGhE7G8zbO/vBDLrFeUzW6XpJezlmqpbBLDvvfIOi5pRlj6NhY+y/KWCy9hOrvs/F1BjpmM4gJMwVfJ/XZHsopoqQgi0DaKl5Gwea2/8fjfHWwLYfqcyS73TBw4EpFk1lCEQZhZe13nlrWkVmX5jaYdAJwYFeFJL7AVG97zcenmcgFLyTTYHM+0Jkap+fesR5sS/TUn3nzLcbXq36m8AAAA",
+  "dhash": "1c94f76c3c722435",
+  "added": "2026-12-18T09:31Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "96a2ae7ef3e4dc1ab58e63f8e104acb7",
+  "v": "96a2ae7e"
  }
 ]
