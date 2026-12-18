@@ -11815,5 +11815,71 @@
   "place": "near Phu Quoc",
   "p": "ea37f2c8024f7485222d7eee3e5cc4be",
   "v": "ea37f2c8"
+ },
+ {
+  "id": "ATvKjI4OAljqrVzpC3Nkxf7gdbP8",
+  "file": "ac22da920bf2e2e5.jpg",
+  "taken": "2026-12-18T10:17:39",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 311,
+  "h": 554,
+  "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBgCdASoUACQAPu1gqk2ppSQiMBqqqTAdiWMAyNQWbNMbte0GMWUkOmmMB1dUvAcmxFFSU2CW18AA/sO08jhCw5e7csq+5e1LZ+oAAyp+VqWoNKKiADH/jdSkj1CKVDaghtuKoYLR87sfwvMPEXO4WJbD7WGboPIiehVMx+rj8dTQMQ8sFNudknTvMR/CMIr4WjnYA9UMENOFVIARHIAA",
+  "dhash": "5687037683ddffff",
+  "added": "2026-12-18T08:32Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "73745262d23aa39c6d9a9a5ed88b1153",
+  "v": "73745262",
+  "dur": 10,
+  "pv": "921c4132030b6ded17d94350de9d30dd",
+  "video": "ac22da920bf2e2e5.mp4"
+ },
+ {
+  "id": "AXdSmLbvamoB663intArnYyAk6p7",
+  "file": "90ac4a0eafb9f11d.jpg",
+  "taken": "2026-12-18T12:31:32",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 311,
+  "h": 554,
+  "lq": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBgCdASoUACQAPu1mrk8ppaSiKqoBMB2JZQC8pBZtbbY7pFJ5ApSu5RPE3PEtUOj0bypbjrsNOAAA/tNzT58tSXkN9AzsJlKAeyAktVsde/nIDwxh+gsF+2KEfVQGZPw8LQg83ztgjQTxyIcdvLglKPlJUnx4x1D/XOaxuvkt2r3Ay6azJlKfA+FrHVcQ1zUI2lmaYeYl4BtvMW/X+XiTg4AAAA==",
+  "dhash": "3373b64cef2f1dff",
+  "added": "2026-12-18T08:32Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "3b8fde05bc6e794c33ef9623dc022347",
+  "v": "3b8fde05",
+  "dur": 9,
+  "pv": "5e870963b1fd4639fc3675a3ce0bea42",
+  "video": "90ac4a0eafb9f11d.mp4"
+ },
+ {
+  "id": "ASNSAX+bvxgFgmLfGuFoWdY/uEO3",
+  "file": "ecd563054ec11449.jpg",
+  "taken": "2026-12-18T12:33:02",
+  "off": "+07:00",
+  "date": "2026-12-18",
+  "w": 311,
+  "h": 554,
+  "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACQBQCdASoUACQAPu1mq04ppaQiKqwBMB2JZQDG9BI+qfb63JT/R4mGhX6u8+qS6vx+4SXxAAD+05U1z2knm7e1WPr0t+Rs/0TIZ6aZzlSDgTw4Nws8+BKLlmLk2RwIaRFBBxA3yBkTQ+Bo2wsOReb/fFS6kDOAg86e0QLA/M3DeAWfNkAQzQlt9us6gHDDgg0ZYI7cRy+YFqljxdoAAAAA",
+  "dhash": "8d29e7b6b882c6ff",
+  "added": "2026-12-18T08:32Z",
+  "area": [
+   10.3,
+   103.9
+  ],
+  "place": "near Duong Dong",
+  "p": "b973aa57a96175d3df44b7c13a9d5fed",
+  "v": "b973aa57",
+  "dur": 5,
+  "pv": "44d6460dae2b310596d93fd7fe2cd71a",
+  "video": "ecd563054ec11449.mp4"
  }
 ]
