@@ -47,6 +47,17 @@ Where we sleep still comes only from the route.
 Each album item has a permanent iCloud master record id. `photos.json` lists the ids already on the page; anything in the
 album that isn't listed is new, anything listed that isn't in the album any more is dropped. The date comes from the
 photo's own "taken" time and offset, so a photo uploaded days later goes on the right day.
+On overnight train and bus journeys, boarding-day photos stay in the departure stop's gallery with their original date.
+
+Before changing the list, ingest checks every visible item has a master and the visible count matches iCloud both
+before and after pagination. An incomplete read stops the run. Removing 10 or more items or at least 10% of the list
+also stops automatic sync. Check the album first, then run **Album sync** manually with the exact removal count
+in `confirm_removals` (locally, set `CONFIRM_REMOVALS`). This never overrides an incomplete read.
+
+If individual uploads or Live Photo clips fail, `ingest` saves successes and exits with code 3. Album sync tries
+once more after 15 seconds with fresh links, skipping completed items. If failures remain, the workflow pushes
+successful changes, starts CI/CD for them and marks the sync failed. A daily run at 03:17 ICT catches missed
+changes and missing clips even when nobody adds another photo.
 
 ## CI/CD
 

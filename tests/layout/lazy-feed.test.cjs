@@ -10,6 +10,24 @@ const { serve } = require('./common.cjs');
 
 const total = (post) => { const c = post.querySelector('.cnt'); return c ? +c.textContent.split('/')[1] : 1; };
 
+test('every built photo and video appears exactly once in the feed, including overnight journeys', async () => {
+  const s = await serve();
+  const b = await chromium.launch();
+  try {
+    const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+    await p.goto(`http://127.0.0.1:${s.address().port}/`);
+    const { expected, shown } = await p.evaluate(() => {
+      const data = JSON.parse(document.getElementById('data').textContent);
+      const expected = data.nodes.flatMap(n => n.photos.map(x => x.file.replace(/\.jpg$/, '')));
+      // Clicking the post itself builds its remaining slides without opening the viewer.
+      document.querySelectorAll('#story .post').forEach(post => post.click());
+      const shown = [...document.querySelectorAll('#story .sl')].map(slide => slide.dataset.k);
+      return { expected: expected.sort(), shown: shown.sort() };
+    });
+    assert.deepStrictEqual(shown, expected);
+  } finally { await b.close(); s.close(); }
+});
+
 test('days far from the screen wait, and every photo is there once you get to them', async () => {
   const s = await serve();
   const b = await chromium.launch();
