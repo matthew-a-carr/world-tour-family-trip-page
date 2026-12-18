@@ -11,6 +11,10 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   `uv run i18n-todo` lists what's missing; translations are stored in the project's i18n.json (i18n.py set) and synced.
 - **`familymap/photos.json` never holds exact GPS** (only a 0.1° area and a place name; `photolist.save` refuses `gps`).
 - **Never commit media** (jpg/webp/avif/mp4). Photos and videos live in R2 (2048 px WebP, 1080p video); the page loads them from `/_blob/<id>`.
+- **PUBLIC repo (Matt, 18 Dec 2026, so Actions stay free).** Everything here can be read by anyone: files, commit
+  messages, pull request titles and text, and Actions logs. The page rules below apply to all of them. No ids of
+  Claude threads, tasks or private pages (the attribution lines Claude adds to commits and pull requests are fine), no money, nothing from Gmail or the calendar; workflows must never print secrets.
+  `main` has a ruleset (no force pushes, no deletion); direct pushes stay allowed for the nightly job and album sync.
 - **PUBLIC page.** No hotels, booking refs, flight/bus/train numbers, times, prices, third-party names, email addresses,
   the iCloud album link, or anything with GPS. `uv run check-site` must pass before any push.
 - **Production = `main`** (GitHub Actions deploys it). Design, layout or caption-style changes go on a branch first: give

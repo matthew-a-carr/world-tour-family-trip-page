@@ -53,7 +53,7 @@ photo's own "taken" time and offset, so a photo uploaded days later goes on the 
 `.github/workflows/ci-cd.yml`, on every push, on `workflow_dispatch` (album sync starts it) and daily at 00:05 ICT
 (so "today" moves on):
 
-One `check` job does the lot on an ordinary run (trimmed 12 Dec 2026 to save Actions minutes; the repo is private):
+One `check` job does the lot on an ordinary run (kept short so a change is live sooner; the repo is public, so Actions minutes are free):
 
 | Step | When |
 |---|---|
@@ -63,7 +63,7 @@ One `check` job does the lot on an ordinary run (trimmed 12 Dec 2026 to save Act
 | Terraform (`infra` job: plan on branches, apply on `main`), then a separate `deploy` job | only when `infra/`, `worker/` or `.github/` changed, on a new branch, or **full** |
 
 The first step of the run ("What changed") decides and writes "Layout tests: … · Terraform: …" in the run summary.
-A photo update costs about 2 billed minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
+A photo update takes about 2 runner minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
 
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
   in the run summary (`https://<branch-with-dashes>.world-tour-family-trip-page.pages.dev`). Merge to `main` after Matt says go.

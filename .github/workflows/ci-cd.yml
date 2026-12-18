@@ -1,6 +1,6 @@
 name: CI/CD
 # One pipeline: check (lint, tests, build site/ from familymap/, privacy check) → deploy (preview on branches, production on main).
-# Kept short on purpose (12 Dec 2026: the private repo's Actions minutes were on course to run out):
+# Kept short on purpose (the repo is public, so Actions minutes are free; short runs still deploy sooner):
 # - Layout + Live Photos browser tests run when the design or build code changed, on the daily 00:05 rebuild and on a
 #   hand-started run with "full"; NOT on pushes that only change data (photo list, route) or on album sync.
 # - Terraform (plan on branches, apply on main) runs only when infra/, worker/ or a workflow changed (or "full").
