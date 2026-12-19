@@ -408,18 +408,19 @@
   "taken": "2026-12-03T17:17:32",
   "date": "2026-12-03",
   "off": "+07:00",
-  "w": 1200,
-  "h": 1600,
+  "w": 1536,
+  "h": 2048,
   "added": "2026-12-05T01:03Z",
   "area": [
    21.0,
    105.9
   ],
   "place": "Turtle Tower",
-  "v": "c78beed6",
-  "lq": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASoUABsAPu1kqU4ppaOiMAgBMB2JZwDM0B6VGmRH9Oy5IN6fkpB08s3RXVJLAAD+4ZfG4e6+cLcVS9JxNoGU0WTF2iYJFfq0Pg5/RHy78zIRMHBnC8sL0/haU/jk6wQYhvEk5+Y5wioTXj6VadMIbRjZC+Zzx2MLwLmllwOX7BYAAA==",
-  "p": "f896982f7fcde9af524da1b11b99ccf2",
-  "dhash": "e0ece56565d30c82"
+  "v": "43b87099",
+  "lq": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASoUABsAPu1iqE2ppaOiMAgBMB2JZwDN/B6VRCn+Bd/CSGJftSZjFs+Yr5NuAP7hl8bh7r5wtxvpwWqJAuke2HDrE6QspSGlztoDEV/NrxTjqFoFsJHsrgdMxMZO0hA8MrmSFVYTnSwaS4LcXKUfkNvwnD06arPTsyDhAAAA",
+  "p": "43b870995c292b03fc02347db3a2f0b2",
+  "dhash": "e0ece56565d30c82",
+  "ed": "AfDvOyjDU8BKunytNR/R7h3U3wfL"
  },
  {
   "id": "AbJsxltnXY5PMPYG+1JXoSjlfQr8",
@@ -1030,18 +1031,19 @@
   "taken": "2026-12-05T10:15:40",
   "date": "2026-12-05",
   "off": "+07:00",
-  "w": 1200,
-  "h": 1600,
+  "w": 1536,
+  "h": 2048,
   "added": "2026-12-05T06:33Z",
   "area": [
    22.9,
    105.0
   ],
   "place": "near Ha Giang",
-  "v": "40fc821f",
-  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBQCdASoUABsAPu1qq08ppiOiMBgIATAdiUAXugI/+dAPFNXbXvdvLhFD6Uab3eWvIsPAAP7heyg48uiX11BUB9XFzUZ1sUQwcTvVKvbHp87CT9YG5F3Ff02FnktX6M1C0HYpn19kv+3ivG7qe/nKoboaphC1J4+PD95AkO1w7Ww/l5XiJnkLwdMTK7DU5KVifFChD9NLTwK3Y50Pysaes2/UQXRsiA6NZwzDBypZIjHDBgfOQE9IjsemjIaAAAA=",
-  "p": "5e434d75a35cd476567f02057a58d3cb",
-  "dhash": "180d86d349972c2c"
+  "v": "ec4c3479",
+  "lq": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAABwBQCdASoUABsAPu1orE8ppiQiMBgIATAdiUAXugI/uLL8oGWl+iUU6OT5Txn2T9iyMRNoAP7heyg48upAG8o13Ayo/dnSVOdtRmAFUJw8d0yrXS9YI9P4gMsQtX6MZSfH8xktFLE1za9d8MPLoJ+lNGlCYAFAVvsDShm62GzQ9+iYC+8lcokG925VvH6e5T88+syTVG3Ge6tbjGa7e77Xsw8Fp2T0Qm+kVv3m0zc3BnXBtJYbsU0ZDQAAAA==",
+  "p": "ec4c3479ad22f6f0c303d67601d67afa",
+  "dhash": "180d86d349972c2c",
+  "ed": "AU5dWI0En1/ySn2K3kra9FjQAjnD"
  },
  {
   "id": "AeRg39u7ks7ZItjh5gSUaWGmFtbv",
@@ -3877,18 +3879,19 @@
   "taken": "2026-12-08T11:45:24",
   "date": "2026-12-08",
   "off": "+07:00",
-  "w": 1200,
-  "h": 1600,
+  "w": 1536,
+  "h": 2048,
   "added": "2026-12-09T08:53Z",
   "area": [
    20.3,
    105.9
   ],
   "place": "near Thien Ton",
-  "v": "7fdda73e",
-  "lq": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACwBACdASoUABsAPu1osFAppaSiqAqpMB2JZQC2yDTpUC9bcgSmfgL8Sic5GRPAAP700wrNttWF+0X/hU8AH/BFtAVc2NDd39Gpl4mLffSPmsLMftg/NRYbwSxGcqaHuf+JWG/z+A/laQ7RNtXhVafz9uc4yjbq0CdutiL2OHwAAA==",
-  "p": "11f38f13dec5fe00a5cd95245a7ea149",
-  "dhash": "9c8c89496032fbfc"
+  "v": "b8bbf4c9",
+  "lq": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBQCdASoUABsAPu1sqlEppaOiqAqpMB2JQBOmcdik5QAWnkYSNDyoFyJnVegsCzaDmAAA/vfpFbdk9vAwrheYtVQ7nJ2805yTXl0k04AjVyz+DNf5lkQzVHW1JZFfB0KhL3gyjNzU1UscyTKPVjljcYM6K2zfMWlwMGdknf5wNhbESQUdizctw/XUvffgdY3S+qm6jg8p/i6h8YsofGAAAAA=",
+  "p": "b8bbf4c9df08f558175683d8726fa999",
+  "dhash": "9c8c89496032fbfc",
+  "ed": "AUfKnljR6RyhXoXKrK92+CvDog5i"
  },
  {
   "id": "AdpOIFuQc7yqyXUjApUB99q5VOwT",
@@ -3896,18 +3899,19 @@
   "taken": "2026-12-08T11:45:36",
   "date": "2026-12-08",
   "off": "+07:00",
-  "w": 1600,
-  "h": 1200,
+  "w": 2048,
+  "h": 1536,
   "added": "2026-12-09T08:53Z",
   "area": [
    20.3,
    105.9
   ],
   "place": "near Thien Ton",
-  "v": "5c44c525",
-  "lq": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JQBdgBDs5TcLm5iIA/sX7ZWi5Wtk/gsa2NXS/7f3SaGDhLeAnC6wvtSBbK9Fq2VQikiN0pr0bFVjVoUgRaA0Xt8EgAA==",
-  "p": "d5f728c34c1513004dd58a2d94cdce1f",
-  "dhash": "c808c98bc6a434f2"
+  "v": "6d9d8998",
+  "lq": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZAC06CPqOED75wj679YbRwAA/pGlJ4i3bheQbHPgvAH7OhN6lFaDiDg/Ov8IzaiFDVj+XptMOkhsiYlvu8r5uoKe03e7mKLEWVMNvRGINrZkUjRKRa4A",
+  "p": "6d9d89985e54eb32d07003fcf5339741",
+  "dhash": "c808c98bcea434f2",
+  "ed": "AbhBrY28uJCaA4ijPJRTji3IQ1ZV"
  },
  {
   "id": "ARV7OLMxmvLuIDLGGrVNdN5hYeQ1",
@@ -5878,7 +5882,7 @@
   "date": "2026-12-10",
   "w": 1536,
   "h": 2048,
-  "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABwBQCdASoUABsAPu1mrE+ppSQiMBgIATAdiWYArDOAhPeWWW4E/qhP/SCDvNIf0WBJJqpAAP7pjiIySl+yAm8I5YOxEdCddwzK2auVIj893mxmOce2gAlJhdd/6PupXmSB8iK0RbjECSnRqgU0kLz2utFsNAX+4+sbX4QiX3+611QbeclSAmgKZ0LMXl7j8hnU0xYzorAoFbWEf+xZ6ozWQ/CKnmsr5XrVIZITYSOML/XEml8aqODDbuq6z9mBBY/TUrzJ8756XSuhIAAAAA==",
+  "lq": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABwBQCdASoUABsAPu1osFAppaUiqAqpMB2JZgCsMsdE/Hq02glmxZHlzjNohyCTIdBrduQAAP7sgl30DOji9rWT5sRriYr8ocqr9I/tdzXI4IszgjX9o1s6rBG9VgVVZ2QKfZO7cNI2DGeMTR3RZa8SGSd1EX4bfHJ2HFam1fI2uqDbzkrgv2FPTDNR8Zy3gzqOykBBiHpQjbvCUhVnbUNQo3rdWrc6l0yHsmYk63rBYZLiItcj3/ag17DSD9ZkHxx9W62kEZ9AAA==",
   "dhash": "381c8d5275251555",
   "added": "2026-12-10T12:01Z",
   "area": [
@@ -5886,8 +5890,9 @@
    108.2
   ],
   "place": "near Son Tra",
-  "p": "fa4ad7ff697f491d1c89eca9a3ba96ec",
-  "v": "fa4ad7ff"
+  "p": "e1c510c07e37da9ade0208dc1f91046e",
+  "v": "e1c510c0",
+  "ed": "AWxeoJCk+M2++ZNXsxYaper87sSD"
  },
  {
   "id": "Ae4kS+U7OcBNfh3d5h+7ZVFWjUQT",
@@ -6495,7 +6500,7 @@
   "date": "2026-12-11",
   "w": 1536,
   "h": 2048,
-  "lq": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADQBQCdASoUABsAPu1sqlEppaOiqAqpMB2JYwC98IkDgbVgdpbz7CJHkqstYsoXqGXIXM26raYAAP54TungxIkIYO0IxaQcLnltypPYg3g75XE7eLJZ/tvtXacxDY15DJHL9lvfBwe2sqfBqwckyJ60J+J12qNMoRE2QPv/kt0UtSgjJkRHUEu4xdoLI0bCp0XYKgwQx/wr4yyaz7UPPfhyAadopAKm0iyrp5syVNWoRDuBzNdADmV19D1YuKUDqtoqrEx8iG56SCIoZYM5O5QPgZB1M+dPHse/t/OkAkbKQgeoAAA=",
+  "lq": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAADwBQCdASoUABsAPu1sqlEppaOiqAqpMB2JYwDA/EHYAj2xqkO0X8XyZ+uGB+B+/p62iytXDpiy6AD+eFB46UywY0GBTUpIqROM0A9/t1PIdFO8k8XAayPj4pRteJGZR8MlnRK1MUj7iXrbG1ld3bsA+OJaK/AVeA0eKW/KljPRSaaH9BJbe9qy5RhkCc3c919XPYQSb2bh1Wcpf2aVyU03OJcs8PmEa2GVTVnPF0+JsaqubNSh5uK8rDPVbCFSD/d25DCA72BDu8XSvN67CyqGWmVJhflEwbXo2b7V1AAAAA==",
   "dhash": "bb17cbcbcd192598",
   "added": "2026-12-11T07:31Z",
   "area": [
@@ -6503,8 +6508,9 @@
    108.3
   ],
   "place": "Cantonese Assembly Hall",
-  "p": "1b02c8fd37838a2eb4577c651457500b",
-  "v": "1b02c8fd"
+  "p": "ece3eec73094de988aa202d2970e5962",
+  "v": "ece3eec7",
+  "ed": "AexODp/mw/xPrHJbaFwivyfQcMxF"
  },
  {
   "id": "AaoemSJXPAXADiZ9X/ecied+Aq4V",
@@ -13396,15 +13402,16 @@
   "date": "2026-12-19",
   "w": 1536,
   "h": 2048,
-  "lq": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAABQBQCdASoUABsAPu1qrFCppaQiqAqpMB2JaACdKKZA6f6hbb50aVsB/s65/gIatITZcKAA/Z12IaoH1UBJ9rUHe3pqi7uj/vaBTcQEyGd78VPWv5lzrfPLyZU8GxDDLQ+pRCR0rv00ugYYh/aAWAqZ/xtkbZbEbv92LBVLJnG5McrrWOTN10adLKqZtDxnpbOZCfzNsSvO/0wHh8zET9L8W307EqS1KdW+Pl75ebCEFN0H8AAY0p5Y5Qyg9stj0Nddt6HGQ9E0UfUdKaxlZFhHtnkOYT1LwRgyrEqggAA=",
-  "dhash": "84847466c7c6a64c",
+  "lq": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADQBQCdASoUABsAPu1qq1EppaOiqAqpMB2JagCdMt+Gcg5f0kZDKut00VaimMufDtP4g4V6+cgAAPjkkIbWL0FQOWXXhGIehkIv5ox8tPBBwgr+H7+UT0vpVCtMeGDk39RQ8DdyH9lbDCsiB1nWJfBqqQDLp1+gBtCw4it0MJkgRiJBG1QCnNfJEXmVt7WlXiO8+dZ5y9mecStejpJY3cDw5lJsnKFdgtySjogJFQMbEHDRs2kKtFIy9UqrRpAU7DHDHGakDBts8vlUVdAfkOmbC9aJwAAA",
+  "dhash": "044c7642c7c4266e",
   "added": "2026-12-19T11:05Z",
   "area": [
    10.2,
    104.0
   ],
   "place": "near Duong Dong",
-  "p": "419b0fd775f78df109d56c8fe2b0d176",
-  "v": "419b0fd7"
+  "p": "b8f363f000b926ff86ebd8222bb804f6",
+  "v": "b8f363f0",
+  "ed": "ARRCxPGXtDpuFO+Rv6W3PRLUDU8X"
  }
 ]
