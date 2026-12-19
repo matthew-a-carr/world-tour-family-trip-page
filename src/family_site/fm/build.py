@@ -385,6 +385,16 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
             )
     if data["potds"]:
         data["potd"] = data["potds"][0]
+    # country films (Matt 19 Dec): familymap/films.json, a beat-cut film of each country's best moments; only picks
+    # that are on the page are kept, and a film needs at least 12 of them
+    data["films"] = {}
+    on_feed = {p["file"][:-4] for n in nodes for p in n["photos"]}
+    for cc, f in _load("films.json", {}).items():
+        if cc.startswith("_") or cc not in P["countries"]:
+            continue
+        picks = [x for x in f.get("picks", []) if x.get("k") in on_feed]
+        if len(picks) >= 12:
+            data["films"][cc] = dict(f, picks=picks)
     # doodles (10 Dec): the library + each photo day's picks (familymap/doodles/, doodles.json, fm/doodles.py)
     data["doodles"] = doodles.library(DATA)
     doodles.pick(nodes, P["countries"], CAPS, DATA)
@@ -411,6 +421,8 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
             # "6741791a…" is a hash, not a booking number
             potd=None,
             potds=[{k: v for k, v in x.items() if k != "k"} for x in data.get("potds", [])],
+            # film picks are photo file ids and the song is an Apple Music link (its track numbers are not bookings)
+            films={cc: {"title": f.get("title", "")} for cc, f in data.get("films", {}).items()},
         ),
         ensure_ascii=False,
     )

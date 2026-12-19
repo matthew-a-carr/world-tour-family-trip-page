@@ -1,0 +1,282 @@
+{
+ "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label; ss = where a video clip starts. song = Apple Music 30 s preview (looped to fill), chosen by Matt. Length grows with the photos (about 1 s per 12, 30-90 s).",
+ "vn": {
+  "cover": "a70529b3becd41db",
+  "song": {
+   "name": "Born Again",
+   "by": "Star Moles",
+   "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/a0/5b/e4a05b78-aaea-e0ce-0f76-4c55d17bf0f6/mzaf_13708680941441471889.plus.aac.p.m4a",
+   "link": "https://music.apple.com/album/born-again-bonus-track/6828041299?i=6828041905",
+   "b0": 0.255,
+   "bp": 0.3251,
+   "len": 29.9
+  },
+  "picks": [
+   {
+    "k": "e7dddb74168c9fdd",
+    "t": "f"
+   },
+   {
+    "k": "383f88e846a84150",
+    "t": "m",
+    "tag": "Day 1"
+   },
+   {
+    "k": "a2728dbccc0367bc",
+    "t": "f"
+   },
+   {
+    "k": "52c9d5413d01a1cc",
+    "t": "m"
+   },
+   {
+    "k": "a05dbbed0160fafc",
+    "t": "f"
+   },
+   {
+    "k": "a74d8160280a7499",
+    "t": "m",
+    "tag": "Sleeper bus north"
+   },
+   {
+    "k": "bced3e2fd8dab785",
+    "t": "f"
+   },
+   {
+    "k": "4e0494508d39de2c",
+    "t": "f"
+   },
+   {
+    "k": "c4956c1378d5579b",
+    "t": "w"
+   },
+   {
+    "k": "e08a8b6c843a9c53",
+    "t": "f"
+   },
+   {
+    "k": "aa319104507a6080",
+    "t": "w"
+   },
+   {
+    "k": "8c81a73dcc3346e1",
+    "t": "w"
+   },
+   {
+    "k": "98efa49c7fca53ac",
+    "t": "f"
+   },
+   {
+    "k": "e4f4bcda7f0d4c34",
+    "t": "m"
+   },
+   {
+    "k": "558fcc2acac38e77",
+    "t": "m",
+    "ss": 20
+   },
+   {
+    "k": "6741791a23dd6664",
+    "t": "f"
+   },
+   {
+    "k": "e7fb20c78cf3628a",
+    "t": "f"
+   },
+   {
+    "k": "a70529b3becd41db",
+    "t": "w"
+   },
+   {
+    "k": "1a0fd850e17253ee",
+    "t": "f"
+   },
+   {
+    "k": "3d62c2a9beb09e9f",
+    "t": "w",
+    "tag": "Ma Pi Leng",
+    "ss": 1
+   },
+   {
+    "k": "b0dd8bc8a2a1b0d2",
+    "t": "m"
+   },
+   {
+    "k": "709acc6539b315e0",
+    "t": "m"
+   },
+   {
+    "k": "a5cecd41b0d6f232",
+    "t": "w"
+   },
+   {
+    "k": "6f8c9ca8c66c06fb",
+    "t": "f"
+   },
+   {
+    "k": "8fbf966e6ffa0829",
+    "t": "m"
+   },
+   {
+    "k": "96c87f42219cc623",
+    "t": "f"
+   },
+   {
+    "k": "259c9e34a7c54427",
+    "t": "w"
+   },
+   {
+    "k": "f37152b6151f77f1",
+    "t": "m"
+   },
+   {
+    "k": "2a595d5cb51fb210",
+    "t": "w",
+    "tag": "Mua Cave"
+   },
+   {
+    "k": "7a58be60e83e49d9",
+    "t": "f"
+   },
+   {
+    "k": "934202b0cc6d59c7",
+    "t": "m",
+    "tag": "Night train"
+   },
+   {
+    "k": "d69b0497c9d4c9a0",
+    "t": "f"
+   },
+   {
+    "k": "1d41c4efd253f5bf",
+    "t": "f"
+   },
+   {
+    "k": "c52b49374dc32d43",
+    "t": "f"
+   },
+   {
+    "k": "983f5567c3f32865",
+    "t": "f"
+   },
+   {
+    "k": "2a1457d439da11b8",
+    "t": "f"
+   },
+   {
+    "k": "c7f8fa006b7e513f",
+    "t": "m",
+    "tag": "Hoi An"
+   },
+   {
+    "k": "959549b4e0ecdbff",
+    "t": "f"
+   },
+   {
+    "k": "332c0c255e3884b4",
+    "t": "f"
+   },
+   {
+    "k": "af9e320f3331d5c8",
+    "t": "w"
+   },
+   {
+    "k": "d1eaf448e5370d7f",
+    "t": "f"
+   },
+   {
+    "k": "763edb76158070c8",
+    "t": "m"
+   },
+   {
+    "k": "6ff1f0105d564037",
+    "t": "f"
+   },
+   {
+    "k": "3653829833a17f26",
+    "t": "f"
+   },
+   {
+    "k": "b81f9efa4f03d016",
+    "t": "f"
+   },
+   {
+    "k": "3eaf6646dea756c0",
+    "t": "f"
+   },
+   {
+    "k": "8e77112667a1d488",
+    "t": "w",
+    "tag": "Phu Quoc"
+   },
+   {
+    "k": "475eb7789b141a06",
+    "t": "m"
+   },
+   {
+    "k": "5a055a317a32ca61",
+    "t": "f"
+   },
+   {
+    "k": "d9b6de7d5595eb54",
+    "t": "f"
+   },
+   {
+    "k": "f9e8999b5602dcc0",
+    "t": "m"
+   },
+   {
+    "k": "a819e9d609167d46",
+    "t": "w"
+   },
+   {
+    "k": "051c066b929f7623",
+    "t": "m"
+   },
+   {
+    "k": "dd83cc3b50971f9d",
+    "t": "f"
+   },
+   {
+    "k": "1af4bc7363d9207a",
+    "t": "f"
+   },
+   {
+    "k": "80186d2ba5c6dd5c",
+    "t": "f"
+   },
+   {
+    "k": "a42cdc1cc3b9aa99",
+    "t": "f"
+   },
+   {
+    "k": "4690e6d2e0bbf0ce",
+    "t": "f"
+   },
+   {
+    "k": "c1ef448cfb6b0368",
+    "t": "m"
+   },
+   {
+    "k": "87c47ddfc3bed361",
+    "t": "m"
+   },
+   {
+    "k": "36807227eb443891",
+    "t": "f"
+   },
+   {
+    "k": "49066992937ccc2e",
+    "t": "f"
+   },
+   {
+    "k": "d6cd7febd891f012",
+    "t": "w"
+   },
+   {
+    "k": "68e25af339eff95b",
+    "t": "m"
+   }
+  ]
+ }
+}

@@ -1122,6 +1122,45 @@
   },
   "✕ Close": {
    "vi": "✕ Đóng"
+  },
+  "Anime": {
+   "vi": "Hoạt hình"
+  },
+  "Apple Music": {
+   "vi": "Apple Music"
+  },
+  "Film": {
+   "vi": "Phim"
+  },
+  "Getting the photos ready… {a}/{b}": {
+   "vi": "Đang chuẩn bị ảnh… {a}/{b}"
+  },
+  "Next stop: {c}": {
+   "vi": "Điểm dừng tiếp theo: {c}"
+  },
+  "Our {c} film": {
+   "vi": "Phim {c} của chúng mình"
+  },
+  "Scrapbook": {
+   "vi": "Sổ lưu niệm"
+  },
+  "Style": {
+   "vi": "Kiểu"
+  },
+  "Tap to carry on": {
+   "vi": "Chạm để xem tiếp"
+  },
+  "Tap to play with sound": {
+   "vi": "Chạm để phát có tiếng"
+  },
+  "Upbeat": {
+   "vi": "Sôi động"
+  },
+  "{n} days · {p} photos": {
+   "vi": "{n} ngày · {p} ảnh"
+  },
+  "{n} days · {s} seconds": {
+   "vi": "{n} ngày · {s} giây"
   }
  }
 }
