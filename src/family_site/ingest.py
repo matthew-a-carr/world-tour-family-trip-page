@@ -7,6 +7,9 @@
 3. Each new item: 2048 px WebP from Apple's large JPEG (no EXIF/GPS); a video is also re-encoded from the original to
    1080p H.264 (metadata stripped, checked). Both go to R2 under sha256(content)[:32]. The entry gets its date and time
    taken (so late uploads land on the right day), a rounded area and a place name; the exact location is never stored.
+   An item edited in the album (a new Live Photo key frame, a crop, a filter) carries its edited renditions on the
+   asset record; they are used instead of the master's, and a change in them (fingerprint kept as `ed`) re-renders the
+   still and its clip.
 4. trail.json (km of day trips per day) is recomputed from the exact locations, in memory.
 Exit 3 means partial success: saved items are safe to publish, missing items and clips are retried next run.
 Never prints the token, the album address or any location.
@@ -43,8 +46,13 @@ def _get(url: str, timeout: int = 300) -> bytes:
         return r.read()
 
 
-def photo(master: dict) -> tuple[bytes, Image.Image]:
-    f = master["fields"]
+def edit_mark(asset: dict) -> str:
+    """Fingerprint of the album's edited still, or "" when the item is unedited."""
+    return asset["fields"].get("resJPEGMedFingerprint", {}).get("value", "")
+
+
+def photo(master: dict, asset: dict | None = None) -> tuple[bytes, Image.Image]:
+    f = asset["fields"] if asset and edit_mark(asset) else master["fields"]
     res = f.get("resJPEGMedRes") or f.get("resJPEGThumbRes")
     if not res:
         raise RuntimeError("no JPEG rendition")
@@ -91,7 +99,13 @@ def main() -> None:
     live = {}
     for a in assets.values():
         m = album.master_of(a)
-        if m in masters and album.is_live(a):
+        added = a["fields"].get("addedDate", {}).get("value", 0)
+        # one master can sit in the album twice (an edited copy re-added beside the original): the newest wins
+        if (
+            m in masters
+            and album.is_live(a)
+            and added >= live.get(m, {"fields": {}})["fields"].get("addedDate", {}).get("value", 0)
+        ):
             live[m] = a
     photos = PL.load()
     known = {p["id"]: p for p in photos}
@@ -117,9 +131,19 @@ def main() -> None:
     hq, v1080 = _ids(HQ), _ids(V1080)
     lives = LV.load()
     missing_clips = [mid for mid in live if mid in known and mid not in lives and LV.has_clip(masters[mid])]
+    edited = [
+        mid
+        for mid in live
+        if mid in known
+        and mid not in missing_clips
+        and not album.is_video(masters[mid])
+        and known[mid].get("ed", "") != edit_mark(live[mid])
+    ]
+    if edited:
+        print(f"edited {len(edited)}")
     added, fails = [], 0
     now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ")
-    for mid in (new + missing_clips)[:limit]:
+    for mid in (new + missing_clips + edited)[:limit]:
         local, off, g = info[mid]
         if not dry and time.monotonic() - listed > LINK_LIFE:  # big batch: links expired (12 Dec, 10 of 60)
             try:
@@ -129,16 +153,42 @@ def main() -> None:
                 print(f"could not refresh the album links: {type(ex).__name__}")
         mst = masters[mid]
         if dry:
-            kind = "live clip" if mid in known else "video" if album.is_video(mst) else "photo"
+            kind = (
+                "edit"
+                if mid in edited
+                else "live clip"
+                if mid in known
+                else "video"
+                if album.is_video(mst)
+                else "photo"
+            )
             print("would add", local.date().isoformat() if local else "?", kind)
             continue
         try:
-            if mid in known:
-                lives[mid] = LV.clip(mst, r2.get(known[mid]["p"]))
+            if mid in edited:
+                webp, img = photo(mst, live[mid])
+                e = known[mid]
+                p = hashlib.sha256(webp).hexdigest()[:32]
+                with tempfile.TemporaryDirectory() as td:
+                    pf = Path(td) / "p.webp"
+                    pf.write_bytes(webp)
+                    r2.put(pf, p, "image/webp")
+                hq.add(p)
+                if LV.has_clip(mst):
+                    lives[mid] = LV.clip(mst, webp, live[mid])
+                e |= {"p": p, "v": p[:8], "w": img.width, "h": img.height, "lq": PL.lq(img), "dhash": PL.dhash(img)}
+                e.pop("ed", None)
+                if edit_mark(live[mid]):
+                    e["ed"] = edit_mark(live[mid])
+                print(f"updated an edited {e.get('date', '?')} photo {p[:8]}")
                 continue
-            webp, img = photo(mst)
+            if mid in known:
+                lives[mid] = LV.clip(mst, r2.get(known[mid]["p"]), live[mid])
+                continue
+            webp, img = photo(mst, live[mid])
             stem = hashlib.sha1(mid.encode()).hexdigest()[:16]
             e = {"id": mid, "file": stem + ".jpg", "taken": local.isoformat() if local else "", "off": off}
+            e["ed"] = "" if album.is_video(mst) else edit_mark(live[mid])
             e["date"] = local.date().isoformat() if local else ""
             e |= {"w": img.width, "h": img.height, "lq": PL.lq(img), "dhash": PL.dhash(img), "added": now}
             e["area"] = PL.area(g)
@@ -159,7 +209,7 @@ def main() -> None:
                 hq.add(e["p"])
             if LV.has_clip(mst):  # Live Photo: its ~3 s clip too (silent; plays while the photo is pressed)
                 try:
-                    lives[mid] = LV.clip(mst, webp)
+                    lives[mid] = LV.clip(mst, webp, live[mid])
                 except Exception as ex:  # keep the still and retry only the clip next time
                     fails += 1
                     print(f"FAILED one live clip: {type(ex).__name__}")

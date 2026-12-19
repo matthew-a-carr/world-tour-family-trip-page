@@ -20,7 +20,7 @@ def sync(tmp_path, monkeypatch):
         for name in names:
             monkeypatch.setattr(module, name, tmp_path / getattr(module, name).name)
     monkeypatch.setattr(album, "resolve", lambda token: ("mock", "", {}))
-    monkeypatch.setattr(ingest, "photo", lambda m: (m["recordName"].encode(), Image.new("RGB", (20, 20))))
+    monkeypatch.setattr(ingest, "photo", lambda m, a=None: (m["recordName"].encode(), Image.new("RGB", (20, 20))))
     photolist.save([{"id": str(i)} for i in range(20)])
     live.save({"0": "clip"})
 
@@ -119,3 +119,42 @@ def test_failed_clip_recovers_on_unchanged_album_without_reuploading_still(sync,
     assert clip.call_count == 2
     assert clip.call_args.args[1] == b"still"
     put.assert_called_once()
+
+
+def test_an_album_edit_replaces_the_still_and_clip(sync, monkeypatch):
+    """A new Live Photo key frame (or crop) lives on the asset record; the master never changes."""
+    monkeypatch.setattr(
+        ingest, "photo", lambda m, a=None: (ingest.edit_mark(a).encode() or b"orig", Image.new("RGB", (20, 20)))
+    )
+    put = Mock()
+    clip = Mock(return_value="new-clip")
+    monkeypatch.setattr(r2, "put", put)
+    monkeypatch.setattr(live, "clip", clip)
+    batch = page(*range(20))
+    sync(20, batch, page())
+    put.assert_not_called()
+    before = {p["id"]: p for p in photolist.load()}["0"]
+    asset, master = batch["records"][0], batch["records"][1]
+    asset["fields"] |= {"resJPEGMedFingerprint": {"value": "edit1"}, "resVidComplRes": {}}
+    master["fields"]["resOriginalVidComplRes"] = {}
+    sync(20, batch, page())
+    after = {p["id"]: p for p in photolist.load()}["0"]
+    assert after["ed"] == "edit1"
+    assert after["p"] != before.get("p") and after["v"] == after["p"][:8]
+    assert put.call_count == 1
+    assert clip.call_args.args[2] is asset
+    assert live.load()["0"] == "new-clip"
+    sync(20, batch, page())  # unchanged edit: nothing redone
+    assert put.call_count == 1
+
+
+def test_the_newest_copy_of_a_master_wins(sync, monkeypatch):
+    monkeypatch.setattr(r2, "put", Mock())
+    monkeypatch.setattr(live, "clip", Mock(return_value="c"))
+    batch = page(*range(20))
+    copy = {"recordType": "CPLAsset", "recordName": "a0-edit", "fields": dict(batch["records"][0]["fields"])}
+    copy["fields"] |= {"addedDate": {"value": 2}, "resJPEGMedFingerprint": {"value": "edit"}}
+    batch["records"][0]["fields"]["addedDate"] = {"value": 1}
+    batch["records"].insert(2, copy)
+    sync(21, batch, page())
+    assert {p["id"]: p for p in photolist.load()}["0"]["ed"] == "edit"
