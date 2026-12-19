@@ -3,7 +3,7 @@
     uv run sync-inputs            # everything below (nightly family page job)
     uv run sync-inputs --route    # only the sanitised route.json (6:41 brief, right after it rebuilds route.json)
 
-Copies places.json, captions.json, i18n.json, geo.json and km-cache.json as they are; writes days.json
+Copies places.json, captions.json, i18n.json and geo.json as they are; writes days.json
 (day names from the day-by-day plan, people's names removed: family_site.job.days) and route.json SANITISED:
 each stop keeps only key, leg, place, first, last, firm and the transport emoji of 'how' (no numbers, times or text).
 template.html is NOT copied: since 10 Dec (artifact retired) familymap/template.html in the repo is the master.
@@ -15,6 +15,7 @@ page's own, and a "Getting there" with no emoji at all falls back to words (bus,
 A dated stop with text but no mode found is printed as "MODE?" so the job can report it.
 """
 
+import datetime as dt
 import json
 import re
 import shutil
@@ -24,7 +25,7 @@ from family_site.fm.build import MODES
 from family_site.job import days as job_days
 from family_site.paths import DATA, FAMILY_MAP
 
-COPY = ("places.json", "captions.json", "i18n.json", "geo.json", "km-cache.json")
+COPY = ("places.json", "captions.json", "i18n.json", "geo.json")
 OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job (must show a person)
 EMOJI = {e for e, _ in MODES}
 
@@ -86,12 +87,26 @@ def days() -> dict:
     return dict(sorted(job_days.load().items()))
 
 
+def route_age_note(route: dict, now: dt.datetime | None = None) -> str:
+    """`ROUTE STALE: …` when the project's route.json was last written more than 30 hours ago, else ""."""
+    made = route.get("checked") or route.get("generated") or ""
+    try:
+        at = dt.datetime.strptime(made[:16], "%Y-%m-%d %H:%M").replace(tzinfo=dt.UTC)
+    except ValueError:
+        return f"ROUTE STALE: could not read route.json age ({made!r})"
+    age = ((now or dt.datetime.now(dt.UTC)) - at).total_seconds() / 3600
+    return f"ROUTE STALE: route.json is {age:.0f} h old (the morning job may have failed)" if age > 30 else ""
+
+
 def write_json(name: str, obj) -> None:
     (DATA / name).write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def sync_route() -> None:
     route = json.loads((FAMILY_MAP.parent / "route" / "route.json").read_text(encoding="utf-8"))
+    stale = route_age_note(route)
+    if stale:
+        print(stale)
     write_json("route.json", sanitise_route(route))
 
 

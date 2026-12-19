@@ -103,24 +103,19 @@ def save_meta(m):
 
 
 def photos_by_day():
-    """Photos per date. The page's photo list (album sync) is the full set with place names; without it, the
-    folder's own copy. Each item: id, file (the folder's photos/ copy when there is one), place."""
-    local = {p["id"]: p for p in json.loads((FAMILY_MAP / "photos.json").read_text()) if p.get("id")}
-    try:
-        src = json.loads((DATA / "photos.json").read_text(encoding="utf-8"))
-    except FileNotFoundError, ValueError:
-        src = list(local.values())
+    """Photos per date, from the page's photo list (album sync): the full set, with place names. Each item: id,
+    place, and file: where `uv run day-photos fetch <date>` puts the picture, under its output folder."""
     by = {}
-    for p in src:
+    for p in json.loads((DATA / "photos.json").read_text(encoding="utf-8")):
         if p.get("hidden") or not p.get("date") or not p.get("id"):
             continue
-        lp = local.get(p["id"], {})
+        name = p["file"].rsplit(".", 1)[0] + ".webp" if p.get("file") else ""
         by.setdefault(p["date"], []).append(
             dict(
                 id=p["id"],
                 place=p.get("place") or "",
                 video=bool(p.get("video") or p.get("v")),
-                file=("photos/" + lp["file"]) if lp.get("file") else "",
+                file=f"{p['date']}/{name}" if name else "",
             )
         )
     return by
