@@ -635,12 +635,10 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmsh.on{opacity:1;visibility:visible;transition:opacity .18s linear;z-index:1}
 #fm.anime .fmsh{transition-duration:.3s}
 #fm .fmc{position:absolute;overflow:hidden;background:#222}
-#fm .fmc img,#fm .fmc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden}
+#fm .fmc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden}
 #fm .fmsh.on .kb{animation:fmkb var(--d) linear both}
-#fm .fmsh.on .pu{animation:fmpu var(--d) cubic-bezier(.2,.8,.2,1) both}
 #fm .fmsh.on .fmc.sl{animation:fmsl .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fmkb{from{transform:scale(1.06) translate3d(var(--x0),var(--y0),0)}to{transform:scale(1.18) translate3d(var(--x1),var(--y1),0)}}
-@keyframes fmpu{from{transform:scale(1.2)}to{transform:scale(1.04)}}
 @keyframes fmsl{from{transform:translate3d(0,14%,0);opacity:0}to{transform:none;opacity:1}}
 #fm .fmt{position:absolute;left:0;right:0;bottom:13%;text-align:center;font:800 clamp(40px,13vw,64px)/1 var(--serif);color:#fff;text-shadow:0 3px 18px rgb(0 0 0/.5);padding:0 12px}
 #fm.anime .fmt{-webkit-text-stroke:2px #1d2a21;paint-order:stroke fill;text-shadow:3px 4px 0 #1d2a21}
@@ -665,12 +663,6 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 @keyframes fmboil{0%{opacity:1}33.3%{opacity:0}}
 #fm .fmsp{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(120% 60% at 80% 0%,rgb(255 236 190/.28),transparent 60%)}
 #fm.anime .fmsp{display:block}
-#fm .fmpaper{position:absolute;inset:0;background:#efe6d2 radial-gradient(circle at 30% 20%,#f8f2e3,transparent 60%)}
-#fm .fmpol{position:absolute;width:62%;margin:0;background:#fdfbf5;padding:6px 6px 26px;box-shadow:0 6px 18px rgb(0 0 0/.28);opacity:0}
-#fm .fmpol .fmc{position:relative;aspect-ratio:4/5}
-#fm .fmpol i{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:600 12px var(--sans);color:#555;font-style:normal}
-#fm .fmsh.on .fmpol{animation:fmdrop .45s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes fmdrop{from{transform:translate3d(var(--fx),-60%,0) rotate(calc(var(--r) * 3)) scale(1.3);opacity:0}to{transform:rotate(var(--r));opacity:1}}
 #fm .fmend{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#1d2a21;background:linear-gradient(160deg,#d2deb0,#f3dcc8);padding:24px}
 #fm .fmend b{font:800 44px/1 var(--serif)}
 #fm .fmend .g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px auto 14px;width:86%}
@@ -685,10 +677,8 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmov[hidden]{display:none}
 #fm .fmx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:8;min-width:44px;height:44px;border-radius:22px;border:0;background:rgb(255 255 255/.16);color:#fff;font:600 15px var(--sans);padding:0 14px;cursor:pointer}
 #fm .fmui{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding-top:10px;max-width:100%}
-#fm .fmui button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid rgb(255 255 255/.25);background:transparent;color:#fff;font:600 14px var(--sans);cursor:pointer}
-#fm .fmui button[aria-pressed=true]{background:#fff;color:#141410}
 #fm .fmui a{color:#cfd6bd;font-size:13px;text-decoration:none;padding:0 6px}
-@media (prefers-reduced-motion:reduce){#fm .fmsh.on .kb,#fm .fmsh.on .pu,#fm .fmsh.on .fmdd,#fm .fmbd path{animation:none!important}#fm .fmbd .b1{opacity:1}}
+@media (prefers-reduced-motion:reduce){#fm .fmsh.on .kb,#fm .fmsh.on .fmdd,#fm .fmbd path{animation:none!important}#fm .fmbd .b1{opacity:1}}
 </style>
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
 </head>
@@ -1510,7 +1500,8 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
 // When we leave a country it gets a short film of its best moments (familymap/films.json: funny, incredible and memorable
 // picks in order), cut to the beat of a song Matt chooses. Length grows with the photos (about 1 s per 12, 30-90 s).
 // Every shot is built and decoded before it plays and shots only fade/transform, so cuts don't stutter on phones.
-// Styles: Anime (photos painted once in WebGL, hand-drawn border that "boils", doodles), Upbeat, Scrapbook.
+// One look (Matt: "just one that's the best"): the real photos, untouched, in an anime-style frame: a hand-drawn border that
+// "boils", a doodle on each shot, outlined titles and labels.
 // The song is Apple Music's 30 s preview, looped on whole bars with the Web Audio clock, with a link back to Apple Music.
 (()=>{const F=D.films||{};if(!Object.keys(F).length)return;
   const DL=D.doodles||{},dsvg=k=>DL[k]?'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+DL[k].s+'</svg>':'';
@@ -1536,20 +1527,16 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   // ---- the player ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
   fm.innerHTML='<div class="fmst"><div class="fmsp"></div>'+BORDER+'<div class="fmbar"><i></i></div><button type="button" class="fmov"><span></span><em></em></button></div>'+
-    '<div class="fmui" role="group" aria-label="'+esc(U('Style'))+'"><button type="button" data-m="anime">✨ '+esc(U('Anime'))+'</button><button type="button" data-m="upbeat">⚡ '+esc(U('Upbeat'))+'</button><button type="button" data-m="scrap">📒 '+esc(U('Scrapbook'))+'</button><a class="fmsong" target="_blank" rel="noopener"></a></div>'+
+    '<div class="fmui"><a class="fmsong" target="_blank" rel="noopener"></a></div>'+
     '<button type="button" class="fmx">✕ '+esc(U('Close'))+'</button>';
   document.body.appendChild(fm);
   const st=fm.querySelector('.fmst'),ov=fm.querySelector('.fmov'),ovt=ov.querySelector('em'),bar=fm.querySelector('.fmbar i');
-  let cur=null,mood='anime',shots=[],on=-1,AC=null,buf={},src=null,gain=null,t0=0,raf=0,playing=false,token=0,paused=0;
-  const urls={},painted={};
+  let cur=null,shots=[],on=-1,AC=null,buf={},src=null,gain=null,t0=0,raf=0,playing=false,token=0,paused=0;
+  const urls={};
   const kbv=()=>{const r=()=>(Math.random()*6-3).toFixed(1)+'%';return '--x0:'+r()+';--y0:'+r()+';--x1:'+r()+';--y1:'+r()};
   // shot plan from the picks: wow = one big shot, fun runs = collages, moments = one shot; scaled to the film's length
-  function plan(f,cc,m){const b0=f.song.b0,bp=f.song.bp,L=lenOf(cc),T=Math.max(48,Math.round((L-b0)/bp/4)*4),body=T-20;let S=[];
-    if(m==='scrap'){const g=Math.max(2,Math.floor(body/16)),ps=f.picks.filter(p=>p.t!=='w'||1);const step=ps.length/(g*4);
-      for(let i=0;i<g;i++)S.push({b:16,p:[0,1,2,3].map(j=>ps[Math.min(ps.length-1,Math.floor((i*4+j)*step))].k)});
-      S[S.length-1].b+=body-g*16}
-    else{let run=[];const flush=()=>{const sz=[3,2,4,2];let i=0;while(run.length){const n=Math.min(run.length,sz[i++%sz.length]);const grp=run.splice(0,n);
-          if(m==='upbeat')grp.forEach(k=>S.push({b:2,c:[k],q:1}));else S.push({b:4,c:grp})}};
+  function plan(f,cc){const b0=f.song.b0,bp=f.song.bp,L=lenOf(cc),T=Math.max(48,Math.round((L-b0)/bp/4)*4),body=T-20;let S=[];
+    {let run=[];const flush=()=>{const sz=[3,2,4,2];let i=0;while(run.length){const n=Math.min(run.length,sz[i++%sz.length]);const grp=run.splice(0,n); S.push({b:4,c:grp})}};
       f.picks.forEach(p=>{if(p.t==='f'){run.push(p.k);return}flush();S.push({b:p.t==='w'?8:4,c:[p.k],tag:p.tag,ss:p.ss})});flush();
       let sum=S.reduce((a,s)=>a+s.b,0);
       // too long: shorten the longest shots first, then drop shots from the middle; too short: stretch every third shot
@@ -1559,86 +1546,67 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
       if(sum>body&&S.length)S[S.length-1].b=Math.max(2,S[S.length-1].b-(sum-body))}
     const c=C[cc]||[cc,''];
     return [{b:8,c:[f.cover],title:TX(c[0]),sub:c[1]},...S,{b:12,end:1}].reduce((a,s)=>{s.t0=b0+a.at*bp;a.at+=s.b;s.t1=b0+a.at*bp;a.list.push(s);return a},{at:0,list:[]}).list}
-  // painted look: a Kuwahara filter + ink edges + brighter, softer colour, run once per photo in WebGL
-  const GL=(()=>{try{const c=document.createElement('canvas'),g=c.getContext('webgl',{preserveDrawingBuffer:true});if(!g)return null;
-    const vs='attribute vec2 p;varying vec2 v;void main(){v=(p+1.)*.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
-    const fs='precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 px;'+
-      'vec3 m[4];vec3 s[4];void main(){for(int k=0;k<4;k++){m[k]=vec3(0);s[k]=vec3(0);}'+
-      'for(int j=-3;j<=0;j++)for(int i=-3;i<=0;i++){vec3 a=texture2D(t,v+vec2(i,j)*px).rgb;m[0]+=a;s[0]+=a*a;vec3 b=texture2D(t,v+vec2(i+3,j)*px).rgb;m[1]+=b;s[1]+=b*b;vec3 c=texture2D(t,v+vec2(i,j+3)*px).rgb;m[2]+=c;s[2]+=c*c;vec3 d=texture2D(t,v+vec2(i+3,j+3)*px).rgb;m[3]+=d;s[3]+=d*d;}'+
-      'float best=1e9;vec3 col=vec3(0);for(int k=0;k<4;k++){vec3 mu=m[k]/16.;vec3 var=abs(s[k]/16.-mu*mu);float q=var.r+var.g+var.b;if(q<best){best=q;col=mu;}}'+
-      'float l=dot(col,vec3(.299,.587,.114));col=mix(vec3(l),col,1.32);col=pow(col,vec3(.88));col=floor(col*10.+.5)/10.*.35+col*.65;'+
-      'float g00=dot(texture2D(t,v+vec2(-1,-1)*px).rgb,vec3(.33)),g10=dot(texture2D(t,v+vec2(1,-1)*px).rgb,vec3(.33)),g01=dot(texture2D(t,v+vec2(-1,1)*px).rgb,vec3(.33)),g11=dot(texture2D(t,v+vec2(1,1)*px).rgb,vec3(.33));'+
-      'float e=length(vec2(g10+g11-g00-g01,g01+g11-g00-g10));col=mix(col,vec3(.12,.16,.13),smoothstep(.16,.42,e)*.7);gl_FragColor=vec4(col,1);}';
-    const sh=(ty,s)=>{const o=g.createShader(ty);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw 0;return o};
-    const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,vs));g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(pr);g.useProgram(pr);
-    const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
-    const lp=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(lp);g.vertexAttribPointer(lp,2,g.FLOAT,false,0,0);
-    const tx=g.createTexture();g.bindTexture(g.TEXTURE_2D,tx);[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(x=>g.texParameteri(g.TEXTURE_2D,x,g.CLAMP_TO_EDGE));
-    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
-    return img=>new Promise(res=>{const sc=Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
-      g.viewport(0,0,c.width,c.height);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,img);g.uniform2f(g.getUniformLocation(pr,'px'),1.6/c.width,1.6/c.height);
-      g.drawArrays(g.TRIANGLE_STRIP,0,4);c.toBlob(b=>res(b?URL.createObjectURL(b):''),'image/jpeg',.86)})}catch(e){return null}})();
-  const loadImg=u=>new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
-  async function still(k){const p=PH[k];if(!p)return '';if(!urls[k])urls[k]=PK.get(k,p.v,1080);return urls[k]}
-  async function paint(k){if(painted[k])return painted[k];const u=await still(k);if(!u||!GL)return u;const i=await loadImg(u);painted[k]=i?(await GL(i))||u:u;return painted[k]}
-  const clipOf=k=>{const p=PH[k];return p&&(p.pv||p.lv)?p:null};
+  // phone-sized pictures on a phone (the stage is at most ~500 px wide), full size on a big screen
+  const SZ=()=>Math.min(innerWidth,500)*Math.min(devicePixelRatio||1,2)<=820?720:1080;
+  function still(k){const p=PH[k];if(!p)return Promise.resolve('');if(!urls[k])urls[k]=PK.get(k,p.v,SZ());return urls[k]}
   const LAY={1:[[0,0,100,100]],2:[[0,0,100,50],[0,50,100,50]],3:[[0,0,100,42],[0,42,50,58],[50,42,50,58]],4:[[0,0,50,50],[50,0,50,50],[0,50,50,50],[50,50,50,50]]};
   const DDK=Object.keys(DL).filter(k=>DL[k]&&!/^(us|kid)$/.test(k));
-  function cell(k,css,anim,d,ss){const cp=mood!=='anime'&&clipOf(k);
-    return '<div class="fmc'+(css.sl?' sl':'')+'" style="'+css.s+'"><img class="'+anim+'" style="--d:'+d+'s;'+kbv()+'" alt="" data-k="'+esc(k)+'">'+(cp?'<video class="'+anim+'" style="--d:'+d+'s" muted playsinline preload="auto" data-k="'+esc(k)+'"'+(ss?' data-ss="'+(+ss)+'"':'')+'></video>':'')+'</div>'}
-  function build(f,cc){shots=plan(f,cc,mood);on=-1;st.querySelectorAll('.fmsh').forEach(x=>x.remove());let di=0;
+  function cell(k,css,anim,d){return '<div class="fmc'+(css.sl?' sl':'')+'" style="'+css.s+'"><img class="'+anim+'" style="--d:'+d+'s;'+kbv()+'" alt="" data-k="'+esc(k)+'"></div>'}
+  function build(f,cc){shots=plan(f,cc);on=-1;st.querySelectorAll('.fmsh').forEach(x=>x.remove());let di=0;
     const ends=f.picks.filter(p=>p.t==='f').map(p=>p.k);
     shots.forEach((s,i)=>{const d=(s.t1-s.t0+.3).toFixed(2);let h='';
       if(s.end){const c=C[cc]||[cc,''],nx=N.find(n=>n.kind!=='transit'&&n.cc&&n.cc!==cc&&n.cc!=='uk'&&nodesOf(cc).length&&n.first>nodesOf(cc).slice(-1)[0].last);
         h='<div class="fmend"><b>'+esc(TX(c[0]))+' '+esc(c[1])+'</b><div class="g">'+ends.filter((k,j)=>j%Math.max(1,Math.floor(ends.length/8))===0).slice(0,8).map((k,j)=>'<div class="fmc" style="animation-delay:'+(j*.08)+'s"><img alt="" data-k="'+esc(k)+'"></div>').join('')+'</div>'+
           esc(U('{n} days · {p} photos',{n:daysOf(cc),p:photosOf(cc)}))+(nx?'<br><small>'+esc(U('Next stop: {c}',{c:TX((C[nx.cc]||[nx.name])[0])}))+' '+esc((C[nx.cc]||[])[1]||'')+'</small>':'')+'</div>'}
-      else if(s.p){h='<div class="fmpaper"></div>';const per=s.b*f.song.bp/4;
-        s.p.forEach((k,j)=>{const r=[-7,5,-3,8][j],x=[4,32,8,34][j],y=[4,16,40,52][j],p=PH[k];
-          h+='<figure class="fmpol" style="left:'+x+'%;top:'+y+'%;--r:'+r+'deg;--fx:'+(r*4)+'%;animation-delay:'+(j*per).toFixed(2)+'s">'+cell(k,{s:''},'',d)+'<i>'+esc(p?U('Day {n}',{n:day(p.date)-START+1})+(p.place?' · '+TX(p.place.replace(/^near /,'')):''):'')+'</i></figure>'})}
       else{const L=LAY[s.c.length];
-        h=s.c.map((k,j)=>{const [x,y,w,hh]=L[j];return cell(k,{s:'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+hh+'%'+(j?';border-top:3px solid #111'+(x?';border-left:3px solid #111':''):'')+';animation-delay:'+(j*.12)+'s',sl:j>0},s.c.length>1||s.title||mood==='anime'?'kb':'pu',d,s.ss)}).join('');
+        h=s.c.map((k,j)=>{const [x,y,w,hh]=L[j];return cell(k,{s:'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+hh+'%'+(j?';border-top:3px solid #111'+(x?';border-left:3px solid #111':''):'')+';animation-delay:'+(j*.12)+'s',sl:j>0},'kb',d)}).join('');
         if(s.title)h+='<div class="fmt">'+esc(s.title)+' '+esc(s.sub||'')+'<small>'+esc(U('{n} days · {p} photos',{n:daysOf(cc),p:photosOf(cc)}))+'</small></div>';
         if(s.tag)h+='<div class="fmtag">'+esc(TX(s.tag))+'</div>';
-        if(mood==='anime'&&DDK.length&&!s.title){const k=DDK[(i*7+3)%DDK.length],cn=[['6%','8%'],['72%','10%'],['70%','70%'],['6%','68%']][i%4];
+        if(DDK.length&&!s.title){const k=DDK[(i*7+3)%DDK.length],cn=[['6%','8%'],['72%','10%'],['70%','70%'],['6%','68%']][i%4];
           h+='<i class="fmdd" style="left:'+cn[0]+';top:'+cn[1]+';--r:'+(i%2?8:-8)+'deg">'+dsvg(k)+'</i>'}}
       const el=document.createElement('div');el.className='fmsh';el.innerHTML=h;st.insertBefore(el,st.querySelector('.fmbd'))})}
-  // fetch + decode every picture (and paint it for Anime) before the film starts, so no cut waits on the network
-  async function prep(){const my=++token,imgs=[...st.querySelectorAll('.fmsh img[data-k]')];let done=0;ov.disabled=true;
-    const say=()=>{ovt.textContent=U('Getting the photos ready… {a}/{b}',{a:done,b:imgs.length})};say();
-    const uniq=[...new Set(imgs.map(i=>i.dataset.k))];const got={};
-    for(let i=0;i<uniq.length;i+=4){await Promise.all(uniq.slice(i,i+4).map(async k=>{got[k]=await(mood==='anime'?paint(k):still(k))}));if(my!==token)return;done=Math.min(imgs.length,Math.round((i+4)/uniq.length*imgs.length));say()}
-    await Promise.all(imgs.map(i=>{i.src=got[i.dataset.k]||'';return i.decode?i.decode().catch(()=>{}):0}));
-    st.querySelectorAll('.fmsh video[data-k]').forEach(v=>{const p=PH[v.dataset.k];if(!p)return;(p.pv?PK.vid(v.dataset.k,p.v):PK.live(v.dataset.k,p.v)).then(u=>{if(u){v.src=u+(p.pv&&v.dataset.ss?'#t='+v.dataset.ss:'');v.load()}})});
-    if(my!==token)return;await song();ov.disabled=false;ovt.textContent=U('Tap to play with sound');show(0)}
+  // The first shots are fetched and decoded before Play is offered; the rest load in film order behind them, each
+  // decoded well before its cut, so no cut waits on the network and the film starts in a moment.
+  const AHEAD=6;
+  async function ready(el){const im=[...el.querySelectorAll('img[data-k]')];await Promise.all(im.map(async i=>{if(!i.getAttribute('src'))i.src=await still(i.dataset.k);if(i.decode)await i.decode().catch(()=>{})}));el._ok=1}
+  async function prep(){const my=++token,els=[...st.querySelectorAll('.fmsh')];ov.disabled=true;ovt.textContent=U('Getting the photos ready…');
+    await Promise.all([Promise.all(els.slice(0,AHEAD).map(ready)),song()]);if(my!==token)return;
+    ov.disabled=false;ovt.textContent=U('Tap to play with sound');show(0);
+    for(const el of els.slice(AHEAD)){if(my!==token)return;await ready(el)}
+    ready(els[els.length-1])}
   async function song(){const f=F[cur];if(cur in buf)return;buf[cur]=null;
     try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const ab=await (await fetch(f.song.url)).arrayBuffer();buf[cur]=await new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))}catch(e){buf[cur]=null}}
   function show(i){if(i===on)return;const els=st.querySelectorAll('.fmsh'),prev=els[on],nx=els[i];on=i;if(!nx)return;
-    nx.classList.add('on');nx.querySelectorAll('video').forEach(v=>{const go=()=>{try{v.currentTime=+(v.dataset.ss||0)}catch(e){}v.play().catch(()=>{})};const pol=v.closest('.fmpol');pol?setTimeout(go,parseFloat(pol.style.animationDelay)*1000):go()});
-    if(prev){setTimeout(()=>{if(prev!==els[on]){prev.classList.remove('on');prev.querySelectorAll('video').forEach(v=>v.pause())}},mood==='anime'?320:200)}}
+    nx.classList.add('on');    if(prev){setTimeout(()=>{if(prev!==els[on]){prev.classList.remove('on')}},320)}}
   let wall=0;const now=()=>!playing?paused:src?AC.currentTime-t0:performance.now()/1000-wall;
   function tick(){const t=now(),f=F[cur],end=shots[shots.length-1].t1;bar.style.width=Math.min(100,t/end*100)+'%';
+    if(mel&&!src){const [a,z]=LP(f);if(mel.currentTime>=z)mel.currentTime=a;mel.volume=Math.max(0,Math.min(1,(end+.4-t)/2.4))}
     let i=shots.findIndex(s=>t>=s.t0&&t<s.t1);if(i<0)i=t<shots[0].t0?0:shots.length-1;show(i);
     if(t>=end+.4){stop();ovt.textContent=U('Play again');return}if(playing)raf=requestAnimationFrame(tick)}
+  // iPhone: page audio obeys the silent switch unless the session says it is playback, like a video (Safari 17+)
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  let mel=null;const LP=(f,dur)=>[f.song.b0+8*f.song.bp,f.song.b0+Math.floor((Math.min(dur||f.song.len,f.song.len)-f.song.b0-1)/f.song.bp/4)*4*f.song.bp];
   function start(at){const f=F[cur],b=buf[cur],end=shots[shots.length-1].t1;cancelAnimationFrame(raf);
     if(AC&&b){try{AC.resume()}catch(e){}src=AC.createBufferSource();src.buffer=b;const bp=f.song.bp,b0=f.song.b0;
       // loop on whole bars inside the preview (it fades in and out at its ends)
       src.loop=true;src.loopStart=b0+8*bp;src.loopEnd=b0+Math.floor((Math.min(b.duration,f.song.len)-b0-1)/bp/4)*4*bp;
       gain=AC.createGain();src.connect(gain).connect(AC.destination);const T=AC.currentTime;gain.gain.setValueAtTime(1,T);gain.gain.setValueAtTime(1,T+Math.max(0,end-at-2));gain.gain.linearRampToValueAtTime(0,T+end-at+.4);
       src.start(T,at<src.loopEnd?at:src.loopStart+((at-src.loopStart)%(src.loopEnd-src.loopStart)));t0=T-at}
-    else{src=null;wall=performance.now()/1000-at}
+    else{src=null;wall=performance.now()/1000-at;
+      // no Web Audio (or the song wouldn't decode): a plain audio element, looped on the same bars by the tick
+      try{mel=mel||new Audio(f.song.url);mel.playsInline=true;const [a,z]=LP(f);mel.currentTime=at<z?at:a+((at-a)%(z-a));mel.volume=1;mel.play().catch(()=>{})}catch(e){mel=null}}
     playing=true;ov.hidden=true;raf=requestAnimationFrame(tick)}
-  function stop(){paused=now();playing=false;cancelAnimationFrame(raf);try{src&&src.stop()}catch(e){}src=null;ov.hidden=false}
+  function stop(){paused=now();playing=false;cancelAnimationFrame(raf);try{src&&src.stop()}catch(e){}src=null;if(mel)mel.pause();ov.hidden=false}
   ov.addEventListener('click',()=>{if(ov.disabled)return;const end=shots[shots.length-1].t1;if(paused>=end||paused<=0){paused=0;on=-1;st.querySelectorAll('.fmsh.on').forEach(x=>x.classList.remove('on'))}start(paused)});
   st.addEventListener('click',e=>{if(e.target.closest('.fmov'))return;if(playing){stop();ovt.textContent=U('Tap to carry on')}});
-  fm.querySelectorAll('.fmui button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.m===mood)return;mood=b.dataset.m;stop();paused=0;sync();build(F[cur],cur);prep()}));
-  const sync=()=>{fm.className='on '+mood;fm.querySelectorAll('.fmui button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===mood)))};
-  function open(cc,m){cur=cc;if(m)mood=m;const f=F[cc];paused=0;sync();const a=fm.querySelector('.fmsong');a.href=f.song.link||'#';a.textContent='♪ '+f.song.name+' · '+f.song.by+' · '+U('Apple Music');
+  const sync=()=>{fm.classList.add('on','anime')};
+  function open(cc){cur=cc;const f=F[cc];paused=0;sync();const a=fm.querySelector('.fmsong');a.href=f.song.link||'#';a.textContent='♪ '+f.song.name+' · '+f.song.by+' · '+U('Apple Music');
     document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}build(f,cc);prep()}
-  function close(fromPop){if(!fm.classList.contains('on'))return;stop();token++;fm.className='';document.documentElement.style.overflow='';st.querySelectorAll('video').forEach(v=>v.pause());if(!fromPop)try{history.back()}catch(e){}}
+  function close(fromPop){if(!fm.classList.contains('on'))return;stop();token++;fm.classList.remove('on','anime');document.documentElement.style.overflow='';st.querySelectorAll('video').forEach(v=>v.pause());if(!fromPop)try{history.back()}catch(e){}}
   fm.querySelector('.fmx').addEventListener('click',()=>close());
   addEventListener('popstate',()=>close(true));
   addEventListener('keydown',e=>{if(e.key==='Escape'&&fm.classList.contains('on'))close()});
-  window.__film={open,close,state:()=>({on,mood,playing,shots:shots.length,t:now()})};
+  window.__film={open,close,state:()=>({on,playing,shots:shots.length,t:now()})};
 })();
 }
 

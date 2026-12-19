@@ -6,7 +6,7 @@ incredible photos and memories that we'll look back on and be amazed by"). Proto
 
 | Piece | Where |
 |---|---|
-| Picks, song, beat | `familymap/films.json`: per country code, `cover`, `song` (`name`, `by`, `url`, `link`, `b0` first beat, `bp` seconds per beat, `len`) and `picks` in order: `k` photo file id, `t` = `w` wow (a big 8-beat shot), `f` fun (grouped into split-screen collages), `m` moment (4 beats); optional `tag` label and `ss` start second for a video. |
+| Picks, song, beat | `familymap/films.json`: per country code, `cover`, `song` (`name`, `by`, `url`, `link`, `b0` first beat, `bp` seconds per beat, `len`) and `picks` in order: `k` photo file id, `t` = `w` wow (a big 8-beat shot), `f` fun (grouped into split-screen collages), `m` moment (4 beats); optional `tag` label. |
 | Build | `build.py` keeps only picks that are on the page (a film needs 12) and puts them in the page data as `D.films`. |
 | Player | `familymap/template.html` (`country films`): card, plan, painter, player. |
 | Test | `tests/layout/country-film.test.cjs` |
@@ -14,9 +14,9 @@ incredible photos and memories that we'll look back on and be amazed by"). Proto
 How it plays:
 
 - **Length follows the photos**: about 1 s for every 12 photos of the country, 30–90 s. The plan stretches or trims shots to fit whole bars.
-- **Smooth cuts**: every shot is built and its pictures fetched and decoded before Play is offered; while playing, shots only change opacity and transform, and a shot fades over the last one.
-- **Styles**: Anime (each photo painted once in WebGL: Kuwahara smoothing, ink edges, brighter colour; hand-drawn border that "boils"; a doodle per shot), Upbeat (2-beat cuts, clips and Live Photos move), Scrapbook (Polaroids drop on paper with the day and place).
-- **Music**: the song's 30 s Apple Music preview, streamed from Apple with a link back to Apple Music, looped on whole bars with the Web Audio clock and faded out at the end. Without sound the film keeps time on its own clock.
+- **Quick start, smooth cuts**: every shot is built up front; the first six are fetched (phone-sized on a phone) and decoded before Play is offered and the rest load in film order behind them. While playing, shots only change opacity and transform, and a shot fades over the last one.
+- **One look** (Matt: no style options, "just one that's the best"; photos never altered): the real photos in an anime-style frame, a hand-drawn border that "boils", a doodle on each shot, outlined titles, split-screen collages for the fun ones.
+- **Music**: the song's 30 s Apple Music preview, streamed from Apple with a link back to Apple Music, looped on whole bars with the Web Audio clock and faded out at the end. The audio session is set to playback so the iPhone silent switch doesn't mute it; if the song won't decode, a plain audio element plays it instead.
 
 Music rules (checked 19 Dec 2026): a commercial song can't be hosted on our page. Apple's preview with a link back is the
 prototype; a full song needs MusicKit and a viewer signed in to Apple Music. Spotify's developer policy forbids putting

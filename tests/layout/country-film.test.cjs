@@ -1,7 +1,7 @@
 // Country films (Matt 19 Dec 2026): a card at the end of each country in the timeline opens a full-screen film of its best
 // moments, cut to the beat. Checks the card sits right above that country's newest stop and fits a phone, the film is as
-// long as the photos say (about 1 s per 12, 30-90 s), every shot is built before it plays (no new shots while playing, so
-// cuts don't stutter), shots follow each other in time, each style builds, and closing gives the page back.
+// long as the photos say (about 1 s per 12, 30-90 s), every shot is built before it plays and loaded ahead of its cut (no new
+// shots while playing, so cuts don't stutter), shots follow each other in time, it opens again after closing, and closing gives the page back.
 // Run: node --test tests/layout/country-film.test.cjs  (after build-site)
 const test = require('node:test');
 const assert = require('node:assert');
@@ -43,23 +43,23 @@ test('the film card sits at the end of its country and fits a phone', async () =
   } finally { await b.close(); s.close(); }
 });
 
-test('the film plays its shots in order without building new ones, in every style, and closes cleanly', async () => {
+test('the film plays its shots in order without building new ones and closes cleanly', async () => {
   const s = await serve();
   const b = await chromium.launch();
   try {
     const [p, errs] = await page(b, s, 390, 844);
     const cc = await p.evaluate(() => { const c = document.querySelector('.fmcard'); return c && c.dataset.cc; });
     if (!cc) return;
-    for (const m of ['upbeat', 'scrap', 'anime']) {
-      await p.evaluate(([c, mm]) => { window.__film.close(true); window.__film.open(c, mm); }, [cc, m]);
+    for (const m of ['first open', 'second open']) {
+      await p.evaluate((c) => { window.__film.close(true); window.__film.open(c); }, cc);
       await p.waitForFunction(() => !document.querySelector('#fm .fmov').disabled, null, { timeout: 60000 });
       const info = await p.evaluate(() => {
         const sh = [...document.querySelectorAll('#fm .fmsh')];
-        return { n: sh.length, empty: sh.filter((x) => !x.innerHTML.trim()).length, imgs: [...document.querySelectorAll('#fm .fmsh img')].filter((i) => !i.getAttribute('src')).length };
+        return { n: sh.length, empty: sh.filter((x) => !x.innerHTML.trim()).length, imgs: [...document.querySelectorAll('#fm .fmsh')].slice(0, 6).filter((x) => [...x.querySelectorAll('img')].some((i) => !i.getAttribute('src'))).length };
       });
       assert.ok(info.n >= 6, `${m}: a film has shots (${info.n})`);
       assert.strictEqual(info.empty, 0, `${m}: no empty shot`);
-      assert.strictEqual(info.imgs, 0, `${m}: every picture is loaded before it plays`);
+      assert.strictEqual(info.imgs, 0, `${m}: the first shots are loaded before Play is offered`);
       await p.click('#fm .fmov');
       const seen = [];
       for (let i = 0; i < 8; i++) { await p.waitForTimeout(400); seen.push(await p.evaluate(() => window.__film.state())); }
@@ -69,6 +69,7 @@ test('the film plays its shots in order without building new ones, in every styl
       assert.ok(seen[seen.length - 1].on > seen[0].on, `${m}: cuts to the next shot`);
       assert.strictEqual(await p.evaluate(() => document.querySelectorAll('#fm .fmsh').length), info.n, `${m}: no shots built while playing`);
       assert.strictEqual(await p.evaluate(() => document.querySelectorAll('#fm .fmsh.on').length <= 2), true, `${m}: at most two shots on screen (the cross-fade)`);
+      assert.strictEqual(await p.evaluate(() => { const sh = [...document.querySelectorAll('#fm .fmsh')], on = window.__film.state().on; return sh.slice(0, on + 3).filter((x) => [...x.querySelectorAll('img')].some((i) => !i.getAttribute('src'))).length; }), 0, `${m}: the shots coming up are loaded ahead of their cut`);
     }
     const len = await p.evaluate(() => { const s = window.__film.state(); return s; });
     assert.ok(len.shots > 0);

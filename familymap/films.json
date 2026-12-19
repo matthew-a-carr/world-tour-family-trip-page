@@ -1,5 +1,5 @@
 {
- "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label; ss = where a video clip starts. song = Apple Music 30 s preview (looped to fill), chosen by Matt. Length grows with the photos (about 1 s per 12, 30-90 s).",
+ "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label. song = Apple Music 30 s preview (looped to fill), chosen by Matt. Length grows with the photos (about 1 s per 12, 30-90 s).",
  "vn": {
   "cover": "a70529b3becd41db",
   "song": {
@@ -72,8 +72,7 @@
    },
    {
     "k": "558fcc2acac38e77",
-    "t": "m",
-    "ss": 20
+    "t": "m"
    },
    {
     "k": "6741791a23dd6664",
@@ -94,8 +93,7 @@
    {
     "k": "3d62c2a9beb09e9f",
     "t": "w",
-    "tag": "Ma Pi Leng",
-    "ss": 1
+    "tag": "Ma Pi Leng"
    },
    {
     "k": "b0dd8bc8a2a1b0d2",
