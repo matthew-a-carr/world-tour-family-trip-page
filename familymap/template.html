@@ -38,6 +38,11 @@ body{margin:0;background:var(--bg) linear-gradient(180deg,var(--g1) 0,var(--g2) 
 /* the page never pans sideways: only the photo carousels and the map move under a sideways swipe. Clipped on the root
    as well as body, because iOS (most of all as a home-screen app) pans the viewport past what body clips */
 html{overflow-x:clip;overscroll-behavior-x:none}
+/* the page never zooms: a pinch on a photo zooms just that photo (PZ in the script) */
+html,body{touch-action:pan-x pan-y}
+.pzbg{position:fixed;inset:0;z-index:2147483000;background:#000;opacity:0;pointer-events:none}
+.pzim{position:fixed;z-index:2147483001;margin:0;max-width:none;max-height:none;pointer-events:none;will-change:transform;display:block}
+.pzon{visibility:hidden}
 h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5.4vw,54px);line-height:1.05;max-width:18ch}h1 em{color:var(--hi)}
 h2{font-weight:600;font-size:clamp(23px,2.8vw,28px);line-height:1.2}
@@ -1161,6 +1166,47 @@ vcar.addEventListener('touchmove',e=>{if(sy==null)return;const y=e.touches[0].cl
 vcar.addEventListener('touchend',()=>{if(sy==null)return;sy=null;cancelAnimationFrame(dRaf);dRaf=0;const el=dEl;dEl=null;if(!vert||!el)return;
   if(dy>100){closeV();return}
   VW.classList.add('anim');VW.style.setProperty('--va','1');const cur=el.style.transform;el.style.transform='';if(el.animate&&cur)el.animate([{transform:cur},{transform:'none'}],{duration:240,easing:VEASE})});
+// ---------- pinch a photo to zoom it ----------
+// Matt 18 Dec: pinch zoomed the whole page, and after zooming back out the page sat shifted. Now the page itself never zooms (html
+// touch-action and gesturestart below) and a pinch on a photo lifts just that photo above the page, follows both fingers and springs
+// back when they let go, like Instagram. Works in the feed, the full-screen viewer and the photo of the day.
+const PZ=(()=>{let z=null,raf=0;
+  const SP='cubic-bezier(.32,.72,0,1)',two=e=>[...e.touches].slice(0,2),
+    mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2],gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1;
+  // the photo under the fingers: the still (a Live Photo's clip is stopped by the second finger), or a video's current frame
+  const pick=e=>{const h=e.target.closest&&e.target.closest('.sl,#vw .vs,.potd .pc:not(.bk)');if(!h)return null;
+    const v=h.querySelector('video:not(.lvv)'),m=h.querySelector('img');
+    if(v&&v.videoWidth&&v.readyState>=2)return [h,v];if(m&&m.complete&&m.naturalWidth)return [h,m];return null};
+  const copy=el=>{let c;if(el.tagName==='VIDEO'){c=document.createElement('canvas');c.width=el.videoWidth;c.height=el.videoHeight;
+      try{c.getContext('2d').drawImage(el,0,0)}catch(_){return null}}
+    else{c=new Image();c.decoding='sync';c.src=el.currentSrc||el.src;c.alt=''}return c};
+  const paint=()=>{raf=0;if(!z)return;const s=z.s,[x,y]=z.d;z.c.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(3)+')';
+    z.bg.style.opacity=String(Math.min(.85,Math.max(0,(s-1)*.9)))};
+  const start=(e,hit)=>{const [h,el]=hit,r=el.getBoundingClientRect();if(!r.width||!r.height)return;const c=copy(el);if(!c)return;
+    const cs=getComputedStyle(el),t=two(e),m=mid(t),bg=document.createElement('div');
+    bg.className='pzbg';c.className='pzim';
+    Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',objectFit:cs.objectFit,objectPosition:cs.objectPosition,
+      filter:cs.filter==='none'?'':cs.filter,transformOrigin:(m[0]-r.left)+'px '+(m[1]-r.top)+'px'});
+    document.body.append(bg,c);h.classList.add('pzon');z={h,c,bg,m0:m,g0:gap(t),s:1,d:[0,0],back:false};
+    if(z.h._lvOn&&typeof LV!=='undefined')LV.stop(z.h)};
+  const back=()=>{if(!z||z.back)return;z.back=true;cancelAnimationFrame(raf);raf=0;const {c,bg,h}=z,from=c.style.transform,o=bg.style.opacity;
+    c.style.transform='';bg.style.opacity='0';
+    const done=()=>{c.remove();bg.remove();h.classList.remove('pzon')};
+    if(!c.animate||VRM||!from){done();return}
+    c.animate([{transform:from},{transform:'none'}],{duration:340,easing:SP}).onfinish=done;
+    bg.animate([{opacity:o||0},{opacity:0}],{duration:300,easing:SP});setTimeout(()=>{if(c.isConnected)done()},700)};
+  const on=root=>{
+    // touchstart/end still reach the other handlers (two fingers stop a Live Photo hold, the swipe-down and the Polaroid flick);
+    // every move is the zoom's while it runs, so the carousel and the page stay still under it
+    root.addEventListener('touchstart',e=>{if(e.touches.length===2&&!z){const hit=pick(e);if(hit)start(e,hit)}},{passive:true,capture:true});
+    root.addEventListener('touchmove',e=>{if(!z)return;if(e.cancelable)e.preventDefault();e.stopPropagation();if(z.back||e.touches.length<2)return;
+      const t=two(e),m=mid(t);let s=gap(t)/z.g0;s=s<1?Math.max(.85,1-(1-s)*.35):Math.min(s,6);z.s=s;z.d=[m[0]-z.m0[0],m[1]-z.m0[1]];if(!raf)raf=requestAnimationFrame(paint)},{passive:false,capture:true});
+    const up=e=>{if(!z)return;if(e.touches.length<2)back();if(!e.touches.length&&z.back)z=null};
+    root.addEventListener('touchend',up,{capture:true});root.addEventListener('touchcancel',up,{capture:true})};
+  // the page itself never zooms on iPhone (Safari's own pinch and double-tap zoom ignore the viewport tag)
+  ['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+  return {on,get active(){return !!z}}})();
+[$('story'),VW,$('potd')].forEach(r=>{if(r)PZ.on(r)});
 // ---------- map ----------
 const box=$('mapbox'),cv=$('cv'),ctx=cv.getContext('2d');
 let paths=[],vw=0,vh=0,dpr=1,view={k:1,x:0,y:0},prog=ci,anim=0;
