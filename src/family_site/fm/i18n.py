@@ -144,7 +144,8 @@ def embed(data, tpl):
 def todo_main() -> None:
     """`uv run i18n-todo`: JSON {lang: [English strings on the page with no translation]} for the page as it would be
     built now from familymap/ (template + data, including place names of photos added by album sync). The nightly job
-    translates them into the Claude project's i18n.json (i18n.py set), then `uv run sync-inputs` brings them here."""
+    translates them into the Claude project's i18n.json (`uv run i18n-set`), then `uv run sync-inputs` brings them
+    here."""
     import tempfile
     from pathlib import Path
 
@@ -159,3 +160,44 @@ def todo_main() -> None:
     print(json.dumps(todo, ensure_ascii=False, indent=1))
     for b in unmarked(tpl):
         print("UNMARKED", b)
+
+
+def set_main(argv: list[str] | None = None) -> None:
+    """`uv run i18n-set <lang> <file> [--force]`: save translations to the project's i18n.json, the store that
+    `uv run sync-inputs` copies here. The file is {"<English>": "<translation>"}. A translation must keep the
+    English text's {placeholders} exactly and must not look like a ref or a price; one that exists already is kept
+    unless --force is given."""
+    import sys
+
+    from family_site.paths import FAMILY_MAP
+
+    a = sys.argv[1:] if argv is None else argv
+    if len(a) not in (2, 3):
+        sys.exit(set_main.__doc__)
+    lang, path, force = a[0], a[1], "--force" in a
+    store = FAMILY_MAP / "i18n.json"
+    try:
+        st = json.loads(store.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        st = {"langs": ["en", "vi"], "strings": {}}
+    with open(path, encoding="utf-8") as fh:
+        new = json.load(fh)
+    bad, kept = [], 0
+    for en, tx in new.items():
+        ph = sorted(re.findall(r"\{\w+\}", en))
+        if not isinstance(tx, str) or not tx.strip():
+            bad.append((en, "empty"))
+        elif sorted(re.findall(r"\{\w+\}", tx)) != ph:
+            bad.append((en, f"placeholders must be exactly {ph}"))
+        elif re.search(r"\d{6,}|[£$€]\s?\d", tx):
+            bad.append((en, "looks like a ref or price"))
+        elif lang in st["strings"].get(en, {}) and not force:
+            kept += 1
+        else:
+            st["strings"].setdefault(en, {})[lang] = tx.strip()
+    if lang not in st["langs"]:
+        st["langs"].append(lang)
+    store.write_text(json.dumps(st, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    print(f"saved {len(new) - len(bad) - kept}, rejected {len(bad)}, kept existing {kept}")
+    for en, why in bad:
+        print("REJECTED", json.dumps(en, ensure_ascii=False), why)
