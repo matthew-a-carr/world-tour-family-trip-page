@@ -4,7 +4,7 @@
     uv run sync-inputs --route    # only the sanitised route.json (6:41 brief, right after it rebuilds route.json)
 
 Copies places.json, captions.json, i18n.json, geo.json and km-cache.json as they are; writes days.json
-(day names from the day-by-day plan, people's names removed, via the project's days.py) and route.json SANITISED:
+(day names from the day-by-day plan, people's names removed: family_site.job.days) and route.json SANITISED:
 each stop keeps only key, leg, place, first, last, firm and the transport emoji of 'how' (no numbers, times or text).
 template.html is NOT copied: since 10 Dec (artifact retired) familymap/template.html in the repo is the master.
 The photo list is NOT copied: GitHub Actions owns familymap/photos.json and trail.json (uv run ingest).
@@ -15,13 +15,13 @@ page's own, and a "Getting there" with no emoji at all falls back to words (bus,
 A dated stop with text but no mode found is printed as "MODE?" so the job can report it.
 """
 
-import importlib.util
 import json
 import re
 import shutil
 import sys
 
 from family_site.fm.build import MODES
+from family_site.job import days as job_days
 from family_site.paths import DATA, FAMILY_MAP
 
 COPY = ("places.json", "captions.json", "i18n.json", "geo.json", "km-cache.json")
@@ -83,10 +83,7 @@ def sanitise_route(route: dict) -> dict:
 
 
 def days() -> dict:
-    spec = importlib.util.spec_from_file_location("family_days", FAMILY_MAP / "days.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return dict(sorted(mod.load().items()))
+    return dict(sorted(job_days.load().items()))
 
 
 def write_json(name: str, obj) -> None:
