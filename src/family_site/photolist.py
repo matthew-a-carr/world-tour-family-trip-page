@@ -3,7 +3,8 @@
 Each entry: id (album master record), file (<stem>.jpg, the page's key), taken, date, off, area ([lat, lon] rounded to
 0.1°, about 11 km: enough to tell two towns apart on travel days), place (name worked out from the exact location at
 ingest), w, h, v (cache key), lq (tiny blurred preview), p (R2 id of the 2048 px WebP), pv (R2 id of the 1080p video),
-video, dur, added, hide, dhash, caption. Per-day photo-trail km goes in familymap/trail.json.
+video, dur, added, hide, dhash, caption, ed (fingerprint of the album's edited still, when the item was
+edited in Photos). Per-day photo-trail km goes in familymap/trail.json.
 """
 
 import base64

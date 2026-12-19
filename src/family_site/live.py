@@ -130,9 +130,13 @@ def encode(src: Path, dst: Path) -> None:
         raise RuntimeError("location tag survived the re-encode; not uploading")
 
 
-def clip(master: dict, still: bytes | None = None) -> str:
-    """Download, encode and upload one Live Photo clip; returns its R2 key (records its fit if given the still)."""
-    res = master["fields"]["resOriginalVidComplRes"]["value"]["downloadURL"].replace("${f}", "live.mov")
+def clip(master: dict, still: bytes | None = None, asset: dict | None = None) -> str:
+    """Download, encode and upload one Live Photo clip; returns its R2 key (records its fit if given the still).
+
+    An edited item (new key frame, trim) carries its edited clip on the asset record; that one is used when present.
+    """
+    edited = (asset or {}).get("fields", {}).get("resVidComplRes")
+    res = (edited or master["fields"]["resOriginalVidComplRes"])["value"]["downloadURL"].replace("${f}", "live.mov")
     with tempfile.TemporaryDirectory() as td:
         src, dst = Path(td) / "l.mov", Path(td) / "l.mp4"
         with urllib.request.urlopen(res, timeout=300) as r:
