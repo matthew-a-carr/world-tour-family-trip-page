@@ -32,7 +32,9 @@ def block() -> re.Pattern:
         words = json.loads((FAMILY_MAP / "private-words.json").read_text(encoding="utf-8"))
     except FileNotFoundError:
         raise SystemExit("private-words.json is missing from the family-map folder: no day names written") from None
-    return re.compile(r"\b(" + "|".join(words) + r")\b", re.I)
+    if not words:
+        raise SystemExit("private-words.json is empty: no day names written")
+    return re.compile(r"\b(" + "|".join(map(re.escape, words)) + r")\b", re.I)
 
 
 def iso(label, year_hint):
