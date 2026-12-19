@@ -22,6 +22,9 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   deletes the branch on merge (Matt, 14 Dec: no branches left behind). Routine nightly updates push straight to `main`.
 - **Infrastructure is Terraform in `infra/`**, applied by Actions on `main`. Never change Cloudflare by hand or with another
   tool (the Vercel `world-tour` CNAME is the one exception, see docs/setup.md); never run `terraform apply` locally. Don't remove `prevent_destroy` on the media bucket.
+- **Cloudflare connector** (on Matt's Claude account): read only. Use it to check Pages deploys, the album watcher's
+  logs and cron, and whether a `/_blob/` object exists in R2. Never deploy, upload, delete or change anything through it,
+  and never touch API tokens; a hand fix to a broken page needs Matt's go first and a Terraform or CI change after.
 - Matt's rules for this page: every photo stays, full quality, no archiving or per-leg pages; days at a place, never
   nights; captions short, based on what we did, witty but heartfelt (Matt, 9 Dec; replaces "factual, no humour"), no AI-slop words; Vietnamese + English.
 - Secrets come from GitHub Actions secrets or the Claude environment (`docs/setup.md`), never from files. Never print, log or
