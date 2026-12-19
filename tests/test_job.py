@@ -137,7 +137,7 @@ def test_day_photos_new_counts_what_arrived_since_the_last_run_and_logs_this_run
         {"id": "c", "file": "c.jpg", "date": "2026-12-06", "added": "2026-12-10T12:01Z"},
     ]
     (captions.DATA / "photos.json").write_text(json.dumps(items), "utf-8")
-    (fm / "runs.jsonl").write_text('{"run": "2026-12-09T16:00Z"}\nnot json\n', "utf-8")
+    (fm / "runs.jsonl").write_text('{"run": "2026-12-09T16:00Z", "album": 1}\nnot json\n', "utf-8")
     photos.new(dt.datetime(2026, 12, 10, 16, 3, tzinfo=dt.UTC))
     assert capsys.readouterr().out.splitlines() == [
         "ADDED_BY_DAY 2026-12-06:1 2026-12-10:1",
@@ -149,7 +149,18 @@ def test_day_photos_new_counts_what_arrived_since_the_last_run_and_logs_this_run
         {"file": "b.jpg", "date": "2026-12-10", "video": True},
         {"file": "c.jpg", "date": "2026-12-06", "video": False},
     ]
-    photos.new(dt.datetime(2026, 12, 10, 16, 4, tzinfo=dt.UTC))
+    assert logged["seen"] == "2026-12-10T12:01Z"
+    # the job's own note in the log does not move the mark, and a photo stamped before this run but synced after it
+    # is still reported, once
+    with (fm / "runs.jsonl").open("a") as fh:
+        fh.write('{"run": "2026-12-10T16:20Z", "note": "nightly"}\n')
+    photos.new(dt.datetime(2026, 12, 10, 16, 30, tzinfo=dt.UTC))
+    assert capsys.readouterr().out.splitlines() == ["ADDED_BY_DAY -", "BACKDATED_DAYS -"]
+    late = {"id": "d", "file": "d.jpg", "date": "2026-12-10", "added": "2026-12-10T16:01Z"}
+    (captions.DATA / "photos.json").write_text(json.dumps([*items, late]), "utf-8")
+    photos.new(dt.datetime(2026, 12, 11, 16, 3, tzinfo=dt.UTC))
+    assert capsys.readouterr().out.splitlines() == ["ADDED_BY_DAY 2026-12-10:1", "BACKDATED_DAYS -"]
+    photos.new(dt.datetime(2026, 12, 11, 16, 4, tzinfo=dt.UTC))
     assert capsys.readouterr().out.splitlines() == ["ADDED_BY_DAY -", "BACKDATED_DAYS -"]
 
 

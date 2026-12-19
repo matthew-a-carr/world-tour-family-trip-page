@@ -20,7 +20,7 @@ def main() -> None:
     for n in notes:
         print("PLACES:", n)
     if changed:
-        path.write_text(json.dumps(places, ensure_ascii=False, indent=1), encoding="utf-8")
+        path.write_text(json.dumps(places, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
