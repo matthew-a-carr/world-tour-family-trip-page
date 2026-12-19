@@ -20,7 +20,6 @@ def folder(tmp_path, monkeypatch):
     (tmp_path / "travel-plan" / "route" / "route.json").write_text(json.dumps({"stops": [stop]}), "utf-8")
     (fm / "private-words.json").write_text('["Zed"]', "utf-8")
     photo = {"id": "p1", "file": "p1.jpg", "date": "2026-12-05"}
-    (fm / "photos.json").write_text(json.dumps([photo]), "utf-8")
     (fm / "places.json").write_text(json.dumps({"stops": {"atown": {"line": "plan blurb"}}}), "utf-8")
     data = tmp_path / "familymap"
     data.mkdir()
@@ -56,7 +55,7 @@ def test_captions_todo_set_and_recheck(folder, capsys, tmp_path):
     fm, captions, _, _, _ = folder
     captions.main(["todo"])
     (todo,) = json.loads(capsys.readouterr().out)
-    assert todo["kind"] == "new" and todo["photo_places"] == ["Atown"] and todo["look_at"] == ["photos/p1.jpg"]
+    assert todo["kind"] == "new" and todo["photo_places"] == ["Atown"] and todo["look_at"] == ["2026-12-05/p1.webp"]
     f = tmp_path / "c.json"
     bad = {"2026-12-05": "Back at the hotel", "2026-12-04": "With Zed", "2026-12-03": "A vibrant day"}
     f.write_text(json.dumps(bad), "utf-8")
@@ -122,3 +121,69 @@ def test_run_lock_lets_one_run_in(folder, capsys):
     lock.main(["release", "a"])
     lock.main(["status"])
     assert capsys.readouterr().out.splitlines() == ["not held by b (nothing to release)", "released", "null"]
+
+
+def test_day_photos_new_counts_what_arrived_since_the_last_run_and_logs_this_run(folder, capsys, monkeypatch):
+    import datetime as dt
+
+    from family_site.job import photos
+
+    fm, captions, *_ = folder
+    monkeypatch.setattr(photos, "FAMILY_MAP", fm)
+    monkeypatch.setattr(photos, "DATA", captions.DATA)
+    items = [
+        {"id": "a", "file": "a.jpg", "date": "2026-12-05", "added": "2026-12-09T10:00Z"},
+        {"id": "b", "file": "b.jpg", "date": "2026-12-10", "added": "2026-12-10T12:00Z", "video": "b.mp4"},
+        {"id": "c", "file": "c.jpg", "date": "2026-12-06", "added": "2026-12-10T12:01Z"},
+    ]
+    (captions.DATA / "photos.json").write_text(json.dumps(items), "utf-8")
+    (fm / "runs.jsonl").write_text('{"run": "2026-12-09T16:00Z"}\nnot json\n', "utf-8")
+    photos.new(dt.datetime(2026, 12, 10, 16, 3, tzinfo=dt.UTC))
+    assert capsys.readouterr().out.splitlines() == [
+        "ADDED_BY_DAY 2026-12-06:1 2026-12-10:1",
+        "BACKDATED_DAYS 2026-12-06",
+    ]
+    logged = json.loads((fm / "runs.jsonl").read_text().splitlines()[-1])
+    assert logged["run"] == "2026-12-10T16:03Z" and logged["album"] == 3
+    assert logged["added"] == [
+        {"file": "b.jpg", "date": "2026-12-10", "video": True},
+        {"file": "c.jpg", "date": "2026-12-06", "video": False},
+    ]
+    photos.new(dt.datetime(2026, 12, 10, 16, 4, tzinfo=dt.UTC))
+    assert capsys.readouterr().out.splitlines() == ["ADDED_BY_DAY -", "BACKDATED_DAYS -"]
+
+
+def test_day_photos_fetch_saves_each_picture_once(folder, capsys, monkeypatch, tmp_path):
+    from family_site.job import photos
+
+    _, captions, *_ = folder
+    monkeypatch.setattr(photos, "DATA", captions.DATA)
+    items = [
+        {"id": "a", "file": "a.jpg", "date": "2026-12-05", "p": "blob-a", "place": "near Atown"},
+        {"id": "b", "file": "b.jpg", "date": "2026-12-06", "p": "blob-b"},
+    ]
+    (captions.DATA / "photos.json").write_text(json.dumps(items), "utf-8")
+    asked = []
+    monkeypatch.setattr(photos, "_get", lambda blob: asked.append(blob) or b"webp")
+    photos.main(["fetch", "2026-12-05", "--out", str(tmp_path / "dp")])
+    photos.main(["fetch", "2026-12-05", "--out", str(tmp_path / "dp")])
+    (got,) = json.loads(capsys.readouterr().out.split("]\n")[0] + "]")
+    assert asked == ["blob-a"] and got["file"] == "a.jpg" and got["place"] == "near Atown"
+    assert (tmp_path / "dp" / "2026-12-05" / "a.webp").read_bytes() == b"webp"
+
+
+def test_captions_point_at_the_pictures_day_photos_saves(folder, capsys):
+    _, captions, *_ = folder
+    captions.main(["todo"])
+    assert json.loads(capsys.readouterr().out)[0]["look_at"] == ["2026-12-05/p1.webp"]
+
+
+def test_a_route_file_older_than_30_hours_is_called_stale():
+    import datetime as dt
+
+    from family_site.sync_inputs import route_age_note
+
+    now = dt.datetime(2026, 12, 12, 16, 0, tzinfo=dt.UTC)
+    assert route_age_note({"checked": "2026-12-11 23:45 UTC"}, now) == ""
+    assert route_age_note({"checked": "2026-12-10 23:45 UTC"}, now).startswith("ROUTE STALE: route.json is 40 h old")
+    assert route_age_note({}, now).startswith("ROUTE STALE: could not read")
