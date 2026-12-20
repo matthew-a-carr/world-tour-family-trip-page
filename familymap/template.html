@@ -1532,8 +1532,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     story.insertBefore(el,li);
     const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();el.querySelectorAll('img[data-k]').forEach(i=>{const p=PH[i.dataset.k];if(p)PK.get(i.dataset.k,p.v,720).then(u=>{if(u)i.src=u})})},{rootMargin:'300px'});io.observe(el);
     el.querySelector('button').addEventListener('click',()=>open(cc))});
-  // about 1 s per 12 photos (30-90 s), never longer than one play of the film's songs (no loop)
-  function lenOf(cc){const f=F[cc],m=f?mix(f,1e9).slice(0,f.songs.length):[],sg=m.reduce((a,x)=>Math.max(a,x.T+x.dur),0)||1e9;return Math.floor(Math.min(Math.max(30,Math.min(90,Math.round(photosOf(cc)/12))),sg))}
+  function lenOf(cc){return Math.max(30,Math.min(90,Math.round(photosOf(cc)/12)))}
   // ---- the player ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
   fm.innerHTML='<div class="fmst"><div class="fmsp"></div>'+BORDER+'<div class="fmbar"><i></i></div><button type="button" class="fmov"><span></span><em></em></button></div>'+
@@ -1549,17 +1548,17 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   // label), so cuts spread through the film and the moving and labelled moments stay
   function cutAt(S){let best=[Math.floor(S.length/2),0],st=-1;S.concat([{mv:1}]).forEach((s,i)=>{const plain=!s.mv&&!s.tag;
       if(plain&&st<0)st=i;if(!plain&&st>=0){if(i-st>best[1])best=[st+Math.floor((i-st)/2),i-st];st=-1}});return best[0]}
-  function plan(f,cc){const b0=f.song.b0,bp=f.song.bp,L=lenOf(cc),T=Math.floor((L-b0)/bp/2)*2,body=T-14;let S=[];
-    {let run=[];const flush=()=>{const sz=[3,2,4,2];let i=0;while(run.length){const n=Math.min(run.length,sz[i++%sz.length]);const grp=run.splice(0,n); S.push({b:2,c:grp})}};
-      f.picks.forEach(p=>{const mv=p.mv&&PH[p.k]&&PH[p.k].lv;if(p.t==='f'&&!mv){run.push(p.k);return}flush();S.push({b:p.t==='w'||mv?4:2,c:[p.k],tag:p.tag,mv})});flush();
+  function plan(f,cc){const b0=f.song.b0,bp=f.song.bp,L=lenOf(cc),T=Math.max(48,Math.round((L-b0)/bp/4)*4),body=T-20;let S=[];
+    {let run=[];const flush=()=>{const sz=[3,2,4,2];let i=0;while(run.length){const n=Math.min(run.length,sz[i++%sz.length]);const grp=run.splice(0,n); S.push({b:4,c:grp})}};
+      f.picks.forEach(p=>{const mv=p.mv&&PH[p.k]&&PH[p.k].lv;if(p.t==='f'&&!mv){run.push(p.k);return}flush();S.push({b:p.t==='w'||mv?8:4,c:[p.k],tag:p.tag,mv})});flush();
       let sum=S.reduce((a,s)=>a+s.b,0);
       // too long: shorten the longest shots first, then drop shots from the middle; too short: stretch every third shot
-      for(let guard=0;sum>body&&guard<2000;guard++){let mx=-1;S.forEach((s,i)=>{if(s.b>(s.mv?4:2)&&(mx<0||s.b>S[mx].b))mx=i});
+      for(let guard=0;sum>body&&guard<2000;guard++){let mx=-1;S.forEach((s,i)=>{if(s.b>(s.mv?6:4)&&(mx<0||s.b>S[mx].b))mx=i});
         if(mx>=0){S[mx].b-=2;sum-=2}else{const r=S.splice(cutAt(S),1)[0];sum-=r.b}}
       for(let i=0,guard=0;sum<body&&S.length&&guard<2000;i=(i+3)%S.length,guard++){S[i].b+=2;sum+=2}
       if(sum>body&&S.length)S[S.length-1].b=Math.max(2,S[S.length-1].b-(sum-body))}
     const c=C[cc]||[cc,''];
-    return [{b:6,c:[f.cover],title:TX(c[0]),sub:c[1]},...S,{b:8,end:1}].reduce((a,s)=>{s.t0=b0+a.at*bp;a.at+=s.b;s.t1=b0+a.at*bp;a.list.push(s);return a},{at:0,list:[]}).list}
+    return [{b:8,c:[f.cover],title:TX(c[0]),sub:c[1]},...S,{b:12,end:1}].reduce((a,s)=>{s.t0=b0+a.at*bp;a.at+=s.b;s.t1=b0+a.at*bp;a.list.push(s);return a},{at:0,list:[]}).list}
   // phone-sized pictures on a phone (the stage is at most ~500 px wide), full size on a big screen
   const SZ=()=>Math.min(innerWidth,500)*Math.min(devicePixelRatio||1,2)<=820?720:1080;
   function still(k){const p=PH[k];if(!p)return Promise.resolve('');if(!urls[k])urls[k]=PK.get(k,p.v,SZ());return urls[k]}

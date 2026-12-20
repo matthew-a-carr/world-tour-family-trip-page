@@ -1,5 +1,5 @@
 {
- "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label. songs = Apple Music 30 s previews mixed on the beat in order (the first sets the beat), chosen by Matt; b0 first beat, bp seconds per beat. Length grows with the photos (about 1 s per 12, 30-90 s) but never runs past one play of the songs.",
+ "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label. songs = Apple Music 30 s previews mixed on the beat in order (the first sets the beat), chosen by Matt; b0 first beat, bp seconds per beat. Length grows with the photos (about 1 s per 12, 30-90 s).",
  "vn": {
   "cover": "a70529b3becd41db",
   "songs": [
@@ -16,7 +16,8 @@
   "picks": [
    {
     "k": "e7dddb74168c9fdd",
-    "t": "f"
+    "t": "f",
+    "mv": 1
    },
    {
     "k": "383f88e846a84150",
@@ -192,7 +193,8 @@
    },
    {
     "k": "763edb76158070c8",
-    "t": "m"
+    "t": "m",
+    "mv": 1
    },
    {
     "k": "6ff1f0105d564037",
@@ -205,7 +207,8 @@
    },
    {
     "k": "a30b7dfbb363237f",
-    "t": "m"
+    "t": "m",
+    "mv": 1
    },
    {
     "k": "b81f9efa4f03d016",
@@ -255,11 +258,13 @@
    },
    {
     "k": "cc45339246f3c651",
-    "t": "m"
+    "t": "m",
+    "mv": 1
    },
    {
     "k": "b58c7704919f240e",
-    "t": "m"
+    "t": "m",
+    "mv": 1
    },
    {
     "k": "1af4bc7363d9207a",
@@ -298,15 +303,18 @@
    },
    {
     "k": "5467dfeae0154001",
-    "t": "m"
+    "t": "m",
+    "mv": 1
    },
    {
     "k": "b5999eb224282fb1",
-    "t": "m"
+    "t": "m",
+    "mv": 1
    },
    {
     "k": "d6cd7febd891f012",
-    "t": "w"
+    "t": "w",
+    "mv": 1
    },
    {
     "k": "68e25af339eff95b",
