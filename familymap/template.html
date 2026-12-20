@@ -614,18 +614,18 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 .nav:focus:not(:focus-visible){outline:none}.nav:focus-visible{outline:2px solid rgb(255 255 255/.9);outline-offset:1px}}
 /* ---------- country films (Matt 19 Dec 2026): a beat-cut film of each country's best moments ---------- */
 .tl>li.fmc{padding-bottom:30px}
-.fmcard{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:#20211b;cursor:pointer;color:#fff;text-align:left;box-shadow:0 6px 22px rgb(30 25 10/.18)}
-.fmcard .fmcol{position:absolute;inset:0;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.fmcard{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:#fffdf4;cursor:pointer;color:#fff;text-align:left;box-shadow:0 6px 22px rgb(30 25 10/.18)}
+.fmcard .fmcol{position:absolute;inset:12px;border-radius:7px;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
 .fmcard .fmcol img{width:100%;height:100%;object-fit:cover;display:block;background:#333}
 .fmcard .fmcol img:first-child{grid-row:span 2}
-.fmcard .fmlb{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(transparent,rgb(0 0 0/.72))}
+.fmcard .fmlb{position:absolute;left:12px;right:12px;bottom:12px;border-radius:0 0 7px 7px;padding:60px 16px 16px;background:linear-gradient(transparent,rgb(0 0 0/.72))}
 .fmcard .fmlb b{display:block;font:700 clamp(24px,6vw,32px)/1.05 var(--serif)}
 .fmcard .fmlb span{font:500 14px/1.4 var(--sans);opacity:.92}
-.fmcard .fmpl{position:absolute;right:14px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
+.fmcard .fmpl{position:absolute;right:26px;bottom:28px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
 .fmcard:hover .fmpl{transform:scale(1.06)}
 .fmcard .fmpl::after{content:"";border-left:17px solid #141410;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
 .fmcard .fmbd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.fmcard .fmbd path{fill:none;stroke:#fffdf4;stroke-width:7;stroke-linejoin:round;opacity:0;animation:fmboil .42s steps(1) infinite}.fmcard .fmbd path.k{stroke:#1d2a21;stroke-width:2.5}.fmcard .fmbd .b2{animation-delay:-.14s}.fmcard .fmbd .b3{animation-delay:-.28s}
+.fmcard .fmbd path{fill:none;stroke:none;stroke-width:0;stroke-linejoin:round;opacity:0;animation:fmboil .42s steps(1) infinite}.fmcard .fmbd path.k{stroke:#1d2a21;stroke-width:2.5}.fmcard .fmbd .b2{animation-delay:-.14s}.fmcard .fmbd .b3{animation-delay:-.28s}
 .fmcard .fmlb,.fmcard .fmpl{z-index:2}
 #fm{position:fixed;inset:0;z-index:60;display:none;background:#10110d;color:#fff;font-family:var(--sans)}
 #fm.on{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
@@ -658,8 +658,9 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 @keyframes fmwob{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-3%)}}
 #fm .fmbd{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none}
 #fm.anime .fmbd{display:block}
-#fm .fmbd path{fill:none;stroke:#fffdf4;stroke-width:9;stroke-linejoin:round;stroke-linecap:round;opacity:0;animation:fmboil .42s steps(1) infinite}
-#fm .fmbd path.k{stroke:#1d2a21;stroke-width:3}
+#fm .fmbd path{fill:none;stroke:none;stroke-width:0;stroke-linejoin:round;stroke-linecap:round;opacity:0;animation:fmboil .42s steps(1) infinite}
+#fm .fmbd path.k{stroke:#1d2a21;stroke-width:2}
+#fm.anime .fmst{background:#fffdf4}#fm.anime .fmsh{inset:14px;border-radius:8px;overflow:hidden}#fm.anime .fmbar{left:24px;right:24px;top:22px}
 #fm .fmbd .b2{animation-delay:-.14s}#fm .fmbd .b3{animation-delay:-.28s}
 @keyframes fmboil{0%{opacity:1}33.3%{opacity:0}}
 #fm .fmsp{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(120% 60% at 80% 0%,rgb(255 236 190/.28),transparent 60%)}
@@ -1510,9 +1511,10 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   const nodesOf=cc=>N.filter(n=>n.cc===cc&&n.kind!=='transit'&&been(n));
   const photosOf=cc=>nodesOf(cc).reduce((a,n)=>a+(n.photos||[]).length,0);
   const daysOf=cc=>{const s=new Set();nodesOf(cc).forEach(n=>(n.photos||[]).forEach(p=>s.add(p.date)));return s.size};
-  const BORDER=(()=>{const w=(s)=>{let r=s*9301+49297,q=()=>((r=(r*9301+49297)%233280)/233280-.5)*2.2;const P=[];
-      for(let i=0;i<=10;i++)P.push([4+i*9.2+q(),4+q()]);for(let i=1;i<=18;i++)P.push([96+q(),4+i*5.1+q()]);
-      for(let i=1;i<=10;i++)P.push([96-i*9.2+q(),96+q()]);for(let i=1;i<18;i++)P.push([4+q(),96-i*5.1+q()]);
+  const BORDER=(()=>{const w=(s)=>{let r=s*9301+49297,q=()=>((r=(r*9301+49297)%233280)/233280-.5),X=()=>q()*1.1,Y=()=>q()*.6;const P=[],a=1.6,b=.9;
+      // a hand-drawn line in the paper margin round the photos (the photos sit inside it, never under it)
+      for(let i=0;i<=10;i++)P.push([a+i*(100-2*a)/10+X(),b+Y()]);for(let i=1;i<=18;i++)P.push([100-a+X(),b+i*(100-2*b)/18+Y()]);
+      for(let i=1;i<=10;i++)P.push([100-a-i*(100-2*a)/10+X(),100-b+Y()]);for(let i=1;i<18;i++)P.push([a+X(),100-b-i*(100-2*b)/18+Y()]);
       return 'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'};
     return '<svg class="fmbd" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+[1,2,3].map(i=>{const d=w(i*7);return '<path class="b'+i+'" d="'+d+'" vector-effect="non-scaling-stroke"/><path class="k b'+i+'" d="'+d+'" vector-effect="non-scaling-stroke"/>'}).join('')+'</svg>'})();
   // ---- the card at the end of each country in the timeline ----
