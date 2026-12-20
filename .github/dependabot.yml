@@ -1,0 +1,17 @@
+# Weekly version updates (security updates come as soon as GitHub knows of one). One grouped pull request per
+# ecosystem a week, with a Conventional Commits title. Dependabot runs get no Actions secrets, so CI on their branches
+# runs the checks and browser tests but skips Terraform and the preview deploy (see ci-cd.yml).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '06:00', timezone: Asia/Bangkok }
+    commit-message: { prefix: ci, include: scope }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: uv
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '06:00', timezone: Asia/Bangkok }
+    commit-message: { prefix: build, include: scope }
+    groups:
+      python: { patterns: ['*'] }
