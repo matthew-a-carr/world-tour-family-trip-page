@@ -648,14 +648,6 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmtag{position:absolute;left:14px;bottom:18px;font:600 14px/1 var(--sans);background:rgb(0 0 0/.42);padding:6px 10px;border-radius:7px}
 #fm.anime .fmtag{background:#fffdf4;color:#1d2a21;border:2px solid #1d2a21;transform:rotate(-3deg);box-shadow:3px 3px 0 #1d2a21}
 #fm .fmsh.on .fmtag{animation:fmsl .4s .1s both}
-#fm .fmdd{position:absolute;width:20%;aspect-ratio:1;z-index:3;pointer-events:none}
-#fm .fmdd svg{width:100%;height:100%;overflow:visible;display:block}
-#fm .fmdd .o{stroke:#1d2a21;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#fm .fmdd .o:not([fill]){fill:none}
-#fm .fmdd{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
-#fm .fmsh.on .fmdd{animation:fmpop .45s cubic-bezier(.3,1.6,.5,1) both,fmwob 1.6s .45s ease-in-out infinite alternate}
-@keyframes fmpop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(var(--r,0deg))}}
-@keyframes fmwob{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-3%)}}
 #fm .fmbd{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none}
 #fm.anime .fmbd{display:block}
 #fm .fmbd path{fill:none;stroke:none;stroke-width:0;stroke-linejoin:round;stroke-linecap:round;opacity:0;animation:fmboil .42s steps(1) infinite}
@@ -680,7 +672,7 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:8;min-width:44px;height:44px;border-radius:22px;border:0;background:rgb(255 255 255/.16);color:#fff;font:600 15px var(--sans);padding:0 14px;cursor:pointer}
 #fm .fmui{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding-top:10px;max-width:100%}
 #fm .fmui a{color:#cfd6bd;font-size:13px;text-decoration:none;padding:0 6px}
-@media (prefers-reduced-motion:reduce){#fm .fmsh.on .kb,#fm .fmsh.on .fmdd,#fm .fmbd path{animation:none!important}#fm .fmbd .b1{opacity:1}}
+@media (prefers-reduced-motion:reduce){#fm .fmsh.on .kb,#fm .fmbd path{animation:none!important}#fm .fmbd .b1{opacity:1}}
 </style>
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
 </head>
@@ -1557,7 +1549,6 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   const SZ=()=>Math.min(innerWidth,500)*Math.min(devicePixelRatio||1,2)<=820?720:1080;
   function still(k){const p=PH[k];if(!p)return Promise.resolve('');if(!urls[k])urls[k]=PK.get(k,p.v,SZ());return urls[k]}
   const LAY={1:[[0,0,100,100]],2:[[0,0,100,50],[0,50,100,50]],3:[[0,0,100,42],[0,42,50,58],[50,42,50,58]],4:[[0,0,50,50],[50,0,50,50],[0,50,50,50],[50,50,50,50]]};
-  const DDK=Object.keys(DL).filter(k=>DL[k]&&!/^(us|kid)$/.test(k));
   function cell(k,css,anim,d){return '<div class="fmc'+(css.sl?' fmin':'')+'" style="'+css.s+'"><img class="'+anim+'" style="--d:'+d+'s;'+kbv()+'" alt="" data-k="'+esc(k)+'"></div>'}
   function build(f,cc){shots=plan(f,cc);on=-1;st.querySelectorAll('.fmsh').forEach(x=>x.remove());let di=0;
     const ends=f.picks.filter(p=>p.t==='f').map(p=>p.k);
@@ -1570,8 +1561,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
         else h=s.c.map((k,j)=>{const [x,y,w,hh]=L[j];return cell(k,{s:'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+hh+'%'+(j?';border-top:3px solid #111'+(x?';border-left:3px solid #111':''):'')+';animation-delay:'+(j*.12)+'s',sl:j>0},'kb',d)}).join('');
         if(s.title)h+='<div class="fmt">'+esc(s.title)+' '+esc(s.sub||'')+'<small>'+esc(U('{n} days · {p} photos',{n:daysOf(cc),p:photosOf(cc)}))+'</small></div>';
         if(s.tag)h+='<div class="fmtag">'+esc(TX(s.tag))+'</div>';
-        if(DDK.length&&!s.title){const k=DDK[(i*7+3)%DDK.length],cn=[['6%','8%'],['72%','10%'],['70%','70%'],['6%','68%']][i%4];
-          h+='<i class="fmdd" style="left:'+cn[0]+';top:'+cn[1]+';--r:'+(i%2?8:-8)+'deg">'+dsvg(k)+'</i>'}}
+      }
       const el=document.createElement('div');el.className='fmsh';el.innerHTML=h;st.insertBefore(el,st.querySelector('.fmbd'))})}
   // The first shots are fetched and decoded before Play is offered; the rest load in film order behind them, each
   // decoded well before its cut, so no cut waits on the network and the film starts in a moment.

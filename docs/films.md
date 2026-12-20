@@ -15,7 +15,7 @@ How it plays:
 
 - **Length follows the photos**: about 1 s for every 12 photos of the country, 30–90 s. The plan stretches or trims shots to fit whole bars.
 - **Quick start, smooth cuts**: every shot is built up front; the first six are fetched (phone-sized on a phone) and decoded before Play is offered and the rest load in film order behind them. While playing, shots only change opacity and transform, and a shot fades over the last one.
-- **One look** (Matt: no style options, "just one that's the best"; photos never altered): the real photos in an anime-style frame, a hand-drawn border that "boils", a doodle on each shot, outlined titles, split-screen collages for the fun ones.
+- **One look** (Matt: no style options, "just one that's the best"; photos never altered): the real photos in a paper margin with a thin hand-drawn line that "boils" round them (never over them), no doodles on the photos, outlined titles, split-screen collages for the fun ones.
 - **Music**: the song's 30 s Apple Music preview, streamed from Apple with a link back to Apple Music, looped on whole bars with the Web Audio clock and faded out at the end. The audio session is set to playback so the iPhone silent switch doesn't mute it; if the song won't decode, a plain audio element plays it instead.
 
 Music rules (checked 19 Dec 2026): a commercial song can't be hosted on our page. Apple's preview with a link back is the
