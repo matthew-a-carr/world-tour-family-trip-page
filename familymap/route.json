@@ -172,28 +172,19 @@
    "how": "🚆"
   },
   {
-   "key": "sleeper-9",
-   "leg": "Thailand",
-   "place": "Night train",
-   "first": "2027-01-15",
-   "last": "2027-01-15",
-   "firm": "planned",
-   "how": "🚆"
-  },
-  {
    "key": "chiang-mai",
    "leg": "Thailand",
    "place": "Chiang Mai",
-   "first": "2027-01-16",
-   "last": "2027-01-19",
+   "first": "2027-01-15",
+   "last": "2027-01-18",
    "firm": "planned",
-   "how": "🚆"
+   "how": "🚌"
   },
   {
    "key": "pai",
    "leg": "Thailand",
    "place": "Pai",
-   "first": "2027-01-20",
+   "first": "2027-01-19",
    "last": "2027-01-23",
    "firm": "planned",
    "how": "🚐"
