@@ -28,6 +28,11 @@ Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custo
 
 Never paste any of these into a chat.
 
+5. **Security settings** (repo → Settings → Advanced Security, free on a public repo): turn on *Secret Protection* and
+   *Push protection* (GitHub refuses a push that holds a known token), *Dependabot alerts* and *Dependabot security
+   updates*. Code scanning runs from `.github/workflows/codeql.yml`, so leave CodeQL's *default setup* off (it would
+   clash with the workflow).
+
 ## 2. First run
 Push to `main` (or re-run the "CI/CD" workflow). It will:
 1. `terraform apply`: create the R2 media bucket, the Pages project with its `MEDIA` binding, and the custom domain

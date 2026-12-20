@@ -36,6 +36,7 @@ jobs:
         id: scope
         env:
           EVENT: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
           BEFORE: ${{ github.event.before }}
           FULL: ${{ inputs.full }}
         run: |
@@ -51,8 +52,11 @@ jobs:
             printf '%s\n' "$files" | grep -v '^$' | grep -qvE "$data" || layout=false
             printf '%s\n' "$files" | grep -qE '^(infra/|worker/|\.github/)' || infra=false
           fi  # a new branch or a forced push has no "before": run everything
+          # Dependabot's runs get no Actions secrets: no Terraform and no preview deploy (main runs both after merge).
+          if [ "$ACTOR" = 'dependabot[bot]' ]; then infra=false; deploy=false; else deploy=true; fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
           echo "layout=$layout" >> "$GITHUB_OUTPUT"; echo "infra=$infra" >> "$GITHUB_OUTPUT"
-          echo "Layout tests: $layout · Terraform: $infra" >> "$GITHUB_STEP_SUMMARY"
+          echo "Layout tests: $layout · Terraform: $infra · Deploy: $deploy" >> "$GITHUB_STEP_SUMMARY"
       - uses: astral-sh/setup-uv@v10.4.2  # no floating v10 tag upstream
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
@@ -97,7 +101,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: site, path: site/, include-hidden-files: true, retention-days: 7 }
       - name: Deploy
-        if: steps.scope.outputs.infra != 'true'
+        if: steps.scope.outputs.infra != 'true' && steps.scope.outputs.deploy == 'true'
         uses: ./.github/actions/deploy
 
   infra:
