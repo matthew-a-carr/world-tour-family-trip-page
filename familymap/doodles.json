@@ -61,5 +61,6 @@
  "cake":     {"countries": ["*"], "words": ["cake", "cakes", "dessert", "pudding", "bakery", "birthday", "sweet"], "days": ["2026-12-13"]},
  "cablecar": {"countries": ["*"], "words": ["cable car", "cable-car", "gondola", "hon thom", "sun world", "ba na"], "days": ["2026-12-16"], "anim": "sway"},
  "castle":   {"countries": ["*"], "words": ["castle", "castles", "theme park", "fairytale", "palace"], "days": ["2026-12-18"]},
- "turtle":   {"countries": ["*"], "words": ["turtle", "turtles", "sea turtle", "aquarium"], "days": ["2026-12-18"], "anim": "hop"}
+ "turtle":   {"countries": ["*"], "words": ["turtle", "turtles", "sea turtle", "aquarium"], "days": ["2026-12-18"], "anim": "hop"},
+ "xmastree": {"countries": ["*"], "words": ["christmas", "xmas", "christmas tree", "gingerbread", "santa", "festive"], "days": ["2026-12-20"], "anim": "sway"}
 }

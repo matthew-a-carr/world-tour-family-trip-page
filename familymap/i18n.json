@@ -28,6 +28,12 @@
   "Add to home screen": {
    "vi": "Thêm vào màn hình chính"
   },
+  "Anime": {
+   "vi": "Hoạt hình"
+  },
+  "Apple Music": {
+   "vi": "Apple Music"
+  },
   "Arenal volcano and the Caribbean coast.": {
    "vi": "Núi lửa Arenal và bờ biển Caribe."
   },
@@ -48,6 +54,9 @@
   },
   "Back in Hanoi, with a day out to the limestone peaks and river caves of Ninh Binh.": {
    "vi": "Trở lại Hà Nội, có một ngày đi Ninh Bình ngắm núi đá vôi và hang động trên sông."
+  },
+  "Back in Saigon for round two, starting with a dinner of rice cakes in banana leaves.": {
+   "vi": "Trở lại Sài Gòn lần hai, mở màn bằng bữa tối bánh gói lá chuối."
   },
   "Back in the big city for a few days before Christmas.": {
    "vi": "Trở lại thành phố lớn vài ngày trước Giáng sinh."
@@ -81,6 +90,9 @@
   },
   "Brazil": {
    "vi": "Brazil"
+  },
+  "Breakfast beside a gingerbread village, then a short hop back to Saigon.": {
+   "vi": "Ăn sáng cạnh ngôi làng bánh gừng, rồi bay một chặng ngắn về Sài Gòn."
   },
   "Buenos Aires, Mendoza wine country, Santiago and the Lakes.": {
    "vi": "Buenos Aires, vùng rượu vang Mendoza, Santiago và vùng hồ."
@@ -196,6 +208,9 @@
   "Ecuador": {
    "vi": "Ecuador"
   },
+  "Film": {
+   "vi": "Phim"
+  },
   "Finding where we are…": {
    "vi": "Đang tìm xem chúng mình ở đâu…"
   },
@@ -228,6 +243,12 @@
   },
   "Get a ping when we add photos": {
    "vi": "Nhận thông báo khi tụi mình thêm ảnh"
+  },
+  "Getting the photos ready…": {
+   "vi": "Đang chuẩn bị ảnh…"
+  },
+  "Getting the photos ready… {a}/{b}": {
+   "vi": "Đang chuẩn bị ảnh… {a}/{b}"
   },
   "Got it": {
    "vi": "Đã hiểu"
@@ -472,6 +493,9 @@
   "Next stop": {
    "vi": "Điểm dừng tiếp theo"
   },
+  "Next stop: {c}": {
+   "vi": "Điểm dừng tiếp theo: {c}"
+  },
   "Next tomorrow": {
    "vi": "Tiếp theo, ngày mai"
   },
@@ -558,6 +582,9 @@
   },
   "Our photos and videos, newest first": {
    "vi": "Ảnh và video của chúng mình, mới nhất trước"
+  },
+  "Our {c} film": {
+   "vi": "Phim {c} của chúng mình"
   },
   "Overland into Cambodia: the Royal Palace, the riverside and the country's history.": {
    "vi": "Đi đường bộ sang Campuchia: Hoàng cung, bờ sông và lịch sử đất nước."
@@ -658,6 +685,9 @@
   "Saigon": {
    "vi": "Sài Gòn"
   },
+  "Scrapbook": {
+   "vi": "Sổ lưu niệm"
+  },
   "Scroll down and tap Add to Home Screen": {
    "vi": "Cuộn danh sách xuống, sau đó chạm vào Thêm vào Màn hình chính"
   },
@@ -730,6 +760,9 @@
   "Still to come": {
    "vi": "Sắp tới"
   },
+  "Style": {
+   "vi": "Kiểu"
+  },
   "Swipe sideways for more · swipe down to close": {
    "vi": "Vuốt ngang để xem thêm · vuốt xuống để đóng"
   },
@@ -765,6 +798,12 @@
   },
   "Tap the Share button to the left of the address bar": {
    "vi": "Chạm vào nút Chia sẻ bên trái thanh địa chỉ"
+  },
+  "Tap to carry on": {
+   "vi": "Chạm để xem tiếp"
+  },
+  "Tap to play with sound": {
+   "vi": "Chạm để phát có tiếng"
   },
   "Tap ⋯ at the bottom right of the screen": {
    "vi": "Chạm vào ⋯ ở góc dưới bên phải màn hình"
@@ -841,6 +880,9 @@
   "To Phu Quoc · Fly to the island": {
    "vi": "Tới Phú Quốc · Bay ra đảo"
   },
+  "To Saigon · Back to the city": {
+   "vi": "Về Sài Gòn · Trở lại thành phố"
+  },
   "To Saigon · The long one south": {
    "vi": "Đến Sài Gòn · Chặng dài vào Nam"
   },
@@ -873,6 +915,9 @@
   },
   "Up to the border at Lung Cu, then over the Ma Pi Leng Pass. We held on tight.": {
    "vi": "Lên tận biên giới ở Lũng Cú, rồi vượt đèo Mã Pí Lèng. Chúng mình bám thật chặt."
+  },
+  "Upbeat": {
+   "vi": "Sôi động"
   },
   "Vang Vieng": {
    "vi": "Vang Vieng"
@@ -1089,6 +1134,12 @@
   },
   "{n} days until we fly": {
    "vi": "Còn {n} ngày nữa là bay"
+  },
+  "{n} days · {p} photos": {
+   "vi": "{n} ngày · {p} ảnh"
+  },
+  "{n} days · {s} seconds": {
+   "vi": "{n} ngày · {s} giây"
   },
   "{n} new": {
    "vi": "{n} mới"
