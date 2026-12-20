@@ -637,7 +637,7 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmc{position:absolute;overflow:hidden;background:#222}
 #fm .fmc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden}
 #fm .fmsh.on .kb{animation:fmkb var(--d) linear both}
-#fm .fmsh.on .fmc.sl{animation:fmsl .32s cubic-bezier(.2,.8,.2,1) both}
+#fm .fmsh.on .fmc.fmin{animation:fmsl .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fmkb{from{transform:scale(1.06) translate3d(var(--x0),var(--y0),0)}to{transform:scale(1.18) translate3d(var(--x1),var(--y1),0)}}
 @keyframes fmsl{from{transform:translate3d(0,14%,0);opacity:0}to{transform:none;opacity:1}}
 #fm .fmt{position:absolute;left:0;right:0;bottom:13%;text-align:center;font:800 clamp(40px,13vw,64px)/1 var(--serif);color:#fff;text-shadow:0 3px 18px rgb(0 0 0/.5);padding:0 12px}
@@ -1551,7 +1551,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   function still(k){const p=PH[k];if(!p)return Promise.resolve('');if(!urls[k])urls[k]=PK.get(k,p.v,SZ());return urls[k]}
   const LAY={1:[[0,0,100,100]],2:[[0,0,100,50],[0,50,100,50]],3:[[0,0,100,42],[0,42,50,58],[50,42,50,58]],4:[[0,0,50,50],[50,0,50,50],[0,50,50,50],[50,50,50,50]]};
   const DDK=Object.keys(DL).filter(k=>DL[k]&&!/^(us|kid)$/.test(k));
-  function cell(k,css,anim,d){return '<div class="fmc'+(css.sl?' sl':'')+'" style="'+css.s+'"><img class="'+anim+'" style="--d:'+d+'s;'+kbv()+'" alt="" data-k="'+esc(k)+'"></div>'}
+  function cell(k,css,anim,d){return '<div class="fmc'+(css.sl?' fmin':'')+'" style="'+css.s+'"><img class="'+anim+'" style="--d:'+d+'s;'+kbv()+'" alt="" data-k="'+esc(k)+'"></div>'}
   function build(f,cc){shots=plan(f,cc);on=-1;st.querySelectorAll('.fmsh').forEach(x=>x.remove());let di=0;
     const ends=f.picks.filter(p=>p.t==='f').map(p=>p.k);
     shots.forEach((s,i)=>{const d=(s.t1-s.t0+.3).toFixed(2);let h='';

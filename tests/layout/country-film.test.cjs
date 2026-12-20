@@ -69,6 +69,8 @@ test('the film plays its shots in order without building new ones and closes cle
       assert.ok(seen[seen.length - 1].on > seen[0].on, `${m}: cuts to the next shot`);
       assert.strictEqual(await p.evaluate(() => document.querySelectorAll('#fm .fmsh').length), info.n, `${m}: no shots built while playing`);
       assert.strictEqual(await p.evaluate(() => document.querySelectorAll('#fm .fmsh.on').length <= 2), true, `${m}: at most two shots on screen (the cross-fade)`);
+      // Film photos never pick up the feed's hidden-until-loaded rule: every photo in a split-screen shot is fully visible.
+      assert.deepStrictEqual(await p.evaluate(() => [...document.querySelectorAll('#fm .fmc img[src]')].filter((i) => getComputedStyle(i).opacity !== '1').map((i) => i.dataset.k)), [], `${m}: every photo in a shot is fully visible`);
       assert.strictEqual(await p.evaluate(() => { const sh = [...document.querySelectorAll('#fm .fmsh')], on = window.__film.state().on; return sh.slice(0, on + 3).filter((x) => [...x.querySelectorAll('img')].some((i) => !i.getAttribute('src'))).length; }), 0, `${m}: the shots coming up are loaded ahead of their cut`);
     }
     const len = await p.evaluate(() => { const s = window.__film.state(); return s; });
