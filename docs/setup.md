@@ -19,7 +19,7 @@ Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custo
 | `TF_STATE_ACCESS_KEY_ID` | R2 key from step 1 |
 | `TF_STATE_SECRET_ACCESS_KEY` | R2 secret from step 1 |
 | `ALBUM_TOKEN` | the iCloud shared-album token: CI checks it never appears on the page; Terraform gives it to the Worker as a secret |
-| `WORKER_GITHUB_TOKEN` | **needed for 30-minute photo updates**: without it the Worker can't start album sync (it holds the change until the token exists). Fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
+| `WORKER_GITHUB_TOKEN` | **needed for 5-minute photo updates**: without it the Worker can't start album sync (it holds the change until the token exists). Fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
 
 4. **Claude project environment** (Project settings → cloud environment → Network secrets), for the nightly job:
    - `CLOUDFLARE_API_TOKEN`: a *separate* token with only Account › Workers R2 Storage › Edit (uploads photos)
@@ -49,7 +49,7 @@ git commit -am "Sync" && git push           # Actions deploys main
 
 ## 4. Album watcher Worker
 Terraform (`infra/worker.tf`) uploads `worker/src/index.js` (re-uploaded whenever its sha256 changes), binds the R2
-bucket, sets the secrets `ALBUM_TOKEN` and `GITHUB_DISPATCH_TOKEN` from the GitHub secrets above, adds the 30-minute
+bucket, sets the secrets `ALBUM_TOKEN` and `GITHUB_DISPATCH_TOKEN` from the GitHub secrets above, adds the 5-minute
 cron and turns off workers.dev/preview URLs. The secrets are therefore also in the Terraform state, which is in the
 private `world-tour-tfstate` bucket. It has no public URL. Logs: Cloudflare → Workers → `world-tour-album-watcher` → Logs.
 

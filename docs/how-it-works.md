@@ -5,7 +5,7 @@ Mermaid diagrams of the whole flow: [architecture.md](architecture.md).
 
 ```
 iCloud shared album
-  │  album watcher Worker (Cloudflare, every 30 min): count + newest item changed?
+  │  album watcher Worker (Cloudflare, every 5 min): count + newest item changed?
   ▼  repository_dispatch album-changed
 GitHub Actions album-sync.yml: uv run ingest
   │  new items → 2048 px WebP / 1080p video (no EXIF/GPS) → R2 bucket family-trip-media
@@ -25,7 +25,7 @@ Claude nightly job (23:03 ICT): captions + Vietnamese in the Claude project → 
 | Build | `uv run build-site` (`src/family_site/fm/`) | Started as a port of the project's `family-map/build.py` (the repo is now the master). Runs in CI. `site/index.html` and `site/geo.json` are build output and not committed. |
 | Media | R2 bucket `family-trip-media` | One object per photo/video, key = 32 hex (artifact asset id for older items, `sha256(content)[:32]` for new ones). Never in git. |
 | Media server | `functions/_blob/[id].js` | Serves `/_blob/<id>` from R2 with Range support and year-long `immutable` caching. |
-| Album watcher | `worker/src/index.js`, Terraform `infra/worker.tf` (cron every 30 min) | Reads the album's item count and newest item (no downloads). Any change is sent to GitHub as `repository_dispatch` `album-changed` at the next check. Needs the `WORKER_GITHUB_TOKEN` secret; without it the change is held and sent once the token is added. State in R2 `_state/album-watch.json`. |
+| Album watcher | `worker/src/index.js`, Terraform `infra/worker.tf` (cron every 5 min) | Reads the album's item count and newest item (no downloads). Any change is sent to GitHub as `repository_dispatch` `album-changed` at the next check. Needs the `WORKER_GITHUB_TOKEN` secret; without it the change is held and sent once the token is added. State in R2 `_state/album-watch.json`. |
 | Album sync | `.github/workflows/album-sync.yml` → `uv run ingest` | Adds new album items (late uploads land on the day they were taken), drops removed ones, swaps in Photos edits (a new Live Photo key frame, crop or filter: the asset's edited still and clip; if an edited copy sits beside the original, the newest copy wins), hides only an identical re-upload (same look, taken within 2 s), commits, then starts CI/CD. Safe to repeat; one run at a time. |
 | Nightly words | `uv run run-lock`, `day-photos`, `places-fill`, `day-names`, `captions`, `i18n-set` (`src/family_site/job/`, Claude nightly job) | One run at a time; what album sync added since the last run, and a day's pictures fetched from the site to look at; a place the route has gained saved to the project's places file; day names from the plan with other people's names left out; captions and place lines checked for anything the public page must not say; translations saved without replacing one that exists. They read and write the Claude project's `family-map/` folder, never this repo. |
 | Nightly inputs | `uv run sync-inputs` (Claude nightly job) | Copies places, captions, Vietnamese, geo, photo of the day from the Claude project (not the template: the repo's is the master); writes the sanitised route (transport emoji only) and day names. |
