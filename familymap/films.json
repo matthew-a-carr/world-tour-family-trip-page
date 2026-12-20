@@ -1,16 +1,45 @@
 {
- "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label. song = Apple Music 30 s preview (looped to fill), chosen by Matt. Length grows with the photos (about 1 s per 12, 30-90 s).",
+ "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label. songs = Apple Music 30 s previews mixed on the beat in order (the first sets the beat), chosen by Matt; b0 first beat, bp seconds per beat. Length grows with the photos (about 1 s per 12, 30-90 s).",
  "vn": {
   "cover": "a70529b3becd41db",
-  "song": {
-   "name": "Born Again",
-   "by": "Star Moles",
-   "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/a0/5b/e4a05b78-aaea-e0ce-0f76-4c55d17bf0f6/mzaf_13708680941441471889.plus.aac.p.m4a",
-   "link": "https://music.apple.com/album/born-again-bonus-track/6828041299?i=6828041905",
-   "b0": 0.255,
-   "bp": 0.3251,
-   "len": 29.9
-  },
+  "songs": [
+   {
+    "name": "Born Again",
+    "by": "Star Moles",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/a0/5b/e4a05b78-aaea-e0ce-0f76-4c55d17bf0f6/mzaf_13708680941441471889.plus.aac.p.m4a",
+    "link": "https://music.apple.com/album/born-again-bonus-track/6828041299?i=6828041905",
+    "b0": 0.1509,
+    "bp": 0.32141,
+    "len": 29.98
+   },
+   {
+    "name": "Comforter",
+    "by": "Star Moles",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/91/2f/d2/912fd271-bf90-23b6-eeb1-e538783f6a28/mzaf_8545998852773466.plus.aac.p.m4a",
+    "link": "https://music.apple.com/gb/album/comforter/1631279529?i=1631279537",
+    "b0": 0.3969,
+    "bp": 0.32144,
+    "len": 29.93
+   },
+   {
+    "name": "Glow",
+    "by": "Star Moles",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/6c/eb/8c/6ceb8cec-f7b1-99c7-ddc5-dca181d2997f/mzaf_17488811244251942198.plus.aac.p.m4a",
+    "link": "https://music.apple.com/gb/album/glow/1734933357?i=1734933358",
+    "b0": 0.0987,
+    "bp": 0.3113,
+    "len": 29.98
+   },
+   {
+    "name": "Pretty Boy",
+    "by": "Star Moles",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/0f/01/3f/0f013f57-d83f-badb-39db-0b05de87fad1/mzaf_3642472484287122666.plus.aac.p.m4a",
+    "link": "https://music.apple.com/gb/album/pretty-boy/1631278748?i=1631278753",
+    "b0": 2.3339,
+    "bp": 0.33341,
+    "len": 29.93
+   }
+  ],
   "picks": [
    {
     "k": "e7dddb74168c9fdd",

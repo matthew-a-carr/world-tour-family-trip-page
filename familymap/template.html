@@ -1498,6 +1498,8 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
 // "boils", a doodle on each shot, outlined titles and labels.
 // The song is Apple Music's 30 s preview, looped on whole bars with the Web Audio clock, with a link back to Apple Music.
 (()=>{const F=D.films||{};if(!Object.keys(F).length)return;
+  // a film plays a mix of songs (Apple's 30 s previews, beat-matched); the first one sets the beat the shots cut on
+  Object.values(F).forEach(f=>{f.songs=f.songs&&f.songs.length?f.songs:[f.song];f.song=f.songs[0]});
   const DL=D.doodles||{},dsvg=k=>DL[k]?'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+DL[k].s+'</svg>':'';
   const PH={};N.forEach(n=>(n.photos||[]).forEach(p=>{PH[p.file.replace(/\.jpg$/,'')]=Object.assign({n},p)}));
   const nodesOf=cc=>N.filter(n=>n.cc===cc&&n.kind!=='transit'&&been(n));
@@ -1577,39 +1579,54 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     ov.disabled=false;ovt.textContent=U('Tap to play with sound');show(0);
     for(const el of els.slice(AHEAD)){if(my!==token)return;await ready(el)}
     ready(els[els.length-1])}
-  async function song(){const f=F[cur];if(cur in buf)return;buf[cur]=null;
-    try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const ab=await (await fetch(f.song.url)).arrayBuffer();buf[cur]=await new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))}catch(e){buf[cur]=null}}
+  // the first song is ready before Play; the rest decode behind it and join the mix when they arrive
+  async function song(){const f=F[cur],cc=cur;if(cc in buf)return buf[cc][0]||null;const B=buf[cc]=f.songs.map(()=>null);
+    const one=async(g,i)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const ab=await (await fetch(g.url)).arrayBuffer();B[i]=await new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no));if(i&&playing&&cur===cc&&srcs)lay(now(),i)}catch(e){B[i]=null}};
+    const rest=f.songs.slice(1).map((g,i)=>one(g,i+1));await one(f.songs[0],0);Promise.all(rest);return B[0]}
+  // the mix: each song from its second bar to its last whole bar, sped to the first song's beat, crossfaded over a
+  // bar on a beat of the film; the list repeats only if the film outlasts every song
+  function mix(f,end){const g0=f.songs[0],BP=g0.bp,X=8*BP,M=[];let T=0;
+    for(let n=0;T<end+1&&n<40;n++){const i=n%f.songs.length,g=f.songs[i],r=BP/g.bp,stt=n?g.b0+8*g.bp:0,en=g.b0+Math.floor((g.len-1-g.b0)/g.bp/8)*8*g.bp;
+      const T0=n?g0.b0+Math.round((T-X-g0.b0)/BP)*BP:0,dur=(en-stt)/r;M.push({i,T:T0,st:stt,dur,r,fi:n>0,fo:1});T=T0+dur}
+    return M}
+  let srcs=null,M=[];
+  function lay(at,only){const f=F[cur],B=buf[cur],X=8*f.song.bp,T=AC.currentTime;
+    M.forEach((m,n)=>{if(only!=null&&m.i!==only)return;const b=B[m.i],e=m.T+m.dur;if(!b||e<=at)return;
+      const s=AC.createBufferSource(),g=AC.createGain(),w=Math.max(0,m.T-at),off=Math.max(0,at-m.T);s.buffer=b;s.playbackRate.value=m.r;s.connect(g).connect(gain);
+      const a=T+w;g.gain.setValueAtTime(m.fi&&off<X?Math.min(1,off/X):1,a);if(m.fi&&off<X)g.gain.linearRampToValueAtTime(1,a+X-off);
+      if(n<M.length-1){g.gain.setValueAtTime(1,Math.max(a,T+e-at-X));g.gain.linearRampToValueAtTime(0,T+e-at)}
+      s.start(a,m.st+off*m.r,(m.dur-off)*m.r+.05);srcs.push(s)})}
   function show(i){if(i===on)return;const els=st.querySelectorAll('.fmsh'),prev=els[on],nx=els[i];on=i;if(!nx)return;
     nx.classList.add('on');if(playing)clip(nx,1);if(prev){prev._cut=null;setTimeout(()=>{if(prev!==els[on]){prev.classList.remove('on');clip(prev,0);const v=prev.querySelector('video');if(v)v.classList.remove('pl')}},320)}}
   let wall=0;const now=()=>!playing?paused:src?AC.currentTime-t0:performance.now()/1000-wall;
   function tick(){const t=now(),f=F[cur],end=shots[shots.length-1].t1;bar.style.width=Math.min(100,t/end*100)+'%';
     if(mel&&!src){const [a,z]=LP(f);if(mel.currentTime>=z)mel.currentTime=a;mel.volume=Math.max(0,Math.min(1,(end+.4-t)/2.4))}
+    if(src&&M.length){let k=0;M.forEach((m,n)=>{if(t>=m.T+4*f.song.bp)k=n});cred(f,M[k].i)}
     let i=shots.findIndex(s=>t>=s.t0&&t<s.t1);if(i<0)i=t<shots[0].t0?0:shots.length-1;show(i);
     if(t>=end+.4){stop();ovt.textContent=U('Play again');return}if(playing)raf=requestAnimationFrame(tick)}
   // iPhone: page audio obeys the silent switch unless the session says it is playback, like a video (Safari 17+)
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   let mel=null;const LP=(f,dur)=>[f.song.b0+8*f.song.bp,f.song.b0+Math.floor((Math.min(dur||f.song.len,f.song.len)-f.song.b0-1)/f.song.bp/4)*4*f.song.bp];
   function start(at){const f=F[cur],b=buf[cur],end=shots[shots.length-1].t1;cancelAnimationFrame(raf);
-    if(AC&&b){try{AC.resume()}catch(e){}src=AC.createBufferSource();src.buffer=b;const bp=f.song.bp,b0=f.song.b0;
-      // loop on whole bars inside the preview (it fades in and out at its ends)
-      src.loop=true;src.loopStart=b0+8*bp;src.loopEnd=b0+Math.floor((Math.min(b.duration,f.song.len)-b0-1)/bp/4)*4*bp;
-      gain=AC.createGain();src.connect(gain).connect(AC.destination);const T=AC.currentTime;gain.gain.setValueAtTime(1,T);gain.gain.setValueAtTime(1,T+Math.max(0,end-at-2));gain.gain.linearRampToValueAtTime(0,T+end-at+.4);
-      src.start(T,at<src.loopEnd?at:src.loopStart+((at-src.loopStart)%(src.loopEnd-src.loopStart)));t0=T-at}
+    if(AC&&b&&b[0]){try{AC.resume()}catch(e){}
+      gain=AC.createGain();gain.connect(AC.destination);const T=AC.currentTime;gain.gain.setValueAtTime(1,T);gain.gain.setValueAtTime(1,T+Math.max(0,end-at-2));gain.gain.linearRampToValueAtTime(0,T+end-at+.4);
+      src=srcs=[];M=mix(f,end);lay(at);t0=T-at}
     else{src=null;wall=performance.now()/1000-at;
       // no Web Audio (or the song wouldn't decode): a plain audio element, looped on the same bars by the tick
       try{mel=mel||new Audio(f.song.url);mel.playsInline=true;const [a,z]=LP(f);mel.currentTime=at<z?at:a+((at-a)%(z-a));mel.volume=1;mel.play().catch(()=>{})}catch(e){mel=null}}
     playing=true;ov.hidden=true;clip(st.querySelectorAll('.fmsh')[on],1);raf=requestAnimationFrame(tick)}
-  function stop(){paused=now();playing=false;cancelAnimationFrame(raf);st.querySelectorAll('.fmsh video').forEach(v=>v.pause());try{src&&src.stop()}catch(e){}src=null;if(mel)mel.pause();ov.hidden=false}
+  function stop(){paused=now();playing=false;cancelAnimationFrame(raf);st.querySelectorAll('.fmsh video').forEach(v=>v.pause());(srcs||[]).forEach(x=>{try{x.stop()}catch(e){}});srcs=src=null;if(mel)mel.pause();ov.hidden=false}
   ov.addEventListener('click',()=>{if(ov.disabled)return;const end=shots[shots.length-1].t1;if(paused>=end||paused<=0){paused=0;on=-1;st.querySelectorAll('.fmsh.on').forEach(x=>x.classList.remove('on'))}start(paused)});
   st.addEventListener('click',e=>{if(e.target.closest('.fmov'))return;if(playing){stop();ovt.textContent=U('Tap to carry on')}});
   const sync=()=>{fm.classList.add('on','anime')};
-  function open(cc){cur=cc;const f=F[cc];paused=0;sync();const a=fm.querySelector('.fmsong');a.href=f.song.link||'#';a.textContent='♪ '+f.song.name+' · '+f.song.by+' · '+U('Apple Music');
+  let credOn=-1;function cred(f,i){if(credOn===i&&cur===cred.cc)return;credOn=i;cred.cc=cur;const g=f.songs[i]||f.song,a=fm.querySelector('.fmsong');a.href=g.link||'#';a.textContent='♪ '+g.name+' · '+g.by+' · '+U('Apple Music')}
+  function open(cc){cur=cc;const f=F[cc];paused=0;sync();cred(f,0);
     document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}build(f,cc);prep()}
   function close(fromPop){if(!fm.classList.contains('on'))return;stop();token++;fm.classList.remove('on','anime');document.documentElement.style.overflow='';st.querySelectorAll('video').forEach(v=>v.pause());if(!fromPop)try{history.back()}catch(e){}}
   fm.querySelector('.fmx').addEventListener('click',()=>close());
   addEventListener('popstate',()=>close(true));
   addEventListener('keydown',e=>{if(e.key==='Escape'&&fm.classList.contains('on'))close()});
-  window.__film={open,close,state:()=>({on,playing,shots:shots.length,t:now()})};
+  window.__film={open,close,state:()=>({on,playing,shots:shots.length,t:now(),mix:M.map(m=>[m.i,+m.T.toFixed(2),+m.dur.toFixed(2)]),sources:srcs?srcs.length:0,song:credOn})};
 })();
 }
 
