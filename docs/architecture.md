@@ -14,7 +14,7 @@ flowchart LR
     A[(Shared album<br/>originals with GPS)]
   end
   subgraph CF["Cloudflare"]
-    WK[Album watcher Worker<br/>cron every 30 min]
+    WK[Album watcher Worker<br/>cron every 5 min]
     R2[(R2 family-trip-media)]
     PG[Pages project<br/>+ functions/_blob]
   end
@@ -59,7 +59,7 @@ sequenceDiagram
   participant GH as GitHub main
   participant P as Cloudflare Pages
   participant J as Claude nightly 23:03
-  WK->>GA: album-changed (within 30 min of an upload)
+  WK->>GA: album-changed (within 5 min of an upload)
   GA->>I: list items (anonymous, album token)
   GA->>GA: new master ids → resize/encode, strip EXIF/GPS, place name, area
   GA->>R2: put sha256 ids
@@ -127,7 +127,7 @@ flowchart LR
     p[cloudflare_pages_project.site<br/>MEDIA binding: prod + preview]
     d[cloudflare_pages_domain.site<br/>world-tour.matthewcarr.dev]
     w[cloudflare_workers_script.album_watcher<br/>MEDIA + secrets, no public URL]
-    c[cloudflare_workers_cron_trigger<br/>*/30 * * * *]
+    c[cloudflare_workers_cron_trigger<br/>*/5 * * * *]
   end
   st[(R2 world-tour-tfstate<br/>state, made by hand)]
   dns[Vercel DNS CNAME<br/>added once via Claude's Vercel connector]
@@ -137,7 +137,7 @@ flowchart LR
   d -. needs .- dns
 ```
 
-## 6. Album watcher (every 30 minutes)
+## 6. Album watcher (every 5 minutes)
 
 ```mermaid
 sequenceDiagram
@@ -147,7 +147,7 @@ sequenceDiagram
   participant I as iCloud album
   participant R2 as R2 _state/album-watch.json
   participant GH as GitHub Actions
-  CR->>WK: */30 * * * *
+  CR->>WK: */5 * * * *
   WK->>I: resolve (anonymous), item count, newest item
   WK->>R2: read last seen / last sent
   alt unchanged since last sent

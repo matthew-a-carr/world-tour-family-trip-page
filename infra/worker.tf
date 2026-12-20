@@ -1,4 +1,4 @@
-# Album watcher: checks the iCloud album every 15 minutes and sends GitHub "album-changed" (worker/src/index.js).
+# Album watcher: checks the iCloud album every 5 minutes and sends GitHub "album-changed" (worker/src/index.js).
 # Code, bindings, secrets, cron and "no public URL" are all here; CI applies it on main. No wrangler deploy.
 locals {
   worker_src = "${path.module}/../worker/src/index.js"
@@ -26,7 +26,7 @@ resource "cloudflare_workers_script" "album_watcher" {
 resource "cloudflare_workers_cron_trigger" "album_watcher" {
   account_id  = var.cloudflare_account_id
   script_name = cloudflare_workers_script.album_watcher.script_name
-  schedules   = [{ cron = "*/30 * * * *" }]
+  schedules   = [{ cron = "*/5 * * * *" }]
 }
 
 # No workers.dev URL or preview URLs: the Worker only runs on its cron.
