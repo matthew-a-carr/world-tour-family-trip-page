@@ -637,6 +637,7 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmc{position:absolute;overflow:hidden;background:#222}
 #fm .fmc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden}
 #fm .fmsh.on .kb{animation:fmkb var(--d) linear both}
+#fm .fmlv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s linear}#fm .fmlv video.pl{opacity:1}
 #fm .fmsh.on .fmc.fmin{animation:fmsl .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fmkb{from{transform:scale(1.06) translate3d(var(--x0),var(--y0),0)}to{transform:scale(1.18) translate3d(var(--x1),var(--y1),0)}}
 @keyframes fmsl{from{transform:translate3d(0,14%,0);opacity:0}to{transform:none;opacity:1}}
@@ -1535,13 +1536,17 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   const urls={};
   const kbv=()=>{const r=()=>(Math.random()*6-3).toFixed(1)+'%';return '--x0:'+r()+';--y0:'+r()+';--x1:'+r()+';--y1:'+r()};
   // shot plan from the picks: wow = one big shot, fun runs = collages, moments = one shot; scaled to the film's length
+  // the shot to drop when the film runs long: the middle of the longest run of plain shots (no moving Live Photo, no
+  // label), so cuts spread through the film and the moving and labelled moments stay
+  function cutAt(S){let best=[Math.floor(S.length/2),0],st=-1;S.concat([{mv:1}]).forEach((s,i)=>{const plain=!s.mv&&!s.tag;
+      if(plain&&st<0)st=i;if(!plain&&st>=0){if(i-st>best[1])best=[st+Math.floor((i-st)/2),i-st];st=-1}});return best[0]}
   function plan(f,cc){const b0=f.song.b0,bp=f.song.bp,L=lenOf(cc),T=Math.max(48,Math.round((L-b0)/bp/4)*4),body=T-20;let S=[];
     {let run=[];const flush=()=>{const sz=[3,2,4,2];let i=0;while(run.length){const n=Math.min(run.length,sz[i++%sz.length]);const grp=run.splice(0,n); S.push({b:4,c:grp})}};
-      f.picks.forEach(p=>{if(p.t==='f'){run.push(p.k);return}flush();S.push({b:p.t==='w'?8:4,c:[p.k],tag:p.tag,ss:p.ss})});flush();
+      f.picks.forEach(p=>{const mv=p.mv&&PH[p.k]&&PH[p.k].lv;if(p.t==='f'&&!mv){run.push(p.k);return}flush();S.push({b:p.t==='w'||mv?8:4,c:[p.k],tag:p.tag,mv})});flush();
       let sum=S.reduce((a,s)=>a+s.b,0);
       // too long: shorten the longest shots first, then drop shots from the middle; too short: stretch every third shot
-      for(let guard=0;sum>body&&guard<2000;guard++){let mx=-1;S.forEach((s,i)=>{if(s.b>4&&(mx<0||s.b>S[mx].b))mx=i});
-        if(mx>=0){S[mx].b-=2;sum-=2}else{const r=S.splice(Math.floor(S.length/2),1)[0];sum-=r.b}}
+      for(let guard=0;sum>body&&guard<2000;guard++){let mx=-1;S.forEach((s,i)=>{if(s.b>(s.mv?6:4)&&(mx<0||s.b>S[mx].b))mx=i});
+        if(mx>=0){S[mx].b-=2;sum-=2}else{const r=S.splice(cutAt(S),1)[0];sum-=r.b}}
       for(let i=0,guard=0;sum<body&&S.length&&guard<2000;i=(i+3)%S.length,guard++){S[i].b+=2;sum+=2}
       if(sum>body&&S.length)S[S.length-1].b=Math.max(2,S[S.length-1].b-(sum-body))}
     const c=C[cc]||[cc,''];
@@ -1559,7 +1564,8 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
         h='<div class="fmend"><b>'+esc(TX(c[0]))+' '+esc(c[1])+'</b><div class="g">'+ends.filter((k,j)=>j%Math.max(1,Math.floor(ends.length/8))===0).slice(0,8).map((k,j)=>'<div class="fmc" style="animation-delay:'+(j*.08)+'s"><img alt="" data-k="'+esc(k)+'"></div>').join('')+'</div>'+
           esc(U('{n} days · {p} photos',{n:daysOf(cc),p:photosOf(cc)}))+(nx?'<br><small>'+esc(U('Next stop: {c}',{c:TX((C[nx.cc]||[nx.name])[0])}))+' '+esc((C[nx.cc]||[])[1]||'')+'</small>':'')+'</div>'}
       else{const L=LAY[s.c.length];
-        h=s.c.map((k,j)=>{const [x,y,w,hh]=L[j];return cell(k,{s:'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+hh+'%'+(j?';border-top:3px solid #111'+(x?';border-left:3px solid #111':''):'')+';animation-delay:'+(j*.12)+'s',sl:j>0},'kb',d)}).join('');
+        if(s.mv)h='<div class="fmc fmlv" style="left:0;top:0;width:100%;height:100%"><img alt="" data-k="'+esc(s.c[0])+'"><video muted playsinline preload="auto" data-k="'+esc(s.c[0])+'"></video></div>';
+        else h=s.c.map((k,j)=>{const [x,y,w,hh]=L[j];return cell(k,{s:'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+hh+'%'+(j?';border-top:3px solid #111'+(x?';border-left:3px solid #111':''):'')+';animation-delay:'+(j*.12)+'s',sl:j>0},'kb',d)}).join('');
         if(s.title)h+='<div class="fmt">'+esc(s.title)+' '+esc(s.sub||'')+'<small>'+esc(U('{n} days · {p} photos',{n:daysOf(cc),p:photosOf(cc)}))+'</small></div>';
         if(s.tag)h+='<div class="fmtag">'+esc(TX(s.tag))+'</div>';
         if(DDK.length&&!s.title){const k=DDK[(i*7+3)%DDK.length],cn=[['6%','8%'],['72%','10%'],['70%','70%'],['6%','68%']][i%4];
@@ -1568,7 +1574,12 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   // The first shots are fetched and decoded before Play is offered; the rest load in film order behind them, each
   // decoded well before its cut, so no cut waits on the network and the film starts in a moment.
   const AHEAD=6;
-  async function ready(el){const im=[...el.querySelectorAll('img[data-k]')];await Promise.all(im.map(async i=>{if(!i.getAttribute('src'))i.src=await still(i.dataset.k);if(i.decode)await i.decode().catch(()=>{})}));el._ok=1}
+  async function ready(el){const im=[...el.querySelectorAll('img[data-k]')];await Promise.all(im.map(async i=>{if(!i.getAttribute('src'))i.src=await still(i.dataset.k);if(i.decode)await i.decode().catch(()=>{})}));
+    const v=el.querySelector('video[data-k]');if(v&&!v.getAttribute('src')){const p=PH[v.dataset.k],u=p?await PK.live(v.dataset.k,p.v).catch(()=>''):'';
+      if(u){v.src=u;await new Promise(ok=>{if(v.readyState>=2)return ok();v.addEventListener('loadeddata',ok,{once:true});v.addEventListener('error',ok,{once:true});setTimeout(ok,4000)})}}
+    el._ok=1}
+  // a moving shot plays its Live Photo once from the cut and rests on the last frame; it stops with the film
+  function clip(el,go){const v=el&&el.querySelector('video[src]');if(!v)return;if(go){if(el._cut!==el){el._cut=el;try{v.currentTime=0}catch(e){}}v.play().then(()=>v.classList.add('pl')).catch(()=>{})}else v.pause()}
   async function prep(){const my=++token,els=[...st.querySelectorAll('.fmsh')];ov.disabled=true;ovt.textContent=U('Getting the photos ready…');
     await Promise.all([Promise.all(els.slice(0,AHEAD).map(ready)),song()]);if(my!==token)return;
     ov.disabled=false;ovt.textContent=U('Tap to play with sound');show(0);
@@ -1577,7 +1588,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   async function song(){const f=F[cur];if(cur in buf)return;buf[cur]=null;
     try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const ab=await (await fetch(f.song.url)).arrayBuffer();buf[cur]=await new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))}catch(e){buf[cur]=null}}
   function show(i){if(i===on)return;const els=st.querySelectorAll('.fmsh'),prev=els[on],nx=els[i];on=i;if(!nx)return;
-    nx.classList.add('on');    if(prev){setTimeout(()=>{if(prev!==els[on]){prev.classList.remove('on')}},320)}}
+    nx.classList.add('on');if(playing)clip(nx,1);if(prev){prev._cut=null;setTimeout(()=>{if(prev!==els[on]){prev.classList.remove('on');clip(prev,0);const v=prev.querySelector('video');if(v)v.classList.remove('pl')}},320)}}
   let wall=0;const now=()=>!playing?paused:src?AC.currentTime-t0:performance.now()/1000-wall;
   function tick(){const t=now(),f=F[cur],end=shots[shots.length-1].t1;bar.style.width=Math.min(100,t/end*100)+'%';
     if(mel&&!src){const [a,z]=LP(f);if(mel.currentTime>=z)mel.currentTime=a;mel.volume=Math.max(0,Math.min(1,(end+.4-t)/2.4))}
@@ -1595,8 +1606,8 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     else{src=null;wall=performance.now()/1000-at;
       // no Web Audio (or the song wouldn't decode): a plain audio element, looped on the same bars by the tick
       try{mel=mel||new Audio(f.song.url);mel.playsInline=true;const [a,z]=LP(f);mel.currentTime=at<z?at:a+((at-a)%(z-a));mel.volume=1;mel.play().catch(()=>{})}catch(e){mel=null}}
-    playing=true;ov.hidden=true;raf=requestAnimationFrame(tick)}
-  function stop(){paused=now();playing=false;cancelAnimationFrame(raf);try{src&&src.stop()}catch(e){}src=null;if(mel)mel.pause();ov.hidden=false}
+    playing=true;ov.hidden=true;clip(st.querySelectorAll('.fmsh')[on],1);raf=requestAnimationFrame(tick)}
+  function stop(){paused=now();playing=false;cancelAnimationFrame(raf);st.querySelectorAll('.fmsh video').forEach(v=>v.pause());try{src&&src.stop()}catch(e){}src=null;if(mel)mel.pause();ov.hidden=false}
   ov.addEventListener('click',()=>{if(ov.disabled)return;const end=shots[shots.length-1].t1;if(paused>=end||paused<=0){paused=0;on=-1;st.querySelectorAll('.fmsh.on').forEach(x=>x.classList.remove('on'))}start(paused)});
   st.addEventListener('click',e=>{if(e.target.closest('.fmov'))return;if(playing){stop();ovt.textContent=U('Tap to carry on')}});
   const sync=()=>{fm.classList.add('on','anime')};

@@ -6,7 +6,7 @@ incredible photos and memories that we'll look back on and be amazed by"). Proto
 
 | Piece | Where |
 |---|---|
-| Picks, song, beat | `familymap/films.json`: per country code, `cover`, `song` (`name`, `by`, `url`, `link`, `b0` first beat, `bp` seconds per beat, `len`) and `picks` in order: `k` photo file id, `t` = `w` wow (a big 8-beat shot), `f` fun (grouped into split-screen collages), `m` moment (4 beats); optional `tag` label. |
+| Picks, song, beat | `familymap/films.json`: per country code, `cover`, `song` (`name`, `by`, `url`, `link`, `b0` first beat, `bp` seconds per beat, `len`) and `picks` in order: `k` photo file id, `t` = `w` wow (a big 8-beat shot), `f` fun (grouped into split-screen collages), `m` moment (4 beats); optional `tag` label; `mv: 1` on a Live Photo makes it a moving shot of its own (8 beats): the clip plays once from the cut, muted, over its still, and rests on its last frame. When a film runs long, plain shots are dropped from the middle of the longest run of them, so moving and labelled shots stay. |
 | Build | `build.py` keeps only picks that are on the page (a film needs 12) and puts them in the page data as `D.films`. |
 | Player | `familymap/template.html` (`country films`): card, plan, painter, player. |
 | Test | `tests/layout/country-film.test.cjs` |
