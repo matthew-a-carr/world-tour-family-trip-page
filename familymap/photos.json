@@ -13640,5 +13640,62 @@
   "place": "near Mot",
   "p": "177ee1ffe2aa319605eaedad89c1990e",
   "v": "177ee1ff"
+ },
+ {
+  "id": "AYQzPbacT5wxOFcEeNG0ftK0xqlK",
+  "file": "775e05c9a0109dbe.jpg",
+  "taken": "2026-12-20T18:57:54",
+  "off": "+07:00",
+  "date": "2026-12-20",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAAAwBgCdASoUABsAPu1iq1AppSOisBgIATAdiUAWo1CQIAyjgA0bjSgSS7jm6r+E/KX2CLf1plwfqOQAAP3wMQ6mcr7fL9is6NWY1pgeBQaQLh5E+KPQGNTxk/pGgvKqPE+tsrwZgL3VggW42BvJByyrNK8BEmTO3rpw4UVjtRTzCvxPEnThBoyhSzughniyyKkQmtZmljndksebIFoDj/5yAP3IS8BShEQKA0CtMEmD82D4Z33uw5ny5wM2NjCQLJPe+b62Ecdod4s3KbjD9r+njMD67Yk+t6UBhlBKDKRU7RLXl00Z+mIMS5nOkt/1gzjamDlzlR0QTbMFNlUqFYwAAAA=",
+  "dhash": "6d0a4ee4b01a4233",
+  "added": "2026-12-20T14:32Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Mot",
+  "p": "cc157ce43d13163a49ff59ef534cd79b",
+  "v": "cc157ce4"
+ },
+ {
+  "id": "AQqh4DBzb6MYxUE2OAq61guA5Rm2",
+  "file": "6c5506f4a8639128.jpg",
+  "taken": "2026-12-20T18:59:23",
+  "off": "+07:00",
+  "date": "2026-12-20",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACwBQCdASoUABsAPu1qrFEppaQiqAqpMB2JZACdAdzrh3N+D76mUKAJMJ/xt+9rD7TCoM/QAAAA/ZeX9WePJRqRvqu/6YDKXitt41HLmn5MSwFaOa7dfqxghN2IPj1iazDeyfAcL26VwGRq5I7YeDyauRf/jfFy2jT/HeqbiwEaDNrcvcIxqR+WIcnM4kNoDxCAJ9AreW+1xMZuXeVipK6fXxKbYQ3c+wsX1xLli1ig41rPBnr7LwwbJ31AxlqWDtTtjbtinY9RpAPwv36AzfYBz0u+L3DaGMONi8hjHKxGHyDlAAA=",
+  "dhash": "87f168e9697f326a",
+  "added": "2026-12-20T14:32Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Mot",
+  "p": "649f38743ca60ccd82f5a14021a16510",
+  "v": "649f3874"
+ },
+ {
+  "id": "AVzT9yKxLIaPQkVBbhgIHqq9IlB0",
+  "file": "6949d994bd934b0a.jpg",
+  "taken": "2026-12-20T19:01:28",
+  "off": "+07:00",
+  "date": "2026-12-20",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAAAwBgCdASoUABsAPu1qqU8ppiOiMBgIATAdiWwAnRH/5dgi+wkKzR2yVO+4Oj5p0JbnRclBNxisiTQAAPwFvhJnl2rbvIlLdqj4pTMPdYDL5JP3ry+LDiC2B5vhvXWMI9Zo94O4TyrmneOfojRcwPFIqbiP8QJ1OYqM+f1g7k5q17tYzd6urJHdJaAe8nFPtLEuKF+l02tNC+bY1D8OL9W06MGmj7glAN+hL+JGkaRFjfff4m4YZxI0OsQiSd+UWmS3BdItRsa5OnF2eE4VoT5ySmDyvPX4hdllVgRhO/ii20qL0Zfu9QdW32thT8xINEX3aAd30dgAAA==",
+  "dhash": "633b4c4afa362bc3",
+  "added": "2026-12-20T14:32Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Mot",
+  "p": "c3fdf7912f35d81381c2fc8e6bd2418a",
+  "v": "c3fdf791"
  }
 ]
