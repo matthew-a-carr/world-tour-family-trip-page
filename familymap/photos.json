@@ -14675,5 +14675,68 @@
   "place": "near Ba",
   "p": "b28e699df2b89c534b040503a2e9486a",
   "v": "b28e699d"
+ },
+ {
+  "id": "AWKofnOeNXdYRwzZhnh/tgvYFom9",
+  "file": "07547cf90e6ef28d.jpg",
+  "taken": "2026-12-21T19:48:46",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBgCdASoUACQAPu1wrlMppiQipWmZMB2JQBbe+QcIAgTZvfPVJzwzFOGJNK9O8W7Ruumsk4tTCtBEl94NwAD+lDd9gc7vC4jg7ZjKRuKJx2dmUzw06zimvliLl59BCf2rCxWb60BaDfj2hOgZARFsaHCixaSMK5a6586vJF1bRirCNSkvW/NGZf8iXjVYIad6YtkD/Zuvyqkg5WNDXPAIukPgHoWYofT9NYL+1jBWKce3cfeFYlhKwZu52rgSSvd0CVvKqaF9MV9vL6mPYkqSHxil4UehpbLhhxFEVDYg/co36DAAAA==",
+  "dhash": "d07a70c7ecf83697",
+  "added": "2026-12-21T14:10Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Ba",
+  "p": "af61ea0b49a4b184fc99d346f8f59ffb",
+  "v": "af61ea0b",
+  "dur": 9,
+  "pv": "46545c0708762d9615b84b31fd3d4b31",
+  "video": "07547cf90e6ef28d.mp4"
+ },
+ {
+  "id": "AZbIyjCRmgGO3kXZF/s6nGp8XoSy",
+  "file": "df67e6476268268d.jpg",
+  "taken": "2026-12-21T19:58:49",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAABQBgCdASoUACQAPu1ip02ppaOiKq35MB2JYgCdMoSD2FiCa7U2faDWs5cXDgjBmHwGeGSsAINPnN2CMAD+UcKqQ/LH62T67fKMRDtu/Owz1j8x9C2VgZQPvcw8uH2IPD/LasQCftZdMEef6Dmyh0U2fJdWqi6emXhyqL3g1vzbjuV2u4jOvOcYS/ozN/ssyBXhhgrzm+CWS1cCsoI+ZA3NIl6VAwFFY4fHjMiRgNC3F6V9G3kMmQoPoB2BetijQB027v6qCgzBxM6vILPQO06lnQOCO0AxiEA+Y813JcqgdgAA",
+  "dhash": "90072ba76646e634",
+  "added": "2026-12-21T14:10Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Ba",
+  "p": "42e6116c29834ab611b988d4af5751be",
+  "v": "42e6116c",
+  "dur": 15,
+  "pv": "fc6246f121f596153b654131bfac3c7a",
+  "video": "df67e6476268268d.mp4"
+ },
+ {
+  "id": "Afg+wHmrDZBR0F6hVLCySOG6BuIK",
+  "file": "fd08c58d37b8f0aa.jpg",
+  "taken": "2026-12-21T20:03:07",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADQBQCdASoUABsAPu1ipk4ppaMiMBgMATAdiWQAnTKAAcTCbvwGY/nTZm71PvO6viz31sZQ+yIgAP7av3ZGYqG9qkQTh8TAh5XNb3l3X1Kjh3hq2Xf9MhKDr6fqt2gI+3x9XXWmYw/IKBpOSm6WmaNXOGZkVST0WgCo187QFWWF/q50B6flQbYIHkSoZgTOvrSZAWnkbX5F+wqaB24QT1VCQItnYsLC2bMepZxbp2wShR+D8EPCjMWTsMxeNqPw9E1wLnKbsRNajpyIYAAAAA==",
+  "dhash": "0618ec869eccf0c0",
+  "added": "2026-12-21T14:10Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Ba",
+  "p": "3825fc46fb99701493c237a634e7cf0b",
+  "v": "3825fc46"
  }
 ]
