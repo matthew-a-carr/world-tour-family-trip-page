@@ -1,0 +1,36 @@
+name: CodeQL
+# Code scanning for the Python tooling, the page's JavaScript (template, Functions, Worker) and the workflows.
+# Free on a public repo; results are under Security › Code scanning.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['familymap/**', 'media-*.json', 'docs/**', '**.md']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['familymap/**', 'media-*.json', 'docs/**', '**.md']
+  schedule:
+    - cron: '41 19 * * 1'  # Mondays 02:41 ICT, so new queries run even in a quiet week
+permissions:
+  contents: read
+  security-events: write
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

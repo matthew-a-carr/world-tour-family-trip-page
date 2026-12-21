@@ -17,9 +17,14 @@ on:
     - cron: '5 17 * * *'  # 00:05 ICT: rebuild so "today" moves on even when nothing was pushed (+ the daily layout tests)
 permissions:
   contents: read
+  actions: read  # the scope step looks up the last green run on this branch
+# One run per branch at a time. GitHub keeps only the newest waiting run and cancels the others; the scope step then
+# compares with the last green run, so a cancelled run's changes still get their layout tests and Terraform.
+# Branches also stop a running run when a newer push arrives (only the latest preview matters). main never does: a
+# cancelled Terraform apply or production deploy could leave things half-done.
 concurrency:
   group: cicd-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   check:
@@ -30,31 +35,41 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }  # the scope step compares with the commit before this push
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }  # the scope step compares with the last green run
       - name: What changed (which of the slow parts this run needs)
         id: scope
         env:
           EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
+          ACTOR: ${{ github.actor }}
+          BRANCH: ${{ github.ref_name }}
           FULL: ${{ inputs.full }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Data-only files: a change to these alone needs no browser layout tests (the daily run covers them).
           # Words on the page (captions, Vietnamese, day names, place lines) are NOT data: a longer line can push a doodle
           # onto text, so the nightly push runs the layout tests before it deploys (Matt, 12 Dec 2026).
           data='^(familymap/(photos|trail|live|live-fit|route|km-cache|potd|geo)\.json|media-[a-z0-9-]+\.json|docs/|[^/]+\.md$)'
+          # Compare with the last green run on this branch, not the commit before this push: when runs queue up, GitHub
+          # cancels the waiting ones, and their changes must not skip the layout tests or Terraform.
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci-cd.yml/runs?branch=$BRANCH&status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
           layout=true; infra=true
-          if [ "$EVENT" = workflow_dispatch ] && [ "$FULL" != true ]; then layout=false; infra=false
-          elif [ "$EVENT" = schedule ]; then infra=false
-          elif [ "$EVENT" = push ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
-            files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+          if [ "$FULL" = true ]; then :
+          elif [ -n "$base" ] && git cat-file -e "${base}^{commit}" 2>/dev/null && git merge-base --is-ancestor "$base" "$GITHUB_SHA"; then
+            files=$(git diff --name-only "$base" "$GITHUB_SHA")
             printf '%s\n' "$files" | grep -v '^$' | grep -qvE "$data" || layout=false
             printf '%s\n' "$files" | grep -qE '^(infra/|worker/|\.github/)' || infra=false
-          fi  # a new branch or a forced push has no "before": run everything
+          fi  # a new branch, a forced push or no green run yet: run everything
+          if [ "$EVENT" = schedule ]; then layout=true; fi  # the daily layout tests
+          echo "Compared with: ${base:-nothing (ran everything)}" >> "$GITHUB_STEP_SUMMARY"
+          # Dependabot's runs get no Actions secrets: no Terraform and no preview deploy (main runs both after merge).
+          if [ "$ACTOR" = 'dependabot[bot]' ]; then infra=false; deploy=false; else deploy=true; fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
           echo "layout=$layout" >> "$GITHUB_OUTPUT"; echo "infra=$infra" >> "$GITHUB_OUTPUT"
-          echo "Layout tests: $layout · Terraform: $infra" >> "$GITHUB_STEP_SUMMARY"
+          echo "Layout tests: $layout · Terraform: $infra · Deploy: $deploy" >> "$GITHUB_STEP_SUMMARY"
       - uses: astral-sh/setup-uv@v10.4.2  # no floating v10 tag upstream
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '22' }
       - name: Python env (uv, Python from .python-version)
         run: uv sync --locked
@@ -73,7 +88,7 @@ jobs:
       - name: Browser for the layout tests (kept between runs)
         if: steps.scope.outputs.layout == 'true'
         id: pw
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-1.63.0-${{ runner.os }}
@@ -86,18 +101,19 @@ jobs:
           PW_CACHED: ${{ steps.pw.outputs.cache-hit }}
         run: |
           echo "::group::ffmpeg"
-          APT='-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30'
-          command -v ffmpeg || (sudo apt-get $APT update -qq && sudo apt-get $APT install -y -qq ffmpeg)
+          # Timeouts for every apt call in this step, playwright install-deps included.
+          echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/99timeouts >/dev/null
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           echo "::endgroup::"
           npm i --no-save --no-package-lock playwright@1.63.0
           if [ "$PW_CACHED" = true ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
           node --test tests/layout/doodles-clear.test.cjs tests/layout/feed-layers.test.cjs tests/layout/stats-align.test.cjs tests/layout/live-photos.test.cjs tests/layout/map-icons.test.cjs tests/layout/lazy-feed.test.cjs tests/layout/stays-current.test.cjs tests/layout/new-photos-jump.test.cjs tests/layout/video-switch.test.cjs tests/layout/photo-retry.test.cjs tests/layout/photo-zoom.test.cjs tests/layout/country-film.test.cjs
       - name: Keep site/ for the deploy job (only when Terraform runs first)
         if: steps.scope.outputs.infra == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: site, path: site/, include-hidden-files: true, retention-days: 7 }
       - name: Deploy
-        if: steps.scope.outputs.infra != 'true'
+        if: steps.scope.outputs.infra != 'true' && steps.scope.outputs.deploy == 'true'
         uses: ./.github/actions/deploy
 
   infra:
@@ -117,8 +133,8 @@ jobs:
     defaults:
       run: { working-directory: infra }
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
         with: { terraform_version: '1.17.3', terraform_wrapper: false }
       - name: Secrets present
         run: |
@@ -150,10 +166,10 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with: { name: site, path: site/ }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '22' }
       - uses: astral-sh/setup-uv@v10.4.2
       - uses: ./.github/actions/deploy

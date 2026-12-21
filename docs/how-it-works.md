@@ -5,7 +5,7 @@ Mermaid diagrams of the whole flow: [architecture.md](architecture.md).
 
 ```
 iCloud shared album
-  │  album watcher Worker (Cloudflare, every 30 min): count + newest item changed?
+  │  album watcher Worker (Cloudflare, every 5 min): count + newest item changed?
   ▼  repository_dispatch album-changed
 GitHub Actions album-sync.yml: uv run ingest
   │  new items → 2048 px WebP / 1080p video (no EXIF/GPS) → R2 bucket family-trip-media
@@ -25,8 +25,10 @@ Claude nightly job (23:03 ICT): captions + Vietnamese in the Claude project → 
 | Build | `uv run build-site` (`src/family_site/fm/`) | Started as a port of the project's `family-map/build.py` (the repo is now the master). Runs in CI. `site/index.html` and `site/geo.json` are build output and not committed. |
 | Media | R2 bucket `family-trip-media` | One object per photo/video, key = 32 hex (artifact asset id for older items, `sha256(content)[:32]` for new ones). Never in git. |
 | Media server | `functions/_blob/[id].js` | Serves `/_blob/<id>` from R2 with Range support and year-long `immutable` caching. |
-| Album watcher | `worker/src/index.js`, Terraform `infra/worker.tf` (cron every 30 min) | Reads the album's item count and newest item (no downloads). Any change is sent to GitHub as `repository_dispatch` `album-changed` at the next check. Needs the `WORKER_GITHUB_TOKEN` secret; without it the change is held and sent once the token is added. State in R2 `_state/album-watch.json`. |
+| Album watcher | `worker/src/index.js`, Terraform `infra/worker.tf` (cron every 5 min) | Reads the album's item count and newest item (no downloads). Any change is sent to GitHub as `repository_dispatch` `album-changed` at the next check. Needs the `WORKER_GITHUB_TOKEN` secret; without it the change is held and sent once the token is added. State in R2 `_state/album-watch.json`. |
 | Album sync | `.github/workflows/album-sync.yml` → `uv run ingest` | Adds new album items (late uploads land on the day they were taken), drops removed ones, swaps in Photos edits (a new Live Photo key frame, crop or filter: the asset's edited still and clip; if an edited copy sits beside the original, the newest copy wins), hides only an identical re-upload (same look, taken within 2 s), commits, then starts CI/CD. Safe to repeat; one run at a time. |
+| Photo check | `.github/workflows/photo-check.yml` → `uv run check-photos` | Nightly at 04:37 ICT (or by hand): a HEAD request through `/_blob/` for every photo, video and Live Photo clip in `photos.json` and `live.json` (~1,300 now). Fails, naming each item's date and file, if one is missing, empty or the wrong type; GitHub then emails Matt. No secrets. |
+| Prune media | `.github/workflows/prune-media.yml` → `uv run prune-media` | Daily at 03:47 ICT (or by hand, dry run by default): lists the media bucket and every R2 key named under `familymap/` on `main` and every other branch. An object no branch uses (an older render, an item taken out of the album) is marked in `_state/prune-marks.json`, then deleted once it has stayed unused for 14 days and was uploaded over 14 days ago. Never touches `_state/`. Stops without deleting if a run would remove more than 10% of the bucket, unless a manual run confirms the exact count. Logs only hash keys and sizes. |
 | Nightly words | `uv run run-lock`, `day-photos`, `places-fill`, `day-names`, `captions`, `i18n-set` (`src/family_site/job/`, Claude nightly job) | One run at a time; what album sync added since the last run, and a day's pictures fetched from the site to look at; a place the route has gained saved to the project's places file; day names from the plan with other people's names left out; captions and place lines checked for anything the public page must not say; translations saved without replacing one that exists. They read and write the Claude project's `family-map/` folder, never this repo. |
 | Nightly inputs | `uv run sync-inputs` (Claude nightly job) | Copies places, captions, Vietnamese, geo, photo of the day from the Claude project (not the template: the repo's is the master); writes the sanitised route (transport emoji only) and day names. |
 | Route between nightlies | `uv run sync-inputs --route` (6:41 brief, step 2c) | Right after the brief rebuilds route.json from the Route tab, writes only the sanitised `familymap/route.json` and pushes it, so a booking made in the evening is on the map that morning, not the next night. |
@@ -72,16 +74,32 @@ One `check` job does the lot on an ordinary run (kept short so a change is live 
 | Step | When |
 |---|---|
 | `uv sync --locked`, ruff, pytest, `uv run build-site`, `uv run check-site`, Function and Worker tests | every run |
-| Browser layout + Live Photos tests (`tests/layout/`) | when anything but data changed (template, doodles, build code, tests, workflows, and the words on the page: captions, Vietnamese, day names, place lines, so the nightly push is tested before it deploys), on the daily 00:05 rebuild, on a new branch, or a hand-started run with **full** ticked. Not on data-only pushes (photo list, Live Photo lists, route, km cache, photo of the day, docs) or album sync |
+| Browser layout + Live Photos tests (`tests/layout/`) | when anything but data changed (template, doodles, build code, tests, workflows, and the words on the page: captions, Vietnamese, day names, place lines, so the nightly push is tested before it deploys), on the daily 00:05 rebuild, on a new branch, or a hand-started run with **full** ticked. Not when only data changed (photo list, Live Photo lists, route, km cache, photo of the day, docs), as on most album syncs |
 | Deploy (`.github/actions/deploy`): preview on a branch (URL in the run summary), production on `main`, then `notify-photos` | every run, in the `check` job |
-| Terraform (`infra` job: plan on branches, apply on `main`), then a separate `deploy` job | only when `infra/`, `worker/` or `.github/` changed, on a new branch, or **full** |
+| Terraform (`infra` job: plan on branches, apply on `main`), then a separate `deploy` job | only when `infra/`, `worker/` or `.github/` changed, on a new branch, or **full** (not on the 00:05 rebuild unless one of those changed) |
+| Dependabot branches | checks, tests and browser tests only: Dependabot's runs get no Actions secrets, so no Terraform and no preview deploy (both run on `main` after the merge) |
 
-The first step of the run ("What changed") decides and writes "Layout tests: … · Terraform: …" in the run summary.
+The first step of the run ("What changed") compares this commit with the last green CI/CD run on the same branch and
+writes "Layout tests: … · Terraform: …" and the commit it compared with in the run summary. Comparing with the last
+green run, not the previous push, matters because of how runs queue: one run per branch at a time, and GitHub keeps
+only the newest waiting run and cancels the others (an album sync often replaces a waiting nightly or code push). The
+newer run then still tests and applies everything the cancelled ones would have. A failed run's changes are also
+covered again by the next run.
+
+On a branch a newer push also stops the running run (only the latest preview matters). `main` never stops a running
+run: a half-done Terraform apply (the R2 state has no lock) or production deploy is worse than waiting a few minutes.
+Album sync is one run at a time across the repo and never stops a running ingest; a waiting one that gets replaced
+loses nothing, because each ingest compares the whole album with `photos.json`.
 A photo update takes about 2 runner minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
 
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
   in the run summary (`https://<branch-with-dashes>.world-tour-family-trip-page.pages.dev`). Merge to `main` after Matt says go.
   `familymap/template.html` is the master (the Claude artifact became a "we've moved" page on 10 Dec 2026).
+- **Dependabot** (`.github/dependabot.yml`): one grouped pull request a week (Mondays 06:00 ICT) for GitHub Actions
+  (`ci(deps): …`) and one for uv packages (`build(deps): …`), plus security updates as soon as GitHub knows of one.
+  Merge when CI is green.
+- **CodeQL** (`.github/workflows/codeql.yml`): code scanning of the Python, the JavaScript (template, Functions, Worker) and
+  the workflows on pushes to `main` that change code, on pull requests and weekly. Results: Security › Code scanning.
 - Infrastructure lives only in `infra/` (Terraform). The one DNS record (`world-tour` CNAME on Vercel) is managed with Claude's Vercel connector.
 
 ## Nightly Claude job (captions and Vietnamese stay in Claude, Matt 9 Dec 2026)

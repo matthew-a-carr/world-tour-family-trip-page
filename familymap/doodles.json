@@ -24,7 +24,8 @@
  "flipflops": {"countries": ["*"], "words": ["beach", "pool", "island", "flip flops", "sand", "resort"], "days": ["2026-12-09"], "anim": "hop"},
  "hairpin":  {"countries": ["*"], "words": ["pass", "hairpin", "ma pi leng", "road trip", "loop", "switchback", "winding", "serpentine"], "days": ["2026-12-06", "2026-12-07"]},
  "hat":      {"countries": ["vn", "kh", "la"], "words": ["rice", "boat", "trang an", "ninh binh", "countryside", "river", "caves", "village", "loop"]},
- "heart":    {"countries": ["*"], "words": ["selfie", "love", "heart", "honeymoon", "anniversary", "viewpoint"], "days": ["2026-12-03", "2026-12-05"], "anim": "hop"},
+ "heart":    {"countries": ["*"], "words": ["selfie", "love", "heart", "honeymoon", "anniversary", "viewpoint"], "days": ["2026-12-03", "2026-12-05", "2026-12-21", "2026-12-22"], "anim": "hop"},
+ "ten":      {"countries": ["*"], "words": ["10th anniversary", "ten years", "10 years"], "days": ["2026-12-21", "2026-12-22"], "anim": "hop"},
  "helmet":   {"countries": ["*"], "words": ["pillion", "moped", "motorbike", "scooter", "easy rider", "loop", "helmet", "ride"], "days": ["2026-12-05", "2026-12-06", "2026-12-07"]},
  "hills":    {"countries": ["*"], "words": ["mountain", "mountains", "pass", "hike", "trek", "loop", "caves", "peaks", "limestone", "valley", "climb"]},
  "hoianboat": {"countries": ["vn"], "words": ["hoi an", "hội an", "thu bon", "lantern boat", "boat", "river"], "days": ["2026-12-11"], "anim": "sway"},
@@ -61,5 +62,8 @@
  "cake":     {"countries": ["*"], "words": ["cake", "cakes", "dessert", "pudding", "bakery", "birthday", "sweet"], "days": ["2026-12-13"]},
  "cablecar": {"countries": ["*"], "words": ["cable car", "cable-car", "gondola", "hon thom", "sun world", "ba na"], "days": ["2026-12-16"], "anim": "sway"},
  "castle":   {"countries": ["*"], "words": ["castle", "castles", "theme park", "fairytale", "palace"], "days": ["2026-12-18"]},
- "turtle":   {"countries": ["*"], "words": ["turtle", "turtles", "sea turtle", "aquarium"], "days": ["2026-12-18"], "anim": "hop"}
+ "turtle":   {"countries": ["*"], "words": ["turtle", "turtles", "sea turtle", "aquarium"], "days": ["2026-12-18"], "anim": "hop"},
+ "xmastree": {"countries": ["*"], "words": ["christmas", "xmas", "christmas tree", "gingerbread", "santa", "festive"], "days": ["2026-12-20"], "anim": "sway"},
+ "tunnel":   {"countries": ["vn"], "words": ["tunnel", "tunnels", "cu chi", "hatch", "trapdoor", "underground"], "days": ["2026-12-21"]},
+ "pizza":    {"countries": ["*"], "words": ["pizza", "pizzas", "slice"], "days": ["2026-12-21"]}
 }

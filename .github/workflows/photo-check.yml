@@ -1,0 +1,24 @@
+name: Photo check
+# Every night: ask the live page for every photo, video and Live Photo clip in familymap/ and fail if any is missing,
+# empty or the wrong type (uv run check-photos). A HEAD request each, through the page's /_blob/ Function; no secrets.
+on:
+  schedule:
+    - cron: '37 21 * * *'  # 04:37 ICT, after the 03:17 recovery album sync
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: photo-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: astral-sh/setup-uv@v10.4.2  # no floating v10 tag upstream
+      - run: uv sync --locked --no-dev
+      - name: Every listed photo, video and clip loads from R2
+        run: uv run --no-sync check-photos | tee -a "$GITHUB_STEP_SUMMARY"
