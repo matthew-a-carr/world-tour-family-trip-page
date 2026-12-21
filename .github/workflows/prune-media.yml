@@ -1,10 +1,10 @@
 name: Prune media
-# Weekly: delete R2 media that no branch of the page uses any more (uv run prune-media). An unused object is marked
+# Daily: delete R2 media that no branch of the page uses any more (uv run prune-media). An unused object is marked
 # first and deleted only after 14 days still unused; a run that would delete more than 10% of the bucket stops.
 # Prints only content-hash keys and sizes.
 on:
   schedule:
-    - cron: '47 20 * * 0'  # Mondays 03:47 ICT, after the 03:17 recovery album sync
+    - cron: '47 20 * * *'  # 03:47 ICT, after the 03:17 recovery album sync
   workflow_dispatch:
     inputs:
       dry_run:
