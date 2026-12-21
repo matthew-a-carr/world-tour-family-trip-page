@@ -1,6 +1,6 @@
 # Storage and limits
 
-Checked 9 Dec 2026. Re-check the official pages before relying on a number.
+Checked 9 Dec 2026 (R2 figures 21 Dec 2026). Re-check the official pages before relying on a number.
 
 ## Why this repo exists
 The Claude artifact allows **1 GB and 5,000 uploaded files per artifact**, the same on every Claude plan
@@ -12,7 +12,7 @@ Week one of the trip (2–8 Dec) used 79 MB / 210 files, about 11 MB and 30 file
 
 | Limit | Value | Our use |
 |---|---|---|
-| R2 storage | 10 GB-month free, then $0.015/GB-month | ~4–5 GB for the whole trip |
+| R2 storage | 10 GB-month free, then $0.015/GB-month ($0.0185 from 15 Mar 2027) | ~100 MB a day: about 40 GB by Jan 2028, ~$0.60 a month by then |
 | R2 writes (Class A) | 1M/month free | ~1,000/month (one per new photo) |
 | R2 reads (Class B) | 10M/month free | one per photo view not already cached |
 | R2 egress | Free | |
@@ -27,7 +27,9 @@ Sources: [Pages limits](https://developers.cloudflare.com/pages/platform/limits/
 
 ## Watch points
 - **Functions quota:** the page caches photos by content in the browser and `/_blob/` responses are `immutable`, so repeat visits don't count. A very busy day (many first-time visitors scrolling all photos) is the only risk; if it ever bites, serve R2 through a public custom domain instead of the Function.
-- **R2 over 10 GB:** only if the pace doubles; cost would still be cents a month.
+- **R2 over 10 GB:** expected around Mar 2027 at ~100 MB a day; cost stays cents a month. `prune-media` deletes
+  media no branch uses (older renders, items taken out of the album) after 14 days unused, so only what the page
+  shows is paid for.
 - **Quality differs from the artifact (Matt, 9 Dec 2026), same URLs:** the artifact keeps 720p videos (CRF 28) and 1080 px
   WebP q80 photos. For Cloudflare, `uv run video-1080` re-encodes each video from the album ORIGINAL to 1080p H.264
   (short side 1080, CRF 22 capped at 5 Mbit/s, HDR tone-mapped, ≤90 s, all metadata incl. location stripped and
