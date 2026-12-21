@@ -30,6 +30,7 @@ doodle-sheet = "family_site.doodle_sheet:main"
 notify-photos = "family_site.notify:main"
 live-photos = "family_site.live:main"
 check-photos = "family_site.check_photos:main"
+prune-media = "family_site.prune:main"
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.14"]
