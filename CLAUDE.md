@@ -37,6 +37,8 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   log the album token or address.
 - **The nightly job's steps are `jobs/family-page.md`** (instructions only, 25 KB at most; change them by pull request,
   never in the Claude project folder, whose `travel-plan/jobs/family-page.md` is only a pointer here).
+- **Claude skills** for this page live with the trip plugin in the private world-trip-tools repo (`plugins/trip/skills/`),
+  changed only by pull request there; never as a claude.ai account skill, and never in this repo.
 - Keep `docs/` current when setup, limits or the pipeline change. UK spelling.
 - **Commit messages: Conventional Commits 1.0.0** (Matt, 14 Dec; https://www.conventionalcommits.org/en/v1.0.0/), for
   every commit and PR title, by people, Claude sessions, scheduled jobs and workflows. `type(scope): summary`: lower-case
