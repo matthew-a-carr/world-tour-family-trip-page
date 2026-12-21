@@ -72,12 +72,22 @@ One `check` job does the lot on an ordinary run (kept short so a change is live 
 | Step | When |
 |---|---|
 | `uv sync --locked`, ruff, pytest, `uv run build-site`, `uv run check-site`, Function and Worker tests | every run |
-| Browser layout + Live Photos tests (`tests/layout/`) | when anything but data changed (template, doodles, build code, tests, workflows, and the words on the page: captions, Vietnamese, day names, place lines, so the nightly push is tested before it deploys), on the daily 00:05 rebuild, on a new branch, or a hand-started run with **full** ticked. Not on data-only pushes (photo list, Live Photo lists, route, km cache, photo of the day, docs) or album sync |
+| Browser layout + Live Photos tests (`tests/layout/`) | when anything but data changed (template, doodles, build code, tests, workflows, and the words on the page: captions, Vietnamese, day names, place lines, so the nightly push is tested before it deploys), on the daily 00:05 rebuild, on a new branch, or a hand-started run with **full** ticked. Not when only data changed (photo list, Live Photo lists, route, km cache, photo of the day, docs), as on most album syncs |
 | Deploy (`.github/actions/deploy`): preview on a branch (URL in the run summary), production on `main`, then `notify-photos` | every run, in the `check` job |
-| Terraform (`infra` job: plan on branches, apply on `main`), then a separate `deploy` job | only when `infra/`, `worker/` or `.github/` changed, on a new branch, or **full** |
+| Terraform (`infra` job: plan on branches, apply on `main`), then a separate `deploy` job | only when `infra/`, `worker/` or `.github/` changed, on a new branch, or **full** (not on the 00:05 rebuild unless one of those changed) |
 | Dependabot branches | checks, tests and browser tests only: Dependabot's runs get no Actions secrets, so no Terraform and no preview deploy (both run on `main` after the merge) |
 
-The first step of the run ("What changed") decides and writes "Layout tests: … · Terraform: …" in the run summary.
+The first step of the run ("What changed") compares this commit with the last green CI/CD run on the same branch and
+writes "Layout tests: … · Terraform: …" and the commit it compared with in the run summary. Comparing with the last
+green run, not the previous push, matters because of how runs queue: one run per branch at a time, and GitHub keeps
+only the newest waiting run and cancels the others (an album sync often replaces a waiting nightly or code push). The
+newer run then still tests and applies everything the cancelled ones would have. A failed run's changes are also
+covered again by the next run.
+
+On a branch a newer push also stops the running run (only the latest preview matters). `main` never stops a running
+run: a half-done Terraform apply (the R2 state has no lock) or production deploy is worse than waiting a few minutes.
+Album sync is one run at a time across the repo and never stops a running ingest; a waiting one that gets replaced
+loses nothing, because each ingest compares the whole album with `photos.json`.
 A photo update takes about 2 runner minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
 
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
