@@ -32,7 +32,7 @@ test('a failed or broken photo download is tried again until the photo shows', a
       await p.goto(`http://127.0.0.1:${s.address().port}/`);
       await p.waitForFunction(() => document.querySelector('.sl img'), null, { timeout: 8000 });
       await p.waitForTimeout(500);
-      const k = await p.evaluate(() => document.querySelector('.sl[data-k]').dataset.k);
+      const k = await p.evaluate(() => document.querySelector('.sl[data-k] img').closest('.sl').dataset.k); // the first photo, not a video
       await p.waitForFunction((key) => { const i = document.querySelector('.sl[data-k="' + key + '"] img'); return i && i.classList.contains('ld'); }, k, { timeout: 12000 })
         .catch(() => assert.fail(`${mode}: the first photo stayed a blur after its download went wrong (${JSON.stringify([...seen.entries()].slice(0, 3))})`));
       assert.ok([...seen.values()].some((n) => n >= 2), `${mode}: a photo was asked for again`);
