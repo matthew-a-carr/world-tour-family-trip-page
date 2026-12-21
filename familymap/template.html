@@ -1544,16 +1544,16 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   const urls={};
   const kbv=()=>{const r=()=>(Math.random()*6-3).toFixed(1)+'%';return '--x0:'+r()+';--y0:'+r()+';--x1:'+r()+';--y1:'+r()};
   // shot plan from the picks: wow = one big shot, fun runs = collages, moments = one shot; scaled to the film's length
-  // the shot to drop when the film runs long: the middle of the longest run of plain shots (no moving Live Photo, no
-  // label), so cuts spread through the film and the moving and labelled moments stay
-  function cutAt(S){let best=[Math.floor(S.length/2),0],st=-1;S.concat([{mv:1}]).forEach((s,i)=>{const plain=!s.mv&&!s.tag;
+  // the shot to drop when the film runs long: the middle of the longest run of plain single shots (no moving Live
+  // Photo, label or split-screen), so cuts spread through the film and the moving, labelled and collage shots stay
+  function cutAt(S){let best=[Math.floor(S.length/2),0],st=-1;S.concat([{mv:1}]).forEach((s,i)=>{const plain=!s.mv&&!s.tag&&s.c.length<2;
       if(plain&&st<0)st=i;if(!plain&&st>=0){if(i-st>best[1])best=[st+Math.floor((i-st)/2),i-st];st=-1}});return best[0]}
   function plan(f,cc){const b0=f.song.b0,bp=f.song.bp,L=lenOf(cc),T=Math.max(48,Math.round((L-b0)/bp/4)*4),body=T-20;let S=[];
     {let run=[];const flush=()=>{const sz=[3,2,4,2];let i=0;while(run.length){const n=Math.min(run.length,sz[i++%sz.length]);const grp=run.splice(0,n); S.push({b:4,c:grp})}};
       f.picks.forEach(p=>{const mv=p.mv&&PH[p.k]&&PH[p.k].lv;if(p.t==='f'&&!mv){run.push(p.k);return}flush();S.push({b:p.t==='w'||mv?8:4,c:[p.k],tag:p.tag,mv})});flush();
       let sum=S.reduce((a,s)=>a+s.b,0);
       // too long: shorten the longest shots first, then drop shots from the middle; too short: stretch every third shot
-      for(let guard=0;sum>body&&guard<2000;guard++){let mx=-1;S.forEach((s,i)=>{if(s.b>(s.mv?6:4)&&(mx<0||s.b>S[mx].b))mx=i});
+      for(let guard=0;sum>body&&guard<2000;guard++){let mx=-1;S.forEach((s,i)=>{if(s.b>4&&(mx<0||s.b>S[mx].b))mx=i});
         if(mx>=0){S[mx].b-=2;sum-=2}else{const r=S.splice(cutAt(S),1)[0];sum-=r.b}}
       for(let i=0,guard=0;sum<body&&S.length&&guard<2000;i=(i+3)%S.length,guard++){S[i].b+=2;sum+=2}
       if(sum>body&&S.length)S[S.length-1].b=Math.max(2,S[S.length-1].b-(sum-body))}
@@ -1618,11 +1618,16 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     if(t>=end+.4){stop();ovt.textContent=U('Play again');return}if(playing)raf=requestAnimationFrame(tick)}
   // iPhone: page audio obeys the silent switch unless the session says it is playback, like a video (Safari 17+)
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  let mel=null;const LP=(f,dur)=>[f.song.b0+8*f.song.bp,f.song.b0+Math.floor((Math.min(dur||f.song.len,f.song.len)-f.song.b0-1)/f.song.bp/4)*4*f.song.bp];
+  let mel=null;const LP=(f,dur)=>f.song.lz?[f.song.la,f.song.lz]:[f.song.b0+8*f.song.bp,f.song.b0+Math.floor((Math.min(dur||f.song.len,f.song.len)-f.song.b0-1)/f.song.bp/4)*4*f.song.bp];
   function start(at){const f=F[cur],b=buf[cur],end=shots[shots.length-1].t1;cancelAnimationFrame(raf);
     if(AC&&b&&b[0]){try{AC.resume()}catch(e){}
       gain=AC.createGain();gain.connect(AC.destination);const T=AC.currentTime;gain.gain.setValueAtTime(1,T);gain.gain.setValueAtTime(1,T+Math.max(0,end-at-2));gain.gain.linearRampToValueAtTime(0,T+end-at+.4);
-      src=srcs=[];M=mix(f,end);lay(at);t0=T-at}
+      src=srcs=[];M=mix(f,end);const g=f.songs[0];
+      if(f.songs.length===1&&g.lz){
+        // one song: a gapless loop between two matching points of the preview (la, lz), so the repeat doesn't jump
+        const s1=AC.createBufferSource();s1.buffer=b[0];s1.loop=true;s1.loopStart=g.la;s1.loopEnd=g.lz;s1.connect(gain);
+        s1.start(T,at<g.lz?at:g.la+((at-g.la)%(g.lz-g.la)));srcs.push(s1);M=[{i:0,T:0,dur:end+1}]}
+      else lay(at);t0=T-at}
     else{src=null;wall=performance.now()/1000-at;
       // no Web Audio (or the song wouldn't decode): a plain audio element, looped on the same bars by the tick
       try{mel=mel||new Audio(f.song.url);mel.playsInline=true;const [a,z]=LP(f);mel.currentTime=at<z?at:a+((at-a)%(z-a));mel.volume=1;mel.play().catch(()=>{})}catch(e){mel=null}}

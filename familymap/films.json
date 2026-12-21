@@ -1,5 +1,5 @@
 {
- "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label. songs = Apple Music 30 s previews mixed on the beat in order (the first sets the beat), chosen by Matt; b0 first beat, bp seconds per beat. Length grows with the photos (about 1 s per 12, 30-90 s).",
+ "_about": "Country films (Matt 19 Dec 2026): a beat-cut film of the best moments each time we leave a country. picks = photo file ids in order, t = w (wow, a big shot), f (fun, grouped into collages), m (moment); tag = a short label. songs = Apple Music 30 s previews mixed on the beat in order (the first sets the beat), chosen by Matt; b0 first beat, bp seconds per beat; la/lz = where a single song loops (two points that sound alike, whole phrases apart). Length grows with the photos (about 1 s per 12, 30-90 s).",
  "vn": {
   "cover": "a70529b3becd41db",
   "songs": [
@@ -10,7 +10,9 @@
     "link": "https://music.apple.com/album/born-again-bonus-track/6828041299?i=6828041905",
     "b0": 0.1509,
     "bp": 0.32141,
-    "len": 29.98
+    "len": 29.98,
+    "la": 5.9275,
+    "lz": 26.507
    }
   ],
   "picks": [
@@ -319,6 +321,59 @@
    {
     "k": "68e25af339eff95b",
     "t": "m"
+   },
+   {
+    "k": "ef0c1d24f19257b5",
+    "t": "f"
+   },
+   {
+    "k": "775e05c9a0109dbe",
+    "t": "f"
+   },
+   {
+    "k": "6949d994bd934b0a",
+    "t": "f"
+   },
+   {
+    "k": "d88be02b2aed209f",
+    "t": "w",
+    "tag": "Saigon"
+   },
+   {
+    "k": "5db7945e249e0bb4",
+    "t": "m"
+   },
+   {
+    "k": "669aca82c9759420",
+    "t": "m",
+    "tag": "Cu Chi tunnels"
+   },
+   {
+    "k": "a7cc37f34c1a034a",
+    "t": "f"
+   },
+   {
+    "k": "14d6c2e3ee0939c1",
+    "t": "w"
+   },
+   {
+    "k": "83dca21987aad6ca",
+    "t": "f"
+   },
+   {
+    "k": "53eebbc671c5327d",
+    "t": "m",
+    "tag": "10 years ❤️",
+    "mv": 1
+   },
+   {
+    "k": "241fd7d69940240d",
+    "t": "m",
+    "mv": 1
+   },
+   {
+    "k": "fd08c58d37b8f0aa",
+    "t": "w"
    }
   ]
  }
