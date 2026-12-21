@@ -17,9 +17,14 @@ on:
     - cron: '5 17 * * *'  # 00:05 ICT: rebuild so "today" moves on even when nothing was pushed (+ the daily layout tests)
 permissions:
   contents: read
+  actions: read  # the scope step looks up the last green run on this branch
+# One run per branch at a time. GitHub keeps only the newest waiting run and cancels the others; the scope step then
+# compares with the last green run, so a cancelled run's changes still get their layout tests and Terraform.
+# Branches also stop a running run when a newer push arrives (only the latest preview matters). main never does: a
+# cancelled Terraform apply or production deploy could leave things half-done.
 concurrency:
   group: cicd-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   check:
@@ -31,27 +36,33 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }  # the scope step compares with the commit before this push
+        with: { fetch-depth: 0 }  # the scope step compares with the last green run
       - name: What changed (which of the slow parts this run needs)
         id: scope
         env:
           EVENT: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
-          BEFORE: ${{ github.event.before }}
+          BRANCH: ${{ github.ref_name }}
           FULL: ${{ inputs.full }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Data-only files: a change to these alone needs no browser layout tests (the daily run covers them).
           # Words on the page (captions, Vietnamese, day names, place lines) are NOT data: a longer line can push a doodle
           # onto text, so the nightly push runs the layout tests before it deploys (Matt, 12 Dec 2026).
           data='^(familymap/(photos|trail|live|live-fit|route|km-cache|potd|geo)\.json|media-[a-z0-9-]+\.json|docs/|[^/]+\.md$)'
+          # Compare with the last green run on this branch, not the commit before this push: when runs queue up, GitHub
+          # cancels the waiting ones, and their changes must not skip the layout tests or Terraform.
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci-cd.yml/runs?branch=$BRANCH&status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
           layout=true; infra=true
-          if [ "$EVENT" = workflow_dispatch ] && [ "$FULL" != true ]; then layout=false; infra=false
-          elif [ "$EVENT" = schedule ]; then infra=false
-          elif [ "$EVENT" = push ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
-            files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+          if [ "$FULL" = true ]; then :
+          elif [ -n "$base" ] && git cat-file -e "${base}^{commit}" 2>/dev/null && git merge-base --is-ancestor "$base" "$GITHUB_SHA"; then
+            files=$(git diff --name-only "$base" "$GITHUB_SHA")
             printf '%s\n' "$files" | grep -v '^$' | grep -qvE "$data" || layout=false
             printf '%s\n' "$files" | grep -qE '^(infra/|worker/|\.github/)' || infra=false
-          fi  # a new branch or a forced push has no "before": run everything
+          fi  # a new branch, a forced push or no green run yet: run everything
+          if [ "$EVENT" = schedule ]; then layout=true; fi  # the daily layout tests
+          echo "Compared with: ${base:-nothing (ran everything)}" >> "$GITHUB_STEP_SUMMARY"
           # Dependabot's runs get no Actions secrets: no Terraform and no preview deploy (main runs both after merge).
           if [ "$ACTOR" = 'dependabot[bot]' ]; then infra=false; deploy=false; else deploy=true; fi
           echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
@@ -90,8 +101,9 @@ jobs:
           PW_CACHED: ${{ steps.pw.outputs.cache-hit }}
         run: |
           echo "::group::ffmpeg"
-          APT='-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30'
-          command -v ffmpeg || (sudo apt-get $APT update -qq && sudo apt-get $APT install -y -qq ffmpeg)
+          # Timeouts for every apt call in this step, playwright install-deps included.
+          echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/99timeouts >/dev/null
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           echo "::endgroup::"
           npm i --no-save --no-package-lock playwright@1.63.0
           if [ "$PW_CACHED" = true ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
