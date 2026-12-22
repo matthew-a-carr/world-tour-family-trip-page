@@ -14,6 +14,7 @@ from family_site.film import look
 from family_site.film.look import BOIL, INK, RED, H, W
 from family_site.paths import DATA
 
+HEADING = {"plane": -42.0, "aeroplane": -12.0}  # which way each doodle points as drawn (degrees, clockwise)
 L0 = 155.0  # the page map's middle longitude (template.html, proj)
 SEA, LAND, HERE = (226, 228, 208), (222, 238, 244), (158, 206, 240)  # BGR
 

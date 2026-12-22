@@ -157,9 +157,12 @@ class Map(Scene):
         self.path, self.turns = f.way(s)
         country = f.title_view() if s.get("title") else f.country_view()
         far = s.get("far")  # a long way in from another part of the world
-        self.v0 = atlas.View(self.a, far) if far else atlas.fit([self.path], 0.24, 24).to(country, 0.35)
-        self.v1 = atlas.fit([self.path], 0.24, 24) if not far else country
-        self.icons = [atlas.sticker(x, 125) for x in ([s["by"]] if isinstance(s["by"], str) else s["by"])]
+        self.v1 = atlas.fit([self.path], 0.24, s.get("close", 24)) if not far else country
+        self.v0 = atlas.View(self.a, far) if far else self.v1.to(country, 0.35)
+        before = f.scenes[-1] if f.scenes else None
+        if isinstance(before, Map):  # one map after another: the camera carries on from where it was
+            self.v0 = before.v1
+        self.icons = [s["by"]] if isinstance(s["by"], str) else s["by"]
         self.past = f.travelled(self)
         self.title = atlas.name(f.say(s["title"]), 210, 25) if s.get("title") else None
         self.under = atlas.name(f.say(s["under"]), 74) if s.get("under") else None
@@ -197,13 +200,15 @@ class Map(Scene):
         u = self.gone(t)
         q = v.px(np.vstack([self.path[: int(u * (len(self.path) - 1)) + 1], self.on_path(u)]))
         atlas.dashes(img, q)
-        for who, p in self.film.seen(self):
+        known = self.film.seen(self)
+        for who, p in known:
             self.town(img, v, p, who, 1.0)
-        self.town(img, v, self.b, self.spec["to"], look.out((u - 0.72) / 0.28))
+        # a new town appears as the line gets there
+        for who, at in zip([*self.spec.get("via", []), self.spec["to"]], [*self.turns, 1.0], strict=True):
+            if who not in dict(known):
+                self.town(img, v, self.film.town(who), who, look.out((u - at + 0.16) / 0.16))
         if u < 0.999 or self.spec.get("stay"):
-            icon = self.icons[min(sum(u >= x for x in self.turns), len(self.icons) - 1)]
-            bob = 5 * math.sin(t * 9)
-            look.lay(img, icon, look.place(icon, q[-1][0], q[-1][1] - 72 + bob, 1.0, 4 * math.sin(t * 7)))
+            self.traveller(img, v, u, q[-1], t)
         if self.title is not None:
             w = (t - self.spec.get("title_beat", 0) * self.film.bp) / 1.3
             if w > 0:
@@ -212,6 +217,22 @@ class Map(Scene):
                 if self.under is not None and w > 0.8:
                     look.lay(img, look.wipe(self.under, w - 0.8), look.place(self.under, W / 2, y + 150))
         return look.framed(img, n)
+
+    def traveller(self, img: np.ndarray, v: atlas.View, u: float, q: np.ndarray, t: float) -> None:
+        """The plane points along its line; a bus, train or moped rides above the line, facing the way it goes."""
+        by = self.icons[min(sum(u >= x for x in self.turns), len(self.icons) - 1)]
+        icon = atlas.sticker(by, 125)
+        d = v.px(self.on_path(min(1.0, u + 0.02))) - v.px(self.on_path(max(0.0, u - 0.02)))
+        if by in atlas.HEADING:
+            turn = math.degrees(math.atan2(d[1], d[0])) - atlas.HEADING[by]
+            if d[0] < 0 and by == "aeroplane":  # flying west: mirrored, so it is not upside down
+                icon = icon[:, ::-1]
+                turn = math.degrees(math.atan2(-d[1], -d[0])) + atlas.HEADING[by]
+            look.lay(img, icon, look.place(icon, q[0], q[1], 1.0, turn + 2 * math.sin(t * 5)))
+            return
+        if d[0] < 0 and by != "train":
+            icon = icon[:, ::-1]
+        look.lay(img, icon, look.place(icon, q[0], q[1] - 72 + 5 * math.sin(t * 9), 1.0, 4 * math.sin(t * 7)))
 
     def town(self, img: np.ndarray, v: atlas.View, p: np.ndarray, who: str, a: float) -> None:
         if a <= 0:

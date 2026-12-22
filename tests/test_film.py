@@ -57,6 +57,20 @@ def test_the_song_fits_the_story_and_is_free_to_use_with_its_credit(cc):
 
 
 @pytest.mark.parametrize("cc", FILMS)
+def test_every_journey_on_the_map_follows_the_real_way(cc):
+    ways = json.loads((DATA / "film-ways.json").read_text())
+    f = FILMS[cc]
+    said = " ".join(x["en"] for x in walk(f["scenes"]) if isinstance(x, dict) and "en" in x)
+    for s in (x for x in f["scenes"] if x.get("map")):
+        towns = [s["from"], *s.get("via", []), s["to"]]
+        by = [s["by"]] * (len(towns) - 1) if isinstance(s["by"], str) else s["by"]
+        for a, b, how in zip(towns[:-1], towns[1:], by, strict=True):
+            kind = "air" if how in ("plane", "aeroplane") else "rail" if how == "train" else "road"
+            assert len(ways[f"{a} {b} {kind}"]) >= (2 if kind == "air" else 5), f"run film {cc} --ways"
+            assert kind != "road" or "OpenStreetMap" in said
+
+
+@pytest.mark.parametrize("cc", FILMS)
 def test_scenes_stay_long_enough_to_look_at(cc):
     f = FILMS[cc]
     for x in f["scenes"]:

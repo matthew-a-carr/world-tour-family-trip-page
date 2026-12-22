@@ -7,6 +7,7 @@ any other video: the song is inside it, nothing has to be assembled on the phone
 | Piece | Where |
 |---|---|
 | The story | `familymap/films.json`, one per country: `card` (three photos), `days`, `song`, `towns`, `scenes`, and `out` (the finished films' R2 ids, written by `--upload`) |
+| The way we went | `familymap/film-ways.json`: the real roads, railways and flights of each map scene, written by `--ways` |
 | The film maker | `src/family_site/film/` (`uv run --group film film …`; needs ffmpeg) |
 | Card and player | `familymap/template.html` (`country films`) |
 | Tests | `tests/test_film.py` (the stories), `tests/layout/country-film.test.cjs` (card and player) |
@@ -19,13 +20,15 @@ scaled and cropped: never recoloured, never drawn on. Words sit on their own str
 
 The shape of every story:
 
-1. **Why it matters**: a few words on empty paper, then a print or two.
+1. **Straight in**: a print or two and the way there. No scene-setting lines.
 2. **The map**: the flight or bus in, with the country's name.
 3. **The stops**, in the order we went. Real videos and Live Photos first (movement), stills between them.
 4. **Two or three running jokes**: eight prints landing on the beat (cats, noodles, faces).
 5. **The quiet moment** where the song drops: one photo that says it all.
 6. **The pull-back**: that photo becomes one of every photo of the country, in the country's own shape on the map.
-7. **Thank you, the next stop, and the music credit** (the licence needs it).
+7. **The next stop and the credits** (music and OpenStreetMap: the licences need them).
+
+Words are few, dry and factual. No sentiment on screen: the photos and the quiet moment carry it.
 
 ## Making the next one
 
@@ -35,16 +38,19 @@ Start the day after we leave, once that day's photos are on the page. Work on a 
    `film-out/sheets/`, with `list.txt` giving each number's id. **Look at all of them.** Funny, full of character or
    beautiful wins; we two are the subject, never strangers or children. No hotel names, prices or tickets in view.
 2. **Song** (Matt can name one; it must be free to use on a public page): Creative Commons BY, CC0, or our own.
-   scottbuckley.com.au, freemusicarchive.org and ccmixter.org have them; read the song's own licence page. A chart song
+   joshwoodward.com (real songs with singing), scottbuckley.com.au, freemusicarchive.org and ccmixter.org have them; read
+   the song's own licence page. Upbeat, with one quiet stretch; if it has words, put pictures on the lines they fit. A chart song
    can't be used at any length. Pick one that starts small, builds, and falls away at the end.
    `film --song URL` prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
    of the original, joined where the loudness either side is alike and always 8 beats apart.
 3. **Write the story** in `films.json`; copy Vietnam's and change it. Words: short, only what we did, warm or funny,
    English and Vietnamese. The scenes' `beats` must add up to the beats in `use`; put the biggest moments where the song
    rises, and the quiet moment where it drops.
-4. `film kh --draft` makes a small, quick version; `film kh --stills 12,40.5` single frames. Watch it all through. Check
+4. `film kh --ways` looks up the roads (OpenStreetMap), railways (Natural Earth) and flights of the map scenes. Give
+   `through` points where we took another way; the photos' places by day show it. `familymap/film-ways.json` is committed.
+5. `film kh --draft` makes a small, quick version; `film kh --stills 12,40.5` single frames. Watch it all through. Check
    faces aren't cut off, every clip shows its best second, labels don't cover faces, and the route is the way we went.
-5. `film kh` makes both languages in full; `film kh --upload` puts them in R2 and writes `out`. Then
+6. `film kh` makes both languages in full; `film kh --upload` puts them in R2 and writes `out`. Then
    `uv run build-site`, `uv run check-site`, `uv run pytest` and the layout test, push, and give Matt the preview link.
 
 If a photo is added or taken away later the film still plays; make it again only if the change matters.
@@ -58,7 +64,7 @@ Each has `beats` (its length) and can have `say` (a paper label: `en`, `vi`), wi
 | Shot | `k` photo id. Still: `at` [across, down] the point to keep in view, `to` where the camera ends, `zoom` [start, end]. Moving: `play` the second to start at (plays its video or Live Photo clip, silent), `speed` |
 | Prints | `prints`: 1, 2, 3, 4, 6 or 8 photo ids or `{k, at, zoom}`; `first` and `every` in beats; `title` |
 | Words | `lines`: `{en, vi, beat, size}` |
-| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `bend` (curve, or one per leg); for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat` |
+| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in, for a loop of small places), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat` |
 | Mosaic | `mosaic: 1`, `k` the photo it starts from, `in` its town, `hold` and `pull` in beats, `lines` (`{photos}` becomes the number of photos) |
 
 A scene dissolves in over 0.8 s, centred on its beat; maps open and close in a circle over 0.85 s.

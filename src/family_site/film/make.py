@@ -5,6 +5,7 @@
     uv run --group film film vn                        both languages, full size, into film-out/
     uv run --group film film vn --draft                quick look: small, 10 frames a second, English
     uv run --group film film vn --stills 12,40.5,90    single frames, to check the look
+    uv run --group film film vn --ways                 look up the real roads, railways and flights of its maps
     uv run --group film film vn --upload               put the finished files in R2 and their ids in films.json
 
 Photos and clips come from the page's own media; the song from its composer's site. Nothing is recoloured.
@@ -22,7 +23,7 @@ import cv2
 import numpy as np
 
 from family_site import r2
-from family_site.film import atlas, look, media, scenes, survey
+from family_site.film import atlas, look, media, scenes, survey, ways
 from family_site.film.look import H, W
 from family_site.paths import DATA, REPO
 
@@ -80,14 +81,16 @@ class Film:
 
     def way(self, spec: dict) -> tuple[np.ndarray, list[float]]:
         """The line of one map scene, through any `via` towns, and where along it (0..1) each new leg starts."""
-        ks = [spec["from"], *spec.get("via", []), spec["to"]]
-        bend = spec.get("bend", 0.12)
-        bends = bend if isinstance(bend, list) else [bend] * (len(ks) - 1)
-        arcs = [atlas.arc(self.town(a), self.town(b), c) for a, b, c in zip(ks, ks[1:], bends, strict=False)]
-        size = [max(1.0, float(np.hypot(*(x[-1] - x[0])))) for x in arcs]
-        whole = np.vstack(arcs)
+        known = ways.saved()
+        lines = []
+        for a, b, by, _ in ways.legs(spec):
+            line = known.get(ways.key(a, b, by))
+            p = np.array([atlas.proj(*x) for x in line]) if line else atlas.arc(self.town(a), self.town(b), 0.12)
+            lines.append(p)
+        size = [float(np.hypot(*np.diff(x, axis=0).T).sum()) for x in lines]
+        whole = np.vstack(lines)
         far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(whole, axis=0).T))])
-        even = np.linspace(0, far[-1], 200)
+        even = np.linspace(0, far[-1], 700)
         line = np.stack([np.interp(even, far, whole[:, 0]), np.interp(even, far, whole[:, 1])], 1)
         return line, [sum(size[: i + 1]) / sum(size) for i in range(len(size) - 1)]
 
@@ -98,9 +101,10 @@ class Film:
         return [self.way(s.spec)[0] for s in self.legs(m)]
 
     def seen(self, m) -> list[tuple[str, np.ndarray]]:
-        ks = [m.spec["from"], *m.spec.get("via", [])]
+        ks = [m.spec["from"]]
         ks += [k for s in self.legs(m) for k in (*s.spec.get("via", []), s.spec["to"])]
-        return [(k, self.town(k)) for k in dict.fromkeys(ks) if k != m.spec["to"]]
+        close = m.spec.get("close")  # small places are named only on a close-up map
+        return [(k, self.town(k)) for k in dict.fromkeys(ks) if close or not self.towns[k].get("minor")]
 
     def all_photos(self) -> list[str]:
         a, b = self.story["days"]
@@ -238,7 +242,7 @@ def make(cc: str, lang: str, draft: bool, jobs: int) -> list[Path]:
     secs = media.song(f.story["song"], song)
     if abs(secs - f.length) > 0.05:
         raise SystemExit(f"the song is {secs:.1f} s and the story {f.length:.1f} s: make their beats match")
-    size, crf, rate, preset = ((432, 768), 27, "2M", "veryfast") if draft else ((1080, 1920), 22, "5M", "medium")
+    size, crf, rate, preset = ((432, 768), 27, "2M", "veryfast") if draft else ((1080, 1920), 22, "4500k", "medium")
     c = cuts(f, jobs * 2 if jobs > 1 else 1)
     work = [
         (cc, lang, fps, a, b, OUT / f"{cc}-{lang}-{i:02d}.mp4", size, crf, rate, preset)
@@ -285,6 +289,9 @@ def main() -> None:
     ap.add_argument("--sheets", action="store_true")
     ap.add_argument("--days", nargs=2, help="first and last day for --sheets, before the story exists")
     ap.add_argument("--song", metavar="URL")
+    ap.add_argument(
+        "--ways", action="store_true", help="look up the real roads, railways and flights of the map scenes"
+    )
     ap.add_argument("--lang", choices=("en", "vi"), help="one language only")
     ap.add_argument("--draft", action="store_true")
     ap.add_argument("--stills", help="seconds, comma separated")
@@ -297,6 +304,9 @@ def main() -> None:
         a, b = args.days or json.loads(FILMS.read_text())[args.country]["days"]
         keys = [k for k, p in media.photos().items() if a <= p["date"] <= b and not p.get("hide")]
         return survey.sheets(keys, OUT / "sheets")
+    if args.ways:
+        f = Film(args.country, "en")
+        return ways.find(f.story, f.towns)
     langs = [args.lang] if args.lang else ["en"] if args.draft else ["en", "vi"]
     if args.upload:
         return upload(args.country, langs)
