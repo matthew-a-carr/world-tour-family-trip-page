@@ -46,6 +46,16 @@ town instead and prints `DAY CHECK:` (Matt, 10 Dec 2026: Hoi An was planned for 
 nightly job then writes the real day name into the project's `family-map/days-extra.json`, which overrides the plan.
 Where we sleep still comes only from the route.
 
+On a travel day the photos are split between the stop we left and the one we reached, so the day shows twice. Each part
+has its own caption, stored as `"<date>@<stop key>"` in `captions.json` and listed separately by `uv run captions todo`.
+A part without one shows the day's caption only if the other part doesn't: the same words never appear twice.
+
+## Photo place names
+
+`geo.tidy_place` turns GeoNames names into ones a reader knows: Saigon's districts are numbers ("near District 1", from
+"Quận Một"), and a few sights get their usual English name. A place added since the last nightly run shows as "gần …" in
+Vietnamese until that night's translation.
+
 ## How it knows what's new
 
 Each album item has a permanent iCloud master record id. `photos.json` lists the ids already on the page; anything in the

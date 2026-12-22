@@ -154,6 +154,25 @@ def _ascii(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
 
 
+# Saigon's districts are numbers in words: "Quận Một" is District 1. Without "Quận" they read as "near Mot".
+_NUMBERS = {"mot": 1, "hai": 2, "ba": 3, "bon": 4, "nam": 5, "sau": 6, "bay": 7, "tam": 8, "chin": 9, "muoi": 10}
+_NUMBERS |= {"muoi mot": 11, "muoi hai": 12}
+# GeoNames names a visitor would not recognise -> the usual English one.
+_KNOWN = {"Hoi truong Thong Nhat": "Independence Palace"}
+
+
+def tidy_place(name: str, cc: str | None) -> str:
+    """A photo's place name as the page shows it."""
+    near, bare = ("near ", name[5:]) if name.startswith("near ") else ("", name)
+    if cc == "vn":
+        n = (
+            _NUMBERS.get(re.sub(r"^quan ", "", bare.lower()))
+            or (re.fullmatch(r"(?i)(?:quan )?(\d+)", bare) or [0, 0])[1]
+        )
+        bare = f"District {n}" if n else _KNOWN.get(bare, bare)
+    return near + bare
+
+
 def geonames_file(name: str) -> Path:
     GN.mkdir(parents=True, exist_ok=True)
     p = GN / name

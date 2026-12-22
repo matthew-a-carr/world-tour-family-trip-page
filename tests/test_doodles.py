@@ -14,10 +14,17 @@ def test_every_doodle_has_svg_and_tags():
 
 def test_picks_follow_the_day_and_country():
     nodes = [
-        {"cc": "vn", "first": "2027-03-04", "name": "Ha Giang", "line": "", "photos": [{"date": "2027-03-05"}]},
+        {
+            "cc": "vn",
+            "first": "2027-03-04",
+            "name": "Ha Giang",
+            "line": "",
+            "photos": [{"date": "2027-03-05"}],
+            "cap": {"2027-03-05": "Pillion on the loop."},
+        },
         {"cc": "au", "first": "2028-01-07", "name": "Sydney", "line": "", "photos": [{"date": "2028-01-08"}]},
     ]
-    doodles.pick(nodes, {"vn": ["Vietnam"], "au": ["Australia"]}, {"2027-03-05": "Pillion on the loop."}, DATA)
+    doodles.pick(nodes, {"vn": ["Vietnam"], "au": ["Australia"]}, DATA)
     vn, au = nodes[0]["dd"]["2027-03-05"], nodes[1]["dd"]["2028-01-08"]
     assert "moped" in vn and "roo" not in vn
     assert "roo" in au and not {"banhmi", "moped"} & set(au)
@@ -27,9 +34,16 @@ def test_picks_follow_the_day_and_country():
 def test_busy_days_get_more_doodles():
     def day(cap):
         nodes = [
-            {"cc": "vn", "first": "2027-03-04", "name": "Somewhere", "line": "", "photos": [{"date": "2027-03-05"}]}
+            {
+                "cc": "vn",
+                "first": "2027-03-04",
+                "name": "Somewhere",
+                "line": "",
+                "photos": [{"date": "2027-03-05"}],
+                "cap": {"2027-03-05": cap},
+            }
         ]
-        doodles.pick(nodes, {"vn": ["Vietnam"]}, {"2027-03-05": cap}, DATA)
+        doodles.pick(nodes, {"vn": ["Vietnam"]}, DATA)
         return nodes[0]["dd"]["2027-03-05"]
 
     assert len(day("")) == doodles.MIN_PER_DAY

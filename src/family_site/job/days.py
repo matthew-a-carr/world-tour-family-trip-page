@@ -72,9 +72,9 @@ def load():
 
 
 def label(entry, place):
-    """'Ha Giang loop, day 1 · On the road'; if the title is just the town, use the subtitle alone."""
+    """'Ha Giang loop, day 1 · On the road'; the subtitle alone if the title is just the town or is already in it."""
     t, s = entry.get("t", ""), entry.get("s", "")
-    if not t or t.strip().lower() == (place or "").strip().lower():
+    if not t or t.strip().lower() == (place or "").strip().lower() or t.strip().lower() in s.lower():
         return s or t
     return t + (" · " + s if s else "")
 

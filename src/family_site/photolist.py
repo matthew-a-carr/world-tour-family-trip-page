@@ -53,12 +53,12 @@ def place_for(g, date: str, route: dict, places: dict) -> str | None:
             cc = places["legs"].get(s["leg"], {}).get("cc")
             if cc:
                 ccs.add(cc)
-    best = None
+    best, where = None, None
     for cc in sorted(ccs):
         r = geo.place_name(tuple(g), cc)
         if r and (not best or r[1] < best[1]):
-            best = r
-    return best[0] if best else None
+            best, where = r, cc
+    return geo.tidy_place(best[0], where) if best else None
 
 
 def trail(points_by_day: dict[str, list]) -> dict[str, int]:
