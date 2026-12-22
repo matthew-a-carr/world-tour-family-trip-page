@@ -4,6 +4,9 @@
   "vi"
  ],
  "strings": {
+  "10 years ❤️": {
+   "vi": "10 năm ❤️"
+  },
   "A boat through the Trang An caves, then the long climb up Mua Cave.": {
    "vi": "Đi thuyền qua các hang động Tràng An, rồi leo dốc dài lên Hang Múa."
   },
@@ -30,6 +33,9 @@
   },
   "Anime": {
    "vi": "Hoạt hình"
+  },
+  "Anniversary, day two: a swim, a feast, then cocktails high above the river.": {
+   "vi": "Kỷ niệm, ngày thứ hai: đi bơi, ăn một bữa thịnh soạn, rồi uống cocktail trên cao ngắm sông."
   },
   "Apple Music": {
    "vi": "Apple Music"
@@ -169,6 +175,9 @@
   "Cu Chi Tunnels · Tunnels by day, anniversary pizza by night": {
    "vi": "Địa đạo Củ Chi · Ngày chui địa đạo, tối ăn pizza mừng kỷ niệm"
   },
+  "Cu Chi tunnels": {
+   "vi": "Địa đạo Củ Chi"
+  },
   "Da Nang": {
    "vi": "Đà Nẵng"
   },
@@ -180,6 +189,9 @@
   },
   "Da Nang by moped: beach, café cats too sleepy to notice us, hotpot to finish.": {
    "vi": "Dạo Đà Nẵng bằng xe máy: biển, mèo quán cà phê ngủ chẳng thèm để ý, tối ăn lẩu."
+  },
+  "Day 1": {
+   "vi": "Ngày 1"
   },
   "Day one on the back of the bikes: Heaven's Gate, the Twin Mountains and pine forests.": {
    "vi": "Ngày đầu ngồi sau xe máy: Cổng Trời, núi Đôi và rừng thông."
@@ -322,6 +334,9 @@
   "Hoan Kiem Lake": {
    "vi": "Hồ Hoàn Kiếm"
   },
+  "Hoi An": {
+   "vi": "Hội An"
+  },
   "Hoi An · Day trip to Hoi An": {
    "vi": "Hội An · Đi Hội An trong ngày"
   },
@@ -436,6 +451,9 @@
   "Live Photo: press and hold to play": {
    "vi": "Live Photo: chạm và giữ để phát"
   },
+  "Loading the film…": {
+   "vi": "Đang tải phim…"
+  },
   "London": {
    "vi": "Luân Đôn"
   },
@@ -444,6 +462,9 @@
   },
   "Luang Prabang": {
    "vi": "Luang Prabang"
+  },
+  "Ma Pi Leng": {
+   "vi": "Mã Pí Lèng"
   },
   "Malaysia": {
    "vi": "Malaysia"
@@ -480,6 +501,9 @@
   },
   "Morning in Saigon": {
    "vi": "Buổi sáng ở Sài Gòn"
+  },
+  "Mua Cave": {
+   "vi": "Hang Múa"
   },
   "Museum of Trade Ceramics": {
    "vi": "Bảo tàng Gốm sứ Mậu dịch"
@@ -712,6 +736,9 @@
   "Round two in Saigon: rice cakes in banana leaves, the Cu Chi tunnels and pizza for our tenth anniversary.": {
    "vi": "Sài Gòn lần hai: bánh gói lá chuối, địa đạo Củ Chi và pizza mừng 10 năm bên nhau."
   },
+  "Round two in Saigon: the Cu Chi tunnels, a sunny swim in the city and two anniversary dinners, because ten years earns seconds.": {
+   "vi": "Trở lại Sài Gòn: địa đạo Củ Chi, đi bơi giữa thành phố đầy nắng và hai bữa tối kỷ niệm, vì mười năm thì phải ăn mừng hai lần."
+  },
   "Saigon": {
    "vi": "Sài Gòn"
   },
@@ -744,6 +771,9 @@
   },
   "Six nights of beach on Vietnam's island in the Gulf of Thailand.": {
    "vi": "Sáu đêm tắm biển trên hòn đảo của Việt Nam ở vịnh Thái Lan."
+  },
+  "Sleeper bus north": {
+   "vi": "Xe giường nằm lên phía Bắc"
   },
   "Sleeper bus north for the Ha Giang loop. Legroom sold separately.": {
    "vi": "Xe giường nằm lên Hà Giang chạy cung đường vòng. Chỗ duỗi chân thì tính riêng."
@@ -871,6 +901,9 @@
   "The famous hill-country train from Kandy to Ella, then the south coast.": {
    "vi": "Chuyến tàu nổi tiếng qua vùng đồi từ Kandy đến Ella, rồi xuống bờ biển phía nam."
   },
+  "The film did not load. Close it and try again.": {
+   "vi": "Phim chưa tải được. Đóng lại rồi thử lần nữa nhé."
+  },
   "The map couldn’t load. Everything else below still works.": {
    "vi": "Không tải được bản đồ. Phần còn lại bên dưới vẫn xem được."
   },
@@ -972,6 +1005,9 @@
   },
   "What’s next": {
    "vi": "Chặng tiếp theo"
+  },
+  "Where in the film": {
+   "vi": "Vị trí trong phim"
   },
   "Where we are": {
    "vi": "Chúng mình đang ở đâu"
@@ -1188,6 +1224,9 @@
   },
   "{n} days until we fly": {
    "vi": "Còn {n} ngày nữa là bay"
+  },
+  "{n} days · {m} minutes with music": {
+   "vi": "{n} ngày · {m} phút, có nhạc"
   },
   "{n} days · {p} photos": {
    "vi": "{n} ngày · {p} ảnh"
