@@ -24,6 +24,7 @@ from pathlib import Path
 
 from family_site.fm import doodles, i18n, places_auto
 from family_site.fm import geo as GX
+from family_site.job.days import label
 from family_site.paths import DATA, REPO, SITE
 
 MODES = [
@@ -52,13 +53,6 @@ def _load(name, default):
         return json.loads((DATA / name).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return default
-
-
-def label(entry, place):
-    t, s = entry.get("t", ""), entry.get("s", "")
-    if not t or t.strip().lower() == (place or "").strip().lower():
-        return s or t
-    return t + (" · " + s if s else "")
 
 
 def _km(a, b):
@@ -204,39 +198,68 @@ def build_nodes(route, P, today):
     return nodes
 
 
+def stop_for(nodes, ph):
+    """The stop a photo belongs to, or None. A travel day's photos are split between the two stops."""
+    d = ph.get("date")
+    if d <= "2026-12-02" and ph.get("off", "") in ("+00:00", "+01:00", "Z", ""):
+        return nodes[0]
+    tgt, ti = None, 0
+    for i, n in enumerate(nodes):
+        if n["kind"] != "start" and n["first"] <= d <= n["last"]:
+            tgt, ti = n, i
+    # Overnight journeys have no gallery. Boarding-day photos stay with the departure stop, even without GPS.
+    if tgt and tgt["kind"] == "transit":
+        return nodes[ti - 1]
+    # travel days: a photo may belong to the stop we just left (rounded area is plenty to tell two towns apart)
+    if tgt and ph.get("area"):
+        prev = next((nodes[j] for j in range(ti - 1, 0, -1) if nodes[j]["kind"] in ("town", "country")), None)
+        if prev and prev["last"] >= (dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat():
+            la, lo = ph["area"]
+
+            def dist(n):
+                return (n["lat"] - la) ** 2 + ((n["lon"] - lo) * math.cos(math.radians(la))) ** 2
+
+            if dist(prev) < dist(tgt):
+                return prev
+    return tgt
+
+
+def on_page(ph, today):
+    """Whether a photo is shown on the page built for `today`."""
+    d = ph.get("date")
+    return bool(d and d <= today and not ph.get("hide") and ph.get("p") and (ph.get("pv") or not ph.get("video")))
+
+
+def day_captions(nodes, caps):
+    """{stop id: {date: caption}}. A travel day shows under two stops, so each part has its own caption, stored as
+    "<date>@<stop id>". A part without one shows the whole day's caption only if no other part does: the same words
+    never appear twice."""
+    parts = {}
+    for n in nodes:
+        for d in {p["date"] for p in n["photos"]}:
+            parts.setdefault(d, []).append(n)
+    out = {}
+    for d, ns in parts.items():
+        bare = []
+        for n in ns:
+            own = caps.get(f"{d}@{n['id']}")
+            if own:
+                out.setdefault(n["id"], {})[d] = own
+            else:
+                bare.append(n)
+        if bare and d in caps and caps[d] not in [out.get(n["id"], {}).get(d) for n in ns]:
+            most = max(bare, key=lambda n: sum(p["date"] == d for p in n["photos"]))
+            out.setdefault(most["id"], {})[d] = caps[d]
+    return out
+
+
 def assign_photos(nodes, photos, today, hq, v1080):
     LIVE = _load("live.json", {})
     LFIT = _load("live-fit.json", {})
     for n in nodes:
         n["photos"] = []
     for ph in sorted(photos, key=lambda p: p.get("taken", "")):
-        d = ph.get("date")
-        tgt = None
-        if not d or d > today or ph.get("hide") or not ph.get("p"):
-            continue
-        if ph.get("video") and not ph.get("pv"):
-            continue
-        if d <= "2026-12-02" and ph.get("off", "") in ("+00:00", "+01:00", "Z", ""):
-            tgt = nodes[0]
-        else:
-            ti = 0
-            for i, n in enumerate(nodes):
-                if n["kind"] != "start" and n["first"] <= d <= n["last"]:
-                    tgt, ti = n, i
-            # Overnight journeys have no gallery. Boarding-day photos stay with the departure stop, even without GPS.
-            if tgt and tgt["kind"] == "transit":
-                tgt = nodes[ti - 1]
-            # travel days: a photo may belong to the stop we just left (rounded area is plenty to tell two towns apart)
-            elif tgt and ph.get("area"):
-                prev = next((nodes[j] for j in range(ti - 1, 0, -1) if nodes[j]["kind"] in ("town", "country")), None)
-                if prev and prev["last"] >= (dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat():
-                    la, lo = ph["area"]
-
-                    def dist(n, la=la, lo=lo):
-                        return (n["lat"] - la) ** 2 + ((n["lon"] - lo) * math.cos(math.radians(la))) ** 2
-
-                    if dist(prev) < dist(tgt):
-                        tgt = prev
+        tgt = stop_for(nodes, ph) if on_page(ph, today) else None
         if not tgt:
             continue
         e = {k: ph[k] for k in ("file", "caption", "w", "h", "date", "video", "dur", "added", "lq") if ph.get(k)}
@@ -251,8 +274,8 @@ def assign_photos(nodes, photos, today, hq, v1080):
             lf = LFIT.get(e["lv"])
             if lf and lf != [1.0, 0.0, 0.0]:
                 e["lf"] = lf  # scale, dx, dy that line the clip up with the still
-        if d < today and ph.get("place"):
-            e["place"] = ph["place"]
+        if ph["date"] < today and ph.get("place"):
+            e["place"] = GX.tidy_place(ph["place"], tgt.get("cc"))
         tgt["photos"].append(e)
 
 
@@ -327,14 +350,13 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         n["_days"] = {d: DAYS[d] for d in ds if d in DAYS}
     for d, note in sorted(day_check(nodes, photos).items()):
         print("DAY CHECK:", d, note)
+    caps_by_stop = day_captions(nodes, CAPS)
     for n in nodes:
-        ds = sorted({p.get("date") for p in n["photos"] if p.get("date")})
         days = {d: label(e, n.get("name")) for d, e in n.pop("_days").items()}
         if days:
             n["days"] = days
-        c = {d: CAPS[d] for d in ds if d in CAPS}
-        if c:
-            n["cap"] = c
+        if n["id"] in caps_by_stop:
+            n["cap"] = caps_by_stop[n["id"]]
     cur = None
     for n in nodes:
         if n["kind"] in ("town", "country") and n["first"] <= today or n["kind"] == "transit" and n["first"] < today:
@@ -374,12 +396,12 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     # photo of the day (Tina 9 Dec): latest day in potd.json whose pick is on the page; Matt: it must show a person, so
     # the nightly Claude job picks it (never random). No pick, no Polaroid.
     potd = _load("potd.json", {})
-    on_page = {p["file"]: (n["id"], p) for n in nodes for p in n["photos"] if not p.get("video")}
+    potd_pics = {p["file"]: (n["id"], p) for n in nodes for p in n["photos"] if not p.get("video")}
     # every earlier pick too, newest first, for the "photos of the day" pop-out (Matt 11 Dec)
     data["potds"] = []
     for d in sorted((d for d in potd if d <= today), reverse=True):
-        if potd[d] in on_page:
-            nid, p = on_page[potd[d]]
+        if potd[d] in potd_pics:
+            nid, p = potd_pics[potd[d]]
             data["potds"].append(
                 dict(k=p["file"][:-4], v=p.get("v", ""), lq=p.get("lq", ""), date=p.get("date") or d, node=nid)
             )
@@ -397,7 +419,7 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
             data["films"][cc] = dict(f, picks=picks)
     # doodles (10 Dec): the library + each photo day's picks (familymap/doodles/, doodles.json, fm/doodles.py)
     data["doodles"] = doodles.library(DATA)
-    doodles.pick(nodes, P["countries"], CAPS, DATA)
+    doodles.pick(nodes, P["countries"], DATA)
     data["langs"], data["tr"] = i18n.embed(data, tpl)
     geo_bytes = (DATA / "geo.json").read_bytes()
     data["geov"] = "".join(chr(97 + int(c, 16)) for c in hashlib.sha256(geo_bytes).hexdigest()[:10])

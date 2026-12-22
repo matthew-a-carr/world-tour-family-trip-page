@@ -17,9 +17,17 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   `main` has a ruleset (no force pushes, no deletion); direct pushes stay allowed for the nightly job and album sync.
 - **PUBLIC page.** No hotels, booking refs, flight/bus/train numbers, times, prices, third-party names, email addresses,
   the iCloud album link, or anything with GPS. `uv run check-site` must pass before any push.
-- **Production = `main`** (GitHub Actions deploys it). Design, layout or caption-style changes go on a branch first: give
-  Matt the preview link from the Actions run summary and merge only after he says go, through a pull request so GitHub
-  deletes the branch on merge (Matt, 14 Dec: no branches left behind). Routine nightly updates push straight to `main`.
+- **Production = `main`** (GitHub Actions deploys it). Design, layout or caption-style changes go on a branch first: finish
+  and check them, then give Matt the preview link from the Actions run summary and merge only after he says go, through a
+  pull request so GitHub deletes the branch on merge (Matt, 14 Dec: no branches left behind). Routine nightly updates
+  push straight to `main`.
+- **Right first time** (Matt, 22 Dec). Before a long job, tell Matt the plan. Before a preview link goes to him:
+  - Look at the built page at phone and laptop width, light and dark, with the real photos. The family uses iPhones,
+    often from the home screen, on poor signal: check touch, sideways panning, and a slow or failed download. Say what
+    only a real iPhone can confirm.
+  - For ingest and workflow changes, allow for `main` moving mid-run, a failed upload and a photo edited after it was added.
+  - Run the tests for the change once, then the full suite (`uv run pytest` and `tests/layout/`) once at the end; run
+    them again only after a fix. Changes that move or delete photos or data still get thorough checks.
 - **Infrastructure is Terraform in `infra/`**, applied by Actions on `main`. Never change Cloudflare by hand or with another
   tool (the Vercel `world-tour` CNAME is the one exception, see docs/setup.md); never run `terraform apply` locally. Don't remove `prevent_destroy` on the media bucket.
 - **Cloudflare connector** (on Matt's Claude account): read only. Use it to check Pages deploys, the album watcher's

@@ -85,6 +85,8 @@ def unmarked(tpl):
                 out.append(f"script label not wrapped in U(): {q.group(1)!r}")
     for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'", js):
         x = m.group(1)
+        if re.fullmatch(r" [a-z]+ ", x):  # a word joining two values, like 3+' of '+54
+            out.append(f"script text not wrapped in U(): {x!r}")
         prose = re.search(r"\b[A-Za-z]{2,}\s+[A-Za-z]{2,}", x)
         css = re.fullmatch(r"[a-z0-9 _-]+", x) and max(map(len, x.split()), default=0) <= 4  # class lists like 'fd wd '
         if prose and not css and not re.search(r'[<>{};=#/"]|\.\w|^\w+-', x) and x.strip() not in ok:
@@ -129,12 +131,18 @@ def data_strings(data):
     return out
 
 
+def _until_translated(s, lang):
+    """A photo place newer than the last nightly run: Vietnamese wording round the name until it is translated."""
+    m = re.fullmatch(r"near (?:(District) )?(.+)", s) if lang == "vi" else None
+    return f"gần {'Quận ' if m[1] else ''}{m[2]}" if m else None
+
+
 def embed(data, tpl):
     st = load()
     langs = st.get("langs", ["en"])
     want = ui_strings(tpl) | label_strings(tpl) | data_strings(data)
     tr = {
-        lang: {s: st["strings"][s][lang] for s in want if lang in st["strings"].get(s, {})}
+        lang: {s: t for s in want if (t := st["strings"].get(s, {}).get(lang) or _until_translated(s, lang))}
         for lang in langs
         if lang != "en"
     }

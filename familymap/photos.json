@@ -14677,6 +14677,85 @@
   "v": "b28e699d"
  },
  {
+  "id": "AVS6JvXBtmeikSbt5fAtqMPIIsxx",
+  "file": "1852b7471a64e2f0.jpg",
+  "taken": "2026-12-21T19:36:14",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAQBQCdASoUABsAPu1iqE2ppaOiMAgBMB2JQBdgtQAojlegNBvq2A+N6OK5XbUMQJcAAP7kQFmf4S36WGYh13cevHkxbnaoI7va623wyKCK4ui996PWF29R1V64MEk9hnGe/c/KduZZ/ewSNGJpzOZGlgzTb410Rwrei5F4UqrCAh95bKivczJvgjU8Giqt34Ww2dn5TO0JB5ROS1hCFI9Uu7NOOwtfmSxadabHQ1ITG+I4fMAMqAZ3A7F+D70BRY5YdnKGbQ3J/IoutAA=",
+  "dhash": "3458c189c8764ecb",
+  "added": "2026-12-22T01:12Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Ba",
+  "p": "8a47170a14c1be2d68014704308e3b30",
+  "v": "8a47170a"
+ },
+ {
+  "id": "AclAFOZOPVksYusPWiasM79DRtb7",
+  "file": "48f0991e490b1337.jpg",
+  "taken": "2026-12-21T19:39:00",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1080,
+  "h": 1920,
+  "lq": "data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAAAQBwCdASoUACQAPu1op08ppiMiKqwBMB2JZACpJ4PFKCQ0cCLRepRHSuvcsiAnvW/LTm1s0CEJcUbaW1HjDiyUdAD8HpoHGrcUtrUVFGEG+3OFyPlyL70SkHASoMJsw3UUGyPb1ht3W3NuCP4d1TNkIJ/PUQi69gKWvkmXL0nD5xvAoGx9AcuF/99Xe/qoeosVuH8kTmaZMz1diG+CE3cvnXVBgcRiG8zCuhe5Yn973+xWk2TZ5znXzoY3bP1IC0RnGGOBvMnaYM9vjCJie+1Z1SgahHyMBXQomYLZDmTmQO7ZyR6NT7/UPWSRvCe8Xbye7Hfk0Ib2bBn7uLS2kYX4pikAAA==",
+  "dhash": "93d2a38966668ff6",
+  "added": "2026-12-22T01:12Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Ba",
+  "p": "3833dedc0d5e92d6c0110715adf6c3c0",
+  "v": "3833dedc",
+  "dur": 12,
+  "pv": "012b560f61f62b4c4acb29b96218c677",
+  "video": "48f0991e490b1337.mp4"
+ },
+ {
+  "id": "Aag4vshghiS9dqnoqmv8yvl3AbFX",
+  "file": "65010135fab48be2.jpg",
+  "taken": "2026-12-21T19:41:57",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBQCdASoUABsAPu1qsFAppaSiqAqpMB2JYgCnFq7QbcshZ8PWRlNvjHsRRo/72nF38J6WAAD+7tzwO3Hj1em5k6ZYR24GKxSlJWjetk5GcxvZ0Ic6RXeB8gNi1zPF5+qdmVnwi213k6m22I2UV0TPDIm/1I4nPkWXb/IpwLEznJmUZHUxfPMwzAITdjMpCGM1wiR5VR1/iOqIXZnSx/OH31Hk+Te6ydQpvULmuQyFi69EfAA=",
+  "dhash": "03c8163e1fd0c040",
+  "added": "2026-12-22T01:12Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Ba",
+  "p": "a95bca41ee5b67e92d56aa05ad2655a3",
+  "v": "a95bca41"
+ },
+ {
+  "id": "AYk6gia31oZhv0zxDqg0TBq61TwR",
+  "file": "b799f32f788661ec.jpg",
+  "taken": "2026-12-21T19:45:45",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADwBQCdASoUABsAPu1or1CppaQiqAqpMB2JZACsMvU+QCRxipjQPPVE1ZTImcBzW0iWUFD/JMHTEgD+4vUJMQVaEXpSk7sSBKl15zrQ3ZTVpCXxf76CJw7KKvPpdiNz8nRouOWRBrBIGONGVMNKVJqQYx7zusZQkSmBJeetEDrkg+SPJ0fim5Y/mNv/SqWaDLiKv6OQMn+HZLWtPPGmW61p/XbQgv8Bg//KRhlAsJmWuWhteAAAAA==",
+  "dhash": "01e08c8e9cc8b0e2",
+  "added": "2026-12-22T01:12Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Ba",
+  "p": "e0e6992e403c0a9690ede94adc628485",
+  "v": "e0e6992e"
+ },
+ {
   "id": "AWKofnOeNXdYRwzZhnh/tgvYFom9",
   "file": "07547cf90e6ef28d.jpg",
   "taken": "2026-12-21T19:48:46",
@@ -14697,6 +14776,25 @@
   "dur": 9,
   "pv": "46545c0708762d9615b84b31fd3d4b31",
   "video": "07547cf90e6ef28d.mp4"
+ },
+ {
+  "id": "AYZH28OtAYxJ6eGnwlcCJImSwIDy",
+  "file": "fa6ec98a648fd5b5.jpg",
+  "taken": "2026-12-21T19:52:50",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAwBgCdASoUABsAPu1sq1EppaOiqAqpMB2JZACdMoR2iLRAzaXkFa1J9LsK5BSEdIN3DjLv+14IZXwwAP7MP4A+AP9nIpPXCF1p5jy7dWetNAZ90uDogMX2n++cariu/P4ri8zH42kNCYlxSCnqmZoCMYFkRBhbVE89IOAcnPn3o3yQXUJCru5DAKYYTbhcNzHztQdhj1XpsjnHTBLT5Z2a6HURmKniKrnKV7mUeIkaHMthy6GkJxQGXwOAwCotHqW3WwLf6GCUAAAA",
+  "dhash": "1ff0b21b07c0f173",
+  "added": "2026-12-22T01:12Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Ba",
+  "p": "57eeacdaee295b6fb3715556274e6d19",
+  "v": "57eeacda"
  },
  {
   "id": "AZbIyjCRmgGO3kXZF/s6nGp8XoSy",
@@ -14738,5 +14836,24 @@
   "place": "near Ba",
   "p": "3825fc46fb99701493c237a634e7cf0b",
   "v": "3825fc46"
+ },
+ {
+  "id": "Ae8Jm7+grs+islsekAZ1ewlxLXT6",
+  "file": "2f250d05e91c57d5.jpg",
+  "taken": "2026-12-21T20:46:45",
+  "off": "+07:00",
+  "date": "2026-12-21",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAwBQCdASoUABsAPu1krFAppSQisBgIATAdiWIAtOmM21d+a1bYsYL2sFwO90j/ZWVtgAD+WvYZrsnqk7tGHFiVRF5y1Qguc4qiIkDh6PpX6GdQ0UFENApBM7DQxJtb+/MwJEpxEysjTN1naPkrb3vkNLlLxUY1D+Cub8lFufhjTUreUSAzEArFLcgYpRvVh403rdKJeHGdVYTwlM/PGxh9tC+8nz9JESc2T4CpU9bnpwJoUyuu/wsaDhKeUAkmH1twPE/m+fgFwCEXyVStKG4yzlgAAA==",
+  "dhash": "58365b938b2b7d7c",
+  "added": "2026-12-22T01:12Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Phu Nhuan",
+  "p": "8d7f18bae36fa8873180b6886dc35232",
+  "v": "8d7f18ba"
  }
 ]

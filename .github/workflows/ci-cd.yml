@@ -107,7 +107,7 @@ jobs:
           echo "::endgroup::"
           npm i --no-save --no-package-lock playwright@1.63.0
           if [ "$PW_CACHED" = true ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
-          node --test tests/layout/doodles-clear.test.cjs tests/layout/feed-layers.test.cjs tests/layout/stats-align.test.cjs tests/layout/live-photos.test.cjs tests/layout/map-icons.test.cjs tests/layout/lazy-feed.test.cjs tests/layout/stays-current.test.cjs tests/layout/new-photos-jump.test.cjs tests/layout/video-switch.test.cjs tests/layout/photo-retry.test.cjs tests/layout/photo-zoom.test.cjs tests/layout/country-film.test.cjs
+          node --test tests/layout/doodles-clear.test.cjs tests/layout/feed-layers.test.cjs tests/layout/stats-align.test.cjs tests/layout/live-photos.test.cjs tests/layout/map-icons.test.cjs tests/layout/lazy-feed.test.cjs tests/layout/stays-current.test.cjs tests/layout/new-photos-jump.test.cjs tests/layout/video-switch.test.cjs tests/layout/photo-retry.test.cjs tests/layout/photo-zoom.test.cjs tests/layout/headings-viewer.test.cjs tests/layout/country-film.test.cjs
       - name: Keep site/ for the deploy job (only when Terraform runs first)
         if: steps.scope.outputs.infra == 'true'
         uses: actions/upload-artifact@v7

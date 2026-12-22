@@ -58,6 +58,9 @@
   "Back in Saigon for round two, starting with a dinner of rice cakes in banana leaves.": {
    "vi": "Trở lại Sài Gòn lần hai, mở màn bằng bữa tối bánh gói lá chuối."
   },
+  "Back in Saigon in time for dinner: rice cakes in banana leaves and a full table.": {
+   "vi": "Về Sài Gòn kịp bữa tối: bánh gói lá chuối và một bàn đầy món."
+  },
   "Back in the big city for a few days before Christmas.": {
    "vi": "Trở lại thành phố lớn vài ngày trước Giáng sinh."
   },
@@ -118,6 +121,9 @@
   "Cherry blossom season, from Tokyo to Kyoto and Hiroshima.": {
    "vi": "Mùa hoa anh đào, từ Tokyo đến Kyoto và Hiroshima."
   },
+  "Chiang Mai": {
+   "vi": "Chiang Mai"
+  },
   "Chile": {
    "vi": "Chile"
   },
@@ -177,6 +183,9 @@
   },
   "Day one on the back of the bikes: Heaven's Gate, the Twin Mountains and pine forests.": {
    "vi": "Ngày đầu ngồi sau xe máy: Cổng Trời, núi Đôi và rừng thông."
+  },
+  "Day trip to Hoi An": {
+   "vi": "Đi Hội An trong ngày"
   },
   "Day {n}": {
    "vi": "Ngày {n}"
@@ -322,8 +331,14 @@
   "House handed over, bags on our backs, one very long flight to Hanoi.": {
    "vi": "Nhà đã giao, ba lô trên vai, và một chuyến bay rất dài tới Hà Nội."
   },
+  "Iced tea by the bag, matcha by the record player, then up over the city.": {
+   "vi": "Trà đá xách túi, matcha bên máy hát đĩa than, rồi bay lên trên thành phố."
+  },
   "In {n} days": {
    "vi": "{n} ngày nữa"
+  },
+  "Independence Palace": {
+   "vi": "Dinh Độc Lập"
   },
   "Indonesia": {
    "vi": "Indonesia"
@@ -526,6 +541,9 @@
   "Ninh Binh · Ninh Binh, then south": {
    "vi": "Ninh Bình · Ninh Bình, rồi vào Nam"
   },
+  "Ninh Binh, then south": {
+   "vi": "Ninh Bình, rồi xuôi Nam"
+  },
   "No buttons at the bottom? Tap the address bar first.": {
    "vi": "Không thấy nút ở phía dưới? Hãy chạm vào thanh địa chỉ trước."
   },
@@ -567,6 +585,9 @@
   },
   "On the night train to {to}": {
    "vi": "Trên tàu đêm đi {to}"
+  },
+  "One last stop in Saigon before crossing into Cambodia.": {
+   "vi": "Dừng lại Sài Gòn lần cuối trước khi sang Campuchia."
   },
   "One notification when new photos land. Nothing else.": {
    "vi": "Chỉ một thông báo mỗi khi có ảnh mới. Không gì khác."
@@ -636,6 +657,9 @@
   },
   "Phnom Penh": {
    "vi": "Phnôm Pênh"
+  },
+  "Pho for breakfast, one more look at the lake, then into our bunks on the bus.": {
+   "vi": "Ăn phở sáng, ngắm hồ thêm lần nữa, rồi chui vào giường trên xe khách."
   },
   "Photo from {p}": {
    "vi": "Ảnh ở {p}"
@@ -1036,8 +1060,20 @@
   "near Bo De": {
    "vi": "gần Bồ Đề"
   },
+  "near Cu Chi": {
+   "vi": "gần Củ Chi"
+  },
   "near Da Nang": {
    "vi": "gần Đà Nẵng"
+  },
+  "near District 1": {
+   "vi": "gần Quận 1"
+  },
+  "near District 3": {
+   "vi": "gần Quận 3"
+  },
+  "near District 4": {
+   "vi": "gần Quận 4"
   },
   "near Dong Van": {
    "vi": "gần Đồng Văn"
@@ -1062,6 +1098,9 @@
   },
   "near Hoan Kiem": {
    "vi": "gần Hoàn Kiếm"
+  },
+  "near Hoc Mon": {
+   "vi": "gần Hóc Môn"
   },
   "near Hoi An": {
    "vi": "gần Hội An"
@@ -1098,6 +1137,9 @@
   },
   "near Tam Son": {
    "vi": "gần Tam Sơn"
+  },
+  "near Tan Binh": {
+   "vi": "gần Tân Bình"
   },
   "near Tan Thanh": {
    "vi": "gần Tân Thành"
@@ -1167,6 +1209,9 @@
   },
   "{n} new stops": {
    "vi": "{n} điểm dừng mới"
+  },
+  "{n} of {total}": {
+   "vi": "{n}/{total}"
   },
   "{n} photo": {
    "vi": "{n} ảnh"

@@ -176,15 +176,15 @@
    "leg": "Thailand",
    "place": "Chiang Mai",
    "first": "2027-01-15",
-   "last": "2027-01-18",
-   "firm": "planned",
+   "last": "2027-01-19",
+   "firm": "fixed",
    "how": "🚌"
   },
   {
    "key": "pai",
    "leg": "Thailand",
    "place": "Pai",
-   "first": "2027-01-19",
+   "first": "2027-01-20",
    "last": "2027-01-23",
    "firm": "planned",
    "how": "🚐"
