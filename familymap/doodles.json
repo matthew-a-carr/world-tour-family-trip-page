@@ -3,10 +3,10 @@
  "aeroplane": {"countries": ["*"], "words": ["flight", "flew", "fly", "airport", "plane", "landed", "take off"]},
  "banhmi":   {"countries": ["vn"], "words": ["banh mi", "bánh mì", "street food", "lunch", "hoi an", "saigon", "hanoi", "old quarter"], "days": ["2026-12-11"]},
  "bao":      {"countries": ["vn", "th", "my", "sg"], "words": ["bao", "dumpling", "dim sum", "street food", "dinner", "market"]},
- "beers":    {"countries": ["*"], "words": ["beer", "beers", "bia", "bar", "cheers", "drinks", "pub", "sundowner"], "days": ["2026-12-03", "2026-12-10", "2026-12-11", "2026-12-16"], "anim": "hop"},
+ "beers":    {"countries": ["*"], "words": ["beer", "beers", "bia", "bar", "cheers", "drinks", "pub", "sundowner"], "days": ["2026-12-03", "2026-12-10", "2026-12-11", "2026-12-16", "2026-12-22"], "anim": "hop"},
  "bike":     {"countries": ["*"], "words": ["bike", "bikes", "bicycle", "cycle", "cycled", "cycling"], "days": ["2026-12-08"], "anim": "fly"},
  "boat":     {"countries": ["*"], "words": ["boat", "rowed", "rowing", "trang an", "tam coc", "river", "cruise", "kayak", "ferry", "ha long"], "days": ["2026-12-08", "2026-12-19"], "anim": "sway"},
- "bowl":     {"countries": ["vn", "kh", "la", "th"], "words": ["pho", "phở", "noodle", "noodles", "bun", "bún", "dinner", "lunch", "food", "hotpot"], "days": ["2026-12-12", "2026-12-13", "2026-12-15"]},
+ "bowl":     {"countries": ["vn", "kh", "la", "th"], "words": ["pho", "phở", "noodle", "noodles", "bun", "bún", "dinner", "lunch", "food", "hotpot"], "days": ["2026-12-12", "2026-12-13", "2026-12-15", "2026-12-22"]},
  "buddha":   {"countries": ["vn", "kh", "la", "th", "lk", "id", "kr", "jp", "mm"], "words": ["buddha", "pagoda", "temple", "chua", "monastery", "wat"], "days": ["2026-12-08", "2026-12-12", "2026-12-15"]},
  "bus":      {"countries": ["*"], "words": ["bus", "coach", "minibus", "night bus", "sleeper bus"], "days": ["2026-12-04"]},
  "camera":   {"countries": ["*"], "words": ["photo", "view", "viewpoint", "sights", "old quarter", "walk"]},
@@ -63,7 +63,7 @@
  "cablecar": {"countries": ["*"], "words": ["cable car", "cable-car", "gondola", "hon thom", "sun world", "ba na"], "days": ["2026-12-16"], "anim": "sway"},
  "castle":   {"countries": ["*"], "words": ["castle", "castles", "theme park", "fairytale", "palace"], "days": ["2026-12-18"]},
  "turtle":   {"countries": ["*"], "words": ["turtle", "turtles", "sea turtle", "aquarium"], "days": ["2026-12-18"], "anim": "hop"},
- "xmastree": {"countries": ["*"], "words": ["christmas", "xmas", "christmas tree", "gingerbread", "santa", "festive"], "days": ["2026-12-20"], "anim": "sway"},
+ "xmastree": {"countries": ["*"], "words": ["christmas", "xmas", "christmas tree", "gingerbread", "santa", "festive"], "days": ["2026-12-20", "2026-12-22"], "anim": "sway"},
  "tunnel":   {"countries": ["vn"], "words": ["tunnel", "tunnels", "cu chi", "hatch", "trapdoor", "underground"], "days": ["2026-12-21"]},
  "pizza":    {"countries": ["*"], "words": ["pizza", "pizzas", "slice"], "days": ["2026-12-21"]}
 }
