@@ -4,6 +4,9 @@
   "vi"
  ],
  "strings": {
+  "10 years ❤️": {
+   "vi": "10 năm ❤️"
+  },
   "A boat through the Trang An caves, then the long climb up Mua Cave.": {
    "vi": "Đi thuyền qua các hang động Tràng An, rồi leo dốc dài lên Hang Múa."
   },
@@ -169,6 +172,9 @@
   "Cu Chi Tunnels · Tunnels by day, anniversary pizza by night": {
    "vi": "Địa đạo Củ Chi · Ngày chui địa đạo, tối ăn pizza mừng kỷ niệm"
   },
+  "Cu Chi tunnels": {
+   "vi": "Địa đạo Củ Chi"
+  },
   "Da Nang": {
    "vi": "Đà Nẵng"
   },
@@ -180,6 +186,9 @@
   },
   "Da Nang by moped: beach, café cats too sleepy to notice us, hotpot to finish.": {
    "vi": "Dạo Đà Nẵng bằng xe máy: biển, mèo quán cà phê ngủ chẳng thèm để ý, tối ăn lẩu."
+  },
+  "Day 1": {
+   "vi": "Ngày 1"
   },
   "Day one on the back of the bikes: Heaven's Gate, the Twin Mountains and pine forests.": {
    "vi": "Ngày đầu ngồi sau xe máy: Cổng Trời, núi Đôi và rừng thông."
@@ -322,6 +331,9 @@
   "Hoan Kiem Lake": {
    "vi": "Hồ Hoàn Kiếm"
   },
+  "Hoi An": {
+   "vi": "Hội An"
+  },
   "Hoi An · Day trip to Hoi An": {
    "vi": "Hội An · Đi Hội An trong ngày"
   },
@@ -445,6 +457,9 @@
   "Luang Prabang": {
    "vi": "Luang Prabang"
   },
+  "Ma Pi Leng": {
+   "vi": "Mã Pí Lèng"
+  },
   "Malaysia": {
    "vi": "Malaysia"
   },
@@ -480,6 +495,9 @@
   },
   "Morning in Saigon": {
    "vi": "Buổi sáng ở Sài Gòn"
+  },
+  "Mua Cave": {
+   "vi": "Hang Múa"
   },
   "Museum of Trade Ceramics": {
    "vi": "Bảo tàng Gốm sứ Mậu dịch"
@@ -744,6 +762,9 @@
   },
   "Six nights of beach on Vietnam's island in the Gulf of Thailand.": {
    "vi": "Sáu đêm tắm biển trên hòn đảo của Việt Nam ở vịnh Thái Lan."
+  },
+  "Sleeper bus north": {
+   "vi": "Xe giường nằm lên phía Bắc"
   },
   "Sleeper bus north for the Ha Giang loop. Legroom sold separately.": {
    "vi": "Xe giường nằm lên Hà Giang chạy cung đường vòng. Chỗ duỗi chân thì tính riêng."
@@ -1230,48 +1251,6 @@
   },
   "✕ Close": {
    "vi": "✕ Đóng"
-  },
-  "Anime": {
-   "vi": "Hoạt hình"
-  },
-  "Apple Music": {
-   "vi": "Apple Music"
-  },
-  "Film": {
-   "vi": "Phim"
-  },
-  "Getting the photos ready… {a}/{b}": {
-   "vi": "Đang chuẩn bị ảnh… {a}/{b}"
-  },
-  "Next stop: {c}": {
-   "vi": "Điểm dừng tiếp theo: {c}"
-  },
-  "Our {c} film": {
-   "vi": "Phim {c} của chúng mình"
-  },
-  "Scrapbook": {
-   "vi": "Sổ lưu niệm"
-  },
-  "Style": {
-   "vi": "Kiểu"
-  },
-  "Tap to carry on": {
-   "vi": "Chạm để xem tiếp"
-  },
-  "Tap to play with sound": {
-   "vi": "Chạm để phát có tiếng"
-  },
-  "Upbeat": {
-   "vi": "Sôi động"
-  },
-  "{n} days · {p} photos": {
-   "vi": "{n} ngày · {p} ảnh"
-  },
-  "{n} days · {s} seconds": {
-   "vi": "{n} ngày · {s} giây"
-  },
-  "Getting the photos ready…": {
-   "vi": "Đang chuẩn bị ảnh…"
   }
  }
 }

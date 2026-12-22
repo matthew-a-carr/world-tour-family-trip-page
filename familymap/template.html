@@ -625,58 +625,58 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 .fmcard .fmpl{position:absolute;right:26px;bottom:28px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
 .fmcard:hover .fmpl{transform:scale(1.06)}
 .fmcard .fmpl::after{content:"";border-left:17px solid #141410;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
-.fmcard .fmbd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.fmcard .fmbd path{fill:none;stroke:none;stroke-width:0;stroke-linejoin:round;opacity:0;animation:fmboil .42s steps(1) infinite}.fmcard .fmbd path.k{stroke:#1d2a21;stroke-width:2.5}.fmcard .fmbd .b2{animation-delay:-.14s}.fmcard .fmbd .b3{animation-delay:-.28s}
+.fmcard .fmbd{z-index:1}
+/* the hand-drawn line: three drawings that take turns, each its own layer, so the wobble never repaints a photo */
+.fmbd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:fmboil .9s steps(1) infinite;will-change:opacity}
+.fmbd path{fill:none;stroke:#1d2a21;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fmbd.b2{animation-delay:-.3s}.fmbd.b3{animation-delay:-.6s}
+@keyframes fmboil{0%{opacity:1}33.3%{opacity:0}}
 .fmcard .fmlb,.fmcard .fmpl{z-index:2}
 #fm{position:fixed;inset:0;z-index:60;display:none;background:#10110d;color:#fff;font-family:var(--sans)}
 #fm.on{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
 #fm .fmst{position:relative;height:100%;max-height:calc(100dvh - 92px);aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;background:#000;contain:strict;isolation:isolate}
 @supports not (height:100dvh){#fm .fmst{max-height:calc(100vh - 92px)}}
-#fm .fmsh{position:absolute;inset:0;opacity:0;visibility:hidden;transition:visibility 0s .35s,opacity 0s .35s}
-#fm .fmsh.on{opacity:1;visibility:visible;transition:none;z-index:1}
-/* quick, playful cuts on the beat: each shot comes in one of these ways (opacity and transform only) */
-#fm .fmsh.on.tw{animation:fmtw .24s cubic-bezier(.2,.9,.25,1) both}
-#fm .fmsh.on.tv{animation:fmtv .24s cubic-bezier(.2,.9,.25,1) both}
-#fm .fmsh.on.tz{animation:fmtz .26s cubic-bezier(.2,.9,.25,1) both}
-#fm .fmsh.on.tp{animation:fmtp .34s cubic-bezier(.3,1.6,.5,1) both}
-#fm .fmsh.on.tb{animation:fmtb .3s cubic-bezier(.3,1.4,.5,1) both}
-#fm .fmsh.on.tf{animation:fmtf .2s linear both}
-@keyframes fmtw{from{transform:translate3d(105%,0,0) skewX(-10deg)}to{transform:none}}
-@keyframes fmtv{from{transform:translate3d(-105%,0,0) skewX(10deg)}to{transform:none}}
-@keyframes fmtz{from{transform:scale(1.45);opacity:.3}to{transform:none;opacity:1}}
-@keyframes fmtp{from{transform:scale(.55) rotate(-9deg)}to{transform:none}}
-@keyframes fmtb{from{transform:translate3d(0,100%,0)}to{transform:none}}
-@keyframes fmtf{from{opacity:0;filter:brightness(2.4)}to{opacity:1;filter:none}}
-#fm .fmc{position:absolute;overflow:hidden;background:#222}
-#fm .fmc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden}
-#fm .fmsh.on .kb{animation:fmkb var(--d) linear both}
-#fm .fmlv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s linear}#fm .fmlv video.pl{opacity:1}
-#fm .fmsh.on .fmc.fmin{animation:fmsl .32s cubic-bezier(.2,.8,.2,1) both}
-@keyframes fmkb{from{transform:scale(1.06) translate3d(var(--x0),var(--y0),0)}to{transform:scale(1.18) translate3d(var(--x1),var(--y1),0)}}
-@keyframes fmsl{from{transform:translate3d(0,14%,0);opacity:0}to{transform:none;opacity:1}}
+#fm .fmsh{position:absolute;inset:14px;border-radius:8px;overflow:hidden;visibility:hidden;background:#fffdf4}
+#fm .fmsh.on,#fm .fmsh.out{visibility:visible}
+#fm .fmsh.on{z-index:1}
+/* one family of unhurried moves, each centred on the beat (LEAD in the player): a soft dissolve for most shots, a push to the
+   next place, a gentle settle for a moving photo. The shot leaving stays put (or is pushed) until the new one has landed */
+#fm .fmsh.on.td{animation:fmtd .8s ease-in-out both}
+#fm .fmsh.on.ts{animation:fmts .85s cubic-bezier(.3,0,.2,1) both}
+#fm .fmsh.on.tp{animation:fmtp .9s cubic-bezier(.45,0,.15,1) both}
+#fm .fmsh.out.xp{animation:fmxp .9s cubic-bezier(.45,0,.15,1) both}
+@keyframes fmtd{from{opacity:0}to{opacity:1}}
+@keyframes fmts{from{opacity:0;transform:scale(.93) rotate(-1.6deg)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes fmtp{from{transform:translate3d(103%,0,0)}to{transform:none}}
+@keyframes fmxp{from{transform:none}to{transform:translate3d(-103%,0,0)}}
+#fm.pz .fmsh,#fm.pz .fmsh *{animation-play-state:paused!important}
+#fm .fmc{position:absolute;overflow:hidden;background:#e9e6d6}
+#fm .fmc img,#fm .fmc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#fm .fmsh:is(.on,.out) .kb{animation:fmkb var(--d) linear both}
+#fm .fmsh:is(.on,.out) .kb.kz{animation-direction:reverse}
+@keyframes fmkb{from{transform:scale(1.005)}to{transform:scale(1.07)}}
+/* a photo at its own shape inside the shot: upright ones fill it, wide ones sit whole on their own blurred colours */
+#fm .fmw{position:absolute;left:50%;top:0;height:100%;aspect-ratio:var(--ar);min-width:100%;transform:translateX(-50%)}
+#fm .fmw.wd{left:0;top:50%;width:100%;height:auto;transform:translateY(-50%)}
+#fm .fmlq{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:brightness(.72)}
+#fm .fmw video{opacity:0;transition:opacity .5s linear}#fm .fmw video.pl{opacity:1;transition-duration:.12s}
+@keyframes fmsl{from{translate:0 14%;opacity:0}to{translate:none;opacity:1}}
 #fm .fmt{position:absolute;left:0;right:0;bottom:13%;text-align:center;font:800 clamp(40px,13vw,64px)/1 var(--serif);color:#fff;text-shadow:0 3px 18px rgb(0 0 0/.5);padding:0 12px}
 #fm.anime .fmt{-webkit-text-stroke:2px #1d2a21;paint-order:stroke fill;text-shadow:3px 4px 0 #1d2a21}
 #fm .fmt small{display:block;font:600 15px/1.5 var(--sans);-webkit-text-stroke:0;text-shadow:0 1px 8px rgb(0 0 0/.6);margin-top:6px}
-#fm .fmsh.on .fmt{animation:fmsl .7s .15s cubic-bezier(.2,.8,.2,1) both}
+#fm .fmsh:is(.on,.out) .fmt{animation:fmsl .7s .15s cubic-bezier(.2,.8,.2,1) both}
 #fm .fmtag{position:absolute;left:14px;bottom:18px;font:600 14px/1 var(--sans);background:rgb(0 0 0/.42);padding:6px 10px;border-radius:7px}
 #fm.anime .fmtag{background:#fffdf4;color:#1d2a21;border:2px solid #1d2a21;transform:rotate(-3deg);box-shadow:3px 3px 0 #1d2a21}
-#fm .fmsh.on .fmtag{animation:fmsl .4s .1s both}
-#fm .fmbd{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none}
-#fm.anime .fmbd{display:block}
-#fm .fmbd path{fill:none;stroke:none;stroke-width:0;stroke-linejoin:round;stroke-linecap:round;opacity:0;animation:fmboil .42s steps(1) infinite}
-#fm .fmbd path.k{stroke:#1d2a21;stroke-width:2}
-#fm.anime .fmst{background:#fffdf4}#fm.anime .fmsh{inset:14px;border-radius:8px;overflow:hidden}#fm.anime .fmbar{left:24px;right:24px;top:22px}
-#fm .fmbd .b2{animation-delay:-.14s}#fm .fmbd .b3{animation-delay:-.28s}
-@keyframes fmboil{0%{opacity:1}33.3%{opacity:0}}
-#fm .fmsp{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(120% 60% at 80% 0%,rgb(255 236 190/.28),transparent 60%)}
-#fm.anime .fmsp{display:block}
+#fm .fmsh:is(.on,.out) .fmtag{animation:fmsl .6s .55s cubic-bezier(.2,.8,.2,1) both}
+#fm .fmbd{z-index:4}
+#fm.anime .fmst{background:#fffdf4}
 #fm .fmend{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#1d2a21;background:linear-gradient(160deg,#d2deb0,#f3dcc8);padding:24px}
 #fm .fmend b{font:800 44px/1 var(--serif)}
 #fm .fmend .g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px auto 14px;width:86%}
 #fm .fmend .g .fmc{position:relative;aspect-ratio:1;border-radius:4px}
-#fm .fmsh.on .fmend .g .fmc{animation:fmsl .4s both}
-#fm .fmbar{position:absolute;left:12px;right:12px;top:10px;height:3px;background:rgb(255 255 255/.3);border-radius:2px;z-index:6}
-#fm .fmbar i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+#fm .fmsh:is(.on,.out) .fmend .g .fmc{animation:fmsl .7s cubic-bezier(.2,.8,.2,1) both}
+#fm .fmbar{position:absolute;left:24px;right:24px;top:22px;height:3px;background:rgb(255 255 255/.3);border-radius:2px;z-index:6}
+#fm .fmbar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0}
 #fm .fmov{position:absolute;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:12px;background:rgb(0 0 0/.38);border:0;color:#fff;font:600 16px var(--sans);cursor:pointer;width:100%}
 #fm .fmov span{width:84px;height:84px;border-radius:50%;background:rgb(255 255 255/.92);display:grid;place-items:center}
 #fm .fmov span::after{content:"";border-left:26px solid #141410;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
@@ -685,7 +685,7 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:8;min-width:44px;height:44px;border-radius:22px;border:0;background:rgb(255 255 255/.16);color:#fff;font:600 15px var(--sans);padding:0 14px;cursor:pointer}
 #fm .fmui{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding-top:10px;max-width:100%}
 #fm .fmui a{color:#cfd6bd;font-size:13px;text-decoration:none;padding:0 6px}
-@media (prefers-reduced-motion:reduce){#fm .fmsh.on .kb,#fm .fmbd path{animation:none!important}#fm .fmbd .b1{opacity:1}}
+@media (prefers-reduced-motion:reduce){#fm .fmsh .kb,.fmbd{animation:none!important}.fmbd.b1{opacity:1}#fm .fmsh:is(.ts,.tp).on{animation-name:fmtd}#fm .fmsh.out.xp{animation:none}}
 </style>
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
 </head>
@@ -1513,7 +1513,6 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
 (()=>{const F=D.films||{};if(!Object.keys(F).length)return;
   // a film plays a mix of songs (Apple's 30 s previews, beat-matched); the first one sets the beat the shots cut on
   Object.values(F).forEach(f=>{f.songs=f.songs&&f.songs.length?f.songs:[f.song];f.song=f.songs[0]});
-  const DL=D.doodles||{},dsvg=k=>DL[k]?'<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+DL[k].s+'</svg>':'';
   const PH={};N.forEach(n=>(n.photos||[]).forEach(p=>{PH[p.file.replace(/\.jpg$/,'')]=Object.assign({n},p)}));
   const nodesOf=cc=>N.filter(n=>n.cc===cc&&n.kind!=='transit'&&been(n));
   const photosOf=cc=>nodesOf(cc).reduce((a,n)=>a+(n.photos||[]).length,0);
@@ -1523,75 +1522,82 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
       for(let i=0;i<=10;i++)P.push([a+i*(100-2*a)/10+X(),b+Y()]);for(let i=1;i<=18;i++)P.push([100-a+X(),b+i*(100-2*b)/18+Y()]);
       for(let i=1;i<=10;i++)P.push([100-a-i*(100-2*a)/10+X(),100-b+Y()]);for(let i=1;i<18;i++)P.push([a+X(),100-b-i*(100-2*b)/18+Y()]);
       return 'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'};
-    return '<svg class="fmbd" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+[1,2,3].map(i=>{const d=w(i*7);return '<path class="b'+i+'" d="'+d+'" vector-effect="non-scaling-stroke"/><path class="k b'+i+'" d="'+d+'" vector-effect="non-scaling-stroke"/>'}).join('')+'</svg>'})();
+    return [1,2,3].map(i=>'<svg class="fmbd b'+i+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+w(i*7)+'" vector-effect="non-scaling-stroke"/></svg>').join('')})();
   // ---- the card at the end of each country in the timeline ----
   const story=$('story');
   Object.entries(F).forEach(([cc,f])=>{const li=[...story.children].find(l=>{const n=N.find(x=>'s-'+x.id===l.id);return n&&n.cc===cc});if(!li)return;
     const k3=[f.cover,...f.picks.filter(p=>p.t==='f').map(p=>p.k).filter(k=>k!==f.cover)].slice(0,3);
     const el=document.createElement('li');el.className='fmc';el.style.setProperty('--c',(C[cc]||[])[2]||'');
-    el.innerHTML='<button type="button" class="fmcard" data-cc="'+esc(cc)+'"><span class="fmcol">'+k3.map(k=>'<img alt="" data-k="'+esc(k)+'">').join('')+'</span>'+BORDER.replace('class="fmbd"','class="fmbd" style="display:block"')+'<span class="fmlb"><b>'+esc(U('Our {c} film',{c:TX((C[cc]||[cc])[0])}))+' '+esc((C[cc]||[])[1]||'')+'</b><span>'+esc(U('{n} days · {s} seconds',{n:daysOf(cc),s:lenOf(cc)}))+'</span></span><span class="fmpl" aria-hidden="true"></span></button>';
+    el.innerHTML='<button type="button" class="fmcard" data-cc="'+esc(cc)+'"><span class="fmcol">'+k3.map(k=>'<img alt="" data-k="'+esc(k)+'">').join('')+'</span>'+BORDER+'<span class="fmlb"><b>'+esc(U('Our {c} film',{c:TX((C[cc]||[cc])[0])}))+' '+esc((C[cc]||[])[1]||'')+'</b><span>'+esc(U('{n} days · {s} seconds',{n:daysOf(cc),s:Math.round(plan(f,cc).slice(-1)[0].t1)}))+'</span></span><span class="fmpl" aria-hidden="true"></span></button>';
     story.insertBefore(el,li);
     const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();el.querySelectorAll('img[data-k]').forEach(i=>{const p=PH[i.dataset.k];if(p)PK.get(i.dataset.k,p.v,720).then(u=>{if(u)i.src=u})})},{rootMargin:'300px'});io.observe(el);
     el.querySelector('button').addEventListener('click',()=>open(cc))});
-  function lenOf(cc){return Math.max(30,Math.min(90,Math.round(photosOf(cc)/12)))}
+  function lenOf(cc){return Math.max(30,Math.min(90,Math.round(photosOf(cc)/9)))}
   // ---- the player ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
-  fm.innerHTML='<div class="fmst"><div class="fmsp"></div>'+BORDER+'<div class="fmbar"><i></i></div><button type="button" class="fmov"><span></span><em></em></button></div>'+
+  fm.innerHTML='<div class="fmst">'+BORDER+'<div class="fmbar"><i></i></div><button type="button" class="fmov"><span></span><em></em></button></div>'+
     '<div class="fmui"><a class="fmsong" target="_blank" rel="noopener"></a></div>'+
     '<button type="button" class="fmx">✕ '+esc(U('Close'))+'</button>';
   document.body.appendChild(fm);
   const st=fm.querySelector('.fmst'),ov=fm.querySelector('.fmov'),ovt=ov.querySelector('em'),bar=fm.querySelector('.fmbar i');
+  const LEAD=.4;
   let cur=null,shots=[],on=-1,AC=null,buf={},src=null,gain=null,t0=0,raf=0,playing=false,token=0,paused=0;
   const urls={};
-  const kbv=()=>{const r=()=>(Math.random()*6-3).toFixed(1)+'%';return '--x0:'+r()+';--y0:'+r()+';--x1:'+r()+';--y1:'+r()};
-  // shot plan from the picks: wow = one big shot, fun runs = collages, moments = one shot; scaled to the film's length
   // the shot to drop when the film runs long: the middle of the longest run of plain single shots (no moving Live
   // Photo, label or split-screen), so cuts spread through the film and the moving, labelled and collage shots stay
   function cutAt(S){let best=[Math.floor(S.length/2),0],st=-1;S.concat([{mv:1}]).forEach((s,i)=>{const plain=!s.mv&&!s.tag&&s.c.length<2;
       if(plain&&st<0)st=i;if(!plain&&st>=0){if(i-st>best[1])best=[st+Math.floor((i-st)/2),i-st];st=-1}});return best[0]}
-  function plan(f,cc){const b0=f.song.b0,bp=f.song.bp,L=lenOf(cc),T=Math.max(48,Math.round((L-b0)/bp/4)*4),body=T-20;let S=[];
-    {let run=[];const flush=()=>{const sz=[3,2,4,2];let i=0;while(run.length){const n=Math.min(run.length,sz[i++%sz.length]);const grp=run.splice(0,n); S.push({b:4,c:grp})}};
-      f.picks.forEach(p=>{const mv=p.mv&&PH[p.k]&&PH[p.k].lv;if(p.t==='f'&&!mv){run.push(p.k);return}flush();S.push({b:p.t==='w'||mv?8:4,c:[p.k],tag:p.tag,mv})});flush();
-      let sum=S.reduce((a,s)=>a+s.b,0);
-      // too long: shorten the longest shots first, then drop shots from the middle; too short: stretch every third shot
-      for(let guard=0;sum>body&&guard<2000;guard++){let mx=-1;S.forEach((s,i)=>{if(s.b>4&&(mx<0||s.b>S[mx].b))mx=i});
-        if(mx>=0){S[mx].b-=2;sum-=2}else{const r=S.splice(cutAt(S),1)[0];sum-=r.b}}
-      for(let i=0,guard=0;sum<body&&S.length&&guard<2000;i=(i+3)%S.length,guard++){S[i].b+=2;sum+=2}
-      if(sum>body&&S.length)S[S.length-1].b=Math.max(2,S[S.length-1].b-(sum-body))}
+  // shot plan from the picks, in beats (8 = a bar, about 2.6 s): every shot gets the time it needs to be looked at, and a
+  // film that runs past its length loses shots, never seconds. A moving photo stays for its whole clip and a moment after
+  function plan(f,cc){const b0=f.song.b0,bp=f.song.bp,body=Math.round((lenOf(cc)-b0)/bp)-28,S=[];let run=[];
+    const flush=()=>{const sz=[3,2];let i=0;while(run.length){const n=run.length===4?2:Math.min(run.length,sz[i++%2]);S.push({b:n>2?12:8,c:run.splice(0,n)})}};
+    f.picks.forEach(p=>{const mv=p.mv&&PH[p.k]&&PH[p.k].lv;if(p.t==='f'&&!mv){run.push(p.k);return}flush();
+      S.push({b:mv?Math.max(8,Math.ceil(((p.s||2.4)+.7)/bp/4)*4):p.t==='w'?12:8,c:[p.k],tag:p.tag,mv})});flush();
+    for(let sum=S.reduce((a,s)=>a+s.b,0);sum>body&&S.length;)sum-=S.splice(cutAt(S),1)[0].b;
     const c=C[cc]||[cc,''];
-    return [{b:8,c:[f.cover],title:TX(c[0]),sub:c[1]},...S,{b:12,end:1}].reduce((a,s)=>{s.t0=b0+a.at*bp;a.at+=s.b;s.t1=b0+a.at*bp;a.list.push(s);return a},{at:0,list:[]}).list}
+    return [{b:12,c:[f.cover],title:TX(c[0]),sub:c[1]},...S,{b:16,end:1}].reduce((a,s)=>{s.t0=b0+a.at*bp;a.at+=s.b;s.t1=b0+a.at*bp;a.list.push(s);return a},{at:0,list:[]}).list}
   // phone-sized pictures on a phone (the stage is at most ~500 px wide), full size on a big screen
   const SZ=()=>Math.min(innerWidth,500)*Math.min(devicePixelRatio||1,2)<=820?720:1080;
   function still(k){const p=PH[k];if(!p)return Promise.resolve('');if(!urls[k])urls[k]=PK.get(k,p.v,SZ());return urls[k]}
   const LAY={1:[[0,0,100,100]],2:[[0,0,100,50],[0,50,100,50]],3:[[0,0,100,42],[0,42,50,58],[50,42,50,58]],4:[[0,0,50,50],[50,0,50,50],[0,50,50,50],[50,50,50,50]]};
-  function cell(k,css,anim,d){return '<div class="fmc'+(css.sl?' fmin':'')+'" style="'+css.s+'"><img class="'+anim+'" style="--d:'+d+'s;'+kbv()+'" alt="" data-k="'+esc(k)+'"></div>'}
-  function build(f,cc){shots=plan(f,cc);on=-1;st.querySelectorAll('.fmsh').forEach(x=>x.remove());let di=0;
+  const img=(k,kb,d)=>'<img alt="" data-k="'+esc(k)+'"'+(kb?' class="'+kb+'" style="--d:'+d+'s"':'')+'>';
+  // one photo on its own: upright fills the shot, wide is shown whole
+  function solo(k,kb,d){const p=PH[k]||{},w=+p.w||3,h=+p.h||4,wide=w>h,lq=wide&&/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/.test(p.lq||'')?'<div class="fmlq" style="background-image:url('+p.lq+')"></div>':'';
+    return '<div class="fmc" style="inset:0">'+lq+'<div class="fmw'+(wide?' wd':'')+'" style="--ar:'+w+'/'+h+'">'+img(k,wide?'':kb,d)+'</div></div>'}
+  function build(f,cc){shots=plan(f,cc);on=-1;out=null;vids.forEach(drop);st.querySelectorAll('.fmsh').forEach(x=>x.remove());
     const ends=f.picks.filter(p=>p.t==='f').map(p=>p.k);
-    shots.forEach((s,i)=>{const d=(s.t1-s.t0+.3).toFixed(2);let h='';
+    shots.forEach((s,i)=>{const d=(s.t1-s.t0+2*LEAD+.2).toFixed(2),kb=n=>'kb'+(n%2?' kz':'');let h='';
       if(s.end){const c=C[cc]||[cc,''],nx=N.find(n=>n.kind!=='transit'&&n.cc&&n.cc!==cc&&n.cc!=='uk'&&nodesOf(cc).length&&n.first>nodesOf(cc).slice(-1)[0].last);
-        h='<div class="fmend"><b>'+esc(TX(c[0]))+' '+esc(c[1])+'</b><div class="g">'+ends.filter((k,j)=>j%Math.max(1,Math.floor(ends.length/8))===0).slice(0,8).map((k,j)=>'<div class="fmc" style="animation-delay:'+(j*.08)+'s"><img alt="" data-k="'+esc(k)+'"></div>').join('')+'</div>'+
+        h='<div class="fmend"><b>'+esc(TX(c[0]))+' '+esc(c[1])+'</b><div class="g">'+ends.filter((k,j)=>j%Math.max(1,Math.floor(ends.length/8))===0).slice(0,8).map((k,j)=>'<div class="fmc" style="animation-delay:'+(.4+j*.12).toFixed(2)+'s">'+img(k)+'</div>').join('')+'</div>'+
           esc(U('{n} days · {p} photos',{n:daysOf(cc),p:photosOf(cc)}))+(nx?'<br><small>'+esc(U('Next stop: {c}',{c:TX((C[nx.cc]||[nx.name])[0])}))+' '+esc((C[nx.cc]||[])[1]||'')+'</small>':'')+'</div>'}
-      else{const L=LAY[s.c.length];
-        if(s.mv)h='<div class="fmc fmlv" style="left:0;top:0;width:100%;height:100%"><img alt="" data-k="'+esc(s.c[0])+'"><video muted playsinline preload="auto" data-k="'+esc(s.c[0])+'"></video></div>';
-        else h=s.c.map((k,j)=>{const [x,y,w,hh]=L[j];return cell(k,{s:'left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+hh+'%'+(j?';border-top:3px solid #111'+(x?';border-left:3px solid #111':''):'')+';animation-delay:'+(j*.06)+'s',sl:j>0},'kb',d)}).join('');
+      else{h=s.c.length<2?solo(s.c[0],s.mv?'':kb(i),d):s.c.map((k,j)=>{const [x,y,w,hh]=LAY[s.c.length][j];return '<div class="fmc" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+hh+'%'+(y?';border-top:5px solid #fffdf4':'')+(x?';border-left:5px solid #fffdf4':'')+'">'+img(k,kb(i+j),d)+'</div>'}).join('');
         if(s.title)h+='<div class="fmt">'+esc(s.title)+' '+esc(s.sub||'')+'<small>'+esc(U('{n} days · {p} photos',{n:daysOf(cc),p:photosOf(cc)}))+'</small></div>';
-        if(s.tag)h+='<div class="fmtag">'+esc(TX(s.tag))+'</div>';
-      }
-      const el=document.createElement('div');el.className='fmsh'+(i&&!s.end?' '+['tw','tz','tp','tv','tb','tf','tw','tp'][(i*5+(s.c.length>1?3:0))%8]:i?' tz':'');el.innerHTML=h;st.insertBefore(el,st.querySelector('.fmbd'))})}
-  // The first shots are fetched and decoded before Play is offered; the rest load in film order behind them, each
-  // decoded well before its cut, so no cut waits on the network and the film starts in a moment.
+        if(s.tag)h+='<div class="fmtag">'+esc(TX(s.tag))+'</div>'}
+      const el=document.createElement('div');el.className='fmsh'+(!i?'':s.tag?' tp':s.mv?' ts':' td');el.innerHTML=h;el._mv=s.mv?s.c[0]:'';st.insertBefore(el,st.querySelector('.fmbd'))})}
+  // The first shots are fetched and decoded before Play is offered; the rest load in film order behind them, three at a
+  // time. A shot whose photos aren't here at its cut is not shown: the one before it stays on (tick).
   const AHEAD=6;
-  async function ready(el){const im=[...el.querySelectorAll('img[data-k]')];await Promise.all(im.map(async i=>{if(!i.getAttribute('src'))i.src=await still(i.dataset.k);if(i.decode)await i.decode().catch(()=>{})}));
-    const v=el.querySelector('video[data-k]');if(v&&!v.getAttribute('src')){const p=PH[v.dataset.k],u=p?await PK.live(v.dataset.k,p.v).catch(()=>''):'';
-      if(u){v.src=u;await new Promise(ok=>{if(v.readyState>=2)return ok();v.addEventListener('loadeddata',ok,{once:true});v.addEventListener('error',ok,{once:true});setTimeout(ok,4000)})}}
-    el._ok=1}
-  // a moving shot plays its Live Photo once from the cut and rests on the last frame; it stops with the film
-  function clip(el,go){const v=el&&el.querySelector('video[src]');if(!v)return;if(go){if(el._cut!==el){el._cut=el;try{v.currentTime=0}catch(e){}}v.play().then(()=>v.classList.add('pl')).catch(()=>{})}else v.pause()}
+  const pics=el=>[...el.querySelectorAll('img[data-k]')],warm=el=>el&&pics(el).forEach(i=>{if(i.src&&i.decode)i.decode().catch(()=>{})});
+  async function ready(el,again){const im=pics(el);await Promise.all(im.map(async i=>{const k=i.dataset.k;if(i.naturalWidth)return;const u=await still(k).catch(()=>'');if(!u){delete urls[k];return}
+      i.src=u;if(i.decode)await i.decode().catch(()=>{})}));
+    if(el._mv&&PH[el._mv]&&!el._u)el._u=await PK.live(el._mv,PH[el._mv].v).catch(()=>'')||'';
+    el._ok=im.every(i=>i.naturalWidth);if(!el._ok&&!again){await new Promise(r=>setTimeout(r,2000));await ready(el,1)}}
+  // Moving photos share TWO players: an iPhone only keeps a handful of videos loaded, and only starts one from a script
+  // if that same element was once started by a tap (Play does it). The next moving shot is loaded into the free one.
+  const vids=[0,1].map(()=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;['muted','playsinline'].forEach(a=>v.setAttribute(a,''));v.preload='auto';v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
+    v.addEventListener('playing',()=>{if(v._go)v.classList.add('pl')});return v});
+  function drop(v){v._go=false;v._el=v._done=null;v.classList.remove('pl');v.pause();if(v.getAttribute('src')){v.removeAttribute('src');try{v.load()}catch(e){}}v.remove()}
+  // give the next moving shots after i a player; never take one from a shot still on screen
+  function lineUp(i){const els=st.querySelectorAll('.fmsh');let n=0;for(let j=Math.max(i,0);j<els.length&&n<2;j++){const el=els[j];if(!el._mv)continue;n++;if(!el._u||vids.some(v=>v._el===el))continue;
+      const v=vids.find(v=>!v._el||(v._el!==els[on]&&v._el!==out&&[...els].indexOf(v._el)<i));if(!v)return;
+      drop(v);v._el=el;const lf=PK.lfit&&PK.lfit(el._mv);v.style.transform=lf?'translate('+(lf[1]*100)+'%,'+(lf[2]*100)+'%) scale('+lf[0]+')':'';el.querySelector('.fmw').appendChild(v);v.src=el._u;v.load()}}
+  // the clip plays once from the cut, then dissolves back to the photo while it is still moving
+  function clip(el,go){const v=el&&vids.find(v=>v._el===el);if(!v)return;if(!go){v.pause();return}if(v._done===el)return;
+    if(!v._go){v._go=true;v._done=null;if(v.currentTime)try{v.currentTime=0}catch(e){}}const r=v.play();if(r)r.catch(()=>{})}
   async function prep(){const my=++token,els=[...st.querySelectorAll('.fmsh')];ov.disabled=true;ovt.textContent=U('Getting the photos ready…');
-    await Promise.all([Promise.all(els.slice(0,AHEAD).map(ready)),song()]);if(my!==token)return;
-    ov.disabled=false;ovt.textContent=U('Tap to play with sound');show(0);
-    for(const el of els.slice(AHEAD)){if(my!==token)return;await ready(el)}
-    ready(els[els.length-1])}
+    await Promise.all([Promise.all(els.slice(0,AHEAD).map(e=>ready(e))),song()]);if(my!==token)return;
+    lineUp(0);ov.disabled=false;ovt.textContent=U('Tap to play with sound');show(0);
+    const q=els.slice(AHEAD);await Promise.all([0,1,2].map(async()=>{while(q.length&&my===token){await ready(q.shift());if(my===token)lineUp(on)}}))}
   // the first song is ready before Play; the rest decode behind it and join the mix when they arrive
   async function song(){const f=F[cur],cc=cur;if(cc in buf)return buf[cc][0]||null;const B=buf[cc]=f.songs.map(()=>null);
     const one=async(g,i)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const ab=await (await fetch(g.url)).arrayBuffer();B[i]=await new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no));if(i&&playing&&cur===cc&&srcs)lay(now(),i)}catch(e){B[i]=null}};
@@ -1609,13 +1615,19 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
       const a=T+w;g.gain.setValueAtTime(m.fi&&off<X?Math.min(1,off/X):1,a);if(m.fi&&off<X)g.gain.linearRampToValueAtTime(1,a+X-off);
       if(n<M.length-1){g.gain.setValueAtTime(1,Math.max(a,T+e-at-X));g.gain.linearRampToValueAtTime(0,T+e-at)}
       s.start(a,m.st+off*m.r,(m.dur-off)*m.r+.05);srcs.push(s)})}
-  function show(i){if(i===on)return;const els=st.querySelectorAll('.fmsh'),prev=els[on],nx=els[i];on=i;if(!nx)return;
-    nx.classList.add('on');if(playing)clip(nx,1);if(prev){prev._cut=null;setTimeout(()=>{if(prev!==els[on]){prev.classList.remove('on');clip(prev,0);const v=prev.querySelector('video');if(v)v.classList.remove('pl')}},320)}}
+  // change shot: the old one stays underneath (or is pushed out) until the new one has landed
+  let out=null,outT=0;const clear=()=>{if(!out)return;out.classList.remove('out','xp');const v=vids.find(v=>v._el===out);out=null;if(v)drop(v);lineUp(on)};
+  function show(i,t=0){if(i===on)return;const els=st.querySelectorAll('.fmsh'),nx=els[i];if(!nx)return;clear();const prev=els[on];on=i;
+    if(prev){out=prev;outT=t+1;prev.classList.remove('on');prev.classList.add('out');if(nx.classList.contains('tp'))prev.classList.add('xp')}
+    nx.classList.add('on');if(playing)clip(nx,1);warm(els[i+1]);warm(els[i+2]);lineUp(i)}
   let wall=0;const now=()=>!playing?paused:src?AC.currentTime-t0:performance.now()/1000-wall;
-  function tick(){const t=now(),f=F[cur],end=shots[shots.length-1].t1;bar.style.width=Math.min(100,t/end*100)+'%';
+  function tick(){const t=now(),f=F[cur],end=shots[shots.length-1].t1;bar.style.transform='scaleX('+Math.min(1,Math.max(0,t/end)).toFixed(4)+')';
     if(mel&&!src){const [a,z]=LP(f);if(mel.currentTime>=z)mel.currentTime=a;mel.volume=Math.max(0,Math.min(1,(end+.4-t)/2.4))}
     if(src&&M.length){let k=0;M.forEach((m,n)=>{if(t>=m.T+4*f.song.bp)k=n});cred(f,M[k].i)}
-    let i=shots.findIndex(s=>t>=s.t0&&t<s.t1);if(i<0)i=t<shots[0].t0?0:shots.length-1;show(i);
+    // each move starts LEAD before its beat, so the new photo is half in on the beat
+    const els=st.querySelectorAll('.fmsh');let i=0;shots.forEach((s,j)=>{if(j&&t>=s.t0-LEAD)i=j});while(i>on&&!els[i]._ok)i--;if(i>on)show(i,t);
+    if(out&&t>=outT)clear();
+    const v=vids.find(v=>v._go&&v._el===els[on]);if(v&&v.duration&&v.duration-v.currentTime<.45&&v._done!==v._el){v._done=v._el;v.classList.remove('pl')}
     if(t>=end+.4){stop();ovt.textContent=U('Play again');return}if(playing)raf=requestAnimationFrame(tick)}
   // iPhone: page audio obeys the silent switch unless the session says it is playback, like a video (Safari 17+)
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -1632,19 +1644,23 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     else{src=null;wall=performance.now()/1000-at;
       // no Web Audio (or the song wouldn't decode): a plain audio element, looped on the same bars by the tick
       try{mel=mel||new Audio(f.song.url);mel.playsInline=true;const [a,z]=LP(f);mel.currentTime=at<z?at:a+((at-a)%(z-a));mel.volume=1;mel.play().catch(()=>{})}catch(e){mel=null}}
-    playing=true;ov.hidden=true;clip(st.querySelectorAll('.fmsh')[on],1);raf=requestAnimationFrame(tick)}
-  function stop(){paused=now();playing=false;cancelAnimationFrame(raf);st.querySelectorAll('.fmsh video').forEach(v=>v.pause());(srcs||[]).forEach(x=>{try{x.stop()}catch(e){}});srcs=src=null;if(mel)mel.pause();ov.hidden=false}
-  ov.addEventListener('click',()=>{if(ov.disabled)return;const end=shots[shots.length-1].t1;if(paused>=end||paused<=0){paused=0;on=-1;st.querySelectorAll('.fmsh.on').forEach(x=>x.classList.remove('on'))}start(paused)});
+    playing=true;ov.hidden=true;fm.classList.remove('pz');clip(st.querySelectorAll('.fmsh')[on],1);raf=requestAnimationFrame(tick)}
+  function stop(){paused=now();playing=false;cancelAnimationFrame(raf);fm.classList.add('pz');vids.forEach(v=>v.pause());(srcs||[]).forEach(x=>{try{x.stop()}catch(e){}});srcs=src=null;if(mel)mel.pause();ov.hidden=false}
+  ov.addEventListener('click',()=>{if(ov.disabled)return;const end=shots[shots.length-1].t1;
+    // this tap lets both players start by themselves later (iPhone); a clip not on screen stops again at once
+    vids.forEach(v=>{const r=v.getAttribute('src')&&!v._go&&v.play();if(r)r.then(()=>{if(!v._go){v.pause();try{v.currentTime=0}catch(e){}}},()=>{})});
+    if(paused>=end){paused=0;on=-1;out=null;vids.forEach(drop);st.querySelectorAll('.fmsh').forEach(x=>x.classList.remove('on','out','xp'));void st.offsetWidth;lineUp(0);show(0)}start(paused)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();ovt.textContent=U('Tap to carry on')}});
   st.addEventListener('click',e=>{if(e.target.closest('.fmov'))return;if(playing){stop();ovt.textContent=U('Tap to carry on')}});
-  const sync=()=>{fm.classList.add('on','anime')};
+  const sync=()=>{fm.classList.add('on','anime','pz')};
   let credOn=-1;function cred(f,i){if(credOn===i&&cur===cred.cc)return;credOn=i;cred.cc=cur;const g=f.songs[i]||f.song,a=fm.querySelector('.fmsong');a.href=g.link||'#';a.textContent='♪ '+g.name+' · '+g.by+' · '+U('Apple Music')}
   function open(cc){cur=cc;const f=F[cc];paused=0;sync();cred(f,0);
     document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}build(f,cc);prep()}
-  function close(fromPop){if(!fm.classList.contains('on'))return;stop();token++;fm.classList.remove('on','anime');document.documentElement.style.overflow='';st.querySelectorAll('video').forEach(v=>v.pause());if(!fromPop)try{history.back()}catch(e){}}
+  function close(fromPop){if(!fm.classList.contains('on'))return;stop();token++;fm.classList.remove('on','anime');document.documentElement.style.overflow='';vids.forEach(drop);if(!fromPop)try{history.back()}catch(e){}}
   fm.querySelector('.fmx').addEventListener('click',()=>close());
   addEventListener('popstate',()=>close(true));
   addEventListener('keydown',e=>{if(e.key==='Escape'&&fm.classList.contains('on'))close()});
-  window.__film={open,close,state:()=>({on,playing,shots:shots.length,t:now(),mix:M.map(m=>[m.i,+m.T.toFixed(2),+m.dur.toFixed(2)]),sources:srcs?srcs.length:0,song:credOn})};
+  window.__film={open,close,state:()=>({on,playing,shots:shots.length,t:now(),mix:M.map(m=>[m.i,+m.T.toFixed(2),+m.dur.toFixed(2)]),sources:srcs?srcs.length:0,song:credOn,plan:shots.map(s=>[+s.t0.toFixed(2),+(s.t1-s.t0).toFixed(2),s.end?'end':s.title?'title':s.mv?'mv':s.c.length,s.tag||''])})};
 })();
 }
 
