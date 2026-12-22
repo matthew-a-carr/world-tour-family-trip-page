@@ -1,174 +1,733 @@
 {
- "_about": "Country films (Matt 19 Dec 2026): a film of the best moments each time we leave a country; how it plays is in docs/films.md. picks = photo file ids in order, t = w (wow, stays 12 beats), m (moment, 8), f (fun, grouped in twos and threes into split-screens); tag = a short label for a new place (needs Vietnamese); mv 1 = play its Live Photo clip, s = clip seconds. songs = Apple Music 30 s previews in order (the first sets the beat), chosen by Matt; b0 first beat, bp seconds per beat; la/lz = where a single song loops (two points that sound alike, whole phrases apart).",
  "vn": {
-  "cover": "a70529b3becd41db",
-  "songs": [
-   {
-    "name": "Born Again",
-    "by": "Star Moles",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/a0/5b/e4a05b78-aaea-e0ce-0f76-4c55d17bf0f6/mzaf_13708680941441471889.plus.aac.p.m4a",
-    "link": "https://music.apple.com/album/born-again-bonus-track/6828041299?i=6828041905",
-    "b0": 0.1509,
-    "bp": 0.32141,
-    "len": 29.98,
-    "la": 5.9275,
-    "lz": 26.507
-   }
+  "card": [
+   "a5cecd41b0d6f232",
+   "248ede652fae0e61",
+   "d25df4cef9b079c3"
   ],
-  "picks": [
+  "days": [
+   "2026-12-02",
+   "2026-12-23"
+  ],
+  "song": {
+   "name": "Home Was You",
+   "by": "Scott Buckley",
+   "link": "https://www.scottbuckley.com.au/library/home-was-you/",
+   "licence": "CC BY 4.0",
+   "file": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/07/HomeWasYou.mp3",
+   "b0": 0.11,
+   "bp": 0.6,
+   "use": [
+    [
+     0,
+     48
+    ],
+    [
+     112,
+     168
+    ],
+    [
+     200,
+     344
+    ],
+    [
+     368,
+     416
+    ]
+   ],
+   "join": 0.12,
+   "fade": 7
+  },
+  "towns": {
+   "london": {
+    "at": [
+     51.47,
+     -0.45
+    ],
+    "away": 1,
+    "en": "London",
+    "vi": "London"
+   },
+   "hanoi": {
+    "stop": "hanoi-1",
+    "en": "Hanoi",
+    "vi": "Hà Nội"
+   },
+   "ha-giang": {
+    "stop": "ha-giang",
+    "en": "Ha Giang",
+    "vi": "Hà Giang"
+   },
+   "ninh-binh": {
+    "at": [
+     20.25,
+     105.97
+    ],
+    "en": "Ninh Binh",
+    "vi": "Ninh Bình"
+   },
+   "da-nang": {
+    "stop": "da-nang",
+    "side": "left",
+    "en": "Da Nang",
+    "vi": "Đà Nẵng"
+   },
+   "phu-quoc": {
+    "stop": "phu-quoc",
+    "en": "Phu Quoc",
+    "vi": "Phú Quốc"
+   },
+   "saigon": {
+    "stop": "saigon-1",
+    "en": "Saigon",
+    "vi": "Sài Gòn"
+   }
+  },
+  "scenes": [
    {
-    "k": "383f88e846a84150",
-    "t": "m",
-    "tag": "Day 1"
+    "lines": [
+     {
+      "en": "Ten years together.",
+      "vi": "Mười năm bên nhau.",
+      "beat": 1
+     },
+     {
+      "en": "Two backpacks.",
+      "vi": "Hai chiếc ba lô.",
+      "beat": 4
+     }
+    ],
+    "beats": 8
+   },
+   {
+    "prints": [
+     {
+      "k": "383f88e846a84150",
+      "at": [
+       0.45,
+       0.5
+      ]
+     },
+     {
+      "k": "a670a6cab74611ca",
+      "at": [
+       0.45,
+       0.5
+      ]
+     }
+    ],
+    "beats": 8,
+    "first": 0.6,
+    "every": 2,
+    "say": {
+     "en": "Packed light. Sort of.",
+     "vi": "Hành lý gọn nhẹ. Đại khái thế."
+    },
+    "say_at": 3.5,
+    "say_for": 4
+   },
+   {
+    "k": "b2342e939a033b7e",
+    "beats": 5,
+    "at": [
+     0.62,
+     0.35
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ]
    },
    {
     "k": "e7dddb74168c9fdd",
-    "t": "f",
-    "mv": 1,
-    "s": 2.3
+    "beats": 6,
+    "play": 0,
+    "say": {
+     "en": "First meal of many.",
+     "vi": "Bữa đầu tiên trong vô số bữa."
+    }
+   },
+   {
+    "map": 1,
+    "from": "london",
+    "to": "hanoi",
+    "by": "plane",
+    "far": 5.2,
+    "bend": 0.16,
+    "beats": 14,
+    "go": 0.12,
+    "arrive": 0.86,
+    "title": {
+     "en": "Vietnam",
+     "vi": "Việt Nam"
+    },
+    "under": {
+     "en": "December 2026",
+     "vi": "Tháng 12 năm 2026"
+    },
+    "title_beat": 5
+   },
+   {
+    "k": "5d47a8b6390f3319",
+    "beats": 5,
+    "at": [
+     0.42,
+     0.5
+    ]
+   },
+   {
+    "k": "52c9d5413d01a1cc",
+    "beats": 5,
+    "at": [
+     0.42,
+     0.5
+    ],
+    "to": [
+     0.55,
+     0.45
+    ],
+    "zoom": [
+     1.02,
+     1.12
+    ]
    },
    {
     "k": "a2728dbccc0367bc",
-    "t": "f"
+    "beats": 4,
+    "at": [
+     0.62,
+     0.5
+    ]
    },
    {
-    "k": "a05dbbed0160fafc",
-    "t": "f"
+    "k": "4b54a901c593e56b",
+    "beats": 5,
+    "at": [
+     0.62,
+     0.6
+    ],
+    "zoom": [
+     1.0,
+     1.35
+    ],
+    "say": {
+     "en": "Sleeper bus. Room for one.",
+     "vi": "Xe giường nằm. Vừa đúng một người."
+    }
    },
    {
-    "k": "a74d8160280a7499",
-    "t": "m",
-    "tag": "Sleeper bus north"
+    "map": 1,
+    "from": "hanoi",
+    "to": "ha-giang",
+    "by": "bus",
+    "beats": 6
    },
    {
-    "k": "4e0494508d39de2c",
-    "t": "f"
+    "k": "88034f50c7b777d3",
+    "beats": 8,
+    "play": 0.6,
+    "say": {
+     "en": "Three days on the back of a motorbike.",
+     "vi": "Ba ngày ngồi sau xe máy."
+    },
+    "say_at": 1.5,
+    "say_for": 6
+   },
+   {
+    "k": "ed087454cef8da33",
+    "beats": 6,
+    "play": 5.5,
+    "speed": 1.4,
+    "say": {
+     "en": "The road was mostly there.",
+     "vi": "Đường thì gần như còn nguyên."
+    }
+   },
+   {
+    "k": "e08a8b6c843a9c53",
+    "beats": 5,
+    "play": 0.5
+   },
+   {
+    "k": "56b2ddf3e311481a",
+    "beats": 6,
+    "play": 1.2
+   },
+   {
+    "k": "50948dd442955366",
+    "beats": 5,
+    "play": 16.8,
+    "say": {
+     "en": "Karaoke. No notes.",
+     "vi": "Karaoke. Miễn chê."
+    }
    },
    {
     "k": "aa319104507a6080",
-    "t": "f"
+    "beats": 5,
+    "at": [
+     0.5,
+     0.62
+    ],
+    "zoom": [
+     1.0,
+     1.12
+    ]
    },
    {
-    "k": "98efa49c7fca53ac",
-    "t": "f"
+    "k": "a5cecd41b0d6f232",
+    "beats": 5,
+    "play": 0
    },
    {
-    "k": "e7fb20c78cf3628a",
-    "t": "f"
+    "map": 1,
+    "from": "ha-giang",
+    "to": "ninh-binh",
+    "via": [
+     "hanoi"
+    ],
+    "by": "bus",
+    "beats": 6
    },
    {
-    "k": "3d62c2a9beb09e9f",
-    "t": "w",
-    "tag": "Ma Pi Leng"
+    "k": "e4607ef4820d70d6",
+    "beats": 6,
+    "play": 0.6
    },
    {
-    "k": "1a0fd850e17253ee",
-    "t": "f",
-    "mv": 1,
-    "s": 2.7
+    "k": "b42cce377e3f67d3",
+    "beats": 7,
+    "play": 1.5,
+    "speed": 1.5
    },
    {
-    "k": "6f8c9ca8c66c06fb",
-    "t": "f"
+    "k": "a1674626dd4d6983",
+    "beats": 5,
+    "play": 2.5,
+    "say": {
+     "en": "Helping.",
+     "vi": "Phụ một tay."
+    }
    },
    {
-    "k": "96c87f42219cc623",
-    "t": "f"
+    "k": "d25df4cef9b079c3",
+    "beats": 5,
+    "at": [
+     0.55,
+     0.6
+    ],
+    "zoom": [
+     1.1,
+     1.0
+    ]
    },
    {
-    "k": "2a595d5cb51fb210",
-    "t": "m",
-    "tag": "Mua Cave"
+    "prints": [
+     {
+      "k": "cabe5a0564914382",
+      "at": [
+       0.5,
+       0.35
+      ],
+      "zoom": 1.5
+     },
+     {
+      "k": "1a0fd850e17253ee",
+      "at": [
+       0.55,
+       0.5
+      ]
+     },
+     {
+      "k": "36a8efae301ad7bb",
+      "at": [
+       0.5,
+       0.65
+      ],
+      "zoom": 1.3
+     },
+     {
+      "k": "dc700de3a30737c9",
+      "at": [
+       0.45,
+       0.35
+      ],
+      "zoom": 1.1
+     },
+     {
+      "k": "c1b0077562e5ad85",
+      "at": [
+       0.5,
+       0.4
+      ]
+     },
+     {
+      "k": "adeea0d5961bbeae",
+      "at": [
+       0.5,
+       0.45
+      ]
+     },
+     {
+      "k": "00be2dd570d99252",
+      "at": [
+       0.55,
+       0.6
+      ],
+      "zoom": 1.1
+     },
+     {
+      "k": "8b6d2e84678c56d1",
+      "at": [
+       0.45,
+       0.55
+      ]
+     }
+    ],
+    "beats": 11,
+    "first": 0.6,
+    "every": 1,
+    "title": {
+     "en": "Cats we met.\nNone impressed.",
+     "vi": "Mèo đã gặp.\nChẳng con nào quan tâm."
+    },
+    "y": 160
+   },
+   {
+    "map": 1,
+    "from": "ninh-binh",
+    "to": "da-nang",
+    "via": [
+     "hanoi"
+    ],
+    "by": [
+     "bus",
+     "train"
+    ],
+    "bend": [
+     0.25,
+     -0.07
+    ],
+    "beats": 7
+   },
+   {
+    "k": "bd63f4d7629fa274",
+    "beats": 6,
+    "play": 2,
+    "speed": 1.8
    },
    {
     "k": "c7f8fa006b7e513f",
-    "t": "m",
-    "tag": "Hoi An"
+    "beats": 4,
+    "at": [
+     0.45,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.1
+    ]
    },
    {
-    "k": "1d41c4efd253f5bf",
-    "t": "f"
+    "k": "36d0bc8212b7f33f",
+    "beats": 5,
+    "play": 0
    },
    {
-    "k": "c52b49374dc32d43",
-    "t": "f"
+    "prints": [
+     {
+      "k": "0e597c15211b17bf",
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "k": "37e445b0de965869",
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "k": "2e68482d6ad20197",
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "k": "922e264d92ea0b5c",
+      "at": [
+       0.5,
+       0.6
+      ]
+     },
+     {
+      "k": "84cb9ace428eb301",
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "k": "55b1f246de337ca6",
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "k": "08459ded388861b5",
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "k": "38e5dfa212b51183",
+      "at": [
+       0.5,
+       0.5
+      ]
+     }
+    ],
+    "beats": 10,
+    "first": 0.6,
+    "every": 1,
+    "title": {
+     "en": "Noodles.\nWe lost count.",
+     "vi": "Phở, bún, mì.\nĐếm không xuể."
+    },
+    "y": 160
    },
    {
-    "k": "983f5567c3f32865",
-    "t": "f"
+    "map": 1,
+    "from": "da-nang",
+    "to": "phu-quoc",
+    "via": [
+     "saigon"
+    ],
+    "by": [
+     "bus",
+     "aeroplane"
+    ],
+    "beats": 7,
+    "bend": [
+     -0.08,
+     0.2
+    ]
    },
    {
-    "k": "5cf35c6f163af51a",
-    "t": "m",
-    "mv": 1,
-    "s": 2.8
-   },
-   {
-    "k": "3653829833a17f26",
-    "t": "f",
-    "mv": 1,
-    "s": 1.3
-   },
-   {
-    "k": "8e77112667a1d488",
-    "t": "w",
-    "tag": "Phu Quoc"
-   },
-   {
-    "k": "3eaf6646dea756c0",
-    "t": "f"
-   },
-   {
-    "k": "dd83cc3b50971f9d",
-    "t": "f"
-   },
-   {
-    "k": "5a055a317a32ca61",
-    "t": "f"
+    "k": "93b3ff72c7c432ca",
+    "beats": 6,
+    "play": 0.8,
+    "speed": 1.3
    },
    {
     "k": "1af4bc7363d9207a",
-    "t": "f",
-    "mv": 1,
-    "s": 3.0
+    "beats": 5,
+    "play": 0.3,
+    "speed": 0.8
    },
    {
-    "k": "36807227eb443891",
-    "t": "f",
-    "mv": 1,
-    "s": 2.2
+    "k": "c1ef448cfb6b0368",
+    "beats": 4,
+    "at": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.2
+    ]
    },
    {
-    "k": "d88be02b2aed209f",
-    "t": "m",
-    "tag": "Saigon"
+    "k": "1453e31db3d4e22b",
+    "beats": 5,
+    "play": 1
    },
    {
-    "k": "669aca82c9759420",
-    "t": "m",
-    "tag": "Cu Chi tunnels"
+    "map": 1,
+    "from": "phu-quoc",
+    "to": "saigon",
+    "by": "aeroplane",
+    "beats": 5,
+    "bend": -0.2
    },
    {
-    "k": "5db7945e249e0bb4",
-    "t": "m"
+    "k": "d9e8db4b63043fd9",
+    "beats": 5,
+    "play": 0
    },
    {
-    "k": "53eebbc671c5327d",
-    "t": "m",
-    "tag": "10 years ❤️",
-    "mv": 1,
-    "s": 2.4
+    "k": "fd7be32370382331",
+    "beats": 11,
+    "play": 5.5,
+    "speed": 3.3,
+    "say": {
+     "en": "Now you see her.",
+     "vi": "Vừa thấy đó mà."
+    },
+    "say_at": 1,
+    "say_for": 6
    },
    {
-    "k": "241fd7d69940240d",
-    "t": "m",
-    "mv": 1,
-    "s": 2.7
+    "prints": [
+     {
+      "k": "a05dbbed0160fafc",
+      "at": [
+       0.4,
+       0.62
+      ],
+      "zoom": 1.1
+     },
+     {
+      "k": "6f8c9ca8c66c06fb",
+      "at": [
+       0.45,
+       0.45
+      ]
+     },
+     {
+      "k": "2a1457d439da11b8",
+      "at": [
+       0.35,
+       0.35
+      ],
+      "zoom": 1.2
+     },
+     {
+      "k": "d1eaf448e5370d7f",
+      "at": [
+       0.62,
+       0.25
+      ],
+      "zoom": 1.5
+     },
+     {
+      "k": "3653829833a17f26",
+      "at": [
+       0.5,
+       0.4
+      ],
+      "zoom": 1.3
+     },
+     {
+      "k": "5a055a317a32ca61",
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "k": "36807227eb443891",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "zoom": 1.2
+     },
+     {
+      "k": "dd83cc3b50971f9d",
+      "at": [
+       0.55,
+       0.7
+      ],
+      "zoom": 1.2
+     }
+    ],
+    "beats": 11,
+    "first": 0.6,
+    "every": 1,
+    "title": {
+     "en": "Ten years of\nthese faces.",
+     "vi": "Mười năm với\nnhững gương mặt này."
+    },
+    "y": 160
    },
    {
+    "prints": [
+     {
+      "k": "ef50af5aa8ba85e3",
+      "at": [
+       0.45,
+       0.5
+      ]
+     },
+     {
+      "k": "c3a30b6d1f929531",
+      "at": [
+       0.55,
+       0.45
+      ]
+     }
+    ],
+    "beats": 8,
+    "first": 0.6,
+    "every": 2,
+    "say": {
+     "en": "Dinner for two.",
+     "vi": "Bữa tối cho hai người."
+    },
+    "say_at": 3.5,
+    "say_for": 4
+   },
+   {
+    "mosaic": 1,
+    "in": "saigon",
     "k": "fd08c58d37b8f0aa",
-    "t": "m"
+    "beats": 51,
+    "hold": 5,
+    "pull": 20,
+    "lines": [
+     {
+      "en": "Ten years. {photos} photos.\nAnd we've only just started.",
+      "vi": "Mười năm. {photos} tấm ảnh.\nVà đây mới chỉ là khởi đầu.",
+      "beat": 26,
+      "until": 38.5,
+      "x": 540,
+      "y": 235,
+      "size": 74
+     },
+     {
+      "en": "Thank you, Vietnam",
+      "vi": "Cảm ơn Việt Nam",
+      "beat": 40,
+      "x": 540,
+      "y": 195,
+      "size": 100
+     },
+     {
+      "en": "Next stop: Cambodia",
+      "vi": "Chặng tới: Campuchia",
+      "beat": 43,
+      "x": 540,
+      "y": 330,
+      "size": 66
+     },
+     {
+      "en": "Music: ‘Home Was You’ by Scott Buckley, cut to fit\nCC BY 4.0 · www.scottbuckley.com.au",
+      "vi": "Nhạc: ‘Home Was You’ của Scott Buckley, đã cắt ngắn\nCC BY 4.0 · www.scottbuckley.com.au",
+      "beat": 41,
+      "x": 540,
+      "y": 1800,
+      "size": 36
+     }
+    ]
    }
-  ]
+  ],
+  "out": {
+   "en": {
+    "big": "12649fa835f8f10bb91e07eadd546bdb",
+    "small": "fc38a5feacf38ffbab08eb79afdffaea",
+    "s": 178
+   },
+   "vi": {
+    "big": "5e71e5842276783d13c7f21103f3dbc5",
+    "small": "0b5cb61ab8c19723cb67a9dc75f2d362",
+    "s": 178
+   }
+  }
  }
 }

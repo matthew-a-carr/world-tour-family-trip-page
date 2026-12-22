@@ -45,6 +45,8 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   log the album token or address.
 - **The nightly job's steps are `jobs/family-page.md`** (instructions only, 25 KB at most; change them by pull request,
   never in the Claude project folder, whose `travel-plan/jobs/family-page.md` is only a pointer here).
+- **Country films** (one per country, made when we leave it): `docs/films.md`. The story is `familymap/films.json`, the
+  finished videos live in R2, and the song must have a licence that lets us use it in full on a public page.
 - **Claude skills** for this page live with the trip plugin in the private world-trip-tools repo (`plugins/trip/skills/`),
   changed only by pull request there; never as a claude.ai account skill, and never in this repo.
 - Keep `docs/` current when setup, limits or the pipeline change. UK spelling.

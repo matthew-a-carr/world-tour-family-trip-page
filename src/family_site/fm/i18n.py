@@ -128,9 +128,6 @@ def data_strings(data):
         add(m.get("t"))
     for c in data.get("countries", {}).values():
         add(c[0])
-    for f in data.get("films", {}).values():
-        for p in f["picks"]:
-            add(p.get("tag"))
     return out
 
 

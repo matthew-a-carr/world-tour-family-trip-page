@@ -1,27 +1,78 @@
 # Country films
 
-When we leave a country the timeline gets a film card right above that country's newest stop. Tap it and a full-screen
-film of the country's best moments plays, cut to the beat of a song (Matt, 19 Dec 2026: "funny and memorable and
-incredible photos and memories that we'll look back on and be amazed by"). Prototype: Vietnam.
+When we leave a country, its film goes in the timeline, on a card right above that country's newest stop. One tap plays
+it full screen with sound. It is a finished video, about three minutes long, one per language, so an iPhone plays it like
+any other video: the song is inside it, nothing has to be assembled on the phone, and the silent switch doesn't mute it.
 
 | Piece | Where |
 |---|---|
-| Picks, song, beat | `familymap/films.json`: per country code, `cover`, `songs`, a list of songs in play order (`name`, `by`, `url`, `link`, `b0` first beat, `bp` seconds per beat, `len`; the first sets the beat the shots cut on) and `picks` in order: `k` photo file id, `t` = `w` wow (stays 12 beats, about 3.9 s), `m` moment (8 beats, about 2.6 s), `f` fun (runs of them become split-screens of two, 8 beats, or three, 12 beats); optional `tag`, a short label for a new place (needs Vietnamese, `uv run i18n-todo` lists it). `mv: 1` on a Live Photo makes it a moving shot, with `s` its clip length in seconds: the clip plays once, muted, dissolves back to the photo just before it ends, and the shot stays at least 0.7 s longer than the clip. |
-| Build | `build.py` keeps only picks that are on the page (a film needs 12) and puts them in the page data as `D.films`. |
-| Player | `familymap/template.html` (`country films`): card, plan, painter, player. |
-| Test | `tests/layout/country-film.test.cjs` |
+| The story | `familymap/films.json`, one per country: `card` (three photos), `days`, `song`, `towns`, `scenes`, and `out` (the finished films' R2 ids, written by `--upload`) |
+| The film maker | `src/family_site/film/` (`uv run --group film film …`; needs ffmpeg) |
+| Card and player | `familymap/template.html` (`country films`) |
+| Tests | `tests/test_film.py` (the stories), `tests/layout/country-film.test.cjs` (card and player) |
 
-How it plays:
+## The look
 
-- **Length follows the photos**: about 1 s for every 9 photos of the country, 30–90 s. When the picks run past that, whole shots go (plain singles, from the middle of the longest run of them); a shot is never shortened, so pick about 25–28 shots for an 85 s film.
-- **Unhurried moves**: a soft dissolve (0.8 s) for most shots, a push (0.9 s) into a shot with a `tag`, a gentle settle for a moving photo. Each starts 0.4 s before its beat, so it is half done on the beat, and the shot leaving stays underneath until the new one has landed. Photos drift slowly, 6% at most.
-- **Whole photos**: an upright photo fills the frame; a wide one on its own is shown whole over its own blurred colours. A wide photo in a split-screen is cropped, so avoid that when faces are at its edges.
-- **Quick start, smooth playing**: every shot is built up front; the first six are fetched (phone-sized on a phone) and decoded before Play is offered and the rest load in film order behind them. A shot whose photos haven't arrived at its cut is not shown; the one before it stays on. While playing, shots only change opacity and transform. Pausing, or leaving the app, freezes everything.
-- **Two video players** are shared by all moving shots, each loaded one or two moving shots ahead: an iPhone keeps only a handful of videos loaded, and starts one from a script only if a tap once started that same element (Play does).
-- **One look** (Matt: no style options, "just one that's the best"; photos never altered): the real photos in a paper margin with a thin hand-drawn line that "boils" round them (never over them), no doodles on the photos, outlined titles, split-screen collages for the fun ones.
-- **Music**: a mix of 30 s Apple Music previews, streamed from Apple with a link back to the song playing. Each song runs from its second bar to its last whole bar, sped to the first song's beat (`playbackRate`), and crossfades into the next over one bar on a beat of the film, and the list starts again (crossfaded over a bar) when the film outlasts it. A film with one song loops it without a gap between `la` and `lz`: two points a whole phrase apart where the song sounds the same (found by comparing the spectrum around every pair of beats, then matching the waveform to the sample), so the repeat doesn't jump. Pick songs whose tempo is within a few per cent and whose keys sit together (same key or its relative minor). Without Web Audio, the first song plays in an `<audio>` element, looped on whole bars. The audio session is set to playback so the iPhone silent switch doesn't mute it; if the song won't decode, a plain audio element plays it instead.
+One look for every country. Cream paper, and a thin ink line in the paper margin that wobbles gently. A hand-drawn map
+carries us from town to town; the picture closes into the town we leave and opens out of the next. Photos are only moved,
+scaled and cropped: never recoloured, never drawn on. Words sit on their own strip of paper. No doodles on photos.
 
-Music rules (checked 19 Dec 2026): a commercial song can't be hosted on our page. Apple's preview with a link back is the
-prototype; a full song needs MusicKit and a viewer signed in to Apple Music. Spotify's developer policy forbids putting
-its music to a slideshow or video. Instagram can use any song because Meta licenses music for use inside its own apps.
-Read Apple's MusicKit terms before this goes to production.
+The shape of every story:
+
+1. **Why it matters**: a few words on empty paper, then a print or two.
+2. **The map**: the flight or bus in, with the country's name.
+3. **The stops**, in the order we went. Real videos and Live Photos first (movement), stills between them.
+4. **Two or three running jokes**: eight prints landing on the beat (cats, noodles, faces).
+5. **The quiet moment** where the song drops: one photo that says it all.
+6. **The pull-back**: that photo becomes one of every photo of the country, in the country's own shape on the map.
+7. **Thank you, the next stop, and the music credit** (the licence needs it).
+
+## Making the next one
+
+Start the day after we leave, once that day's photos are on the page. Work on a branch; Matt sees a preview first.
+
+1. `uv run --group film film kh --sheets --days FIRST LAST` puts every photo and clip on numbered sheets in
+   `film-out/sheets/`, with `list.txt` giving each number's id. **Look at all of them.** Funny, full of character or
+   beautiful wins; we two are the subject, never strangers or children. No hotel names, prices or tickets in view.
+2. **Song** (Matt can name one; it must be free to use on a public page): Creative Commons BY, CC0, or our own.
+   scottbuckley.com.au, freemusicarchive.org and ccmixter.org have them; read the song's own licence page. A chart song
+   can't be used at any length. Pick one that starts small, builds, and falls away at the end.
+   `film --song URL` prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
+   of the original, joined where the loudness either side is alike and always 8 beats apart.
+3. **Write the story** in `films.json`; copy Vietnam's and change it. Words: short, only what we did, warm or funny,
+   English and Vietnamese. The scenes' `beats` must add up to the beats in `use`; put the biggest moments where the song
+   rises, and the quiet moment where it drops.
+4. `film kh --draft` makes a small, quick version; `film kh --stills 12,40.5` single frames. Watch it all through. Check
+   faces aren't cut off, every clip shows its best second, labels don't cover faces, and the route is the way we went.
+5. `film kh` makes both languages in full; `film kh --upload` puts them in R2 and writes `out`. Then
+   `uv run build-site`, `uv run check-site`, `uv run pytest` and the layout test, push, and give Matt the preview link.
+
+If a photo is added or taken away later the film still plays; make it again only if the change matters.
+
+## Scenes
+
+Each has `beats` (its length) and can have `say` (a paper label: `en`, `vi`), with `say_at` and `say_for` in beats.
+
+| Scene | Fields |
+|---|---|
+| Shot | `k` photo id. Still: `at` [across, down] the point to keep in view, `to` where the camera ends, `zoom` [start, end]. Moving: `play` the second to start at (plays its video or Live Photo clip, silent), `speed` |
+| Prints | `prints`: 1, 2, 3, 4, 6 or 8 photo ids or `{k, at, zoom}`; `first` and `every` in beats; `title` |
+| Words | `lines`: `{en, vi, beat, size}` |
+| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `bend` (curve, or one per leg); for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat` |
+| Mosaic | `mosaic: 1`, `k` the photo it starts from, `in` its town, `hold` and `pull` in beats, `lines` (`{photos}` becomes the number of photos) |
+
+A scene dissolves in over 0.8 s, centred on its beat; maps open and close in a circle over 0.85 s.
+
+## Playing
+
+Each film comes in two sizes: 1080 x 1920 and 720 x 1280. The player starts with the big one and moves to the small one,
+at the same moment, if nothing plays for about three seconds. The controls sit under the film. Pausing, leaving the app
+and closing all stop it.
+
+## Music rules (checked 22 Dec 2026)
+
+- A commercial song can't be put in a video on our page. Apple's previews are 30 seconds, and Spotify forbids setting
+  its music to pictures. Instagram can because Meta pays for a licence that covers only its own apps.
+- Creative Commons BY songs can be used in full, and cut to fit, as long as the credit is shown: song, writer, licence
+  and that it was cut. Not NC (non-commercial) or ND (no changes: setting it to pictures counts as one).
+- A small artist may say yes if asked. Keep their written permission, and use `"licence": "Ours, with permission"`.

@@ -1,0 +1,317 @@
+"""Make a country's film from its story in familymap/films.json (docs/films.md says how a story is written).
+
+    uv run --group film film vn --sheets               every photo and clip on numbered sheets, to write the story from
+    uv run --group film film --song URL                a song's beat and how it rises and falls
+    uv run --group film film vn                        both languages, full size, into film-out/
+    uv run --group film film vn --draft                quick look: small, 10 frames a second, English
+    uv run --group film film vn --stills 12,40.5,90    single frames, to check the look
+    uv run --group film film vn --upload               put the finished files in R2 and their ids in films.json
+
+Photos and clips come from the page's own media; the song from its composer's site. Nothing is recoloured.
+"""
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from family_site import r2
+from family_site.film import atlas, look, media, scenes, survey
+from family_site.film.look import H, W
+from family_site.paths import DATA, REPO
+
+FILMS = DATA / "films.json"
+OUT = REPO / "film-out"
+SOFT, ROUND = 0.8, 0.85  # seconds a dissolve and a circle take
+
+
+class Film:
+    def __init__(self, cc: str, lang: str, fps: int = 30):
+        self.cc, self.lang, self.fps = cc, lang, fps
+        self.story = json.loads(FILMS.read_text())[cc]
+        s = self.story["song"]
+        self.b0, self.bp = s["b0"], s["bp"]
+        stops = json.loads((DATA / "places.json").read_text())["stops"]
+        self.towns = {
+            k: dict(v, at=v.get("at") or [stops[v["stop"]]["lat"], stops[v["stop"]]["lon"]])
+            for k, v in self.story["towns"].items()
+        }
+        self.scenes, self.starts, self.captions = [], [], []
+        beat = 0.0
+        for spec in self.story["scenes"]:
+            sc = scenes.KINDS[scenes.kind(spec)](spec, self)
+            sc.len = spec["beats"] * self.bp
+            if spec.get("say"):
+                a = beat + spec.get("say_at", 0.5)
+                self.captions.append((self.sec(a), self.sec(a + spec.get("say_for", spec["beats"] - 0.7)), spec["say"]))
+            self.scenes.append(sc)
+            self.starts.append(self.sec(beat) if beat else 0.0)
+            beat += spec["beats"]
+        self.beats, self.length = beat, self.sec(beat)
+
+    def sec(self, beat: float) -> float:
+        return self.b0 + beat * self.bp
+
+    # ---- what scenes ask of the film ----
+    def say(self, x: dict | None, **numbers) -> str:
+        return x[self.lang].format(**numbers) if x else ""
+
+    def town(self, k: str) -> np.ndarray:
+        return atlas.proj(*self.towns[k]["at"])
+
+    def town_name(self, k: str) -> str:
+        return self.say(self.towns[k])
+
+    def country_view(self, pad: float = 0.13) -> atlas.View:
+        main = max(atlas.outline(self.cc), key=len)
+        return atlas.fit([main, *(self.town(k)[None] for k, v in self.towns.items() if not v.get("away"))], pad)
+
+    def title_view(self) -> atlas.View:
+        """The whole country, with the top of the frame left free for words."""
+        v = self.country_view()
+        s = v.s * 0.86
+        return atlas.View(v.c - (0, 130 / s), s)
+
+    def way(self, spec: dict) -> tuple[np.ndarray, list[float]]:
+        """The line of one map scene, through any `via` towns, and where along it (0..1) each new leg starts."""
+        ks = [spec["from"], *spec.get("via", []), spec["to"]]
+        bend = spec.get("bend", 0.12)
+        bends = bend if isinstance(bend, list) else [bend] * (len(ks) - 1)
+        arcs = [atlas.arc(self.town(a), self.town(b), c) for a, b, c in zip(ks, ks[1:], bends, strict=False)]
+        size = [max(1.0, float(np.hypot(*(x[-1] - x[0])))) for x in arcs]
+        whole = np.vstack(arcs)
+        far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(whole, axis=0).T))])
+        even = np.linspace(0, far[-1], 200)
+        line = np.stack([np.interp(even, far, whole[:, 0]), np.interp(even, far, whole[:, 1])], 1)
+        return line, [sum(size[: i + 1]) / sum(size) for i in range(len(size) - 1)]
+
+    def legs(self, upto) -> list:
+        return [s for s in self.scenes[: self.scenes.index(upto)] if isinstance(s, scenes.Map)]
+
+    def travelled(self, m) -> list[np.ndarray]:
+        return [self.way(s.spec)[0] for s in self.legs(m)]
+
+    def seen(self, m) -> list[tuple[str, np.ndarray]]:
+        ks = [m.spec["from"], *m.spec.get("via", [])]
+        ks += [k for s in self.legs(m) for k in (*s.spec.get("via", []), s.spec["to"])]
+        return [(k, self.town(k)) for k in dict.fromkeys(ks) if k != m.spec["to"]]
+
+    def all_photos(self) -> list[str]:
+        a, b = self.story["days"]
+        return [k for k, p in media.photos().items() if a <= p["date"] <= b and not p.get("hide")]
+
+    def north_to_south(self, keys: list[str]) -> list[str]:
+        """The order that puts each photo near where it was taken: by half degrees of latitude, then by time."""
+        ph, order, last = media.photos(), {}, 0.0
+        top = max(v["at"][0] for v in self.towns.values() if not v.get("away"))
+        for k in keys:
+            last = min(top, (ph[k].get("area") or [last])[0])
+            order[k] = -round(last * 2) / 2
+        return sorted(keys, key=order.get)
+
+    # ---- drawing ----
+    def lead(self, spec: dict) -> float:
+        """How long before its own start a scene can already be on screen."""
+        return SOFT / 2
+
+    def change(self, i: int) -> tuple[str, float]:
+        """How scene i comes in: (kind, seconds)."""
+        a, b = self.scenes[i - 1], self.scenes[i]
+        if isinstance(a, scenes.Map) and not isinstance(b, scenes.Map):
+            return "open", ROUND
+        if isinstance(b, scenes.Map) and isinstance(a, scenes.Shot | scenes.Prints) and not b.spec.get("far"):
+            return "close", ROUND
+        return b.spec.get("cut", "melt"), b.spec.get("soft", SOFT)
+
+    def frame(self, t: float) -> np.ndarray:
+        n = round(t * self.fps * 30 / self.fps)
+        i = max(k for k, s in enumerate(self.starts) if s <= t + 1e-9)
+        img = None
+        for j in (i, i + 1):  # is a change under way?
+            if 0 < j < len(self.scenes):
+                how, d = self.change(j)
+                u = (t - (self.starts[j] - d / 2)) / d
+                if 0 <= u < 1:
+                    img = self.mix(how, look.ease(u) if how != "melt" else u, self.show(j - 1, t, n), j, t, n)
+                    break
+        img = self.show(i, t, n) if img is None else img
+        for a, b, x in self.captions:
+            if a <= t <= b:
+                u = min(look.out((t - a) / 0.55), look.out((b - t) / 0.35))
+                s = look.label(self.say(x))
+                tilt = -1.6 if len(x["en"]) % 2 else 1.2
+                look.lay(img, s, look.place(s, W / 2, x.get("y", 1610) + 46 * (1 - u), 1, tilt), u)
+        if t < 0.7:
+            img = cv2.addWeighted(look.paper(), 1 - t / 0.7, img, t / 0.7, 0)
+        left = self.length - t
+        if left < 1.2:
+            img = cv2.addWeighted(look.paper(), 1 - left / 1.2, img, left / 1.2, 0)
+        return img
+
+    def show(self, i: int, t: float, n: int) -> np.ndarray:
+        s = self.scenes[i]
+        for k in list(self.live):
+            if k < i - 1:
+                self.live.pop(k).done()
+        if i not in self.live:
+            s.ready()
+            self.live[i] = s
+        return s.draw(t - self.starts[i], n)
+
+    live: dict
+
+    def mix(self, how: str, u: float, old: np.ndarray, j: int, t: float, n: int) -> np.ndarray:
+        new = self.show(j, t, n)
+        if how == "melt":
+            u = u * u * (3 - 2 * u)
+            return cv2.addWeighted(old, 1 - u, new, u, 0)
+        # a hand-cut circle: a shot opens from its town on the map, or closes into the one we leave
+        m = self.scenes[j - 1] if how == "open" else self.scenes[j]
+        inner, outer = (new, old) if how == "open" else (old, new)
+        c = m.spot("to" if how == "open" else "from", t - self.starts[j - 1 if how == "open" else j])
+        yy, xx = np.ogrid[:H, :W]
+        dx, dy = (xx - c[0]).astype("f4"), (yy - c[1]).astype("f4")
+        d = np.sqrt(dx * dx + dy * dy)
+        far = math_far(c)
+        r = (u if how == "open" else 1 - u) * far * 1.04
+        ang = np.arctan2(dy, dx) if r < far else 0
+        r = r * (1 + 0.012 * np.sin(5 * ang + n // look.BOIL) + 0.008 * np.sin(11 * ang))
+        a = np.clip(r - d, 0, 1).astype("f4")
+        ring = np.clip(6 - np.abs(d - r), 0, 1).astype("f4") * (0.0 if u in (0, 1) else 1.0)
+        img = cv2.blendLinear(inner, outer, a, 1 - a)
+        ink = np.full_like(img, look.INK)
+        return cv2.blendLinear(ink, img, ring, 1 - ring)
+
+
+def math_far(c: np.ndarray) -> float:
+    return max(float(np.hypot(x - c[0], y - c[1])) for x in (0, W) for y in (0, H))
+
+
+def encode(path: Path, size: tuple[int, int], fps: int, crf: int, rate: str, preset: str) -> subprocess.Popen:
+    cmd = ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}"]
+    cmd += ["-r", str(fps), "-i", "-", "-vf", f"scale={size[0]}:{size[1]}:flags=area,format=yuv420p"]
+    cmd += ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
+    cmd += ["-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-maxrate", rate, "-bufsize", "12M"]
+    cmd += ["-g", str(fps * 2), str(path)]
+    return subprocess.Popen(cmd, stdin=subprocess.PIPE)
+
+
+def part(job: tuple) -> Path:
+    """Draw the frames from a to b of one language into a piece of silent video."""
+    cc, lang, fps, a, b, path, size, crf, rate, preset = job
+    cv2.setNumThreads(1)
+    f = Film(cc, lang, fps)
+    f.live = {}
+    p = encode(path, size, fps, crf, rate, preset)
+    for n in range(a, b):
+        p.stdin.write(f.frame(n / fps).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError("ffmpeg failed")
+    return path
+
+
+def cuts(f: Film, pieces: int) -> list[int]:
+    """Frames to split the work at: scene starts, clear of any change between scenes."""
+    total = round(f.length * f.fps)
+    mid = [round((f.starts[i] + f.scenes[i].len / 2) * f.fps) for i, s in enumerate(f.scenes) if still_scene(s)]
+    want = [total * k / pieces for k in range(1, pieces)]
+    return sorted({0, total, *(min(mid, key=lambda m: abs(m - w)) for w in want)})
+
+
+def still_scene(s) -> bool:
+    """A piece can start in the middle of a photo, not of a clip or of prints landing."""
+    return isinstance(s, scenes.Map) or (isinstance(s, scenes.Shot) and s.spec.get("play") is None)
+
+
+def make(cc: str, lang: str, draft: bool, jobs: int) -> list[Path]:
+    fps = 10 if draft else 30
+    f = Film(cc, lang, fps)
+    OUT.mkdir(exist_ok=True)
+    song = OUT / f"{cc}.wav"
+    secs = media.song(f.story["song"], song)
+    if abs(secs - f.length) > 0.05:
+        raise SystemExit(f"the song is {secs:.1f} s and the story {f.length:.1f} s: make their beats match")
+    size, crf, rate, preset = ((432, 768), 27, "2M", "veryfast") if draft else ((1080, 1920), 22, "5M", "medium")
+    c = cuts(f, jobs * 2 if jobs > 1 else 1)
+    work = [
+        (cc, lang, fps, a, b, OUT / f"{cc}-{lang}-{i:02d}.mp4", size, crf, rate, preset)
+        for i, (a, b) in enumerate(zip(c, c[1:], strict=False))
+    ]
+    with ProcessPoolExecutor(jobs) as ex:
+        pieces = list(ex.map(part, work))
+    lst = OUT / f"{cc}-{lang}.txt"
+    lst.write_text("".join(f"file '{p.name}'\n" for p in pieces))
+    done = OUT / f"{cc}-{lang}{'-draft' if draft else ''}.mp4"
+    cmd = ["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-i", str(lst), "-i", str(song), "-c:v", "copy"]
+    cmd += ["-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(done)]
+    subprocess.run(cmd, check=True)
+    for p in (*pieces, lst):
+        p.unlink()
+    if draft:
+        return [done]
+    small = OUT / f"{cc}-{lang}-small.mp4"
+    cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", str(done), "-vf", "scale=720:1280:flags=lanczos"]
+    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "25", "-maxrate", "1600k", "-bufsize", "4M", "-g", "60"]
+    subprocess.run([*cmd, "-c:a", "copy", "-movflags", "+faststart", str(small)], check=True)
+    return [done, small]
+
+
+def upload(cc: str, langs: list[str]) -> None:
+    """Put the finished films in R2 under the hash of their bytes and note the ids in films.json."""
+    films = json.loads(FILMS.read_text())
+    out = films[cc].setdefault("out", {})
+    for lang in langs:
+        f = Film(cc, lang)
+        for name, tail in (("big", ""), ("small", "-small")):
+            path = OUT / f"{cc}-{lang}{tail}.mp4"
+            key = hashlib.sha256(path.read_bytes()).hexdigest()[:32]
+            r2.put(path, key, "video/mp4")
+            out.setdefault(lang, {})[name] = key
+            print(f"{path.name}: {path.stat().st_size / 1e6:.1f} MB -> {key}")
+        out[lang]["s"] = round(f.length)
+    FILMS.write_text(json.dumps(films, indent=1, ensure_ascii=False) + "\n")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("country", nargs="?")
+    ap.add_argument("--sheets", action="store_true")
+    ap.add_argument("--days", nargs=2, help="first and last day for --sheets, before the story exists")
+    ap.add_argument("--song", metavar="URL")
+    ap.add_argument("--lang", choices=("en", "vi"), help="one language only")
+    ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--stills", help="seconds, comma separated")
+    ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--upload", action="store_true", help="upload what is in film-out/ (make it first)")
+    args = ap.parse_args()
+    if args.song:
+        return survey.beat(args.song)
+    if args.sheets:
+        a, b = args.days or json.loads(FILMS.read_text())[args.country]["days"]
+        keys = [k for k, p in media.photos().items() if a <= p["date"] <= b and not p.get("hide")]
+        return survey.sheets(keys, OUT / "sheets")
+    langs = [args.lang] if args.lang else ["en"] if args.draft else ["en", "vi"]
+    if args.upload:
+        return upload(args.country, langs)
+    if args.stills:
+        OUT.mkdir(exist_ok=True)
+        for t in (float(x) for x in args.stills.split(",")):
+            f = Film(args.country, langs[0])
+            f.live = {}
+            cv2.imwrite(str(OUT / f"still-{langs[0]}-{t:06.2f}.jpg"), f.frame(t), [cv2.IMWRITE_JPEG_QUALITY, 90])
+        return None
+    for lang in langs:
+        for p in make(args.country, lang, args.draft, args.jobs):
+            print(f"{p}: {p.stat().st_size / 1e6:.1f} MB")
+    return None
+
+
+if __name__ == "__main__":
+    sys.exit(main())

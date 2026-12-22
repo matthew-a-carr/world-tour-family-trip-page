@@ -1,104 +1,113 @@
-// Country films (Matt 19 Dec 2026): a card at the end of each country in the timeline opens a full-screen film of its best
-// moments, cut to the beat. Checks the card sits right above that country's newest stop and fits a phone, the film is as
-// long as the photos say (30-90 s), every shot stays long enough to be looked at (2.5 s, a moving photo its whole clip), is built
-// before it plays and loaded ahead of its cut, a late one never shows blank, moving shots share two video players, shots follow each other in time, it opens again after closing, and closing gives the page back.
-// Run: node --test tests/layout/country-film.test.cjs  (after build-site)
+// Country films (docs/films.md): a card at the end of each country in the timeline opens a full-screen player with the
+// country's finished film. Checks the card fits, one tap plays it with sound, pause, moving along, the language, a slow
+// or failed download, and that closing gives the page back.
+// Run: node --test tests/layout/country-film.test.cjs  (after build-site; needs ffmpeg)
 const test = require('node:test');
 const assert = require('node:assert');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const { chromium } = require('playwright');
 const { serve } = require('./common.cjs');
 
-const WEBP = Buffer.from('UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoUABsAPu1grFAppSQisBgIATAdiWUAzcMsHgBVO5v6DzNHmq7Ycm0HfJhm9r0DntixQPqBEAAAyyHXGRhfNTOdWlb3RCOwNiqZD0Ycc7OupN2HUcMqtObVw5BBwFHxsntrTxMor6f4OXJj+lJzLEaii3yByF/pJigdfEFEN/mK+J60yL08cNzXHVr784cWMYHwgjO7qZt1g62ozMxUczEuZB53ZAnwTqhPzGRF0bFK+atPdPLUb9HHvPiiWmjQYPWL37KBLjQiu2Yn3zjdaJEioJm4Q6KSGNeAtLUTuQAAAA==', 'base64');
+const F = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'film-')), 'f.webm');
+execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=s=180x320:d=20:r=10', '-f', 'lavfi', '-i', 'sine=d=20', '-c:v', 'libvpx', '-b:v', '100k', '-c:a', 'libopus', F]);
+const FILM = fs.readFileSync(F);
+const PIC = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
-async function page(b, s, w, h) {
-  const p = await b.newPage({ viewport: { width: w, height: h } });
-  await p.route('**/_blob/*', (r) => r.fulfill({ status: 200, contentType: 'image/webp', body: WEBP }));
-  await p.route(/itunes\.apple\.com/, (r) => r.abort()); // no song in tests: the film keeps time without it
-  const errs = [];
+// slow: ids whose film never arrives; broken: ids that fail
+async function page(b, s, w, h, { slow = () => false, broken = () => false } = {}) {
+  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 800 });
+  const p = await c.newPage(), errs = [], asked = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`http://127.0.0.1:${s.address().port}/`);
-  await p.waitForTimeout(500);
-  return [p, errs];
+  const out = await p.evaluate(() => (typeof D !== 'undefined' && D.films && Object.values(D.films)[0] || {}).out);
+  const films = out ? [out.en.big, out.en.small, out.vi.big, out.vi.small] : [];
+  await p.route('**/_blob/*', (r) => {
+    const id = r.request().url().split('/').pop();
+    if (!films.includes(id)) return r.fulfill({ status: 200, contentType: 'image/png', body: PIC });
+    asked.push(id);
+    if (broken(id, out)) return r.fulfill({ status: 503, body: '' });
+    if (slow(id, out)) return undefined;
+    const m = /bytes=(\d+)-(\d*)/.exec(r.request().headers().range || '');
+    if (!m) return r.fulfill({ status: 200, contentType: 'video/webm', headers: { 'accept-ranges': 'bytes' }, body: FILM });
+    const a = +m[1], z = m[2] ? +m[2] : FILM.length - 1;
+    return r.fulfill({ status: 206, contentType: 'video/webm', headers: { 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${z}/${FILM.length}` }, body: FILM.subarray(a, z + 1) });
+  });
+  await p.waitForTimeout(300);
+  return { p, errs, out, asked };
+}
+const state = (p) => p.evaluate(() => window.__film.state());
+const tapCard = (p) => p.locator('.fmcard').first().click();
+const plays = (p) => p.waitForFunction(() => window.__film.state().playing && window.__film.state().t > 0.3, null, { timeout: 9000 });
+
+async function withPage(w, h, opt, fn) {
+  const s = await serve(), b = await chromium.launch();
+  try {
+    const x = await page(b, s, w, h, opt);
+    if (x.out) { await fn(x); assert.deepStrictEqual(x.errs, []); } // no film in this build: nothing to check
+  } finally { await b.close(); s.close(); }
 }
 
-test('the film card sits at the end of its country and fits a phone', async () => {
-  const s = await serve();
-  const b = await chromium.launch();
-  try {
-    for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
-      const [p, errs] = await page(b, s, w, h);
-      const r = await p.evaluate(() => {
-        const c = document.querySelector('#story > li.fmc');
-        if (!c) return null;
-        const nx = c.nextElementSibling, card = c.querySelector('.fmcard').getBoundingClientRect();
-        return { next: nx && nx.id, cc: c.querySelector('.fmcard').dataset.cc, right: card.right, left: card.left, vw: innerWidth, sw: document.documentElement.scrollWidth };
-      });
-      if (r === null) { await p.close(); return; } // no film in this build
-      assert.match(r.next || '', /^s-/, 'the card is followed by a stop');
-      assert.ok(r.left >= 0 && r.right <= r.vw + 1, `card inside the screen at ${w}px (${r.left}-${r.right})`);
-      assert.ok(r.sw <= r.vw + 1, `page not widened at ${w}px`);
-      assert.deepStrictEqual(errs, []);
-      await p.close();
-    }
-  } finally { await b.close(); s.close(); }
-});
+for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
+  test(`the card and the player fit at ${w}px`, () => withPage(w, h, {}, async ({ p }) => {
+    const r = await p.evaluate(() => {
+      const c = document.querySelector('#story > li.fmc'), k = c.querySelector('.fmcard').getBoundingClientRect();
+      return { next: c.nextElementSibling && c.nextElementSibling.id, l: k.left, r: k.right, vw: innerWidth, sw: document.documentElement.scrollWidth };
+    });
+    assert.match(r.next || '', /^s-/, 'the card is followed by a stop');
+    assert.ok(r.l >= 0 && r.r <= r.vw + 1 && r.sw <= r.vw + 1, 'inside the screen');
+    await tapCard(p);
+    await plays(p);
+    const b = await p.evaluate(() => ['.fmst', '.fmbar', '.fmui a', '.fmx'].map((q) => { const x = document.querySelector('#fm ' + q).getBoundingClientRect(); return [x.left, x.top, x.right, x.bottom]; }));
+    for (const x of b) assert.ok(x[0] >= -1 && x[1] >= -1 && x[2] <= w + 1 && x[3] <= h + 1, `on screen: ${x}`);
+    assert.ok(Math.abs((b[0][2] - b[0][0]) / (b[0][3] - b[0][1]) - 9 / 16) < 0.01, 'the film keeps its shape');
+    assert.ok(b[1][1] >= b[0][3] - 1, 'the controls are under the film, not over it');
+  }));
+}
 
-test('the film plays its shots in order without building new ones and closes cleanly', async () => {
-  const s = await serve();
-  const b = await chromium.launch();
-  try {
-    const [p, errs] = await page(b, s, 390, 844);
-    const cc = await p.evaluate(() => { const c = document.querySelector('.fmcard'); return c && c.dataset.cc; });
-    if (!cc) return;
-    for (const m of ['first open', 'second open']) {
-      await p.evaluate((c) => { window.__film.close(true); window.__film.open(c); }, cc);
-      await p.waitForFunction(() => !document.querySelector('#fm .fmov').disabled, null, { timeout: 60000 });
-      const info = await p.evaluate(() => {
-        const sh = [...document.querySelectorAll('#fm .fmsh')];
-        return { n: sh.length, empty: sh.filter((x) => !x.innerHTML.trim()).length, imgs: [...document.querySelectorAll('#fm .fmsh')].slice(0, 6).filter((x) => [...x.querySelectorAll('img')].some((i) => !i.getAttribute('src'))).length };
-      });
-      assert.ok(info.n >= 6, `${m}: a film has shots (${info.n})`);
-      assert.strictEqual(info.empty, 0, `${m}: no empty shot`);
-      assert.strictEqual(info.imgs, 0, `${m}: the first shots are loaded before Play is offered`);
-      const { plan } = await p.evaluate(() => window.__film.state());
-      assert.ok(plan.every((x) => x[1] >= 2.5), `${m}: every shot stays at least 2.5 s (${Math.min(...plan.map((x) => x[1]))})`);
-      const total = plan[plan.length - 1][0] + plan[plan.length - 1][1];
-      assert.ok(total >= 25 && total <= 92, `${m}: about 30-90 s long (${total})`);
-      await p.click('#fm .fmov');
-      const seen = [];
-      for (let i = 0; i < 12; i++) { await p.waitForTimeout(400); seen.push(await p.evaluate(() => window.__film.state())); }
-      assert.ok(seen.every((x) => x.playing), `${m}: keeps playing`);
-      assert.ok(seen[seen.length - 1].t > seen[0].t + 2, `${m}: time moves on`);
-      assert.ok(seen.every((x, i) => !i || x.on >= seen[i - 1].on), `${m}: shots go forward`);
-      assert.ok(seen[seen.length - 1].on > seen[0].on, `${m}: cuts to the next shot`);
-      assert.strictEqual(await p.evaluate(() => document.querySelectorAll('#fm .fmsh').length), info.n, `${m}: no shots built while playing`);
-      assert.strictEqual(await p.evaluate(() => document.querySelectorAll('#fm .fmsh.on').length === 1 && document.querySelectorAll('#fm .fmsh.out').length <= 1), true, `${m}: one shot on screen, and the one leaving`);
-      // Film photos never pick up the feed's hidden-until-loaded rule: every photo in a split-screen shot is fully visible.
-      assert.deepStrictEqual(await p.evaluate(() => [...document.querySelectorAll('#fm .fmc img[src]')].filter((i) => getComputedStyle(i).opacity !== '1').map((i) => i.dataset.k)), [], `${m}: every photo in a shot is fully visible`);
-      assert.strictEqual(await p.evaluate(() => { const sh = [...document.querySelectorAll('#fm .fmsh')], on = window.__film.state().on; return sh.slice(0, on + 3).filter((x) => [...x.querySelectorAll('img')].some((i) => !i.getAttribute('src'))).length; }), 0, `${m}: the shots coming up are loaded ahead of their cut`);
-    }
-    // more than a handful of loaded videos stops them playing on an iPhone
-    assert.ok(await p.evaluate(() => document.querySelectorAll('#fm video').length) <= 2, 'moving shots share two players');
-    // pausing freezes the picture as well as the clock
-    await p.click('#fm .fmst', { position: { x: 100, y: 300 } });
-    const run = () => p.evaluate(() => [...document.querySelectorAll('#fm .fmsh')].flatMap((x) => x.getAnimations({ subtree: true })).filter((a) => a.playState === 'running').length);
-    assert.strictEqual(await run(), 0, 'nothing moves while paused');
-    // a shot whose photos are late is not shown blank: the one before stays until they arrive
-    await p.evaluate((c) => { window.__film.close(true); window.__film.open(c); }, cc);
-    await p.waitForFunction(() => !document.querySelector('#fm .fmov').disabled, null, { timeout: 60000 });
-    await p.evaluate(() => { document.querySelectorAll('#fm .fmsh')[1]._ok = false; });
-    await p.click('#fm .fmov');
-    await p.waitForTimeout(4600);
-    assert.strictEqual(await p.evaluate(() => window.__film.state().on), 0, 'a late shot waits');
-    await p.evaluate(() => { document.querySelectorAll('#fm .fmsh')[1]._ok = true; });
-    await p.waitForTimeout(300);
-    assert.strictEqual(await p.evaluate(() => window.__film.state().on), 1, 'and shows once it is here');
-    const len = await p.evaluate(() => { const s = window.__film.state(); return s; });
-    assert.ok(len.shots > 0);
-    await p.evaluate(() => window.__film.close());
-    await p.waitForTimeout(300);
-    const after = await p.evaluate(() => ({ on: document.getElementById('fm').classList.contains('on'), ov: document.documentElement.style.overflow }));
-    assert.deepStrictEqual(after, { on: false, ov: '' }, 'closing gives the page back');
-    assert.deepStrictEqual(errs, []);
-  } finally { await b.close(); s.close(); }
-});
+test('one tap plays with sound; pause, move along, close, open again', () => withPage(390, 844, {}, async ({ p, out }) => {
+  await tapCard(p);
+  await plays(p);
+  assert.strictEqual(await p.evaluate(() => { const v = document.querySelector('#fm video'); return v.muted || v.volume === 0; }), false, 'with sound');
+  assert.match((await state(p)).src, new RegExp(out.en.big));
+  await p.click('#fm .fmst');
+  assert.strictEqual((await state(p)).playing, false, 'a tap pauses');
+  assert.ok(await p.locator('#fm .fmbig').isVisible(), 'and offers Play');
+  await p.locator('#fm .fmbar').fill('600');
+  await p.waitForFunction(() => window.__film.state().t > 10);
+  await p.click('#fm .fmst');
+  await p.waitForFunction(() => window.__film.state().playing);
+  await p.click('#fm .fmx');
+  await p.waitForTimeout(300);
+  const after = await p.evaluate(() => ({ on: document.getElementById('fm').classList.contains('on'), ov: document.documentElement.style.overflow, src: window.__film.state().src }));
+  assert.deepStrictEqual(after, { on: false, ov: '', src: '' }, 'closing gives the page back and stops the download');
+  await tapCard(p);
+  await plays(p);
+  await p.goBack();
+  assert.strictEqual(await p.evaluate(() => document.getElementById('fm').classList.contains('on')), false, 'Back closes it');
+}));
+
+test('a slow signal moves to the smaller film by itself', () => withPage(390, 844, { slow: (id, o) => id === o.en.big }, async ({ p, out }) => {
+  await tapCard(p);
+  await p.waitForSelector('#fm.wt');
+  assert.ok((await p.textContent('#fm .fmwt')).length > 5, 'says it is loading');
+  await plays(p);
+  assert.match((await state(p)).src, new RegExp(out.en.small));
+  assert.strictEqual(await p.locator('#fm .fmwt').isVisible(), false);
+}));
+
+test('a film that will not load says so', () => withPage(390, 844, { broken: () => true }, async ({ p, asked, out }) => {
+  await tapCard(p);
+  await p.waitForFunction(() => /did not load/.test(document.querySelector('#fm .fmwt').textContent), null, { timeout: 9000 });
+  assert.ok(asked.includes(out.en.small), 'after trying the smaller one');
+  await p.click('#fm .fmx');
+}));
+
+test('Vietnamese readers get the Vietnamese film', () => withPage(390, 844, {}, async ({ p, out }) => {
+  await p.evaluate(() => { LG = 'vi'; });
+  await tapCard(p);
+  await plays(p);
+  assert.match((await state(p)).src, new RegExp(out.vi.big));
+}));

@@ -1,0 +1,71 @@
+"""The stories in familymap/films.json: every photo is on the page, every word is in both languages, music is credited
+and allowed, and each story fits its song (docs/films.md)."""
+
+import json
+import re
+
+import pytest
+
+from family_site import photolist
+from family_site.paths import DATA
+
+FILMS = json.loads((DATA / "films.json").read_text())
+PHOTOS = {p["file"].split(".")[0]: p for p in photolist.load()}
+LIVE = json.loads((DATA / "live.json").read_text())
+
+
+def walk(x):
+    yield x
+    for v in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+        yield from walk(v)
+
+
+@pytest.mark.parametrize("cc", FILMS)
+def test_every_photo_is_on_the_page_and_clips_exist(cc):
+    f = FILMS[cc]
+    shots = [x for x in walk(f["scenes"]) if isinstance(x, dict) and "k" in x]
+    assert len(shots) > 20
+    for x in shots:
+        assert x["k"] in PHOTOS and not PHOTOS[x["k"]].get("hide")
+        if "play" in x:
+            p = PHOTOS[x["k"]]
+            assert p.get("pv") or LIVE.get(p["id"]), f"{x['k']} has nothing to play"
+    assert len(f["card"]) == 3 and set(f["card"]) <= set(PHOTOS)
+
+
+@pytest.mark.parametrize("cc", FILMS)
+def test_words_are_in_both_languages_and_private_things_stay_out(cc):
+    said = [x for x in walk({k: v for k, v in FILMS[cc].items() if k != "out"}) if isinstance(x, dict)]
+    said = [x for x in said if {"en", "vi"} & set(x)]
+    assert said
+    for x in said:
+        assert x.get("en", "").strip() and x.get("vi", "").strip(), x
+        assert x["en"].count("{") == x["vi"].count("{"), x
+        for s in (x["en"], x["vi"]):
+            assert not re.search(r"[£$€]|\d{4,}(?<!2026)(?<!2027)(?<!2028)|\b\d{1,2}:\d\d\b|@", s), s
+
+
+@pytest.mark.parametrize("cc", FILMS)
+def test_the_song_fits_the_story_and_is_free_to_use_with_its_credit(cc):
+    f = FILMS[cc]
+    s = f["song"]
+    assert sum(x["beats"] for x in f["scenes"]) == sum(b - a for a, b in s["use"])
+    assert s["licence"].startswith(("CC BY 4", "CC BY 3", "CC0", "Ours"))
+    credit = " ".join(x["en"] for x in walk(f["scenes"]) if isinstance(x, dict) and "en" in x)
+    for word in (s["name"], s["by"], s["licence"]):
+        assert word in credit, f"the end of the film must name {word}"
+
+
+@pytest.mark.parametrize("cc", FILMS)
+def test_scenes_stay_long_enough_to_look_at(cc):
+    f = FILMS[cc]
+    for x in f["scenes"]:
+        assert x["beats"] * f["song"]["bp"] >= 2.3, x
+
+
+@pytest.mark.parametrize("cc", FILMS)
+def test_the_finished_films_are_named(cc):
+    out = FILMS[cc].get("out", {})
+    for lang in out:
+        assert re.fullmatch(r"[0-9a-f]{32}", out[lang]["big"]) and re.fullmatch(r"[0-9a-f]{32}", out[lang]["small"])
+        assert 30 <= out[lang]["s"] <= 240
