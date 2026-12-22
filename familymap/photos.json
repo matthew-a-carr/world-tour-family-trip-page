@@ -15073,5 +15073,65 @@
   "place": "near District 2",
   "p": "13c85d8448bb4a2c540b08e25f3cd310",
   "v": "13c85d84"
+ },
+ {
+  "id": "AZwQguyqzEF7TVetpNcrGdGijwp1",
+  "file": "7a24e3d269997fe2.jpg",
+  "taken": "2026-12-22T19:13:21",
+  "off": "+07:00",
+  "date": "2026-12-22",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBQCdASoUABsAPu1qq08ppiOiMBgIATAdiWQAtukEgX/9MlmmQKegdrE273AG+MyUvWnWoAAA/vDLIEYmOahltpWzPm5nVuTqqrOLsJgxwLBtEkMNbYd4s3E0+niU7fZRsZ4r0HjWDsHwZbQGShbeBXCScVNWa9G3JRxhP2sXjdYwhUptVQ2pUCpifjFunV3VAQNvkO3/C3Linqd81VCz2NjDirYSsNgAAA==",
+  "dhash": "d090801148080200",
+  "added": "2026-12-22T13:27Z",
+  "area": [
+   10.8,
+   106.8
+  ],
+  "place": "near District 2",
+  "p": "e3e5ac520f7e72e54d5f7d2c15cc3559",
+  "v": "e3e5ac52"
+ },
+ {
+  "id": "ATDGh+wBj6vx8pLhlDMbtXw/YjpI",
+  "file": "0cf0e90edfcdc6d1.jpg",
+  "taken": "2026-12-22T19:13:27",
+  "off": "+07:00",
+  "date": "2026-12-22",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBQCdASoUABsAPu1iqE2ppaOiMAgBMB2JagDCsoPK6CM5PvK8VnAe0rziUsxp2BblEnNoXu0IAAD+2s7xXds5Lb3se/cac7dN5wMwi4qwFPHox1Mm4uw3rSJANOBNy0zwbd+hnQk2LwfNrldtUF1GzZeYGXW1kSgEObrRjvSGgg8iDhJV0FBxI6jXNksoyE+Uu2Mq70coWrf0blmmKz3O7BbDTiVte8TIqGjCtqxktrIEOlEWyFLb3z2sG2JAYMAaS3c8+JAAAA==",
+  "dhash": "20a8667c38931978",
+  "added": "2026-12-22T13:27Z",
+  "area": [
+   10.8,
+   106.8
+  ],
+  "place": "near District 2",
+  "p": "6a50549c9cddec0b9c63f125cb4dc71c",
+  "v": "6a50549c"
+ },
+ {
+  "id": "AbZCeJd9/V+L5TNWJtPxoL/r45Wr",
+  "file": "ff36668693b051a9.jpg",
+  "taken": "2026-12-22T19:42:34",
+  "off": "+07:00",
+  "date": "2026-12-22",
+  "w": 1080,
+  "h": 1920,
+  "lq": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwBACdASoUACQAPuFipE2oryOiNVv4AeAcCWcAynhUNBLboCVB/8ppzXckCxDYGxgA/u/H48RVi2h0d4BQId9THXl+glSL6StaQuS5sV/mYQHumSYdQBPq2n/MPSr6q0jctbMwAAA=",
+  "dhash": "1c948c0c2024a0f0",
+  "added": "2026-12-22T13:27Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "Cau Sai Gon",
+  "p": "8ba6942092821b13cded15e788dd42af",
+  "v": "8ba69420",
+  "dur": 21,
+  "pv": "49cf1b53e0ebcaec01f942b30953bede",
+  "video": "ff36668693b051a9.mp4"
  }
 ]
