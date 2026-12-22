@@ -57,7 +57,7 @@ def library(folder: Path) -> dict:
     return out
 
 
-def pick(nodes: list, countries: dict, caps: dict, folder: Path) -> None:
+def pick(nodes: list, countries: dict, folder: Path) -> None:
     meta = _meta(folder)
     words = {k: [_fold(w).strip() for w in v.get("words", [])] for k, v in meta.items()}
     prev: set = set()
@@ -65,14 +65,15 @@ def pick(nodes: list, countries: dict, caps: dict, folder: Path) -> None:
         days = sorted({p.get("date") for p in n["photos"] if p.get("date")})
         cc = n.get("cc") or ""
         for d in days:
+            cap = (n.get("cap") or {}).get(d, "")
             ctx = _fold(
                 " ".join(
-                    [caps.get(d, ""), (n.get("days") or {}).get(d, ""), n.get("name", ""), n.get("line", "")]
+                    [cap, (n.get("days") or {}).get(d, ""), n.get("name", ""), n.get("line", "")]
                     + list((n.get("where") or {}).get(d, []))
                     + [(countries.get(cc) or [""])[0]]
                 )
             )
-            did = _fold(" ".join([caps.get(d, ""), (n.get("days") or {}).get(d, "")]))  # what we did that day
+            did = _fold(" ".join([cap, (n.get("days") or {}).get(d, "")]))  # what we did that day
             scored = []
             for k, m in meta.items():
                 if m.get("pick") is False:

@@ -8,6 +8,13 @@ PLAN = """<script>const DD=[["c","x","y","z",[["Sat 5 Dec","Loop, day 1","On the
 ["Sun 6 Dec","Lunch with Zed","",""],["Thu 7 Jan","Atown","Market",""]]]];
 </script>"""
 
+PLACES = {
+    "start": {"lat": 51.5, "lon": -0.1},
+    "legs": {"Vietnam": {"cc": "vn", "lat": 16, "lon": 107}},
+    "countries": {"vn": ["Vietnam", "", ""]},
+    "stops": {"atown": {"line": "plan blurb", "lat": 21.0, "lon": 105.8}, "btown": {"lat": 10.8, "lon": 106.7}},
+}
+
 
 @pytest.fixture
 def folder(tmp_path, monkeypatch):
@@ -20,9 +27,10 @@ def folder(tmp_path, monkeypatch):
     (tmp_path / "travel-plan" / "route" / "route.json").write_text(json.dumps({"stops": [stop]}), "utf-8")
     (fm / "private-words.json").write_text('["Zed"]', "utf-8")
     photo = {"id": "p1", "file": "p1.jpg", "date": "2026-12-05"}
-    (fm / "places.json").write_text(json.dumps({"stops": {"atown": {"line": "plan blurb"}}}), "utf-8")
+    (fm / "places.json").write_text(json.dumps(PLACES), "utf-8")
     data = tmp_path / "familymap"
     data.mkdir()
+    (data / "route.json").write_text(json.dumps({"stops": [stop | {"leg": "Vietnam", "firm": "fixed"}]}), "utf-8")
     (data / "photos.json").write_text(json.dumps([photo | {"place": "near Atown"}]), "utf-8")
     from family_site.fm import i18n
     from family_site.job import captions, days, lock
@@ -76,6 +84,32 @@ def test_captions_todo_set_and_recheck(folder, capsys, tmp_path):
     assert json.loads(capsys.readouterr().out)[0]["kind"] == "recheck"
     captions.main(["set", str(f)])
     assert json.loads((fm / "captions.json").read_text())["2026-12-05"] == "Another go"
+
+
+def test_a_travel_day_gets_one_caption_per_stop(folder, capsys, tmp_path):
+    fm, captions, _, _, _ = folder
+    stop = {"leg": "Vietnam", "firm": "fixed"}
+    route = [
+        stop | {"key": "atown", "place": "Atown", "first": "2026-12-05", "last": "2026-12-06"},
+        stop | {"key": "btown", "place": "Btown", "first": "2026-12-07", "last": "2026-12-08"},
+    ]
+    (captions.DATA / "route.json").write_text(json.dumps({"stops": route}), "utf-8")
+    photo = {"date": "2026-12-07", "p": "k"}
+    photos = [
+        photo | {"id": "a", "file": "a.jpg", "area": [21.0, 105.8]},
+        photo | {"id": "b", "file": "b.jpg", "area": [10.8, 106.7]},
+    ]
+    (captions.DATA / "photos.json").write_text(json.dumps(photos), "utf-8")
+    captions.main(["todo"])
+    todo = json.loads(capsys.readouterr().out)
+    assert [(t["date"], t["photos"]) for t in todo] == [("2026-12-07@atown", 1), ("2026-12-07@btown", 1)]
+    assert todo[1]["look_at"] == ["2026-12-07/b.webp"]
+    f = tmp_path / "c.json"
+    f.write_text(json.dumps({"2026-12-07@atown": "Packed badly", "2026-12-07@btown": "Unpacked worse"}), "utf-8")
+    captions.main(["set", str(f)])
+    capsys.readouterr()
+    captions.main(["todo"])
+    assert json.loads(capsys.readouterr().out) == []
 
 
 def test_place_lines_are_listed_until_written_after_we_leave(folder, capsys, tmp_path):

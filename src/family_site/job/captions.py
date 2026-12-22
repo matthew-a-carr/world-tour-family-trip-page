@@ -12,6 +12,9 @@ Recheck: captions-meta.json remembers which photos each caption was written from
 captioned day, todo lists it again as kind "recheck" with the caption and the new photos; set overwrites a recheck
 day, keep leaves it. Any other day that has a caption is kept unless set is given --force (a person's edit).
 
+A travel day whose photos sit under two stops on the page has one caption per part, keyed "<date>@<stop key>"
+("2026-12-20@saigon-2"): todo lists each part with only its own photos, and set and keep take the same key.
+
 A caption is one line of at most 80 characters, a place line at most 130. Both are refused when they use a word from
 SLOP, more than one "!", a word that marks someone else (days.block), or anything BAD matches: the page is public, so
 no place we stay, ref, journey number, time or price. A place line never says "nights".
@@ -22,6 +25,7 @@ import json
 import re
 import sys
 
+from family_site.fm import build, places_auto
 from family_site.job import days as _days
 from family_site.paths import DATA, FAMILY_MAP
 
@@ -102,6 +106,27 @@ def save_meta(m):
     )
 
 
+def photos_by_key():
+    """Photos per caption, keyed as captions.json is: by date, or by "<date>@<stop key>" for each part of a travel day
+    whose photos are split between two stops on the page."""
+    by, parts = photos_by_day(), {}
+    route, places = json.loads((DATA / "route.json").read_text(encoding="utf-8")), _read("places.json")
+    places_auto.fill(places, route)
+    nodes = build.build_nodes(route, places, today())
+    for p in json.loads((DATA / "photos.json").read_text(encoding="utf-8")):
+        stop = build.stop_for(nodes, p) if p.get("id") and build.on_page(p, today()) else None
+        if stop:
+            parts.setdefault(p["date"], {}).setdefault(stop["id"], set()).add(p["id"])
+    out = {}
+    for d, items in by.items():
+        if len(parts.get(d, {})) < 2:
+            out[d] = items
+            continue
+        for stop, ids in parts[d].items():
+            out[f"{d}@{stop}"] = [i for i in items if i["id"] in ids]
+    return out
+
+
 def photos_by_day():
     """Photos per date, from the page's photo list (album sync): the full set, with place names. Each item: id,
     place, and file: where `uv run day-photos fetch <date>` puts the picture, under its output folder."""
@@ -126,16 +151,18 @@ def _places(items):
 
 
 def todo():
-    caps, plan, det, meta, by, t = load(), _days.load(), plan_detail(), load_meta(), photos_by_day(), today()
+    caps, plan, det, meta, by, t = load(), _days.load(), plan_detail(), load_meta(), photos_by_key(), today()
     out, changed = [], False
     for d in sorted(by):
-        if d > t:
+        date, _, stop = d.partition("@")
+        if date > t:
             continue
         ids = sorted(i["id"] for i in by[d])
         base = dict(
             date=d,
-            day=_days.label(plan[d], "") if d in plan else "",
-            plan=det.get(d, ""),
+            **({"part": stop, "whole_day": caps.get(date, "")} if stop else {}),
+            day=_days.label(plan[date], "") if date in plan else "",
+            plan=det.get(date, ""),
             photo_places=_places(by[d]),
             photos=len(by[d]),
         )
@@ -163,12 +190,12 @@ def todo():
 
 
 def _stale_days():
-    meta, caps, by = load_meta(), load(), photos_by_day()
+    meta, caps, by = load_meta(), load(), photos_by_key()
     return {d for d in caps if d in meta["days"] and d in by and {i["id"] for i in by[d]} - set(meta["days"][d])}
 
 
 def _mark(dates):
-    meta, by = load_meta(), photos_by_day()
+    meta, by = load_meta(), photos_by_key()
     for d in dates:
         meta["days"][d] = sorted(i["id"] for i in by.get(d, []))
     save_meta(meta)
@@ -199,7 +226,7 @@ def lines():
                 dict(
                     date=i,
                     day=_days.label(plan[i], "") if i in plan else "",
-                    caption=caps.get(i, ""),
+                    caption=caps.get(f"{i}@{k}") or caps.get(i, ""),
                     photo_places=_places(by.get(i, [])),
                     photos=len(by.get(i, [])),
                 )

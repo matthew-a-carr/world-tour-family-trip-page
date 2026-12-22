@@ -184,3 +184,56 @@ def test_album_sync_can_rebase_onto_a_moved_main():
     for key in ("user.name", "user.email"):
         assert any(line.startswith(f"git config {key} ") for line in lines[:pull]), f"set {key} before the pull"
     assert "git rebase --abort" in wf
+
+
+def _split_day(caps):
+    from family_site.fm.build import day_captions
+
+    d = "2026-12-20"
+    nodes = [{"id": "a", "photos": [{"date": d}]}, {"id": "b", "photos": [{"date": d}, {"date": d}]}]
+    return {k: v.get(d) for k, v in day_captions(nodes, {k.replace("D", d): v for k, v in caps.items()}).items()}
+
+
+def test_a_travel_day_never_shows_the_same_caption_twice():
+    """22 Dec 2026: "Breakfast beside a gingerbread village" sat under both Phu Quoc and Saigon."""
+    assert _split_day({"D": "Whole day"}) == {"b": "Whole day"}  # the part with most photos
+    assert _split_day({"D": "Whole day", "D@b": "Arrived"}) == {"a": "Whole day", "b": "Arrived"}
+    assert _split_day({"D": "Whole day", "D@a": "Left", "D@b": "Arrived"}) == {"a": "Left", "b": "Arrived"}
+    assert _split_day({"D": "Same", "D@b": "Same"}) == {"b": "Same"}
+
+
+def test_no_caption_repeats_on_the_built_page(tmp_path):
+    caps = [c for n in build("2026-12-22", tmp_path)["nodes"] for c in (n.get("cap") or {}).values()]
+    assert caps and len(caps) == len(set(caps))
+
+
+def test_place_lines_never_count_nights():
+    """22 Dec 2026: "Two more nights in Saigon" stayed on the card after the stop became one. The dates are on the card,
+    so a line never says how many nights; the planning lines for stops ahead are held to it here."""
+    from family_site.job.captions import LINE_BAD
+    from family_site.paths import DATA
+
+    P = json.loads((DATA / "places.json").read_text(encoding="utf-8"))
+    bad = {k: v["line"] for g in ("stops", "legs") for k, v in P[g].items() if LINE_BAD.search(v.get("line", ""))}
+    assert not bad, bad
+
+
+def test_check_catches_a_word_joining_two_values():
+    from family_site.fm.i18n import unmarked
+
+    assert any("' of '" in x for x in unmarked("<script>s.textContent=k+' of '+n;</script>"))
+
+
+def test_a_new_photo_place_is_not_english_before_it_is_translated():
+    from family_site.fm.i18n import _until_translated
+
+    assert _until_translated("near Hoc Mon", "vi") == "gần Hoc Mon"
+    assert _until_translated("near District 4", "vi") == "gần Quận 4"
+    assert _until_translated("Hang Mua", "vi") is None
+
+
+def test_day_title_does_not_repeat_itself():
+    from family_site.job.days import label
+
+    assert label({"t": "Ninh Binh", "s": "Ninh Binh, then south"}, "Hanoi") == "Ninh Binh, then south"
+    assert label({"t": "To Saigon", "s": "Back to the city"}, "Saigon") == "To Saigon · Back to the city"
