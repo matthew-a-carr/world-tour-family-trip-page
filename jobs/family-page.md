@@ -7,7 +7,7 @@ Runs every night at 23:03 local time as the scheduled task "Family page nightly 
 Who edits this file: the thread "Build the family trip map" (its id is in /mnt/project-files/travel-plan/jobs/task-ids.md) owns the family page and this file. Other threads ask it for changes. Change THIS FILE, not the scheduled task's prompt or the pointer file it names in the project folder.
 
 - **Scheduled task IDs.** They change on a time-zone move, so they are kept in the project folder: /mnt/project-files/travel-plan/jobs/task-ids.md. The old in-thread task (listed there as paused) is paused and kept for rollback. Never delete either: deleting a task deletes all the threads it started. Never fire_trigger this job from another session.
-- **Model.** Opus 5.5 (claude-opus-5-5), Matt 8 Dec.
+- **Model.** Opus 5.6 (claude-opus-5-6), Matt 22 Dec.
 - **Your thread.** "This thread" below means the thread this run started.
 - **End of run.** If you posted no question or decision card, resolve your thread with set_thread_resolved(true) at the end, whether or not you posted a line. If something needs Matt, leave it open.
 - **Problems that need a code change** (a command, template.html): don't rewrite code during a nightly run. Post the one-line problem in your thread and message_thread the "Build the family trip map" thread with the details.
@@ -27,7 +27,7 @@ Everything that must survive between runs lives in /mnt/project-files/travel-pla
 
 **(0b) Repo.** Use /home/user/world-tour-family-trip-page if it exists, else `git clone https://github.com/matthew-a-carr/world-tour-family-trip-page /home/user/world-tour-family-trip-page`. If GitHub access is refused, call add_repo for that repo with push access and retry once. `git checkout main && git pull --rebase origin main`. Python is uv only: `export PATH=$HOME/.local/bin:$PATH`; if `uv` is missing, install it from astral.sh; then `uv sync --locked` in the repo. Needs no Cloudflare secrets.
 
-**(0) Time zone.** Read the 6:41 morning brief task's current ID and this job's from /mnt/project-files/travel-plan/jobs/task-ids.md, and get_trigger both. If their CRON_TZ differ, create a replacement new-thread task at "CRON_TZ=<that zone> 3 23 * * *" with the same prompt, model claude-opus-5-5 and push notifications, check it exists and is enabled, switch this one off with update_trigger enabled=false (never delete), and put the new ID in /mnt/project-files/travel-plan/jobs/task-ids.md.
+**(0) Time zone.** Read the 6:41 morning brief task's current ID and this job's from /mnt/project-files/travel-plan/jobs/task-ids.md, and get_trigger both. If their CRON_TZ differ, create a replacement new-thread task at "CRON_TZ=<that zone> 3 23 * * *" with the same prompt, model claude-opus-5-6 and push notifications, check it exists and is enabled, switch this one off with update_trigger enabled=false (never delete), and put the new ID in /mnt/project-files/travel-plan/jobs/task-ids.md.
 
 **(1) New photos and places.** Once per run, in the repo, after `git pull`: `uv run day-photos new` (prints ADDED_BY_DAY and BACKDATED_DAYS for photos album sync added since the last nightly run, and logs this run in runs.jsonl), then `uv run places-fill` (saves a town or country the route has gained to family-map/places.json; prints PLACES: lines). To look at a day's pictures in any later step: `uv run day-photos fetch <date>...` saves them under /home/user/day-photos/<date>/ and lists them (`video: true` is a clip's first frame); `look_at` paths from `uv run captions todo` are under /home/user/day-photos/.
 
