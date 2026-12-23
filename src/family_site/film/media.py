@@ -11,6 +11,7 @@ import numpy as np
 
 from family_site import photolist
 from family_site.film.look import H, W
+from family_site.film.steps import there_and_back
 from family_site.paths import DATA
 
 SITE_URL = "https://world-tour.matthewcarr.dev/_blob/"
@@ -60,14 +61,6 @@ def crop(im: np.ndarray, w: int, h: int, at=(0.5, 0.5), zoom: float = 1.0) -> np
     y = min(max(at[1] * ih - ch / 2, 0), ih - ch)
     part = im[int(y) : int(y + ch) or None, int(x) : int(x + cw) or None]
     return cv2.resize(part, (w, h), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
-
-
-def there_and_back(i: int, n: int) -> int:
-    """Which of n frames shows at step i when they play forwards and backwards for ever, neither end shown twice."""
-    if n < 2:
-        return 0
-    i %= 2 * (n - 1)
-    return min(i, 2 * (n - 1) - i)
 
 
 class Clip:
