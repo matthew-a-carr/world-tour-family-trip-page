@@ -15959,5 +15959,19 @@
   "added": "2026-12-23T14:52Z",
   "p": "266433b9fc5a7e89a4ae565e4bc05c6a",
   "v": "266433b9"
+ },
+ {
+  "id": "AZIjWVTwgsQm9H59kqdA42O+A4Sz",
+  "file": "522c2c925a395804.jpg",
+  "taken": "2026-12-23T21:52:12.442000",
+  "off": "+07:00",
+  "date": "2026-12-23",
+  "w": 360,
+  "h": 480,
+  "lq": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAwBQCdASoUABsAPu1irVAppSQisBgIATAdiUAXYADsrwKXGyh+Hha4Hq5KAbI2fzW5AAD3UONcrQ6Ly/dQiuNmr/8R+xoaXAIWN9GVVKz9Mw4ELoDPyX10JQNaJ4RmgOcS/GXglRIImXBA9SqmlpE3GMpsEahXtIvjjpuhAtYoTSm1Weh9CZi+oOBBTqsFQdGizHuruaUTYm7YWxRKBoCp6KqyD+pinAnJd3Bs9+3/n4HtdUetFHFKagEAAA==",
+  "dhash": "3bbea1df9bd2e1cc",
+  "added": "2026-12-23T14:57Z",
+  "p": "3490258cf174140f3b291147b5288b70",
+  "v": "3490258c"
  }
 ]
