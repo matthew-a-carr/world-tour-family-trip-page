@@ -20,6 +20,7 @@ Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custo
 | `TF_STATE_SECRET_ACCESS_KEY` | R2 secret from step 1 |
 | `ALBUM_TOKEN` | the iCloud shared-album token: CI checks it never appears on the page; Terraform gives it to the Worker as a secret |
 | `WORKER_GITHUB_TOKEN` | **needed for 5-minute photo updates**: without it the Worker can't start album sync (it holds the change until the token exists). Fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
+| `ACCESS_EMAILS` | optional: who may open preview links, email addresses separated by commas (section 5). Add it only after steps 1 and 2 there |
 
 4. **Claude project environment** (Project settings → cloud environment → Network secrets), for the nightly job:
    - `CLOUDFLARE_API_TOKEN`: a *separate* token with only Account › Workers R2 Storage › Edit (uploads photos)
@@ -59,6 +60,30 @@ cron and turns off workers.dev/preview URLs. The secrets are therefore also in t
 private `world-tour-tfstate` bucket. It has no public URL. Logs: Cloudflare → Workers → `world-tour-album-watcher` → Logs.
 
 To see what it sees: `ALBUM_TOKEN=... uv run album-status` (prints count, newest-added time and the change signature).
+
+## 5. Sign-in for previews (Cloudflare Access)
+Every deployment has its own public address, and it stays online after the branch is merged. `infra/access.tf` puts a
+sign-in in front of all of them (`*.world-tour-family-trip-page.pages.dev`, old live versions included): you enter your
+email address, Cloudflare sends a code, and it remembers you for a month. The family's address and the bare `pages.dev`
+address are not covered and must stay that way (the reason is in `infra/access.tf`).
+
+It is off until Matt does these, in this order:
+1. **Turn on Zero Trust:** Cloudflare dashboard → Zero Trust → choose a team name → Free plan (up to 50 users; it asks
+   for a card but charges nothing). Terraform can't do this step.
+2. **Give the `CLOUDFLARE_API_TOKEN` used by GitHub two more permissions** (My Profile → API Tokens → Edit): Account ›
+   Access: Apps and Policies › Edit, and Account › Access: Organizations, Identity Providers, and Groups › Edit.
+3. **Add the GitHub secret `ACCESS_EMAILS`.** The repo is public, so addresses never go in a file.
+4. Run **CI/CD** on `main` with *full* ticked. The plan should show three things to add and nothing to change or destroy.
+
+Doing step 3 before 1 and 2 makes the Terraform job fail, and the deploy waits for it. **To turn it off,** delete the
+secret and run CI/CD with *full* again.
+
+Check afterwards, signed out: a preview link asks for an email address; `https://world-tour.matthewcarr.dev` opens
+straight away with photos, on a laptop and from the iPhone home screen. Anything that opens previews without a person
+(a Claude session, say) then needs a service token.
+
+**Old previews:** Actions → *Prune previews* deletes the previews of branches that are gone. It starts as a dry run;
+untick it to delete. Live deployments are never touched.
 
 ## Local test
 ```

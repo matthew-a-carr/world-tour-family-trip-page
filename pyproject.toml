@@ -31,6 +31,7 @@ notify-photos = "family_site.notify:main"
 live-photos = "family_site.live:main"
 check-photos = "family_site.check_photos:main"
 prune-media = "family_site.prune:main"
+prune-previews = "family_site.previews:main"
 film = "family_site.film.make:main"
 
 [dependency-groups]

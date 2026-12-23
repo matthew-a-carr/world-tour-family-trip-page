@@ -19,7 +19,7 @@ Week one of the trip (2–8 Dec) used 79 MB / 210 files, about 11 MB and 30 file
 | Pages deployments | 500 builds/month (direct uploads via Actions) | ~5–10 a day (album syncs + nightly + 00:05 rebuild), ~150–300/month |
 | GitHub Actions minutes | free and unmetered on standard runners while the repo is public (since 18 Dec 2026); 2,000/month if it is ever made private again | album sync ~3–6 min + CI/CD ~3 min per change; photo check ~1 min a night; CodeQL ~3 min per code change and weekly; Dependabot PRs a few a week. A private repo with no card on file stops running Actions at the cap |
 | Pages files | 20,000 per site, 25 MiB each | 4–5 files (media isn't in Pages) |
-| Pages previews | last 100 deployments kept; older previews deleted after 30 days | |
+| Pages previews | last 100 deployments kept; older previews deleted after 30 days | the *Prune previews* workflow deletes those of merged branches sooner |
 | Functions | count toward Workers free requests (100,000/day) | every `/_blob/` fetch the browser hasn't cached |
 | Album watcher Worker | 288 cron runs/day (of 100,000 free requests; the nightly photo check adds ~1,300 `/_blob/` requests to the same allowance), ~4 subrequests each (limit 50), a few ms CPU (limit 10 ms), one R2 state write each (~8,600 a month of the 1M free) | every 5 minutes |
 
