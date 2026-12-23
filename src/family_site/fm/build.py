@@ -410,7 +410,13 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     # country films (docs/films.md): the finished videos, one per language, made by `uv run film` from films.json.
     # Only what the player needs goes on the page; a film shows once both languages are made
     data["films"] = {
-        cc: {"card": f["card"], "out": f["out"], "song": {k: f["song"][k] for k in ("name", "by", "link", "licence")}}
+        cc: {
+            "card": f["card"],
+            "out": f["out"],
+            "days": (dt.date.fromisoformat(f["days"][1]) - dt.date.fromisoformat(f["landed"])).days
+            + 1,  # the same count as the film's own numbers page
+            "song": {k: f["song"][k] for k in ("name", "by", "link", "licence")},
+        }
         for cc, f in _load("films.json", {}).items()
         if cc in P["countries"] and {"en", "vi"} <= set(f.get("out", {}))
     }

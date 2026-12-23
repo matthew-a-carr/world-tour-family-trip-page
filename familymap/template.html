@@ -1469,8 +1469,6 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
 // ---------- country films (docs/films.md) ----------
 (()=>{const F=D.films||{};if(!Object.keys(F).length)return;
   const PH={};N.forEach(n=>(n.photos||[]).forEach(p=>{PH[p.file.replace(/\.jpg$/,'')]=p}));
-  const nodesOf=cc=>N.filter(n=>n.cc===cc&&n.kind!=='transit'&&been(n));
-  const daysOf=cc=>{const s=new Set();nodesOf(cc).forEach(n=>(n.photos||[]).forEach(p=>s.add(p.date)));return s.size};
   const mins=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const BORDER=(()=>{const w=(s)=>{let r=s*9301+49297,q=()=>((r=(r*9301+49297)%233280)/233280-.5),X=()=>q()*1.1,Y=()=>q()*.6;const P=[],a=1.6,b=.9;
       // a hand-drawn line in the paper margin round the photos (the photos sit inside it, never under it)
@@ -1482,7 +1480,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   const story=$('story');
   Object.entries(F).forEach(([cc,f])=>{const li=[...story.children].find(l=>{const n=N.find(x=>'s-'+x.id===l.id);return n&&n.cc===cc});if(!li)return;
     const el=document.createElement('li'),c=C[cc]||[cc,'',''];el.className='fmc';el.style.setProperty('--c',c[2]||'');
-    el.innerHTML='<button type="button" class="fmcard" data-cc="'+esc(cc)+'"><span class="fmcol">'+f.card.map(k=>'<img alt="" data-k="'+esc(k)+'">').join('')+'</span>'+BORDER+'<span class="fmlb"><b>'+esc(U('Our {c} film',{c:TX(c[0])}))+' '+esc(c[1]||'')+'</b><span>'+esc(U('{n} days · {m} with music',{n:daysOf(cc),m:mins(f.out.en.s)}))+'</span></span><span class="fmpl" aria-hidden="true"></span></button>';
+    el.innerHTML='<button type="button" class="fmcard" data-cc="'+esc(cc)+'"><span class="fmcol">'+f.card.map(k=>'<img alt="" data-k="'+esc(k)+'">').join('')+'</span>'+BORDER+'<span class="fmlb"><b>'+esc(U('Our {c} film',{c:TX(c[0])}))+' '+esc(c[1]||'')+'</b><span>'+esc(U('{n} days · {m} with music',{n:f.days,m:mins(f.out.en.s)}))+'</span></span><span class="fmpl" aria-hidden="true"></span></button>';
     story.insertBefore(el,li);
     const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();el.querySelectorAll('img[data-k]').forEach(i=>{const p=PH[i.dataset.k];if(p)PK.get(i.dataset.k,p.v,720).then(u=>{if(u)i.src=u})})},{rootMargin:'300px'});io.observe(el);
     el.querySelector('button').addEventListener('click',()=>open(cc))});
