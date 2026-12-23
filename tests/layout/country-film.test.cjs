@@ -132,3 +132,13 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     assert.ok(Math.abs(r.st.width / r.st.height - 9 / 16) < 0.01, 'the film keeps its shape');
   }));
 }
+
+test('a song too short to start midway only plays from its start', () => withPage(390, 844, { tries: [TRIES[0], { ...TRIES[1], out: { start: TRIES[1].out.start } }] }, async ({ p }) => {
+  await tapCard(p);
+  await plays(p);
+  await p.locator('#fm .fmat button').nth(1).click();
+  await p.waitForFunction(() => /0b0b/.test(window.__film.state().src) && window.__film.state().playing, null, { timeout: 9000 });
+  await p.locator('#fm .fmso button').nth(1).click();
+  await p.waitForFunction(() => /1a1a/.test(window.__film.state().src) && window.__film.state().playing, null, { timeout: 9000 });
+  assert.equal(await p.locator('#fm .fmat button').count(), 0);
+}));

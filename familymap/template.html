@@ -1503,7 +1503,8 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   // previews can offer several songs: each is its own video, and a change carries on from the same moment
   const chips=(box,all,now,pick)=>{const sl=box.scrollLeft;box.replaceChildren(...all.map(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(k===now));
     b.addEventListener('click',()=>{const at=v.duration&&!v.ended?v.currentTime/v.duration:0;pick(k);tries();credit();v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at*v.duration},{once:true});go();waiting()});return b}));box.scrollLeft=sl};
-  const tries=()=>{cls('try',!!f.tries);if(!f.tries)return;small=true;chips(q('.fmso'),f.tries.map((x,i)=>[i,x.name]),tr,k=>{tr=k});chips(q('.fmat'),[['start',U('From the start')],['midway',U('From midway')]],part,k=>{part=k})};
+  const tries=()=>{cls('try',!!f.tries);if(!f.tries)return;small=true;const two=!!f.tries[tr].out.midway;if(!two)part='start';  // a short song has no midway
+    chips(q('.fmso'),f.tries.map((x,i)=>[i,x.name]),tr,k=>{tr=k});chips(q('.fmat'),two?[['start',U('From the start')],['midway',U('From midway')]]:[],part,k=>{part=k})};
   const go=()=>{want=true;const r=v.play();if(r)r.catch(e=>{if(e.name==='NotAllowedError'){want=false;cls('wt',false)}})};
   // on a slow signal the smaller file takes over from the same moment; it stays with it for the rest of this visit
   function shrink(){clearTimeout(late);if(small||!f)return;const at=v.currentTime;small=true;v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});go()}

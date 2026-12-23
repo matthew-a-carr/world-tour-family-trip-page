@@ -108,7 +108,7 @@ and closing all stop it.
 ## Trying songs on a preview
 
 `tries` in a country's story is a list of songs (`name`, `by`, `link`, `licence`, and `out`: the R2 ids of the film with
-that song from its `start` and from `midway`, each with that song's credit on its last page). Previews then show a song
+that song from its `start` and, if it is long enough, from `midway`, each with that song's credit on its last page). Previews then show a song
 picker under the film; the real page never does. Take `tries` out before the film's pull request is merged.
 
 ## Music rules (checked 22 Dec 2026)

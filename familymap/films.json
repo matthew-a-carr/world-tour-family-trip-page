@@ -1032,6 +1032,44 @@
   },
   "tries": [
    {
+    "name": "Last Night Was a Movie",
+    "by": "Sleeping Boats",
+    "link": "https://freemusicarchive.org/music/sleeping-boats/last-night-was-a-movie/last-night-was-a-movie/",
+    "licence": "CC BY 4.0",
+    "out": {
+     "start": "634bb8d1216c3ea8df4820ab87165ab5",
+     "midway": "76a22440042d55874d373abec3d73105"
+    }
+   },
+   {
+    "name": "Tape Deck Summer",
+    "by": "Veslair music",
+    "link": "https://freemusicarchive.org/music/veslair-music/background-stories/tape-deck-summer/",
+    "licence": "CC BY 4.0",
+    "out": {
+     "start": "10262de04e9e59e201235da84732e0e9"
+    }
+   },
+   {
+    "name": "Dreamshifter",
+    "by": "HoliznaCC0",
+    "link": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/dreamshifter-lofi-relaxed-nostalgic/",
+    "licence": "CC0 1.0",
+    "out": {
+     "start": "cd946f7bd8712f72b8f4a30a837b397c"
+    }
+   },
+   {
+    "name": "Chasing Clouds (Instrumental)",
+    "by": "Franzi Kruth",
+    "link": "https://freemusicarchive.org/music/franzi-kruth/love-is-art-vol-1-2/chasing-clouds-instrumental/",
+    "licence": "CC BY 4.0",
+    "out": {
+     "start": "b07a76fb2bb682985712bed0fc0287f2",
+     "midway": "7ae9e1470971a8d0072a152c34c284ee"
+    }
+   },
+   {
     "name": "Cowboy",
     "by": "Delgarma",
     "link": "https://archive.org/details/pandacd-10025-inner-landscapes",
