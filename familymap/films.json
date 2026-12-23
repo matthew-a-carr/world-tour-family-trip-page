@@ -1032,13 +1032,42 @@
   },
   "tries": [
    {
-    "name": "Organized",
-    "by": "mobygratis",
-    "link": "https://mobygratis.com/license-agreement",
-    "licence": "free for non-commercial use",
+    "name": "One With Everything",
+    "by": "Shane Ivers",
+    "link": "https://www.silvermansound.com/free-music/one-with-everything",
+    "licence": "CC BY 4.0",
     "out": {
-     "start": "5b322f7072e156ef46fe3c8d7e4397f5",
-     "midway": "5f9840dc29c4aabcf3f11873e3d52bdd"
+     "start": "7287aa42f0d4421ec008cce3a4422e7b",
+     "midway": "6e0c97fdee380491c74e8129e1396f16"
+    }
+   },
+   {
+    "name": "Electron",
+    "by": "JMHBM (Beat Mekanik)",
+    "link": "https://freemusicarchive.org/music/beat-mekanik/single/electron-free-stems/",
+    "licence": "CC0 1.0",
+    "out": {
+     "start": "8f0d1d51892abc6b970be5efcfb5af6e"
+    }
+   },
+   {
+    "name": "Sundown",
+    "by": "Raja Ampat",
+    "link": "https://freemusicarchive.org/music/raja-ampat/single/sundown-2/",
+    "licence": "CC BY 4.0",
+    "out": {
+     "start": "4db5653654539b3ab77076f42301ef4c",
+     "midway": "723ce7a425280882974ff70e78b0ea39"
+    }
+   },
+   {
+    "name": "Chill with me",
+    "by": "Mischapex",
+    "link": "https://www.jamendo.com/album/316652",
+    "licence": "CC BY 3.0",
+    "out": {
+     "start": "ee9faedbad88ff720cf3e48e41c5f4f4",
+     "midway": "c9e5b7b90a4a374daf7a813214001150"
     }
    },
    {
@@ -1059,15 +1088,6 @@
     "out": {
      "start": "1eed6cfa458e977054ab6d7463c55f5d",
      "midway": "5e162829cddd6f7af80e6f5f037bcb71"
-    }
-   },
-   {
-    "name": "Disco Medusae",
-    "by": "Kevin MacLeod",
-    "link": "https://archive.org/details/3652discomedusaebykevinmacleod",
-    "licence": "CC BY 4.0",
-    "out": {
-     "start": "4c2c4ca72db1f50217f3f620f9127604"
     }
    }
   ]
