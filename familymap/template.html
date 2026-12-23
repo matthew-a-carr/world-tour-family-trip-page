@@ -653,8 +653,19 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmtr.fmat button{flex:1}
 @media(min-width:800px){#fm .fmso{flex-wrap:wrap;justify-content:center}}
 #fm .fmx{position:absolute;top:max(18px,calc(env(safe-area-inset-top) + 12px));right:18px;z-index:8;min-width:44px;height:44px;border-radius:22px;border:2px solid #1d2a21;background:#fffdf4;color:#1d2a21;font:600 15px var(--sans);padding:0 14px;cursor:pointer;transition:opacity .4s}
-#fm.pl.quiet .fmx{opacity:.0}
-#fm .fmx:focus-visible{opacity:1!important}
+#fm.pl.quiet .fmx,#fm.pl.quiet .fmfs{opacity:.0}
+#fm .fmx:focus-visible,#fm .fmfs:focus-visible{opacity:1!important}
+#fm .fmgl,#fm .fmfs{display:none}
+/* laptops: the film takes the whole height with the controls beside it, over a soft glow of its own colours */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+#fm.on{grid-template:minmax(0,1fr)/minmax(0,1fr) auto minmax(0,1fr);padding:8px 0}
+#fm .fmst{grid-column:2;border-radius:14px;box-shadow:0 10px 50px rgb(30 25 10/.3)}
+#fm .fmui{grid-column:3;align-self:end;justify-self:start;width:min(100% - 36px,330px);margin:0 18px 10px;padding:8px 14px 10px;background:rgb(255 253 244/.92);border-radius:18px}
+#fm .fmso{justify-content:flex-start!important}
+#fm .fmgl{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(46px);opacity:.8;pointer-events:none}
+#fm .fmst,#fm .fmui{z-index:1}
+#fm.fs .fmfs{display:block;position:absolute;top:18px;left:18px;z-index:8;min-height:44px;border-radius:22px;border:2px solid #1d2a21;background:#fffdf4;color:#1d2a21;font:600 15px var(--sans);padding:0 14px;cursor:pointer;transition:opacity .4s}
+}
 @media (prefers-reduced-motion:reduce){.fmbd{animation:none!important}.fmbd.b1{opacity:1}}
 </style>
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
@@ -1493,8 +1504,8 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     el.querySelector('button').addEventListener('click',()=>open(cc))});
   // ---- the player: one finished video per language, its song inside it, so an iPhone plays it like any other video ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
-  fm.innerHTML='<div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span></div></div>'+
-    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><div class="fmtr fmso"></div><div class="fmtr fmat"></div><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button>';
+  fm.innerHTML='<canvas class="fmgl" width="32" height="18" aria-hidden="true"></canvas><div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span></div></div>'+
+    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><div class="fmtr fmso"></div><div class="fmtr fmat"></div><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button><button type="button" class="fmfs">⛶ '+esc(U('Full screen'))+'</button>';
   document.body.appendChild(fm);
   const q=x=>fm.querySelector(x),v=q('video'),bar=q('.fmbar'),wt=q('.fmwt span'),cls=(k,on)=>fm.classList.toggle(k,on);
   let f=null,tr=0,part='start',small=false,want=false,drag=false,late=0,quiet=0,back=null;
@@ -1516,6 +1527,15 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   v.addEventListener('ended',()=>{want=false;cls('pl',false)});
   v.addEventListener('timeupdate',()=>{if(!drag&&v.duration)bar.value=v.currentTime/v.duration*1000});
   v.addEventListener('error',()=>{if(!f||!v.getAttribute('src'))return;if(!small)return shrink();want=false;clearTimeout(late);wt.textContent=U('The film did not load. Close it and try again.');cls('wt',true)});
+  // laptops: each new picture melts into the last on a tiny canvas that CSS blurs across the space beside the film
+  const wide=matchMedia('(min-width:900px) and (min-aspect-ratio:5/4)'),gl=q('.fmgl').getContext('2d');let glow=0;
+  const shine=(a=.12)=>{if(!wide.matches||v.readyState<2)return;gl.globalAlpha=a;gl.drawImage(v,0,v.videoHeight*.2,v.videoWidth,v.videoHeight*.6,0,0,32,18)};
+  v.addEventListener('playing',()=>{clearInterval(glow);shine(.5);glow=setInterval(shine,120,.12)});
+  ['pause','ended','emptied'].forEach(e=>v.addEventListener(e,()=>clearInterval(glow)));
+  v.addEventListener('seeked',()=>shine(1));
+  const fs=q('.fmfs');cls('fs',!!fm.requestFullscreen);
+  fs.addEventListener('click',()=>{const r=document.fullscreenElement?document.exitFullscreen():fm.requestFullscreen();if(r)r.catch(()=>{})});
+  document.addEventListener('fullscreenchange',()=>{fs.textContent='⛶ '+U(document.fullscreenElement?'Exit full screen':'Full screen')});
   bar.addEventListener('input',()=>{drag=true;if(v.duration)v.currentTime=bar.value/1000*v.duration});
   bar.addEventListener('change',()=>{drag=false});
   q('.fmst').addEventListener('click',()=>{if(v.paused){go();waiting()}else v.pause()});
@@ -1525,7 +1545,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     cls('on',true);cls('pl',false);cls('wt',false);bar.value=0;document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
     // played from the tap that opened it, so an iPhone lets the sound through
     v.src=url();go();waiting();q('.fmx').focus({preventScroll:true})}
-  function close(fromPop){if(!fm.classList.contains('on'))return;want=false;clearTimeout(late);clearTimeout(quiet);f=null;v.pause();v.removeAttribute('src');v.load();
+  function close(fromPop){if(!fm.classList.contains('on'))return;want=false;clearTimeout(late);clearTimeout(quiet);f=null;v.pause();v.removeAttribute('src');v.load();gl.clearRect(0,0,32,18);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
     ['on','pl','wt','quiet'].forEach(k=>cls(k,false));document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true});if(!fromPop)try{history.back()}catch(e){}}
   q('.fmx').addEventListener('click',()=>close());
   addEventListener('popstate',()=>close(true));

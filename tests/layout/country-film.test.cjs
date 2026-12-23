@@ -65,9 +65,29 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     const b = await p.evaluate(() => ['.fmst', '.fmbar', '.fmui a', '.fmx'].map((q) => { const x = document.querySelector('#fm ' + q).getBoundingClientRect(); return [x.left, x.top, x.right, x.bottom]; }));
     for (const x of b) assert.ok(x[0] >= -1 && x[1] >= -1 && x[2] <= w + 1 && x[3] <= h + 1, `on screen: ${x}`);
     assert.ok(Math.abs((b[0][2] - b[0][0]) / (b[0][3] - b[0][1]) - 9 / 16) < 0.01, 'the film keeps its shape');
-    assert.ok(b[1][1] >= b[0][3] - 1, 'the controls are under the film, not over it');
+    if (w < 900) assert.ok(b[1][1] >= b[0][3] - 1, 'the controls are under the film, not over it');
+    else {
+      assert.ok(b[1][0] >= b[0][2] - 1 && b[2][0] >= b[0][2] - 1, 'the controls are beside the film, not over it');
+      assert.ok(b[0][3] - b[0][1] >= h - 20, 'the film takes the whole height');
+    }
   }));
 }
+
+test('a laptop can fill the screen with the film', () => withPage(1280, 800, {}, async ({ p }) => {
+  await tapCard(p);
+  await plays(p);
+  const full = () => p.evaluate(() => !!document.fullscreenElement);
+  await p.locator('.fmfs').click();
+  await p.waitForFunction(() => document.fullscreenElement && /Exit/.test(document.querySelector('.fmfs').textContent));
+  await p.locator('.fmfs').click();
+  await p.waitForFunction(() => !document.fullscreenElement);
+  await p.locator('.fmfs').click();
+  await p.waitForFunction(() => document.fullscreenElement);
+  await p.locator('.fmx').click();
+  await p.waitForFunction(() => !document.fullscreenElement);
+  assert.strictEqual(await full(), false);
+  assert.strictEqual((await state(p)).playing, false, 'closing stops the film');
+}));
 
 test('one tap plays with sound; pause, move along, close, open again', () => withPage(390, 844, {}, async ({ p, out }) => {
   await tapCard(p);

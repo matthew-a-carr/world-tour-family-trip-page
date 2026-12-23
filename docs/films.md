@@ -101,6 +101,9 @@ A scene dissolves in over 0.8 s, centred on its beat; maps open and close in a c
 
 ## Playing
 
+On a laptop the film takes the whole height, with the controls beside it and a soft glow of its own colours behind, and a button
+fills the screen. The film stays upright there too: nearly all our photos are upright, so a wide cut would lose most of each one.
+
 Each film comes in two sizes: 1080 x 1920 and 720 x 1280. The player starts with the big one and moves to the small one,
 at the same moment, if nothing plays for about three seconds. The controls sit under the film. Pausing, leaving the app
 and closing all stop it.
