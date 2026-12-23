@@ -59,6 +59,7 @@ Words are few, dry and factual. No sentiment on screen: the photos and the quiet
 ## Making the next one
 
 Start when Matt asks (see When), once the last day's photos are on the page, in a new thread and on its own branch.
+What to pick, the shape, the words and the song: the `country-film` skill. This page is the commands and the fields.
 
 1. `uv run --group film film kh --sheets --days FIRST LAST` puts every photo and clip on numbered sheets in
    `film-out/sheets/`, with `list.txt` giving each number's id. **Look at all of them.** Funny, full of character or
