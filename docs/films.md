@@ -31,7 +31,7 @@ publish this"). For every country:
 3. The branch has its own preview address, so one country's film never mixes with another's. Changes happen there.
 4. When he says go, it is merged through a pull request. That is the only way a film reaches the real page.
 
-Vietnam's film in `films.json` is the trial the look was agreed on. When we have left, it is made again from the start:
+Vietnam's film in `films.json` is the trial the look and the song were agreed on. When we have left, it is made again from the start:
 all the photos looked at afresh, with Christmas and Ben Tre in it, `days` to the day we left, and the numbers and facts
 brought up to date.
 
@@ -64,11 +64,13 @@ What to pick, the shape, the words and the song: the `country-film` skill. This 
 1. `uv run --group film film kh --sheets --days FIRST LAST` puts every photo and clip on numbered sheets in
    `film-out/sheets/`, with `list.txt` giving each number's id. **Look at all of them.** Funny, full of character or
    beautiful wins; we two are the subject, never strangers or children. No hotel names, prices or tickets in view.
-2. **Song** (indie pop, dreamy and upbeat, like Alvvays or Matilda Mann; Matt can name one; it must be free to use on a public page): Creative Commons BY, CC0, or our own.
-   joshwoodward.com (real songs with singing), scottbuckley.com.au, freemusicarchive.org and ccmixter.org have them; read
-   the song's own licence page. Upbeat, with one quiet stretch; if it has words, put pictures on the lines they fit. A chart song
-   can't be used at any length. Pick one that starts small, builds, and falls away at the end.
-   `film --song URL` prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
+2. **Song**: driven, with good beats and some character, soulful more than polished; no singing, nothing that sounds
+   1980s. Vietnam's, "My Baby's Gone", is the one to measure others against. It must be free with no payment or trial, and
+   free to use on a public page (see Music rules): mobygratis.com, freemusicarchive.org and archive.org's netlabels have
+   them. One with a quiet stretch and a clear lift after it. Check the whole song for voices by splitting it with a
+   voice separator; tags miss them. A song from a site that needs a login is kept in the private project folder,
+   `family-map/film-songs/`, never in this repo, and `file` is just its name.
+   `film --song URL` (or that name) prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
    of the original, joined where the loudness either side is alike and always 8 beats apart. `slip` (seconds) lines a
    later part up when the band drifts from an even beat.
 3. **Write the story** in `films.json`; copy Vietnam's and change it. Words: short, only what we did, warm or funny,
@@ -101,14 +103,29 @@ A scene dissolves in over 0.8 s, centred on its beat; maps open and close in a c
 
 ## Playing
 
+On a laptop the film takes the whole height, with the controls beside it and a soft glow of its own colours behind, and a button
+fills the screen. The film stays upright there too: nearly all our photos are upright, so a wide cut would lose most of each one.
+
 Each film comes in two sizes: 1080 x 1920 and 720 x 1280. The player starts with the big one and moves to the small one,
 at the same moment, if nothing plays for about three seconds. The controls sit under the film. Pausing, leaving the app
 and closing all stop it.
+
+## Trying songs on a preview
+
+`tries` in a country's story is a list of songs (`name`, `by`, `link`, `licence`, and `out`: the R2 ids of the film with
+that song from its `start` and, if it is long enough, from `midway`, each with that song's credit on its last page). Previews then show a song
+picker under the film; the real page never does. Take `tries` out before the film's pull request is merged.
 
 ## Music rules (checked 22 Dec 2026)
 
 - A commercial song can't be put in a video on our page. Apple's previews are 30 seconds, and Spotify forbids setting
   its music to pictures. Instagram can because Meta pays for a licence that covers only its own apps.
 - Creative Commons BY songs can be used in full, and cut to fit, as long as the credit is shown: song, writer, licence
-  and that it was cut. Not NC (non-commercial) or ND (no changes: setting it to pictures counts as one).
+  and that it was cut. NC (non-commercial) is fine too, as the page earns nothing. SA (share alike) means the film itself
+  must carry the same licence, and its last page says so. Never ND (no changes: setting it to pictures counts as one).
+- mobygratis.com songs are free for non-commercial use with a free account, under
+  [its own licence](https://mobygratis.com/license-agreement): credit only "mobygratis" and never the musician's name,
+  use the song as it is (one unbroken stretch), and take it down if they ask, as they can end the permission at any time.
+- Check the licence where the artist or label put it. An upload by somebody else proves nothing (the band's own page may
+  say all rights reserved), and archive.org's CC0 uploads of known bands are not theirs to give.
 - A small artist may say yes if asked. Keep their written permission, and use `"licence": "Ours, with permission"`.

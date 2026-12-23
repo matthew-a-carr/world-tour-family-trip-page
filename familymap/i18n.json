@@ -451,6 +451,12 @@
   "Live Photo: press and hold to play": {
    "vi": "Live Photo: chạm và giữ để phát"
   },
+  "From the start": {
+   "vi": "Từ đầu bài"
+  },
+  "From midway": {
+   "vi": "Từ giữa bài"
+  },
   "Loading the film…": {
    "vi": "Đang tải phim…"
   },
@@ -1275,6 +1281,12 @@
   },
   "The film did not load. Close it and try again.": {
    "vi": "Phim chưa tải được. Đóng lại rồi thử lần nữa nhé."
+  },
+  "Full screen": {
+   "vi": "Toàn màn hình"
+  },
+  "Exit full screen": {
+   "vi": "Thoát toàn màn hình"
   },
   "Where in the film": {
    "vi": "Vị trí trong phim"

@@ -12,7 +12,7 @@ import numpy as np
 from family_site import photolist
 from family_site.film.look import H, W
 from family_site.film.steps import there_and_back
-from family_site.paths import DATA
+from family_site.paths import DATA, FAMILY_MAP
 
 SITE_URL = "https://world-tour.matthewcarr.dev/_blob/"
 CACHE = Path(os.environ.get("FILM_CACHE", Path.home() / ".cache" / "family-film"))
@@ -29,6 +29,13 @@ def fetch(url: str, name: str) -> Path:
         tmp.write_bytes(data)
         tmp.replace(f)
     return f
+
+
+def song_file(name: str) -> Path:
+    """A song's address, or the name of one kept in the private project folder because its site needs a login."""
+    if name.startswith("https://"):
+        return fetch(name, "song-" + name.rsplit("/", 1)[-1])
+    return FAMILY_MAP / "film-songs" / name
 
 
 def blob(key: str) -> Path:
@@ -116,7 +123,7 @@ SR = 48000
 
 def song(s: dict, path: Path) -> float:
     """Cut the song to its `use` parts (beats of the original), joined on the beat, and write a wav. Returns seconds."""
-    src = fetch(s["file"], "song-" + s["file"].rsplit("/", 1)[-1])
+    src = song_file(s["file"])
     cmd = ["ffmpeg", "-loglevel", "error", "-i", str(src), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"]
     x = np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, "f4").reshape(-1, 2)
     b0, bp, use = s["b0"], s["bp"], s["use"]

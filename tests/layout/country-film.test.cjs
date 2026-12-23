@@ -17,13 +17,15 @@ const FILM = fs.readFileSync(F);
 const PIC = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
 // slow: ids whose film never arrives; broken: ids that fail
-async function page(b, s, w, h, { slow = () => false, broken = () => false } = {}) {
+async function page(b, s, w, h, { slow = () => false, broken = () => false, tries = null } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 800 });
   const p = await c.newPage(), errs = [], asked = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`http://127.0.0.1:${s.address().port}/`);
   const out = await p.evaluate(() => (typeof D !== 'undefined' && D.films && Object.values(D.films)[0] || {}).out);
-  const films = out ? [out.en.big, out.en.small, out.vi.big, out.vi.small] : [];
+  // a preview may offer songs to try: only the test of the picker has them
+  await p.evaluate((t) => { if (typeof D !== 'undefined') Object.values(D.films || {}).forEach((f) => { delete f.tries; if (t) f.tries = t; }); }, tries);
+  const films = [...(out ? [out.en.big, out.en.small, out.vi.big, out.vi.small] : []), ...(tries || []).flatMap((x) => Object.values(x.out))];
   await p.route('**/_blob/*', (r) => {
     const id = r.request().url().split('/').pop();
     if (!films.includes(id)) return r.fulfill({ status: 200, contentType: 'image/png', body: PIC });
@@ -63,9 +65,29 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     const b = await p.evaluate(() => ['.fmst', '.fmbar', '.fmui a', '.fmx'].map((q) => { const x = document.querySelector('#fm ' + q).getBoundingClientRect(); return [x.left, x.top, x.right, x.bottom]; }));
     for (const x of b) assert.ok(x[0] >= -1 && x[1] >= -1 && x[2] <= w + 1 && x[3] <= h + 1, `on screen: ${x}`);
     assert.ok(Math.abs((b[0][2] - b[0][0]) / (b[0][3] - b[0][1]) - 9 / 16) < 0.01, 'the film keeps its shape');
-    assert.ok(b[1][1] >= b[0][3] - 1, 'the controls are under the film, not over it');
+    if (w < 900) assert.ok(b[1][1] >= b[0][3] - 1, 'the controls are under the film, not over it');
+    else {
+      assert.ok(b[1][0] >= b[0][2] - 1 && b[2][0] >= b[0][2] - 1, 'the controls are beside the film, not over it');
+      assert.ok(b[0][3] - b[0][1] >= h - 20, 'the film takes the whole height');
+    }
   }));
 }
+
+test('a laptop can fill the screen with the film', () => withPage(1280, 800, {}, async ({ p }) => {
+  await tapCard(p);
+  await plays(p);
+  const full = () => p.evaluate(() => !!document.fullscreenElement);
+  await p.locator('.fmfs').click();
+  await p.waitForFunction(() => document.fullscreenElement && /Exit/.test(document.querySelector('.fmfs').textContent));
+  await p.locator('.fmfs').click();
+  await p.waitForFunction(() => !document.fullscreenElement);
+  await p.locator('.fmfs').click();
+  await p.waitForFunction(() => document.fullscreenElement);
+  await p.locator('.fmx').click();
+  await p.waitForFunction(() => !document.fullscreenElement);
+  assert.strictEqual(await full(), false);
+  assert.strictEqual((await state(p)).playing, false, 'closing stops the film');
+}));
 
 test('one tap plays with sound; pause, move along, close, open again', () => withPage(390, 844, {}, async ({ p, out }) => {
   await tapCard(p);
@@ -110,4 +132,33 @@ test('Vietnamese readers get the Vietnamese film', () => withPage(390, 844, {}, 
   await tapCard(p);
   await plays(p);
   assert.match((await state(p)).src, new RegExp(out.vi.big));
+}));
+
+const TRIES = ['Cowboy', 'Brilliant Colors Of The Night', 'I Call This Neverland', 'Instant 0 in the Universe'].map((name, i) => ({ name, by: 'Band ' + i, link: 'https://example.org/' + i, licence: 'CC BY 4.0', out: { start: `${i}a`.repeat(16), midway: `${i}b`.repeat(16) } }));
+for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
+  test(`songs being tried can be changed while the film plays at ${w}px`, () => withPage(w, h, { tries: TRIES }, async ({ p }) => {
+    await tapCard(p);
+    await plays(p);
+    assert.match((await state(p)).src, /0a0a/);
+    await p.locator('#fm .fmbar').fill('500');
+    await p.waitForFunction(() => window.__film.state().t > 9);
+    await p.locator('#fm .fmso button').nth(3).click();
+    await p.waitForFunction(() => /3a3a/.test(window.__film.state().src) && window.__film.state().playing && window.__film.state().t > 9, null, { timeout: 9000 });
+    assert.match(await p.textContent('#fm .fmui a'), /Instant 0.*Band 3/, 'the credit follows the song');
+    await p.locator('#fm .fmat button').nth(1).click();
+    await p.waitForFunction(() => /3b3b/.test(window.__film.state().src) && window.__film.state().playing && window.__film.state().t > 9, null, { timeout: 9000 });
+    const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, ui: document.querySelector('#fm .fmui').getBoundingClientRect().bottom, bar: document.querySelector('#fm .fmbar').getBoundingClientRect().top, st: document.querySelector('#fm .fmst').getBoundingClientRect() }));
+    assert.ok(r.sw <= w + 1 && r.ui <= h + 1 && r.bar >= r.st.bottom - 1, 'everything fits under the film');
+    assert.ok(Math.abs(r.st.width / r.st.height - 9 / 16) < 0.01, 'the film keeps its shape');
+  }));
+}
+
+test('a song too short to start midway only plays from its start', () => withPage(390, 844, { tries: [TRIES[0], { ...TRIES[1], out: { start: TRIES[1].out.start } }] }, async ({ p }) => {
+  await tapCard(p);
+  await plays(p);
+  await p.locator('#fm .fmat button').nth(1).click();
+  await p.waitForFunction(() => /0b0b/.test(window.__film.state().src) && window.__film.state().playing, null, { timeout: 9000 });
+  await p.locator('#fm .fmso button').nth(1).click();
+  await p.waitForFunction(() => /1a1a/.test(window.__film.state().src) && window.__film.state().playing, null, { timeout: 9000 });
+  assert.equal(await p.locator('#fm .fmat button').count(), 0);
 }));

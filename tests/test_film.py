@@ -51,10 +51,32 @@ def test_the_song_fits_the_story_and_is_free_to_use_with_its_credit(cc):
     f = FILMS[cc]
     s = f["song"]
     assert sum(x["beats"] for x in f["scenes"]) == sum(b - a for a, b in s["use"])
-    assert s["licence"].startswith(("CC BY 4", "CC BY 3", "CC0", "Ours"))
+    assert s["licence"].startswith(("CC BY 4", "CC BY 3", "CC0", "Ours", "free for non-commercial use"))
+    if s["by"] == "mobygratis":  # its licence: one unbroken stretch of the song, and a file kept off the public repo
+        assert len(s["use"]) == 1 and not s["file"].startswith("http")
     credit = " ".join(x["en"] for x in walk(f["scenes"]) if isinstance(x, dict) and "en" in x)
     for word in (s["name"], s["by"], s["licence"]):
         assert word in credit, f"the end of the film must name {word}"
+
+
+@pytest.mark.parametrize("cc", FILMS)
+def test_songs_being_tried_are_free_to_use_and_stay_on_previews(cc):
+    f = FILMS[cc]
+    for x in f.get("tries", []):
+        # free for a page that earns nothing; never ND, as a film is an adaptation of its song
+        assert re.fullmatch(r"CC0 1\.0|CC BY(-NC)?(-SA)? [34]\.0|free for non-commercial use", x["licence"])
+        assert x["link"].startswith("https://")
+        # mobygratis has its own licence: free for a page like ours, credited by that name alone
+        assert (x["licence"] == "free for non-commercial use") == (x["by"] == "mobygratis")
+        assert set(x["out"]) in ({"start"}, {"start", "midway"}) and all(
+            re.fullmatch(r"[0-9a-f]{32}", k) for k in x["out"].values()
+        )
+    countries, legs = {cc: {}}, {"x": {"cc": cc}}
+    stops = [{"leg": "x", "first": f["landed"], "last": f["landed"]}]
+    shown = {**f, "tries": [{"name": "a song"}]}
+    today = "2100-01-01"
+    assert "tries" in films.on_page({cc: shown}, stops, countries, legs, today, preview=True)[cc]
+    assert "tries" not in films.on_page({cc: shown}, stops, countries, legs, today, preview=False)[cc]
 
 
 @pytest.mark.parametrize("cc", FILMS)
