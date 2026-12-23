@@ -8,9 +8,6 @@ on:
         description: Count what would be deleted, change nothing
         type: boolean
         default: true
-  push:  # one-off, removed again once the clean-up of 23 Dec 2026 is done
-    branches: [claude/charming-pasteur-yg7hl9]
-    paths: [.github/workflows/prune-previews.yml]
 permissions:
   contents: read
 concurrency:
