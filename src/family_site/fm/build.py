@@ -16,13 +16,14 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import sys
 import urllib.request
 from pathlib import Path
 
-from family_site.fm import doodles, i18n, places_auto
+from family_site.fm import doodles, films, i18n, places_auto
 from family_site.fm import geo as GX
 from family_site.job.days import label
 from family_site.paths import DATA, REPO, SITE
@@ -407,6 +408,11 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
             )
     if data["potds"]:
         data["potd"] = data["potds"][0]
+    # country films (docs/films.md): the finished videos, one per language, made by `uv run film` from films.json.
+    # Shown only once we have left the country and the film covers the whole stay; FILMS_PREVIEW=1 shows trials too.
+    data["films"] = films.on_page(
+        _load("films.json", {}), route["stops"], P["countries"], P["legs"], today, bool(os.environ.get("FILMS_PREVIEW"))
+    )
     # doodles (10 Dec): the library + each photo day's picks (familymap/doodles/, doodles.json, fm/doodles.py)
     data["doodles"] = doodles.library(DATA)
     doodles.pick(nodes, P["countries"], DATA)
@@ -433,6 +439,8 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
             # "6741791a…" is a hash, not a booking number
             potd=None,
             potds=[{k: v for k, v in x.items() if k != "k"} for x in data.get("potds", [])],
+            # films are named by the hash of their bytes; their words are checked in films.json (tests/test_film.py)
+            films=None,
         ),
         ensure_ascii=False,
     )

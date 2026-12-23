@@ -1269,6 +1269,18 @@
   },
   "✕ Close": {
    "vi": "✕ Đóng"
+  },
+  "Loading the film…": {
+   "vi": "Đang tải phim…"
+  },
+  "The film did not load. Close it and try again.": {
+   "vi": "Phim chưa tải được. Đóng lại rồi thử lần nữa nhé."
+  },
+  "Where in the film": {
+   "vi": "Vị trí trong phim"
+  },
+  "{n} days · {m} with music": {
+   "vi": "{n} ngày · {m}, có nhạc"
   }
  }
 }

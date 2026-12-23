@@ -613,6 +613,42 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 @media (hover:hover){.nav{width:28px;height:28px;font-size:17px;line-height:26px;background:rgb(255 255 255/.55);color:rgb(30 30 30/.8);box-shadow:0 1px 3px rgb(0 0 0/.12);opacity:.8;transition:opacity .15s,background .15s}
 .nav:hover{opacity:1;background:rgb(255 255 255/.8)}.frame .nav{top:calc(50% - 14px)!important}
 .nav:focus:not(:focus-visible){outline:none}.nav:focus-visible{outline:2px solid rgb(255 255 255/.9);outline-offset:1px}}
+/* ---------- country films: the card in the timeline and the full-screen player (docs/films.md) ---------- */
+.tl>li.fmc{padding-bottom:30px}
+.fmcard{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:#fffdf4;cursor:pointer;color:#fff;text-align:left;box-shadow:0 6px 22px rgb(30 25 10/.18)}
+.fmcard .fmcol{position:absolute;inset:12px;border-radius:7px;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.fmcard .fmcol img{width:100%;height:100%;object-fit:cover;display:block;background:#333}
+.fmcard .fmcol img:first-child{grid-row:span 2}
+.fmcard .fmlb{position:absolute;left:12px;right:12px;bottom:12px;border-radius:0 0 7px 7px;padding:60px 80px 16px 16px;background:linear-gradient(transparent,rgb(0 0 0/.72))}
+.fmcard .fmlb b{display:block;font:700 clamp(22px,6vw,32px)/1.1 var(--serif);text-wrap:balance;margin-bottom:4px}
+.fmcard .fmlb span{font:500 14px/1.4 var(--sans);opacity:.92}
+.fmcard .fmpl{position:absolute;right:26px;bottom:28px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
+.fmcard:hover .fmpl{transform:scale(1.06)}
+.fmcard .fmpl::after{content:"";border-left:17px solid #141410;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.fmcard .fmbd{z-index:1}
+/* the hand-drawn line: three drawings that take turns, each its own layer, so the wobble never repaints a photo */
+.fmbd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:fmboil .9s steps(1) infinite;will-change:opacity}
+.fmbd path{fill:none;stroke:#1d2a21;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fmbd.b2{animation-delay:-.3s}.fmbd.b3{animation-delay:-.6s}
+@keyframes fmboil{0%{opacity:1}33.3%{opacity:0}}
+.fmcard .fmlb,.fmcard .fmpl{z-index:2}
+#fm{position:fixed;inset:0;z-index:60;display:none;background:#f7f1e4;color:#1d2a21;font-family:var(--sans)}
+#fm.on{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:max(6px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom))}
+#fm .fmst{position:relative;height:100%;aspect-ratio:9/16;max-width:100vw;max-height:177.78vw;overflow:hidden;contain:strict;-webkit-tap-highlight-color:transparent}
+#fm video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#f7f1e4}
+#fm .fmbig{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:3px solid #1d2a21;background:#fffdf4;display:grid;place-items:center;cursor:pointer;padding:0}
+#fm .fmbig::after{content:"";border-left:28px solid #1d2a21;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+#fm.pl .fmbig,#fm.wt .fmbig{display:none}
+#fm .fmwt{position:absolute;left:0;right:0;top:50%;text-align:center;font:600 16px/1.4 var(--sans);display:none}
+#fm .fmwt span{background:#fffdf4;border:2px solid #1d2a21;border-radius:8px;padding:8px 14px}
+#fm.wt .fmwt{display:block}
+#fm .fmui{display:grid;justify-items:center;gap:2px;width:min(100%,520px);padding:4px 16px 0}
+#fm .fmbar{width:100%;height:30px;margin:0;accent-color:#d6544a;cursor:pointer;touch-action:none}
+#fm .fmui a{color:#5d6757;font-size:13px;line-height:1.4;text-align:center;text-decoration:none}
+#fm .fmx{position:absolute;top:max(18px,calc(env(safe-area-inset-top) + 12px));right:18px;z-index:8;min-width:44px;height:44px;border-radius:22px;border:2px solid #1d2a21;background:#fffdf4;color:#1d2a21;font:600 15px var(--sans);padding:0 14px;cursor:pointer;transition:opacity .4s}
+#fm.pl.quiet .fmx{opacity:.0}
+#fm .fmx:focus-visible{opacity:1!important}
+@media (prefers-reduced-motion:reduce){.fmbd{animation:none!important}.fmbd.b1{opacity:1}}
 </style>
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
 </head>
@@ -1421,7 +1457,7 @@ try{(()=>{
 // Never while the full-screen viewer is open or someone is typing: then it waits until they're done.
 try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   const vis=()=>document.visibilityState==='visible';
-  const busy=()=>{const a=document.activeElement;return $('vw').classList.contains('on')||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
+  const busy=()=>{const a=document.activeElement;return $('vw').classList.contains('on')||$('fm')?.classList.contains('on')||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
   const go=()=>{if(!vis())return;if(busy()){want=true;return}location.reload()};
   const check=async f=>{if(!vis())return;if(want)return go();if(!f&&Date.now()-t<30e3)return;t=Date.now();
     try{const r=await fetch('/v.json?t='+t,{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==V)go()}catch(e){}};
@@ -1430,6 +1466,61 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   addEventListener('focus',()=>check());addEventListener('online',()=>check(true));
   setInterval(()=>{if(want)go()},5e3);setInterval(()=>check(true),10*60e3);
 })()}catch(e){}
+// ---------- country films (docs/films.md) ----------
+(()=>{const F=D.films||{};if(!Object.keys(F).length)return;
+  const PH={};N.forEach(n=>(n.photos||[]).forEach(p=>{PH[p.file.replace(/\.jpg$/,'')]=p}));
+  const mins=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  const BORDER=(()=>{const w=(s)=>{let r=s*9301+49297,q=()=>((r=(r*9301+49297)%233280)/233280-.5),X=()=>q()*1.1,Y=()=>q()*.6;const P=[],a=1.6,b=.9;
+      // a hand-drawn line in the paper margin round the photos (the photos sit inside it, never under it)
+      for(let i=0;i<=10;i++)P.push([a+i*(100-2*a)/10+X(),b+Y()]);for(let i=1;i<=18;i++)P.push([100-a+X(),b+i*(100-2*b)/18+Y()]);
+      for(let i=1;i<=10;i++)P.push([100-a-i*(100-2*a)/10+X(),100-b+Y()]);for(let i=1;i<18;i++)P.push([a+X(),100-b-i*(100-2*b)/18+Y()]);
+      return 'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'};
+    return [1,2,3].map(i=>'<svg class="fmbd b'+i+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+w(i*7)+'" vector-effect="non-scaling-stroke"/></svg>').join('')})();
+  // ---- the card at the end of each country in the timeline ----
+  const story=$('story');
+  Object.entries(F).forEach(([cc,f])=>{const li=[...story.children].find(l=>{const n=N.find(x=>'s-'+x.id===l.id);return n&&n.cc===cc});if(!li)return;
+    const el=document.createElement('li'),c=C[cc]||[cc,'',''];el.className='fmc';el.style.setProperty('--c',c[2]||'');
+    el.innerHTML='<button type="button" class="fmcard" data-cc="'+esc(cc)+'"><span class="fmcol">'+f.card.map(k=>'<img alt="" data-k="'+esc(k)+'">').join('')+'</span>'+BORDER+'<span class="fmlb"><b>'+esc(U('Our {c} film',{c:TX(c[0])}))+' '+esc(c[1]||'')+'</b><span>'+esc(U('{n} days · {m} with music',{n:f.days,m:mins(f.out.en.s)}))+'</span></span><span class="fmpl" aria-hidden="true"></span></button>';
+    story.insertBefore(el,li);
+    const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();el.querySelectorAll('img[data-k]').forEach(i=>{const p=PH[i.dataset.k];if(p)PK.get(i.dataset.k,p.v,720).then(u=>{if(u)i.src=u})})},{rootMargin:'300px'});io.observe(el);
+    el.querySelector('button').addEventListener('click',()=>open(cc))});
+  // ---- the player: one finished video per language, its song inside it, so an iPhone plays it like any other video ----
+  const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
+  fm.innerHTML='<div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span></div></div>'+
+    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button>';
+  document.body.appendChild(fm);
+  const q=x=>fm.querySelector(x),v=q('video'),bar=q('.fmbar'),wt=q('.fmwt span'),cls=(k,on)=>fm.classList.toggle(k,on);
+  let f=null,small=false,want=false,drag=false,late=0,quiet=0,back=null;
+  const url=()=>'/_blob/'+encodeURIComponent((f.out[LG]||f.out.en)[small?'small':'big']);
+  const go=()=>{want=true;const r=v.play();if(r)r.catch(e=>{if(e.name==='NotAllowedError'){want=false;cls('wt',false)}})};
+  // on a slow signal the smaller file takes over from the same moment; it stays with it for the rest of this visit
+  function shrink(){clearTimeout(late);if(small||!f)return;const at=v.currentTime;small=true;v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});go()}
+  const waiting=()=>{if(!want)return;clearTimeout(late);late=setTimeout(()=>{if(!want)return;wt.textContent=U('Loading the film…');cls('wt',true);late=setTimeout(shrink,2500)},700)};
+  const hush=()=>{cls('quiet',false);clearTimeout(quiet);quiet=setTimeout(()=>cls('quiet',true),2500)};
+  v.addEventListener('waiting',waiting);
+  v.addEventListener('playing',()=>{clearTimeout(late);cls('wt',false);cls('pl',true);hush()});
+  v.addEventListener('pause',()=>{if(!v.seeking){want=false;clearTimeout(late)}cls('pl',false)});
+  v.addEventListener('ended',()=>{want=false;cls('pl',false)});
+  v.addEventListener('timeupdate',()=>{if(!drag&&v.duration)bar.value=v.currentTime/v.duration*1000});
+  v.addEventListener('error',()=>{if(!f||!v.getAttribute('src'))return;if(!small)return shrink();want=false;clearTimeout(late);wt.textContent=U('The film did not load. Close it and try again.');cls('wt',true)});
+  bar.addEventListener('input',()=>{drag=true;if(v.duration)v.currentTime=bar.value/1000*v.duration});
+  bar.addEventListener('change',()=>{drag=false});
+  q('.fmst').addEventListener('click',()=>{if(v.paused){go();waiting()}else v.pause()});
+  function open(cc){f=F[cc];back=document.activeElement;small=small||!!(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')));
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}  // iPhone: heard with the silent switch on, like any video
+    const a=q('.fmui a'),g=f.song;a.href='https://'+encodeURI(g.link.replace(/^https?:\/\//,''));a.textContent='♪ '+g.name+' · '+g.by+' · '+g.licence;
+    cls('on',true);cls('pl',false);cls('wt',false);bar.value=0;document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
+    // played from the tap that opened it, so an iPhone lets the sound through
+    v.src=url();go();waiting();q('.fmx').focus({preventScroll:true})}
+  function close(fromPop){if(!fm.classList.contains('on'))return;want=false;clearTimeout(late);clearTimeout(quiet);f=null;v.pause();v.removeAttribute('src');v.load();
+    ['on','pl','wt','quiet'].forEach(k=>cls(k,false));document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true});if(!fromPop)try{history.back()}catch(e){}}
+  q('.fmx').addEventListener('click',()=>close());
+  addEventListener('popstate',()=>close(true));
+  addEventListener('keydown',e=>{if(!fm.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key===' '&&e.target!==bar&&!e.target.closest('button')){e.preventDefault();q('.fmst').click()}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause()});
+  fm.addEventListener('pointermove',()=>{if(fm.classList.contains('pl'))hush()});
+  window.__film={open,close,state:()=>({t:v.currentTime,playing:!v.paused,small,src:v.getAttribute('src')||''})};
+})();
 }
 
 </script>

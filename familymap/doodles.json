@@ -65,5 +65,6 @@
  "turtle":   {"countries": ["*"], "words": ["turtle", "turtles", "sea turtle", "aquarium"], "days": ["2026-12-18"], "anim": "hop"},
  "xmastree": {"countries": ["*"], "words": ["christmas", "xmas", "christmas tree", "gingerbread", "santa", "festive"], "days": ["2026-12-20", "2026-12-22"], "anim": "sway"},
  "tunnel":   {"countries": ["vn"], "words": ["tunnel", "tunnels", "cu chi", "hatch", "trapdoor", "underground"], "days": ["2026-12-21"]},
- "pizza":    {"countries": ["*"], "words": ["pizza", "pizzas", "slice"], "days": ["2026-12-21"]}
+ "pizza":    {"countries": ["*"], "words": ["pizza", "pizzas", "slice"], "days": ["2026-12-21"]},
+ "film":     {"countries": ["films-only"], "words": []}
 }
