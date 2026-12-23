@@ -30,7 +30,7 @@ jobs:
       - run: uv sync --locked --no-dev
       - name: Delete previews of branches that are gone
         env:
-          DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
           set -o pipefail
           uv run --no-sync prune-previews $DRY_RUN | tee -a "$GITHUB_STEP_SUMMARY"
