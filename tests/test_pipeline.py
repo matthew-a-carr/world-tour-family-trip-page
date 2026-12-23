@@ -186,6 +186,16 @@ def test_album_sync_can_rebase_onto_a_moved_main():
     assert "git rebase --abort" in wf
 
 
+def test_ffmpeg_comes_from_the_shared_action():
+    """23 Dec 2026: the Ubuntu mirror stalled and a photo sync failed before it began. The action keeps the packages."""
+    from family_site.paths import REPO
+
+    for name in ("album-sync.yml", "ci-cd.yml"):
+        wf = (REPO / ".github/workflows" / name).read_text()
+        assert "uses: ./.github/actions/ffmpeg" in wf, name
+        assert "apt-get install" not in wf, f"{name} installs from the Ubuntu mirror directly"
+
+
 def _split_day(caps):
     from family_site.fm.build import day_captions
 

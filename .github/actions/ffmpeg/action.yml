@@ -1,0 +1,33 @@
+name: Install ffmpeg
+description: Install ffmpeg from the packages saved by an earlier run, so a stalled Ubuntu mirror cannot fail the run.
+# Packages are saved per runner image. A new image downloads fresh ones; if the mirror is down, it uses the last saved set.
+# Give the calling step a timeout-minutes: a composite action cannot set its own.
+runs:
+  using: composite
+  steps:
+    - name: Runner image
+      id: image
+      shell: bash
+      run: |
+        echo "os=$ImageOS" >> "$GITHUB_OUTPUT"
+        echo "version=$ImageVersion" >> "$GITHUB_OUTPUT"
+    - name: Saved packages
+      id: saved
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.cache/ffmpeg-debs
+        key: ffmpeg-debs-v1-${{ steps.image.outputs.os }}-${{ steps.image.outputs.version }}
+        restore-keys: ffmpeg-debs-v1-${{ steps.image.outputs.os }}-
+    - name: Install
+      id: install
+      shell: bash
+      env:
+        EXACT: ${{ steps.saved.outputs.cache-hit }}
+        DEBIAN_FRONTEND: noninteractive
+      run: bash "$GITHUB_ACTION_PATH/install.sh"
+    - name: Save the packages for later runs
+      if: steps.install.outputs.fetched == 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.cache/ffmpeg-debs
+        key: ffmpeg-debs-v1-${{ steps.image.outputs.os }}-${{ steps.image.outputs.version }}
