@@ -17,13 +17,15 @@ const FILM = fs.readFileSync(F);
 const PIC = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
 // slow: ids whose film never arrives; broken: ids that fail
-async function page(b, s, w, h, { slow = () => false, broken = () => false } = {}) {
+async function page(b, s, w, h, { slow = () => false, broken = () => false, tries = null } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 800 });
   const p = await c.newPage(), errs = [], asked = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`http://127.0.0.1:${s.address().port}/`);
   const out = await p.evaluate(() => (typeof D !== 'undefined' && D.films && Object.values(D.films)[0] || {}).out);
-  const films = out ? [out.en.big, out.en.small, out.vi.big, out.vi.small] : [];
+  // a preview may offer songs to try: only the test of the picker has them
+  await p.evaluate((t) => { if (typeof D !== 'undefined') Object.values(D.films || {}).forEach((f) => { delete f.tries; if (t) f.tries = t; }); }, tries);
+  const films = [...(out ? [out.en.big, out.en.small, out.vi.big, out.vi.small] : []), ...(tries || []).flatMap((x) => Object.values(x.out))];
   await p.route('**/_blob/*', (r) => {
     const id = r.request().url().split('/').pop();
     if (!films.includes(id)) return r.fulfill({ status: 200, contentType: 'image/png', body: PIC });
@@ -111,3 +113,22 @@ test('Vietnamese readers get the Vietnamese film', () => withPage(390, 844, {}, 
   await plays(p);
   assert.match((await state(p)).src, new RegExp(out.vi.big));
 }));
+
+const TRIES = ['Cowboy', 'Brilliant Colors Of The Night', 'I Call This Neverland', 'Instant 0 in the Universe'].map((name, i) => ({ name, by: 'Band ' + i, link: 'https://example.org/' + i, licence: 'CC BY 4.0', out: { start: `${i}a`.repeat(16), midway: `${i}b`.repeat(16) } }));
+for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
+  test(`songs being tried can be changed while the film plays at ${w}px`, () => withPage(w, h, { tries: TRIES }, async ({ p }) => {
+    await tapCard(p);
+    await plays(p);
+    assert.match((await state(p)).src, /0a0a/);
+    await p.locator('#fm .fmbar').fill('500');
+    await p.waitForFunction(() => window.__film.state().t > 9);
+    await p.locator('#fm .fmso button').nth(3).click();
+    await p.waitForFunction(() => /3a3a/.test(window.__film.state().src) && window.__film.state().playing && window.__film.state().t > 9, null, { timeout: 9000 });
+    assert.match(await p.textContent('#fm .fmui a'), /Instant 0.*Band 3/, 'the credit follows the song');
+    await p.locator('#fm .fmat button').nth(1).click();
+    await p.waitForFunction(() => /3b3b/.test(window.__film.state().src) && window.__film.state().playing && window.__film.state().t > 9, null, { timeout: 9000 });
+    const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, ui: document.querySelector('#fm .fmui').getBoundingClientRect().bottom, bar: document.querySelector('#fm .fmbar').getBoundingClientRect().top, st: document.querySelector('#fm .fmst').getBoundingClientRect() }));
+    assert.ok(r.sw <= w + 1 && r.ui <= h + 1 && r.bar >= r.st.bottom - 1, 'everything fits under the film');
+    assert.ok(Math.abs(r.st.width / r.st.height - 9 / 16) < 0.01, 'the film keeps its shape');
+  }));
+}

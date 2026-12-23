@@ -1029,6 +1029,48 @@
     "small": "c20a891f44fe47b243308dfc17a59758",
     "s": 152
    }
-  }
+  },
+  "tries": [
+   {
+    "name": "Cowboy",
+    "by": "Delgarma",
+    "link": "https://archive.org/details/pandacd-10025-inner-landscapes",
+    "licence": "CC BY-NC-SA 3.0",
+    "out": {
+     "start": "b07034ecfbec9efc08fd7284dc79383d",
+     "midway": "f785373de2533a5d3ee6b8213ac250da"
+    }
+   },
+   {
+    "name": "Brilliant Colors Of The Night",
+    "by": "Asphoria",
+    "link": "https://archive.org/details/NotesAboutLife",
+    "licence": "CC BY 3.0",
+    "out": {
+     "start": "68b2b62e67d88ebdd433bcae5915eccd",
+     "midway": "b2e0191e30fcbc121c76a46b58da2bca"
+    }
+   },
+   {
+    "name": "I Call This Neverland",
+    "by": "Asphoria",
+    "link": "https://archive.org/details/NotesAboutLife",
+    "licence": "CC BY 3.0",
+    "out": {
+     "start": "821aebea3b1ac15e86534ccd08def1e8",
+     "midway": "2858d9bd62a255fad0245b4f18c9ba7f"
+    }
+   },
+   {
+    "name": "Instant 0 in the Universe",
+    "by": "Yumenoma",
+    "link": "https://archive.org/details/enrmp439_yumenoma_-_instant_0_in_the_universe",
+    "licence": "CC BY-SA 4.0",
+    "out": {
+     "start": "059e974f797ab8c451c27530b2522b24",
+     "midway": "978c9763d59d09871355c7f881b2cf68"
+    }
+   }
+  ]
  }
 }

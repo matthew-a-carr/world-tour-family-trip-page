@@ -645,6 +645,13 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmui{display:grid;justify-items:center;gap:2px;width:min(100%,520px);padding:4px 16px 0}
 #fm .fmbar{width:100%;height:30px;margin:0;accent-color:#d6544a;cursor:pointer;touch-action:none}
 #fm .fmui a{color:#5d6757;font-size:13px;line-height:1.4;text-align:center;text-decoration:none}
+/* songs to choose between, on previews while a film's song is still open */
+#fm .fmtr{display:none;width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;overscroll-behavior-x:contain}
+#fm.try .fmtr{display:flex}
+#fm .fmtr button{flex:none;min-height:44px;border:2px solid #1d2a21;border-radius:22px;background:#fffdf4;color:#1d2a21;font:600 15px var(--sans);padding:0 14px;cursor:pointer}
+#fm .fmtr button[aria-pressed=true]{background:#1d2a21;color:#fffdf4}
+#fm .fmtr.fmat button{flex:1}
+@media(min-width:800px){#fm .fmso{flex-wrap:wrap;justify-content:center}}
 #fm .fmx{position:absolute;top:max(18px,calc(env(safe-area-inset-top) + 12px));right:18px;z-index:8;min-width:44px;height:44px;border-radius:22px;border:2px solid #1d2a21;background:#fffdf4;color:#1d2a21;font:600 15px var(--sans);padding:0 14px;cursor:pointer;transition:opacity .4s}
 #fm.pl.quiet .fmx{opacity:.0}
 #fm .fmx:focus-visible{opacity:1!important}
@@ -1487,11 +1494,16 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   // ---- the player: one finished video per language, its song inside it, so an iPhone plays it like any other video ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
   fm.innerHTML='<div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span></div></div>'+
-    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button>';
+    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><div class="fmtr fmso"></div><div class="fmtr fmat"></div><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button>';
   document.body.appendChild(fm);
   const q=x=>fm.querySelector(x),v=q('video'),bar=q('.fmbar'),wt=q('.fmwt span'),cls=(k,on)=>fm.classList.toggle(k,on);
-  let f=null,small=false,want=false,drag=false,late=0,quiet=0,back=null;
-  const url=()=>'/_blob/'+encodeURIComponent((f.out[LG]||f.out.en)[small?'small':'big']);
+  let f=null,tr=0,part='start',small=false,want=false,drag=false,late=0,quiet=0,back=null;
+  const url=()=>'/_blob/'+encodeURIComponent(f.tries?f.tries[tr].out[part]:(f.out[LG]||f.out.en)[small?'small':'big']);
+  const credit=()=>{const a=q('.fmui a'),g=f.tries?f.tries[tr]:f.song;a.href='https://'+encodeURI(g.link.replace(/^https?:\/\//,''));a.textContent='♪ '+g.name+' · '+g.by+' · '+g.licence};
+  // previews can offer several songs: each is its own video, and a change carries on from the same moment
+  const chips=(box,all,now,pick)=>{const sl=box.scrollLeft;box.replaceChildren(...all.map(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(k===now));
+    b.addEventListener('click',()=>{const at=v.duration&&!v.ended?v.currentTime/v.duration:0;pick(k);tries();credit();v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at*v.duration},{once:true});go();waiting()});return b}));box.scrollLeft=sl};
+  const tries=()=>{cls('try',!!f.tries);if(!f.tries)return;small=true;chips(q('.fmso'),f.tries.map((x,i)=>[i,x.name]),tr,k=>{tr=k});chips(q('.fmat'),[['start',U('From the start')],['midway',U('From midway')]],part,k=>{part=k})};
   const go=()=>{want=true;const r=v.play();if(r)r.catch(e=>{if(e.name==='NotAllowedError'){want=false;cls('wt',false)}})};
   // on a slow signal the smaller file takes over from the same moment; it stays with it for the rest of this visit
   function shrink(){clearTimeout(late);if(small||!f)return;const at=v.currentTime;small=true;v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});go()}
@@ -1508,7 +1520,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   q('.fmst').addEventListener('click',()=>{if(v.paused){go();waiting()}else v.pause()});
   function open(cc){f=F[cc];back=document.activeElement;small=small||!!(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')));
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}  // iPhone: heard with the silent switch on, like any video
-    const a=q('.fmui a'),g=f.song;a.href='https://'+encodeURI(g.link.replace(/^https?:\/\//,''));a.textContent='♪ '+g.name+' · '+g.by+' · '+g.licence;
+    tr=0;part='start';tries();credit();
     cls('on',true);cls('pl',false);cls('wt',false);bar.value=0;document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
     // played from the tap that opened it, so an iPhone lets the sound through
     v.src=url();go();waiting();q('.fmx').focus({preventScroll:true})}

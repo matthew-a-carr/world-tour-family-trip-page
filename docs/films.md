@@ -105,10 +105,19 @@ Each film comes in two sizes: 1080 x 1920 and 720 x 1280. The player starts with
 at the same moment, if nothing plays for about three seconds. The controls sit under the film. Pausing, leaving the app
 and closing all stop it.
 
+## Trying songs on a preview
+
+`tries` in a country's story is a list of songs (`name`, `by`, `link`, `licence`, and `out`: the R2 ids of the film with
+that song from its `start` and from `midway`, each with that song's credit on its last page). Previews then show a song
+picker under the film; the real page never does. Take `tries` out before the film's pull request is merged.
+
 ## Music rules (checked 22 Dec 2026)
 
 - A commercial song can't be put in a video on our page. Apple's previews are 30 seconds, and Spotify forbids setting
   its music to pictures. Instagram can because Meta pays for a licence that covers only its own apps.
 - Creative Commons BY songs can be used in full, and cut to fit, as long as the credit is shown: song, writer, licence
-  and that it was cut. Not NC (non-commercial) or ND (no changes: setting it to pictures counts as one).
+  and that it was cut. NC (non-commercial) is fine too, as the page earns nothing. SA (share alike) means the film itself
+  must carry the same licence, and its last page says so. Never ND (no changes: setting it to pictures counts as one).
+- Check the licence where the artist or label put it. An upload by somebody else proves nothing (the band's own page may
+  say all rights reserved), and archive.org's CC0 uploads of known bands are not theirs to give.
 - A small artist may say yes if asked. Keep their written permission, and use `"licence": "Ours, with permission"`.

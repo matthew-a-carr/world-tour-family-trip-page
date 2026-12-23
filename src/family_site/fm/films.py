@@ -45,6 +45,8 @@ def on_page(films: dict, stops: list[dict], countries: dict, legs: dict, today: 
             # the same count as the film's own numbers page
             "days": (dt.date.fromisoformat(f["days"][1]) - dt.date.fromisoformat(f["landed"])).days + 1,
             "song": {k: f["song"][k] for k in ("name", "by", "link", "licence")},
+            # songs being tried on the film (previews only): each has its own finished video, from its start and midway
+            **({"tries": f["tries"]} if preview and f.get("tries") else {}),
         }
         for cc, f in films.items()
         if cc in countries

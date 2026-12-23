@@ -58,6 +58,21 @@ def test_the_song_fits_the_story_and_is_free_to_use_with_its_credit(cc):
 
 
 @pytest.mark.parametrize("cc", FILMS)
+def test_songs_being_tried_are_free_to_use_and_stay_on_previews(cc):
+    f = FILMS[cc]
+    for x in f.get("tries", []):
+        # free for a page that earns nothing; never ND, as a film is an adaptation of its song
+        assert re.fullmatch(r"CC0|CC BY(-NC)?(-SA)? [34]\.0", x["licence"]) and x["link"].startswith("https://")
+        assert set(x["out"]) == {"start", "midway"} and all(re.fullmatch(r"[0-9a-f]{32}", k) for k in x["out"].values())
+    countries, legs = {cc: {}}, {"x": {"cc": cc}}
+    stops = [{"leg": "x", "first": f["landed"], "last": f["landed"]}]
+    shown = {**f, "tries": [{"name": "a song"}]}
+    today = "2100-01-01"
+    assert "tries" in films.on_page({cc: shown}, stops, countries, legs, today, preview=True)[cc]
+    assert "tries" not in films.on_page({cc: shown}, stops, countries, legs, today, preview=False)[cc]
+
+
+@pytest.mark.parametrize("cc", FILMS)
 def test_every_journey_on_the_map_follows_the_real_way(cc):
     ways = json.loads((DATA / "film-ways.json").read_text())
     f = FILMS[cc]
