@@ -17,6 +17,7 @@ import json
 import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from datetime import date
 from pathlib import Path
 
 import cv2
@@ -106,18 +107,33 @@ class Film:
         close = m.spec.get("close")  # small places are named only on a close-up map
         return [(k, self.town(k)) for k in dict.fromkeys(ks) if close or not self.towns[k].get("minor")]
 
-    def all_photos(self) -> list[str]:
-        a, b = self.story["days"]
-        return [k for k, p in media.photos().items() if a <= p["date"] <= b and not p.get("hide")]
+    def line(self, a: str, b: str, by: str) -> np.ndarray:
+        """One leg as it was travelled, in map units, with its points evenly spaced."""
+        return self.way({"from": a, "to": b, "by": by})[0]
 
-    def north_to_south(self, keys: list[str]) -> list[str]:
-        """The order that puts each photo near where it was taken: by half degrees of latitude, then by time."""
-        ph, order, last = media.photos(), {}, 0.0
-        top = max(v["at"][0] for v in self.towns.values() if not v.get("away"))
-        for k in keys:
-            last = min(top, (ph[k].get("area") or [last])[0])
-            order[k] = -round(last * 2) / 2
-        return sorted(keys, key=order.get)
+    def km(self, a: str, b: str, by: str) -> int:
+        return ways.saved()["km"][ways.key(a, b, by)]
+
+    def num(self, n: int) -> str:
+        """1,234 in English, 1.234 in Vietnamese."""
+        return f"{n:,}".replace(",", "." if self.lang == "vi" else ",")
+
+    def facts(self) -> dict[str, int]:
+        """The country in numbers, from the page's own data, so a later cut brings them up to date."""
+        a, b = self.story["landed"], self.story["days"][1]
+        days = (date.fromisoformat(b) - date.fromisoformat(a)).days
+        mine = [p for p in media.photos().values() if self.story["days"][0] <= p["date"] <= b and not p.get("hide")]
+        stops = [s for s in json.loads((DATA / "route.json").read_text())["stops"] if s["last"] >= a and s["first"] < b]
+        legs = [x for s in self.story["scenes"] if s.get("map") and not s.get("far") for x in ways.legs(s)]
+        inside = [x[:3] for x in legs if not any(self.towns[k].get("away") for k in x[:2])]
+        return {
+            "km": round(sum(self.km(*x) for x in inside), -2),
+            "days": days + 1,
+            "nights": days,
+            "places": len({s["place"] for s in stops if not s["key"].startswith("sleeper")}),
+            "photos": sum(not p.get("pv") for p in mine),
+            "videos": sum(bool(p.get("pv")) for p in mine),
+        }
 
     # ---- drawing ----
     def lead(self, spec: dict) -> float:

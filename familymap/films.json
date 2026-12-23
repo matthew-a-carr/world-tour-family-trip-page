@@ -5,24 +5,30 @@
    "248ede652fae0e61",
    "d25df4cef9b079c3"
   ],
+  "landed": "2026-12-03",
   "days": [
    "2026-12-02",
    "2026-12-23"
   ],
   "song": {
-   "name": "Airplane Mode",
-   "by": "Josh Woodward",
-   "link": "https://www.joshwoodward.com/song/AirplaneMode",
+   "name": "First Glance",
+   "by": "Oh Yeah, the Future",
+   "link": "https://freemusicarchive.org/music/Oh_Yeah_the_Future_1152/New_brave_face/Oh_Yeah_the_Future_-_New_Brave_Face_-_03_First_Glance/",
    "licence": "CC BY 4.0",
-   "file": "https://www.joshwoodward.com/mp3/JoshWoodward-TheBeautifulMachine-11-AirplaneMode.mp3",
-   "b0": 0.535,
-   "bp": 0.6704,
+   "file": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Ziklibrenbib/Oh_Yeah_the_Future/New_brave_face/Oh_Yeah_the_Future_-_03_-_First_Glance.mp3",
+   "b0": 0.475,
+   "bp": 0.5249,
    "use": [
     [
      0,
-     322
+     104
+    ],
+    [
+     192,
+     376
     ]
    ],
+   "slip": 0.055,
    "fade": 2
   },
   "towns": {
@@ -83,6 +89,13 @@
     "en": "Phu Quoc",
     "vi": "Phú Quốc"
    },
+   "phnom-penh": {
+    "stop": "phnom-penh",
+    "away": 1,
+    "side": "under",
+    "en": "Phnom Penh",
+    "vi": "Phnom Penh"
+   },
    "saigon": {
     "stop": "saigon-1",
     "en": "Saigon",
@@ -107,15 +120,15 @@
       ]
      }
     ],
-    "beats": 8,
+    "beats": 7,
     "first": 0.8,
     "every": 2,
     "say": {
      "en": "Packed light. Sort of.",
      "vi": "Hành lý gọn nhẹ. Đại khái thế."
     },
-    "say_at": 3.5,
-    "say_for": 4
+    "say_at": 3,
+    "say_for": 3.6
    },
    {
     "k": "b2342e939a033b7e",
@@ -128,12 +141,6 @@
      1.0,
      1.08
     ]
-   },
-   {
-    "k": "e7dddb74168c9fdd",
-    "beats": 5,
-    "play": 0,
-    "speed": 0.75
    },
    {
     "map": 1,
@@ -185,9 +192,9 @@
       ]
      ]
     },
-    "beats": 18,
-    "go": 0.12,
-    "arrive": 0.88,
+    "beats": 15,
+    "go": 0.1,
+    "arrive": 0.86,
     "title": {
      "en": "Vietnam",
      "vi": "Việt Nam"
@@ -196,7 +203,7 @@
      "en": "December 2026",
      "vi": "Tháng 12 năm 2026"
     },
-    "title_beat": 8
+    "title_beat": 7
    },
    {
     "k": "5d47a8b6390f3319",
@@ -204,22 +211,6 @@
     "at": [
      0.42,
      0.5
-    ]
-   },
-   {
-    "k": "52c9d5413d01a1cc",
-    "beats": 5,
-    "at": [
-     0.42,
-     0.5
-    ],
-    "to": [
-     0.55,
-     0.45
-    ],
-    "zoom": [
-     1.02,
-     1.12
     ]
    },
    {
@@ -298,45 +289,28 @@
       ]
      ]
     },
-    "beats": 10
+    "beats": 9
    },
    {
     "k": "88034f50c7b777d3",
-    "beats": 8,
+    "beats": 6,
     "play": 0.6,
     "say": {
      "en": "Three days on the back\nof a motorbike.",
      "vi": "Ba ngày ngồi sau xe máy."
     },
-    "say_at": 1.5,
-    "say_for": 6
-   },
-   {
-    "k": "e08a8b6c843a9c53",
-    "beats": 5,
-    "play": 0.5,
-    "speed": 0.85
+    "say_at": 0.8,
+    "say_for": 5
    },
    {
     "k": "ed087454cef8da33",
     "beats": 6,
     "play": 5.5,
-    "speed": 1.4,
+    "speed": 1.7,
     "say": {
      "en": "The road was mostly there.",
      "vi": "Đường thì gần như còn nguyên."
     }
-   },
-   {
-    "k": "56b2ddf3e311481a",
-    "beats": 5,
-    "play": 1.2
-   },
-   {
-    "k": "50948dd442955366",
-    "beats": 4,
-    "play": 17.3,
-    "speed": 0.7
    },
    {
     "k": "a5cecd41b0d6f232",
@@ -359,13 +333,7 @@
       ]
      ]
     },
-    "beats": 8
-   },
-   {
-    "k": "b42cce377e3f67d3",
-    "beats": 7,
-    "play": 1.5,
-    "speed": 1.5
+    "beats": 6
    },
    {
     "k": "a1674626dd4d6983",
@@ -375,11 +343,6 @@
      "en": "Helping.",
      "vi": "Phụ một tay."
     }
-   },
-   {
-    "k": "e4607ef4820d70d6",
-    "beats": 7,
-    "play": 0.6
    },
    {
     "k": "d25df4cef9b079c3",
@@ -416,7 +379,7 @@
       ]
      ]
     },
-    "beats": 9
+    "beats": 7
    },
    {
     "prints": [
@@ -485,84 +448,6 @@
      "vi": "Phở, bún, mì.\nĐếm không xuể."
     },
     "y": 160
-   },
-   {
-    "prints": [
-     {
-      "k": "cabe5a0564914382",
-      "at": [
-       0.5,
-       0.35
-      ],
-      "zoom": 1.5
-     },
-     {
-      "k": "1a0fd850e17253ee",
-      "at": [
-       0.55,
-       0.5
-      ]
-     },
-     {
-      "k": "36a8efae301ad7bb",
-      "at": [
-       0.5,
-       0.65
-      ],
-      "zoom": 1.3
-     },
-     {
-      "k": "dc700de3a30737c9",
-      "at": [
-       0.45,
-       0.35
-      ],
-      "zoom": 1.1
-     },
-     {
-      "k": "c1b0077562e5ad85",
-      "at": [
-       0.5,
-       0.4
-      ]
-     },
-     {
-      "k": "adeea0d5961bbeae",
-      "at": [
-       0.5,
-       0.45
-      ]
-     },
-     {
-      "k": "00be2dd570d99252",
-      "at": [
-       0.55,
-       0.6
-      ],
-      "zoom": 1.1
-     },
-     {
-      "k": "8b6d2e84678c56d1",
-      "at": [
-       0.45,
-       0.55
-      ]
-     }
-    ],
-    "beats": 10,
-    "first": 0.6,
-    "every": 0.9,
-    "title": {
-     "en": "Cats we met.\nNone impressed.",
-     "vi": "Mèo đã gặp.\nChẳng con nào quan tâm."
-    },
-    "y": 160
-   },
-   {
-    "k": "e7fb20c78cf3628a",
-    "beats": 5,
-    "play": 0,
-    "speed": 0.7
    },
    {
     "prints": [
@@ -640,26 +525,9 @@
    },
    {
     "k": "bd63f4d7629fa274",
-    "beats": 6,
+    "beats": 5,
     "play": 2,
     "speed": 1.8
-   },
-   {
-    "k": "c7f8fa006b7e513f",
-    "beats": 4,
-    "at": [
-     0.45,
-     0.5
-    ],
-    "zoom": [
-     1.0,
-     1.1
-    ]
-   },
-   {
-    "k": "36d0bc8212b7f33f",
-    "beats": 4,
-    "play": 0
    },
    {
     "map": 1,
@@ -696,7 +564,7 @@
       ]
      ]
     },
-    "beats": 10
+    "beats": 9
    },
    {
     "k": "93b3ff72c7c432ca",
@@ -705,8 +573,30 @@
     "speed": 1.3
    },
    {
+    "k": "051c066b929f7623",
+    "beats": 5,
+    "play": 0,
+    "speed": 0.9
+   },
+   {
+    "k": "b9dabb5f5335e51f",
+    "beats": 5,
+    "at": [
+     0.5,
+     0.6
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "say": {
+     "en": "Christmas, apparently.",
+     "vi": "Nghe nói là Giáng sinh."
+    }
+   },
+   {
     "k": "c1ef448cfb6b0368",
-    "beats": 4,
+    "beats": 5,
     "at": [
      0.5,
      0.5
@@ -717,14 +607,26 @@
     ]
    },
    {
+    "k": "e607f9a3bd1281b5",
+    "beats": 6,
+    "play": 3.25,
+    "speed": 1.2
+   },
+   {
+    "k": "87c47ddfc3bed361",
+    "beats": 5,
+    "play": 0.7,
+    "speed": 0.6
+   },
+   {
     "k": "1af4bc7363d9207a",
     "beats": 6,
     "play": 0.3,
-    "speed": 0.8
+    "speed": 0.95
    },
    {
     "k": "3eaf6646dea756c0",
-    "beats": 6,
+    "beats": 5,
     "at": [
      0.82,
      0.4
@@ -739,12 +641,6 @@
     ]
    },
    {
-    "k": "b4387f3358f6c73a",
-    "beats": 5,
-    "play": 0,
-    "speed": 0.7
-   },
-   {
     "k": "1453e31db3d4e22b",
     "beats": 5,
     "play": 1
@@ -754,16 +650,11 @@
     "from": "phu-quoc",
     "to": "saigon",
     "by": "aeroplane",
-    "beats": 6
-   },
-   {
-    "k": "d9e8db4b63043fd9",
-    "beats": 5,
-    "play": 0
+    "beats": 5
    },
    {
     "k": "fd7be32370382331",
-    "beats": 10,
+    "beats": 13,
     "play": 5.5,
     "speed": 3.3,
     "say": {
@@ -771,7 +662,7 @@
      "vi": "Vừa thấy đó mà."
     },
     "say_at": 1,
-    "say_for": 5.5
+    "say_for": 6.5
    },
    {
     "prints": [
@@ -808,93 +699,331 @@
    },
    {
     "k": "fd08c58d37b8f0aa",
-    "beats": 12,
+    "beats": 9,
     "at": [
      0.5,
      0.55
     ],
     "zoom": [
      1.0,
-     1.22
+     1.2
     ]
    },
    {
-    "k": "983f5567c3f32865",
-    "beats": 4,
-    "play": 0
-   },
-   {
-    "k": "96f8535615b05fc4",
-    "beats": 4,
-    "play": 1.5
-   },
-   {
-    "k": "5db7945e249e0bb4",
-    "beats": 4,
-    "at": [
-     0.5,
-     0.5
-    ],
-    "zoom": [
-     1.0,
-     1.12
-    ]
-   },
-   {
-    "k": "4e0494508d39de2c",
-    "beats": 4,
-    "play": 0
-   },
-   {
-    "k": "dd83cc3b50971f9d",
-    "beats": 4,
-    "play": 0
-   },
-   {
-    "mosaic": 1,
-    "in": "ha-giang",
-    "k": "aa319104507a6080",
-    "beats": 22,
-    "hold": 2,
-    "pull": 9,
-    "lines": [
+    "recap": [
      {
-      "en": "{photos} photos later",
-      "vi": "Sau {photos} tấm ảnh",
-      "beat": 11,
-      "x": 540,
-      "y": 215,
-      "size": 92
+      "en": "from London",
+      "vi": "từ London",
+      "way": [
+       [
+        "london",
+        "hanoi",
+        "plane"
+       ]
+      ],
+      "icon": "aeroplane",
+      "stop": 0.4,
+      "off": [
+       -125,
+       0
+      ],
+      "beat": 1
      },
      {
-      "en": "Next: Cambodia",
-      "vi": "Tiếp theo: Campuchia",
-      "beat": 13.5,
-      "x": 540,
-      "y": 345,
-      "size": 66
+      "en": "sleeper bus",
+      "vi": "xe giường nằm",
+      "way": [
+       [
+        "hanoi",
+        "ha-giang",
+        "bus"
+       ]
+      ],
+      "icon": "bus",
+      "off": [
+       -165,
+       30
+      ],
+      "beat": 2.6
      },
      {
-      "en": "Music: ‘Airplane Mode’ by Josh Woodward · CC BY 4.0\njoshwoodward.com · Roads © OpenStreetMap",
-      "vi": "Nhạc: ‘Airplane Mode’ của Josh Woodward · CC BY 4.0\njoshwoodward.com · Đường bộ © OpenStreetMap",
-      "beat": 12,
-      "x": 540,
-      "y": 1800,
-      "size": 36
+      "en": "{km} km by motorbike",
+      "vi": "{km} km xe máy",
+      "way": [
+       [
+        "ha-giang",
+        "meo-vac",
+        "moped"
+       ],
+       [
+        "meo-vac",
+        "dong-van",
+        "moped"
+       ],
+       [
+        "dong-van",
+        "ha-giang",
+        "moped"
+       ]
+      ],
+      "icon": "moped",
+      "off": [
+       225,
+       -50
+      ],
+      "beat": 4.2
+     },
+     {
+      "en": "rowing boat",
+      "vi": "thuyền chèo",
+      "way": [
+       [
+        "hanoi",
+        "ninh-binh",
+        "bus"
+       ]
+      ],
+      "icon": "boat",
+      "stop": 1,
+      "off": [
+       165,
+       55
+      ],
+      "beat": 5.8
+     },
+     {
+      "en": "night train",
+      "vi": "tàu đêm",
+      "way": [
+       [
+        "hanoi",
+        "da-nang",
+        "train"
+       ]
+      ],
+      "icon": "train",
+      "off": [
+       -140,
+       25
+      ],
+      "beat": 7.4
+     },
+     {
+      "en": "night bus",
+      "vi": "xe đêm",
+      "way": [
+       [
+        "da-nang",
+        "saigon",
+        "bus"
+       ]
+      ],
+      "icon": "bus",
+      "off": [
+       -125,
+       -45
+      ],
+      "beat": 9
+     },
+     {
+      "en": "plane",
+      "vi": "máy bay",
+      "way": [
+       [
+        "saigon",
+        "phu-quoc",
+        "aeroplane"
+       ]
+      ],
+      "icon": "aeroplane",
+      "off": [
+       150,
+       165
+      ],
+      "beat": 10.6
+     },
+     {
+      "en": "cable car",
+      "vi": "cáp treo",
+      "at": "phu-quoc",
+      "icon": "cablecar",
+      "off": [
+       -115,
+       -10
+      ],
+      "tag": [
+       0,
+       80
+      ],
+      "beat": 12.2
      }
-    ]
+    ],
+    "towns": [
+     "hanoi",
+     "ha-giang",
+     "ninh-binh",
+     "da-nang",
+     "saigon",
+     "phu-quoc"
+    ],
+    "title": {
+     "en": "How we got around",
+     "vi": "Đi bằng gì"
+    },
+    "beats": 20
+   },
+   {
+    "stats": [
+     {
+      "en": "kilometres",
+      "vi": "cây số",
+      "n": "km",
+      "icon": "map"
+     },
+     {
+      "en": "places stayed",
+      "vi": "nơi đã ở",
+      "n": "places",
+      "icon": "pack"
+     },
+     {
+      "en": "days",
+      "vi": "ngày",
+      "n": "days",
+      "icon": "sun"
+     },
+     {
+      "en": "nights",
+      "vi": "đêm",
+      "n": "nights",
+      "icon": "sleeper"
+     },
+     {
+      "en": "photos",
+      "vi": "tấm ảnh",
+      "n": "photos",
+      "icon": "camera"
+     },
+     {
+      "en": "videos",
+      "vi": "video",
+      "n": "videos",
+      "icon": "film"
+     }
+    ],
+    "title": {
+     "en": "In numbers",
+     "vi": "Tính ra thì"
+    },
+    "first": 1,
+    "every": 1.5,
+    "beats": 16
+   },
+   {
+    "facts": [
+     {
+      "en": "8 cats",
+      "vi": "8 chú mèo",
+      "k": "36a8efae301ad7bb",
+      "at": [
+       0.5,
+       0.62
+      ],
+      "zoom": 1.5,
+      "more": {
+       "en": "met. None impressed.",
+       "vi": "đã gặp. Chẳng con nào quan tâm."
+      }
+     },
+     {
+      "en": "1,500 m",
+      "vi": "1.500 m",
+      "k": "3ffa7062366d01ea",
+      "at": [
+       0.45,
+       0.5
+      ],
+      "zoom": 1.25,
+      "more": {
+       "en": "our highest road, on the back of a bike",
+       "vi": "cung đường cao nhất, ngồi sau xe"
+      }
+     },
+     {
+      "en": "7.9 km",
+      "vi": "7,9 km",
+      "k": "42b69e89a166ac68",
+      "more": {
+       "en": "of cable car, the longest of its kind",
+       "vi": "cáp treo, dài nhất cùng loại"
+      }
+     },
+     {
+      "en": "2 nights",
+      "vi": "2 đêm",
+      "k": "4b54a901c593e56b",
+      "at": [
+       0.62,
+       0.6
+      ],
+      "more": {
+       "en": "asleep on the move: one bus, one train",
+       "vi": "ngủ trên đường: một xe khách, một tàu hỏa"
+      }
+     }
+    ],
+    "title": {
+     "en": "Only in Vietnam",
+     "vi": "Chỉ có ở Việt Nam"
+    },
+    "y": 190,
+    "first": 1,
+    "every": 3.6,
+    "beats": 22
+   },
+   {
+    "map": 1,
+    "from": "saigon",
+    "to": "phnom-penh",
+    "by": "bus",
+    "through": {
+     "0": [
+      [
+       11.08,
+       106.17
+      ]
+     ]
+    },
+    "beats": 14,
+    "go": 0.3,
+    "arrive": 0.6,
+    "close": 21,
+    "stay": 1,
+    "title": {
+     "en": "Next: Cambodia",
+     "vi": "Tiếp theo: Campuchia"
+    },
+    "size": 104,
+    "settle": 0.45,
+    "title_beat": 3,
+    "y": 330,
+    "credits_beat": 4,
+    "credits": {
+     "en": "Music: ‘First Glance’ by Oh Yeah, the Future\nCC BY 4.0, shortened · freemusicarchive.org\nRoads © OpenStreetMap",
+     "vi": "Nhạc: ‘First Glance’ của Oh Yeah, the Future\nCC BY 4.0, đã cắt ngắn · freemusicarchive.org\nĐường bộ © OpenStreetMap"
+    }
    }
   ],
   "out": {
    "en": {
-    "big": "746e4a8aba468bd1c0c342290801f486",
-    "small": "2afeb18901daf41a0bddd4b987c5a3aa",
-    "s": 216
+    "big": "d92f06757ec8789a71bf5ce6ab66019d",
+    "small": "9dd2e57488044e5efa79b19b35421976",
+    "s": 152
    },
    "vi": {
-    "big": "ec5afc5caaca95c06c4d3fa606256dca",
-    "small": "a616bbf71030a0faaa247328945d18f4",
-    "s": 216
+    "big": "3fda16e458cb46472a1bd1c0cd78c57e",
+    "small": "370158a065b0fd3a9d79b02a887f888b",
+    "s": 152
    }
   }
  }

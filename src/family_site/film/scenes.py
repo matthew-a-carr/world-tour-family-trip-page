@@ -151,6 +151,8 @@ class Words(Scene):
 class Map(Scene):
     """The route to the next stop: the last shot shrinks into the town we leave, a new one opens at the next."""
 
+    v1 = None
+
     def ready(self) -> None:
         f, s = self.film, self.spec
         self.a, self.b = f.town(s["from"]), f.town(s["to"])
@@ -159,13 +161,17 @@ class Map(Scene):
         far = s.get("far")  # a long way in from another part of the world
         self.v1 = atlas.fit([self.path], 0.24, s.get("close", 24)) if not far else country
         self.v0 = atlas.View(self.a, far) if far else self.v1.to(country, 0.35)
-        before = f.scenes[-1] if f.scenes else None
+        i = f.scenes.index(self)
+        before = f.scenes[i - 1] if i else None
         if isinstance(before, Map):  # one map after another: the camera carries on from where it was
+            if before.v1 is None:  # a piece of the film that starts here
+                before.ready()
             self.v0 = before.v1
         self.icons = [s["by"]] if isinstance(s["by"], str) else s["by"]
         self.past = f.travelled(self)
-        self.title = atlas.name(f.say(s["title"]), 210, 25) if s.get("title") else None
+        self.title = atlas.name(f.say(s["title"]), s.get("size", 210), 25) if s.get("title") else None
         self.under = atlas.name(f.say(s["under"]), 74) if s.get("under") else None
+        self.credits = atlas.name(f.say(s["credits"]), 36, 13) if s.get("credits") else None
         self.go = s.get("go", 0.25)  # share of the scene before setting off
 
     def spot(self, which: str, t: float) -> np.ndarray:
@@ -216,6 +222,9 @@ class Map(Scene):
                 look.lay(img, look.wipe(self.title, w), look.place(self.title, W / 2, y))
                 if self.under is not None and w > 0.8:
                     look.lay(img, look.wipe(self.under, w - 0.8), look.place(self.under, W / 2, y + 150))
+        if self.credits is not None:
+            u = look.ease((t - self.spec.get("credits_beat", 0) * self.film.bp) / 0.8)
+            look.lay(img, self.credits, look.place(self.credits, W / 2, 1775), u)
         return look.framed(img, n)
 
     def traveller(self, img: np.ndarray, v: atlas.View, u: float, q: np.ndarray, t: float) -> None:
@@ -240,116 +249,125 @@ class Map(Scene):
         q = v.px(p)
         atlas.dot(img, q, 15 * a)
         s = atlas.name(self.film.town_name(who))
-        left = self.film.towns[who].get("side") == "left"
-        dx = (s.shape[1] / 2 + 26) * (-1 if left else 1)
-        look.lay(img, s, look.place(s, q[0] + dx, q[1] - 4), a)
+        side = self.film.towns[who].get("side", "right")
+        dx = (s.shape[1] / 2 + 26) * {"left": -1, "right": 1, "under": 0}[side]
+        look.lay(img, s, look.place(s, q[0] + dx, q[1] + (58 if side == "under" else -4)), a)
 
 
-class Mosaic(Scene):
-    """Pulls back from one photo until every photo of the country makes its shape on the map."""
+class Recap(Scene):
+    """The whole country with every journey drawn in turn; what we went by stays on the map beside its line."""
 
     def ready(self) -> None:
         f, s = self.film, self.spec
-        keys = f.all_photos()
-        self.count = len(keys)
-        view = self.view1 = f.title_view()
-        polys = [view.px(p) for p in atlas.outline(f.cc)]
-        cells, self.size = self.fill(polys, len(keys))
-        # north to south on the map, in the order of the journey within each stop
-        cells = cells[np.lexsort((cells[:, 0], np.round(cells[:, 1] / self.size)))]
-        keys = f.north_to_south(keys)
-        star = min(range(len(cells)), key=lambda i: np.hypot(*(cells[i] - view.px(f.town(s["in"])))))
-        i = keys.index(s["k"])
-        keys[i], keys[star] = keys[star], keys[i]
-        self.c0 = cells[star]
-        # near the photo: big tiles; further out: smaller ones
-        self.layers = []
-        order = sorted(range(len(cells)), key=lambda i: np.abs(cells[i] - self.c0).max())
-        for px, reach in ((512, 4.5), (128, 1e9)):
-            near = [i for i in order if np.abs(cells[i] - self.c0).max() <= reach * self.size]
-            lo = cells[near].min(0) - self.size / 2
-            hi = cells[near].max(0) + self.size / 2
-            k = px / self.size
-            big = np.zeros((round((hi[1] - lo[1]) * k), round((hi[0] - lo[0]) * k), 4), "u1")
-            for i, tile in zip(near, media.tiles([keys[i] for i in near], px), strict=True):
-                x, y = (np.round((cells[i] - self.size / 2 - lo) * k)).astype(int)
-                part = big[y : y + px, x : x + px]
-                part[..., :3], part[..., 3] = tile[: part.shape[0], : part.shape[1]], 255
-            self.layers.append((k, lo, big))
-        k, lo, big = self.layers[-1]
-        while k * self.size > 40:
-            k, big = k / 2, cv2.resize(big, (big.shape[1] // 2, big.shape[0] // 2), interpolation=cv2.INTER_AREA)
-            self.layers.append((k, lo, big))
-        self.hero = media.still(s["k"])
-        self.lines = [(atlas.name(f.say(x, photos=self.count), x.get("size", 90)), x) for x in s.get("lines", [])]
-
-    @staticmethod
-    def fill(polys: list[np.ndarray], want: int) -> tuple[np.ndarray, float]:
-        """A square grid inside the outline with exactly `want` cells, and the cell size."""
-        mask = np.zeros((H, W), "u1")
-        for p in polys:
-            cv2.fillPoly(mask, [look.fixed(p)], 255, cv2.LINE_AA, 4)
-        size = math.sqrt((mask > 0).sum() / want) * 1.2
-        while True:
-            xs, ys = np.arange(size / 2, W, size), np.arange(size / 2, H, size)
-            g = np.stack(np.meshgrid(xs, ys), -1).reshape(-1, 2)
-            soft = cv2.blur(mask, (int(size) | 1, int(size) | 1))
-            v = soft[g[:, 1].astype(int), g[:, 0].astype(int)]
-            if (v > 95).sum() >= want:
-                return g[np.argsort(-v.astype(int), kind="stable")[:want]], size
-            size *= 0.985
+        self.v = f.title_view()
+        self.items = []
+        for x in s["recap"]:
+            way = x.get("way", [])
+            path = np.vstack([f.line(*leg) for leg in way]) if way else f.town(x["at"])[None]
+            q = self.v.px(path)
+            q = q[q[:, 1] > self.spec.get("y", 170) + 90]  # a way in from the north starts below the title
+            km = f.num(sum(f.km(*leg) for leg in way))
+            tag = atlas.name(f.say(x, km=km), 46, 15) if "en" in x else None
+            self.items.append((x, q, atlas.sticker(x["icon"], x.get("size", 118)), tag))
+        self.title = atlas.name(f.say(s["title"]), 96, 21) if s.get("title") else None
 
     def draw(self, t: float, n: int) -> np.ndarray:
-        hold, pull = self.spec.get("hold", 4) * self.film.bp, self.spec.get("pull", 16) * self.film.bp
-        s1 = H / self.size
-        u = look.ease((t - hold) / pull)
-        # the whole scene also drifts out a little, so the finished picture is never quite still
-        drift = 1.05 - 0.05 * min(1.0, max(0.0, (t + 0.5) / (self.len + 0.5)))
-        s = s1 ** (1 - u) * (drift if u > 0.5 else 1 + (drift - 1) * 2 * u)
-        k = (1 - 1 / s) / (1 - 1 / s1)
-        middle = np.array([W / 2, H / 2])
-        at = self.c0 * k + middle * (1 - k)  # what the middle of the frame looks at
-        off = middle - at * s
-        back = look.ease((u - 0.55) / 0.3)
-        img = look.paper().copy()
-        if back > 0:
-            v = self.view1
-            land = atlas.ground(atlas.View(v.c + (at - middle) / v.s, v.s * s), self.film.cc, n, look.PAPER)
-            img = cv2.addWeighted(img, 1 - back, land, back, 0)
-        need = s * self.size  # how wide a tile is on screen now
-        fits = [x for x in self.layers if x[0] * self.size >= need * 0.95]
-        use = [self.layers[1]] + [self.layers[0]] if need > 128 else [fits[-1] if fits else self.layers[1]]
-        for lk, lo, big in use:
-            m = np.array([[s / lk, 0, lo[0] * s + off[0]], [0, s / lk, lo[1] * s + off[1]]])
-            look.lay(img, big, m)
-        if need > 300:
-            # the photo itself, at full quality, over its own tile
-            ih, iw = self.hero.shape[:2]
-            # the whole height of the photo to begin with, closing in on its square tile as it gets smaller
-            z = need / iw * min(1.0, max(W / need, iw / ih))
-            c = self.c0 * s + off
-            wide, high = min(need, z * iw), min(need, z * ih)
-            x = c[0] - iw * z / 2
-            y = c[1] - min(max(0.45 * ih * z, high / 2), ih * z - high / 2)
-            r = np.round([c - (wide / 2, high / 2), c + (wide / 2, high / 2)]).astype(int).clip(0, [W, H])
-            pic = cv2.warpAffine(self.hero, np.array([[z, 0, x], [0, z, y]]), (W, H), flags=cv2.INTER_LINEAR)
-            img[r[0][1] : r[1][1], r[0][0] : r[1][0]] = pic[r[0][1] : r[1][1], r[0][0] : r[1][0]]
-        for sp, x in self.lines:
-            w = (t - x["beat"] * self.film.bp) / 1.4
-            gone = 1.0 - look.ease((t - x["until"] * self.film.bp) / 0.6) if "until" in x else 1.0
-            if w > 0 and gone > 0:
-                look.lay(img, look.wipe(sp, w), look.place(sp, x["x"], x["y"]), gone)
+        img = atlas.ground(self.v, self.film.cc, n)
+        now = [(t - x["beat"] * self.film.bp) / 1.1 for x, *_ in self.items]
+        for (_, q, *_), u in zip(self.items, now, strict=True):
+            if u > 0 and len(q) > 1:
+                atlas.dashes(img, q[: max(2, int(look.ease(u) * len(q)))], wide=6, dash=20, gap=13)
+        for k in self.spec["towns"]:
+            atlas.dot(img, self.v.px(self.film.town(k)), 11)
+        for (x, q, icon, tag), u in zip(self.items, now, strict=True):
+            if u <= 0:
+                continue
+            # it rides out along its line, then settles beside it
+            along, rest = look.ease(u), look.ease((u - 0.75) / 0.6)
+            goal = x.get("stop", 0.5)
+            at = q[int(min(along, goal) * (len(q) - 1))] + np.array(x.get("off", [0, 0])) * rest
+            sway = 3 * math.sin(t * 2.2 + x["beat"])
+            look.lay(img, icon, look.place(icon, *at, 0.7 + 0.3 * look.out(u * 2.5), sway), min(1.0, u * 4))
+            if tag is not None and u > 1:
+                side = x.get("tag", [0, 86])
+                look.lay(img, look.wipe(tag, (u - 1) / 0.6), look.place(tag, at[0] + side[0], at[1] + side[1]))
+        if self.title is not None:
+            look.lay(
+                img, look.wipe(self.title, (t + 0.2) / 1.1), look.place(self.title, W / 2, self.spec.get("y", 170))
+            )
         return look.framed(img, n)
 
-    def done(self) -> None:
-        self.layers, self.hero = [], None
+
+class Page(Scene):
+    """A paper page that fills in one line at a time, under a handwritten title."""
+
+    def ready(self) -> None:
+        self.title = look.premult(look.words(self.film.say(self.spec["title"]), 104))
+        self.load()
+
+    def load(self) -> None:
+        raise NotImplementedError
+
+    def row(self, img: np.ndarray, i: int, t: float) -> None:
+        raise NotImplementedError
+
+    def draw(self, t: float, n: int) -> np.ndarray:
+        img = look.paper().copy()
+        look.lay(img, look.wipe(self.title, (t + 0.2) / 1.0), look.place(self.title, W / 2, self.spec.get("y", 230)))
+        for i in range(len(self.rows)):
+            since = t - (self.spec.get("first", 1) + i * self.spec.get("every", 1.5)) * self.film.bp
+            if since > 0:
+                self.row(img, i, since)
+        return look.framed(img, n)
 
 
-KINDS = {"shot": Shot, "prints": Prints, "words": Words, "map": Map, "mosaic": Mosaic}
+class Stats(Page):
+    """Numbers, each with its doodle; they count up as they land."""
+
+    def load(self) -> None:
+        f = self.film
+        self.rows = [
+            (atlas.sticker(x["icon"], 190), f.facts()[x["n"]], look.premult(look.words(f.say(x), 60)))
+            for x in self.spec["stats"]
+        ]
+
+    def row(self, img: np.ndarray, i: int, t: float) -> None:
+        icon, number, words = self.rows[i]
+        x, y = (290, 790)[i % 2], 560 + 440 * (i // 2)
+        e = look.out(t / 0.4)
+        look.lay(img, icon, look.place(icon, x, y - 40 * (1 - e), 1.25 - 0.25 * e, (-4, 4)[i % 2]), min(1.0, t * 5))
+        count = self.film.num(round(number * look.out(t / 0.9)))
+        big = look.premult(look.words(count, 122))
+        look.lay(img, big, look.place(big, x, y + 165), min(1.0, t * 5))
+        look.lay(img, look.wipe(words, (t - 0.25) / 0.7), look.place(words, x, y + 250))
+
+
+class Facts(Page):
+    """Things that only happened here: a print on one side, what it was on the other."""
+
+    def load(self) -> None:
+        f = self.film
+        self.rows = []
+        for i, x in enumerate(self.spec["facts"]):
+            pic = media.crop(media.still(x["k"]), 372, 330, x.get("at", (0.5, 0.5)), x.get("zoom", 1.0))
+            words = [look.premult(look.words(f.say(x), 82)), look.premult(look.words(f.say(x["more"]), 52, width=470))]
+            self.rows.append((look.print_(pic, 372, 330), words, (-3, 2.5, -2, 3)[i % 4]))
+
+    def row(self, img: np.ndarray, i: int, t: float) -> None:
+        photo, (big, small), tilt = self.rows[i]
+        flip = i % 2
+        y = 520 + 385 * i
+        e = look.out(t / 0.4)
+        m = look.place(photo, (300, 780)[flip], y - 50 * (1 - e), 1.25 - 0.25 * e, tilt)
+        look.lay(img, photo, m, min(1.0, t * 5))
+        x = (770, 310)[flip]
+        look.lay(img, look.wipe(big, (t - 0.2) / 0.6), look.place(big, x, y - 85))
+        look.lay(img, look.wipe(small, (t - 0.6) / 0.8), look.place(small, x, y - 25 + small.shape[0] / 2))
+
+
+KINDS = {"shot": Shot, "prints": Prints, "words": Words, "map": Map, "recap": Recap, "stats": Stats, "facts": Facts}
 
 
 def kind(spec: dict) -> str:
-    for k in ("prints", "lines", "map", "mosaic"):
-        if k in spec and not (k == "lines" and spec.get("mosaic")):
-            return "words" if k == "lines" else k
-    return "shot"
+    """A scene is named by the field only it has; a plain photo or clip has none."""
+    return next((k for k in KINDS if k in spec), "words" if "lines" in spec else "shot")

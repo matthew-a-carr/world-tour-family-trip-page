@@ -3,7 +3,6 @@
 import os
 import subprocess
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -99,22 +98,6 @@ class Clip:
             self.p = None
 
 
-def tiles(keys: list[str], size: int) -> list[np.ndarray]:
-    """Square thumbnails of many photos (kept in the cache, so the second language is quick)."""
-
-    def one(k: str) -> np.ndarray:
-        f = CACHE / f"t{size}-{photos()[k]['p']}.jpg"
-        if f.is_file():
-            return cv2.imread(str(f))
-        im = cv2.imdecode(np.frombuffer(blob(photos()[k]["p"]).read_bytes(), "u1"), cv2.IMREAD_REDUCED_COLOR_2)
-        im = crop(im, size, size, (0.5, 0.42))
-        cv2.imwrite(str(f), im, [cv2.IMWRITE_JPEG_QUALITY, 92])
-        return im
-
-    with ThreadPoolExecutor(4) as ex:
-        return list(ex.map(one, keys))
-
-
 SR = 48000
 
 
@@ -131,8 +114,9 @@ def song(s: dict, path: Path) -> float:
     for i, (a, b) in enumerate(use):
         fi = 0.0 if i == 0 else s.get("join", 0.25)
         fo = 0.0 if i == len(use) - 1 else s.get("join", 0.25)
-        t0 = 0.0 if i == 0 else b0 + a * bp - fi  # the film opens on the song's own first breath
-        t1 = b0 + b * bp + fo
+        slip = s.get("slip", 0.0) if i else 0.0  # a band drifts from an even beat: how late the later parts are played
+        t0 = 0.0 if i == 0 else b0 + a * bp - fi + slip  # the film opens on the song's own first breath
+        t1 = b0 + b * bp + fo + slip
         part = x[int(t0 * SR) : int(t1 * SR)].copy()
         for n, up in ((int(2 * fi * SR), True), (int(2 * fo * SR), False)):
             if n:

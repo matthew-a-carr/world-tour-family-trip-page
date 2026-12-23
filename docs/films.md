@@ -1,7 +1,7 @@
 # Country films
 
 When we leave a country, its film goes in the timeline, on a card right above that country's newest stop. One tap plays
-it full screen with sound. It is a finished video, about three minutes long, one per language, so an iPhone plays it like
+it full screen with sound. It is a finished video, about two and a half minutes long, one per language, so an iPhone plays it like
 any other video: the song is inside it, nothing has to be assembled on the phone, and the silent switch doesn't mute it.
 
 | Piece | Where |
@@ -23,10 +23,13 @@ The shape of every story:
 1. **Straight in**: a print or two and the way there. No scene-setting lines.
 2. **The map**: the flight or bus in, with the country's name.
 3. **The stops**, in the order we went. Real videos and Live Photos first (movement), stills between them.
-4. **Two or three running jokes**: eight prints landing on the beat (cats, noodles, faces).
+4. **Two running jokes**: eight prints landing on the beat (noodles, faces).
 5. **The quiet moment** where the song drops: one photo that says it all.
-6. **The pull-back**: that photo becomes one of every photo of the country, in the country's own shape on the map.
-7. **The next stop and the credits** (music and OpenStreetMap: the licences need them).
+6. **How we got around**: the whole country on one map, and everything we travelled by staying beside its line.
+7. **In numbers**: distance, places, days, nights, photos and videos, each with its doodle. The film counts them itself.
+8. **Only here**: four facts that belong to this country and these photos (animals met, highest road, longest ride).
+   Look each one up or count it; never guess.
+9. **The next stop and the credits** (music and OpenStreetMap: the licences need them).
 
 Words are few, dry and factual. No sentiment on screen: the photos and the quiet moment carry it.
 
@@ -37,15 +40,16 @@ Start the day after we leave, once that day's photos are on the page. Work on a 
 1. `uv run --group film film kh --sheets --days FIRST LAST` puts every photo and clip on numbered sheets in
    `film-out/sheets/`, with `list.txt` giving each number's id. **Look at all of them.** Funny, full of character or
    beautiful wins; we two are the subject, never strangers or children. No hotel names, prices or tickets in view.
-2. **Song** (Matt can name one; it must be free to use on a public page): Creative Commons BY, CC0, or our own.
+2. **Song** (indie pop, dreamy and upbeat, like Alvvays or Matilda Mann; Matt can name one; it must be free to use on a public page): Creative Commons BY, CC0, or our own.
    joshwoodward.com (real songs with singing), scottbuckley.com.au, freemusicarchive.org and ccmixter.org have them; read
    the song's own licence page. Upbeat, with one quiet stretch; if it has words, put pictures on the lines they fit. A chart song
    can't be used at any length. Pick one that starts small, builds, and falls away at the end.
    `film --song URL` prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
-   of the original, joined where the loudness either side is alike and always 8 beats apart.
+   of the original, joined where the loudness either side is alike and always 8 beats apart. `slip` (seconds) lines a
+   later part up when the band drifts from an even beat.
 3. **Write the story** in `films.json`; copy Vietnam's and change it. Words: short, only what we did, warm or funny,
    English and Vietnamese. The scenes' `beats` must add up to the beats in `use`; put the biggest moments where the song
-   rises, and the quiet moment where it drops.
+   rises, and the quiet moment where it drops. `landed` is the first day in the country: days and nights count from it.
 4. `film kh --ways` looks up the roads (OpenStreetMap), railways (Natural Earth) and flights of the map scenes. Give
    `through` points where we took another way; the photos' places by day show it. `familymap/film-ways.json` is committed.
 5. `film kh --draft` makes a small, quick version; `film kh --stills 12,40.5` single frames. Watch it all through. Check
@@ -64,8 +68,10 @@ Each has `beats` (its length) and can have `say` (a paper label: `en`, `vi`), wi
 | Shot | `k` photo id. Still: `at` [across, down] the point to keep in view, `to` where the camera ends, `zoom` [start, end]. Moving: `play` the second to start at (plays its video or Live Photo clip, silent), `speed` |
 | Prints | `prints`: 1, 2, 3, 4, 6 or 8 photo ids or `{k, at, zoom}`; `first` and `every` in beats; `title` |
 | Words | `lines`: `{en, vi, beat, size}` |
-| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in, for a loop of small places), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat` |
-| Mosaic | `mosaic: 1`, `k` the photo it starts from, `in` its town, `hold` and `pull` in beats, `lines` (`{photos}` becomes the number of photos) |
+| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in, for a loop of small places), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat`. The last map takes `title`, `size`, `credits`, `credits_beat`, and `stay` keeps the bus on it |
+| Recap | `recap`: what we travelled by, each `{en, vi, icon, beat}` with `way` (a list of legs `[from, to, by]`, as in the map scenes; `{km}` in the words becomes their length) or `at` (a town), `off` [x, y] how far the doodle rests from its line, `stop` where along it (0 to 1); `towns` to mark; `title` |
+| Stats | `stats`: six `{en, vi, icon, n}`, with `n` one of `km`, `places`, `days`, `nights`, `photos`, `videos`; `title`, `first` and `every` in beats |
+| Facts | `facts`: four `{en, vi, more: {en, vi}, k, at, zoom}`: a few big words, a line under them and a photo; `title`, `first`, `every` |
 
 A scene dissolves in over 0.8 s, centred on its beat; maps open and close in a circle over 0.85 s.
 

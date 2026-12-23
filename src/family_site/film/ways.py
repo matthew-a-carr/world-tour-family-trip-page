@@ -132,9 +132,18 @@ def thin(line: list, far: float) -> list:
     return [[round(float(v), 3) for v in p[i]] for i in sorted(keep)]
 
 
+def length(line: list) -> int:
+    """Kilometres along a line of latitudes and longitudes."""
+    p = np.radians(np.array(line, "f8"))
+    d = np.diff(p, axis=0)
+    h = np.sin(d[:, 0] / 2) ** 2 + np.cos(p[:-1, 0]) * np.cos(p[1:, 0]) * np.sin(d[:, 1] / 2) ** 2
+    return round(float((2 * 6371 * np.arcsin(np.sqrt(h))).sum()))
+
+
 def find(story: dict, towns: dict) -> None:
     """Look up every leg of a story and keep it."""
     out = dict(saved())
+    km = out.pop("km", {})  # measured before the lines are thinned
     for spec in story["scenes"]:
         if not spec.get("map"):
             continue
@@ -142,10 +151,13 @@ def find(story: dict, towns: dict) -> None:
             points = [towns[a]["at"], *through, towns[b]["at"]]
             k = key(a, b, by)
             line = {"air": air, "rail": rail, "road": road}[k.split()[-1]](points)
+            km[k] = length(line)
             out[k] = thin(
                 [points[0], *line, points[-1]], 0.05 if spec.get("far") else 0.003 if spec.get("close") else 0.012
             )
-            print(f"{k}: {len(out[k])} points")
-    rows = ",\n".join(f" {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in sorted(out.items()))
+            print(f"{k}: {km[k]} km, {len(out[k])} points")
+    rows = ",\n".join(
+        f" {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in [("km", km), *sorted(out.items())]
+    )
     FILE.write_text("{\n" + rows + "\n}\n")
     saved.cache_clear()

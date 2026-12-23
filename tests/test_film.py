@@ -61,6 +61,8 @@ def test_every_journey_on_the_map_follows_the_real_way(cc):
     ways = json.loads((DATA / "film-ways.json").read_text())
     f = FILMS[cc]
     said = " ".join(x["en"] for x in walk(f["scenes"]) if isinstance(x, dict) and "en" in x)
+    for leg in (leg for x in walk(f["scenes"]) if isinstance(x, dict) for leg in x.get("way", [])):
+        assert any(k.startswith(f"{leg[0]} {leg[1]} ") for k in ways["km"]), leg
     for s in (x for x in f["scenes"] if x.get("map")):
         towns = [s["from"], *s.get("via", []), s["to"]]
         by = [s["by"]] * (len(towns) - 1) if isinstance(s["by"], str) else s["by"]
@@ -83,3 +85,29 @@ def test_the_finished_films_are_named(cc):
     for lang in out:
         assert re.fullmatch(r"[0-9a-f]{32}", out[lang]["big"]) and re.fullmatch(r"[0-9a-f]{32}", out[lang]["small"])
         assert 30 <= out[lang]["s"] <= 240
+
+
+def test_the_numbers_at_the_end_are_counted_from_the_page():
+    pytest.importorskip("cv2")
+    from family_site.film.make import Film
+
+    f = Film("vn", "vi")
+    n = f.facts()
+    assert n["days"] == n["nights"] + 1
+    a, b = FILMS["vn"]["days"]
+    assert n["photos"] + n["videos"] == sum(a <= p["date"] <= b and not p.get("hide") for p in PHOTOS.values())
+    assert 2000 < n["km"] < 6000 and n["places"] >= 5
+    assert f.num(3500) == "3.500" and Film("vn", "en").num(3500) == "3,500"
+
+
+def test_one_map_after_another_carries_on_from_the_one_before():
+    pytest.importorskip("cv2")
+    from family_site.film import scenes
+    from family_site.film.make import Film
+
+    f = Film("vn", "en")
+    pairs = [(a, b) for a, b in zip(f.scenes, f.scenes[1:], strict=False) if type(a) is type(b) is scenes.Map]
+    assert pairs
+    for a, b in pairs:
+        b.ready()
+        assert b.v0 is a.v1
