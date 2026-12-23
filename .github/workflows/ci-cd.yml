@@ -78,6 +78,8 @@ jobs:
       - name: Tests
         run: uv run pytest -q
       - name: Build the page from familymap/
+        env:
+          FILMS_PREVIEW: ${{ github.ref != 'refs/heads/main' && '1' || '' }}  # trial country films, on previews only
         run: uv run build-site
       - name: Privacy and size checks
         env:

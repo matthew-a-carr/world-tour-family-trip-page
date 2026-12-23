@@ -6,6 +6,7 @@
     uv run --group film film vn --draft                quick look: small, 10 frames a second, English
     uv run --group film film vn --stills 12,40.5,90    single frames, to check the look
     uv run --group film film vn --ways                 look up the real roads, railways and flights of its maps
+    uv run --group film film --due                     countries we have left that still need their film
     uv run --group film film vn --upload               put the finished files in R2 and their ids in films.json
 
 Photos and clips come from the page's own media; the song from its composer's site. Nothing is recoloured.
@@ -26,6 +27,8 @@ import numpy as np
 from family_site import r2
 from family_site.film import atlas, look, media, scenes, survey, ways
 from family_site.film.look import H, W
+from family_site.fm.build import ict_today
+from family_site.fm.films import due
 from family_site.paths import DATA, REPO
 
 FILMS = DATA / "films.json"
@@ -304,6 +307,7 @@ def main() -> None:
     ap.add_argument("country", nargs="?")
     ap.add_argument("--sheets", action="store_true")
     ap.add_argument("--days", nargs=2, help="first and last day for --sheets, before the story exists")
+    ap.add_argument("--due", action="store_true", help="countries we have left that still need their film")
     ap.add_argument("--song", metavar="URL")
     ap.add_argument(
         "--ways", action="store_true", help="look up the real roads, railways and flights of the map scenes"
@@ -314,6 +318,12 @@ def main() -> None:
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--upload", action="store_true", help="upload what is in film-out/ (make it first)")
     args = ap.parse_args()
+    if args.due:
+        places = json.loads((DATA / "places.json").read_text())
+        stops = json.loads((DATA / "route.json").read_text())["stops"]
+        for s in due(json.loads(FILMS.read_text()), stops, places["legs"], ict_today()):
+            print(f"FILM DUE {s['cc']} {s['first']} {s['leave']}")
+        return None
     if args.song:
         return survey.beat(args.song)
     if args.sheets:

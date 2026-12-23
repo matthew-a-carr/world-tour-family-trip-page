@@ -12,6 +12,21 @@ any other video: the song is inside it, nothing has to be assembled on the phone
 | Card and player | `familymap/template.html` (`country films`) |
 | Tests | `tests/test_film.py` (the stories), `tests/layout/country-film.test.cjs` (card and player) |
 
+## When
+
+**Only once we have finished the country** (Matt, 23 Dec 2026). A film is made the day after we leave, from every photo of
+the whole stay, and the page shows it only when both are true (`src/family_site/fm/films.py`):
+
+- the route says the day we left is over;
+- the film's `days` run up to the day we left.
+
+Anything made earlier is a trial. Previews show trials (`FILMS_PREVIEW=1`, set by CI on every branch but `main`); the real
+page never does. `uv run --group film film --due` lists the countries that need their film now; the nightly job runs it.
+
+Vietnam's film in `films.json` is the trial the look was agreed on. When we have left, it is made again from the start:
+all the photos looked at afresh, with Christmas and Ben Tre in it, `days` to the day we left, and the numbers and facts
+brought up to date.
+
 ## The look
 
 One look for every country. Cream paper, and a thin ink line in the paper margin that wobbles gently. A hand-drawn map
@@ -35,7 +50,8 @@ Words are few, dry and factual. No sentiment on screen: the photos and the quiet
 
 ## Making the next one
 
-Start the day after we leave, once that day's photos are on the page. Work on a branch; Matt sees a preview first.
+Start the day after we leave (`film --due` names it), once that day's photos are on the page. Work on a branch; Matt sees
+a preview first.
 
 1. `uv run --group film film kh --sheets --days FIRST LAST` puts every photo and clip on numbered sheets in
    `film-out/sheets/`, with `list.txt` giving each number's id. **Look at all of them.** Funny, full of character or

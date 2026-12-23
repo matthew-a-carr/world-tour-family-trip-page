@@ -16,13 +16,14 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import sys
 import urllib.request
 from pathlib import Path
 
-from family_site.fm import doodles, i18n, places_auto
+from family_site.fm import doodles, films, i18n, places_auto
 from family_site.fm import geo as GX
 from family_site.job.days import label
 from family_site.paths import DATA, REPO, SITE
@@ -408,18 +409,10 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     if data["potds"]:
         data["potd"] = data["potds"][0]
     # country films (docs/films.md): the finished videos, one per language, made by `uv run film` from films.json.
-    # Only what the player needs goes on the page; a film shows once both languages are made
-    data["films"] = {
-        cc: {
-            "card": f["card"],
-            "out": f["out"],
-            "days": (dt.date.fromisoformat(f["days"][1]) - dt.date.fromisoformat(f["landed"])).days
-            + 1,  # the same count as the film's own numbers page
-            "song": {k: f["song"][k] for k in ("name", "by", "link", "licence")},
-        }
-        for cc, f in _load("films.json", {}).items()
-        if cc in P["countries"] and {"en", "vi"} <= set(f.get("out", {}))
-    }
+    # Shown only once we have left the country and the film covers the whole stay; FILMS_PREVIEW=1 shows trials too.
+    data["films"] = films.on_page(
+        _load("films.json", {}), route["stops"], P["countries"], P["legs"], today, bool(os.environ.get("FILMS_PREVIEW"))
+    )
     # doodles (10 Dec): the library + each photo day's picks (familymap/doodles/, doodles.json, fm/doodles.py)
     data["doodles"] = doodles.library(DATA)
     doodles.pick(nodes, P["countries"], DATA)
