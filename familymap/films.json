@@ -1032,81 +1032,52 @@
   },
   "tries": [
    {
-    "name": "Last Night Was a Movie",
-    "by": "Sleeping Boats",
-    "link": "https://freemusicarchive.org/music/sleeping-boats/last-night-was-a-movie/last-night-was-a-movie/",
-    "licence": "CC BY 4.0",
+    "name": "Orange International",
+    "by": "Kiorda Däkin",
+    "link": "https://archive.org/details/1bit_004",
+    "licence": "CC BY-NC-SA 2.0",
     "out": {
-     "start": "634bb8d1216c3ea8df4820ab87165ab5",
-     "midway": "76a22440042d55874d373abec3d73105"
+     "start": "f90b545ddc0d41c622e6272202f7c727",
+     "midway": "260ededb185f1ae627389d61d0ba6c33"
     }
    },
    {
-    "name": "Tape Deck Summer",
-    "by": "Veslair music",
-    "link": "https://freemusicarchive.org/music/veslair-music/background-stories/tape-deck-summer/",
-    "licence": "CC BY 4.0",
-    "out": {
-     "start": "10262de04e9e59e201235da84732e0e9"
-    }
-   },
-   {
-    "name": "Dreamshifter",
-    "by": "HoliznaCC0",
-    "link": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/dreamshifter-lofi-relaxed-nostalgic/",
-    "licence": "CC0 1.0",
-    "out": {
-     "start": "cd946f7bd8712f72b8f4a30a837b397c"
-    }
-   },
-   {
-    "name": "Chasing Clouds (Instrumental)",
-    "by": "Franzi Kruth",
-    "link": "https://freemusicarchive.org/music/franzi-kruth/love-is-art-vol-1-2/chasing-clouds-instrumental/",
-    "licence": "CC BY 4.0",
-    "out": {
-     "start": "b07a76fb2bb682985712bed0fc0287f2",
-     "midway": "7ae9e1470971a8d0072a152c34c284ee"
-    }
-   },
-   {
-    "name": "Cowboy",
-    "by": "Delgarma",
-    "link": "https://archive.org/details/pandacd-10025-inner-landscapes",
+    "name": "Moonlight Breath",
+    "by": "Loewa",
+    "link": "https://www.jamendo.com/track/1524126/loewa-moonlight-breath",
     "licence": "CC BY-NC-SA 3.0",
     "out": {
-     "start": "b07034ecfbec9efc08fd7284dc79383d",
-     "midway": "f785373de2533a5d3ee6b8213ac250da"
+     "start": "5b9e55cbad9eea8f3e7372ca2a17d1cf",
+     "midway": "ed34588f36a44e921bd7061f0ba86a61"
     }
    },
    {
-    "name": "Brilliant Colors Of The Night",
-    "by": "Asphoria",
-    "link": "https://archive.org/details/NotesAboutLife",
-    "licence": "CC BY 3.0",
+    "name": "Conduit",
+    "by": "Metre",
+    "link": "https://freemusicarchive.org/music/Metre/conduit/conduit-1/",
+    "licence": "CC0 1.0",
     "out": {
-     "start": "68b2b62e67d88ebdd433bcae5915eccd",
-     "midway": "b2e0191e30fcbc121c76a46b58da2bca"
+     "start": "047f582fc78d5e112b47407396c51d21",
+     "midway": "2cd59cbe234fec1f5e897b797a67d6ce"
     }
    },
    {
-    "name": "I Call This Neverland",
-    "by": "Asphoria",
-    "link": "https://archive.org/details/NotesAboutLife",
-    "licence": "CC BY 3.0",
+    "name": "Atico",
+    "by": "Alex Cahe",
+    "link": "https://archive.org/details/Nu-Logic065",
+    "licence": "CC BY-NC-SA 3.0",
     "out": {
-     "start": "821aebea3b1ac15e86534ccd08def1e8",
-     "midway": "2858d9bd62a255fad0245b4f18c9ba7f"
+     "start": "29aa8f1c92e0948219bedab86e9ffc20",
+     "midway": "b968d5f9d60b90f8f4bb6b5f549b70fb"
     }
    },
    {
-    "name": "Instant 0 in the Universe",
-    "by": "Yumenoma",
-    "link": "https://archive.org/details/enrmp439_yumenoma_-_instant_0_in_the_universe",
-    "licence": "CC BY-SA 4.0",
+    "name": "Safe House",
+    "by": "John Bartmann",
+    "link": "https://freemusicarchive.org/music/John_Bartmann/moody-beats/safe-house/",
+    "licence": "CC0 1.0",
     "out": {
-     "start": "059e974f797ab8c451c27530b2522b24",
-     "midway": "978c9763d59d09871355c7f881b2cf68"
+     "start": "88fcd384b506966e4cc2cfe04b485b78"
     }
    }
   ]
