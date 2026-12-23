@@ -100,6 +100,11 @@ On a branch a newer push also stops the running run (only the latest preview mat
 run: a half-done Terraform apply (the R2 state has no lock) or production deploy is worse than waiting a few minutes.
 Album sync is one run at a time across the repo and never stops a running ingest; a waiting one that gets replaced
 loses nothing, because each ingest compares the whole album with `photos.json`.
+
+**ffmpeg** (album sync and the layout tests) comes from `.github/actions/ffmpeg`, which keeps the Ubuntu packages in
+the Actions cache. Only a new runner image downloads them again, and if the Ubuntu mirror stalls then, the last saved
+set is used. The mirror is needed only when nothing is saved (GitHub drops a cache nobody has used for 7 days).
+
 A photo update takes about 2 runner minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
 
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
