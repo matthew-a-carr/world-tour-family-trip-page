@@ -15719,6 +15719,63 @@
   "v": "9dafc278"
  },
  {
+  "id": "ATxRohh8glV8L8KEj9TKMsm/Ne8O",
+  "file": "adfca6ebea44e243.jpg",
+  "taken": "2026-12-23T16:05:25",
+  "off": "+07:00",
+  "date": "2026-12-23",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABQBQCdASoUABsAPu1mq0+ppSOiMBgIATAdiUAWnWWAEYv+JkOtHGkreMSzZaRACmsymiAA/vHgvYx8zUC8tisaBLIsQLG8gWGQHOy95QlAMpFiJVZdkDUM2C+NCrToHKBlZxrBprqReoYWWr3Xi3JVTnJnxgMztSCrn0RVOTAwOxY7wPIFdg9f/ojC9eI13op9+LWYJia/VOO5Gn4a90H/vVbR7u7dvkerDkZqxJ0LcOBK/Bcu398AAAA=",
+  "dhash": "466b931c26267797",
+  "added": "2026-12-23T13:32Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 3",
+  "p": "501ef2f201eb1ea94806e06051b5d3e9",
+  "v": "501ef2f2"
+ },
+ {
+  "id": "AT411RbvwA3TWt2Zs9H6HxZRdi3U",
+  "file": "c126651d2766a0e3.jpg",
+  "taken": "2026-12-23T17:32:03",
+  "off": "+07:00",
+  "date": "2026-12-23",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACwBQCdASoUABsAPu1kqk2ppaQiMAgBMB2JQBadMZPZQrPs+hdzezedN+p68419TXbNMlmzQAAAzhT96CZaWy8wTzIWDaLV7HPIbk0IvU15WNEmI3TIR04cmBAQ6Cr1jMaQ4lwP+bhTMGnjind14kLZ6s+g+k1npgx72Pgr/sEGyqlazF5Vo08Xl/6gank6wXsN3GGHlJeuu1x0fFVfvO8l67EQe/cK16wui6Jcvvu4cW5XgOD3GjMbnFA7FAAA",
+  "dhash": "c333296c5cb864c4",
+  "added": "2026-12-23T13:32Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Cho Lon",
+  "p": "9a4fbab84c6df871822ac86371dc7f0a",
+  "v": "9a4fbab8"
+ },
+ {
+  "id": "AekkWJewZMVYyLkYNOC0YeIX7YK7",
+  "file": "2b782d11d2bf3605.jpg",
+  "taken": "2026-12-23T17:32:06",
+  "off": "+07:00",
+  "date": "2026-12-23",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAACQBQCdASoUABsAPu1qq1EppaOiqAqpMB2JZgC38YyVpQPvTiEmBU8hgh1JnjVnLMjumbLSwAD+ruqitLLP8on2pOD18+BSvdO1G9sl8Fu4SzLmMyQEHyg5ExZIpQWXGNj1DP1QyvnfV4iRaL/NbTSXIPqBykT4xZVgYVvUMBaruvMga8GLm8SRQAONdWcJl4gqdAsQDFpRTDUYvCQ/fTlaP4tXj9QjHW6ZxaU+JTAdl1rtECJTb8r64hyjLFgYFZ6tbOvBdn6Si1Sez2AAAA==",
+  "dhash": "b036b0b6454b576e",
+  "added": "2026-12-23T13:32Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Cho Lon",
+  "p": "a2755246becf830eaba0e0a813fbb968",
+  "v": "a2755246"
+ },
+ {
   "id": "Aa2ghqlLSwrxZe0DnQsDGshWnOjO",
   "file": "10ab680c9678e5f4.jpg",
   "taken": "2026-12-23T17:59:08",
