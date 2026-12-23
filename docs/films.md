@@ -118,6 +118,9 @@ picker under the film; the real page never does. Take `tries` out before the fil
 - Creative Commons BY songs can be used in full, and cut to fit, as long as the credit is shown: song, writer, licence
   and that it was cut. NC (non-commercial) is fine too, as the page earns nothing. SA (share alike) means the film itself
   must carry the same licence, and its last page says so. Never ND (no changes: setting it to pictures counts as one).
+- mobygratis.com songs are free for non-commercial use with a free account, under
+  [its own licence](https://mobygratis.com/license-agreement): credit only "mobygratis" and never the musician's name,
+  use the song as it is (one unbroken stretch), and take it down if they ask, as they can end the permission at any time.
 - Check the licence where the artist or label put it. An upload by somebody else proves nothing (the band's own page may
   say all rights reserved), and archive.org's CC0 uploads of known bands are not theirs to give.
 - A small artist may say yes if asked. Keep their written permission, and use `"licence": "Ours, with permission"`.

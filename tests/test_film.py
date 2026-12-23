@@ -62,7 +62,10 @@ def test_songs_being_tried_are_free_to_use_and_stay_on_previews(cc):
     f = FILMS[cc]
     for x in f.get("tries", []):
         # free for a page that earns nothing; never ND, as a film is an adaptation of its song
-        assert re.fullmatch(r"CC0 1\.0|CC BY(-NC)?(-SA)? [34]\.0", x["licence"]) and x["link"].startswith("https://")
+        assert re.fullmatch(r"CC0 1\.0|CC BY(-NC)?(-SA)? [34]\.0|free for non-commercial use", x["licence"])
+        assert x["link"].startswith("https://")
+        # mobygratis has its own licence: free for a page like ours, credited by that name alone
+        assert (x["licence"] == "free for non-commercial use") == (x["by"] == "mobygratis")
         assert set(x["out"]) in ({"start"}, {"start", "midway"}) and all(
             re.fullmatch(r"[0-9a-f]{32}", k) for k in x["out"].values()
         )

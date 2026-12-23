@@ -1032,42 +1032,42 @@
   },
   "tries": [
    {
-    "name": "Moonlight Breath",
-    "by": "Loewa",
-    "link": "https://www.jamendo.com/track/1524126/loewa-moonlight-breath",
-    "licence": "CC BY-NC-SA 3.0",
+    "name": "Organized",
+    "by": "mobygratis",
+    "link": "https://mobygratis.com/license-agreement",
+    "licence": "free for non-commercial use",
     "out": {
-     "start": "5b9e55cbad9eea8f3e7372ca2a17d1cf",
-     "midway": "ed34588f36a44e921bd7061f0ba86a61"
+     "start": "5b322f7072e156ef46fe3c8d7e4397f5",
+     "midway": "5f9840dc29c4aabcf3f11873e3d52bdd"
     }
    },
    {
-    "name": "Conduit",
-    "by": "Metre",
-    "link": "https://freemusicarchive.org/music/Metre/conduit/conduit-1/",
-    "licence": "CC0 1.0",
+    "name": "Mansfield",
+    "by": "mobygratis",
+    "link": "https://mobygratis.com/license-agreement",
+    "licence": "free for non-commercial use",
     "out": {
-     "start": "047f582fc78d5e112b47407396c51d21",
-     "midway": "2cd59cbe234fec1f5e897b797a67d6ce"
+     "start": "c81abc8efdb337e30a005a5e9c07f288",
+     "midway": "ecbdc5527ecc861bca26185cdeac6388"
     }
    },
    {
-    "name": "Atico",
-    "by": "Alex Cahe",
-    "link": "https://archive.org/details/Nu-Logic065",
-    "licence": "CC BY-NC-SA 3.0",
+    "name": "And So",
+    "by": "mobygratis",
+    "link": "https://mobygratis.com/license-agreement",
+    "licence": "free for non-commercial use",
     "out": {
-     "start": "29aa8f1c92e0948219bedab86e9ffc20",
-     "midway": "b968d5f9d60b90f8f4bb6b5f549b70fb"
+     "start": "1eed6cfa458e977054ab6d7463c55f5d",
+     "midway": "5e162829cddd6f7af80e6f5f037bcb71"
     }
    },
    {
-    "name": "Safe House",
-    "by": "John Bartmann",
-    "link": "https://freemusicarchive.org/music/John_Bartmann/moody-beats/safe-house/",
-    "licence": "CC0 1.0",
+    "name": "Disco Medusae",
+    "by": "Kevin MacLeod",
+    "link": "https://archive.org/details/3652discomedusaebykevinmacleod",
+    "licence": "CC BY 4.0",
     "out": {
-     "start": "88fcd384b506966e4cc2cfe04b485b78"
+     "start": "4c2c4ca72db1f50217f3f620f9127604"
     }
    }
   ]
