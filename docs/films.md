@@ -14,14 +14,22 @@ any other video: the song is inside it, nothing has to be assembled on the phone
 
 ## When
 
-**Only once we have finished the country** (Matt, 23 Dec 2026). A film is made the day after we leave, from every photo of
+**Only once we have finished the country** (Matt, 23 Dec 2026). A film is made after we leave, from every photo of
 the whole stay, and the page shows it only when both are true (`src/family_site/fm/films.py`):
 
 - the route says the day we left is over;
 - the film's `days` run up to the day we left.
 
 Anything made earlier is a trial. Previews show trials (`FILMS_PREVIEW=1`, set by CI on every branch but `main`); the real
-page never does. `uv run --group film film --due` lists the countries that need their film now; the nightly job runs it.
+page never does. `uv run --group film film --due` lists the countries that need their film.
+
+**Only when Matt asks, and live only when he merges** (Matt, 23 Dec 2026: "Claude shouldn't automatically create and
+publish this"). For every country:
+
+1. The night after we leave, the nightly job posts one reminder. It makes nothing.
+2. Matt says go. The film gets a new thread and its own branch from `main`.
+3. The branch has its own preview address, so one country's film never mixes with another's. Changes happen there.
+4. When he says go, it is merged through a pull request. That is the only way a film reaches the real page.
 
 Vietnam's film in `films.json` is the trial the look was agreed on. When we have left, it is made again from the start:
 all the photos looked at afresh, with Christmas and Ben Tre in it, `days` to the day we left, and the numbers and facts
@@ -50,8 +58,7 @@ Words are few, dry and factual. No sentiment on screen: the photos and the quiet
 
 ## Making the next one
 
-Start the day after we leave (`film --due` names it), once that day's photos are on the page. Work on a branch; Matt sees
-a preview first.
+Start when Matt asks (see When), once the last day's photos are on the page, in a new thread and on its own branch.
 
 1. `uv run --group film film kh --sheets --days FIRST LAST` puts every photo and clip on numbered sheets in
    `film-out/sheets/`, with `list.txt` giving each number's id. **Look at all of them.** Funny, full of character or
