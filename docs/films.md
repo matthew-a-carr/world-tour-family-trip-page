@@ -89,7 +89,7 @@ Each has `beats` (its length) and can have `say` (a paper label: `en`, `vi`), wi
 
 | Scene | Fields |
 |---|---|
-| Shot | `k` photo id. Still: `at` [across, down] the point to keep in view, `to` where the camera ends, `zoom` [start, end]. Moving: `play` the second to start at (plays its video or Live Photo clip, silent), `speed` |
+| Shot | `k` photo id. Still: `at` [across, down] the point to keep in view, `to` where the camera ends, `zoom` [start, end]. Moving: `play` the second to start at (plays its video or Live Photo clip, silent), `speed`; `back` (seconds of the clip, 0.6 to 1.5) plays that much forwards and backwards, over and over, like a boomerang |
 | Prints | `prints`: 1, 2, 3, 4, 6 or 8 photo ids or `{k, at, zoom}`; `first` and `every` in beats; `title` |
 | Words | `lines`: `{en, vi, beat, size}` |
 | Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in, for a loop of small places), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat`. The last map takes `title`, `size`, `credits`, `credits_beat`, and `stay` keeps the bus on it |

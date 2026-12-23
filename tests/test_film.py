@@ -114,6 +114,12 @@ def test_one_map_after_another_carries_on_from_the_one_before():
         assert b.v0 is a.v1
 
 
+def test_a_boomerang_clip_turns_round_at_both_ends_without_a_pause():
+    from family_site.film.media import there_and_back
+
+    assert [there_and_back(i, 4) for i in range(10)] == [0, 1, 2, 3, 2, 1, 0, 1, 2, 3]
+
+
 LEGS = {"Vietnam": {"cc": "vn"}, "Cambodia": {"cc": "kh"}}
 STOPS = [
     {"leg": "Vietnam", "first": "2026-12-02", "last": "2026-12-12"},

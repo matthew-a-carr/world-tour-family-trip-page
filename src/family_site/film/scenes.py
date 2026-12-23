@@ -37,7 +37,9 @@ class Shot(Scene):
             self.lead = self.film.lead(s)
             length = self.len + 2 * self.lead + 0.4
             speed = s.get("speed", 1.0)
-            self.clip = media.Clip(s["k"], s["play"], length, speed, self.film.fps, tuple(self.a0), self.z0)
+            self.clip = media.Clip(
+                s["k"], s["play"], length, speed, self.film.fps, tuple(self.a0), self.z0, s.get("back", 0)
+            )
         else:
             self.im = media.still(s["k"])
 

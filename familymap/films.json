@@ -315,7 +315,9 @@
    {
     "k": "a5cecd41b0d6f232",
     "beats": 5,
-    "play": 0
+    "play": 0.15,
+    "back": 0.6,
+    "speed": 0.9
    },
    {
     "map": 1,
@@ -609,8 +611,9 @@
    {
     "k": "e607f9a3bd1281b5",
     "beats": 6,
-    "play": 3.25,
-    "speed": 1.2
+    "play": 5,
+    "speed": 1.0,
+    "back": 1.0
    },
    {
     "k": "87c47ddfc3bed361",
@@ -621,8 +624,9 @@
    {
     "k": "1af4bc7363d9207a",
     "beats": 6,
-    "play": 0.3,
-    "speed": 0.95
+    "play": 0.75,
+    "speed": 0.95,
+    "back": 0.95
    },
    {
     "k": "3eaf6646dea756c0",
@@ -1016,13 +1020,13 @@
   ],
   "out": {
    "en": {
-    "big": "d92f06757ec8789a71bf5ce6ab66019d",
-    "small": "9dd2e57488044e5efa79b19b35421976",
+    "big": "57d84ecf7855795a65d916217e9d4587",
+    "small": "f82068da42e00b2ed44e851cdc4f1b3e",
     "s": 152
    },
    "vi": {
-    "big": "3fda16e458cb46472a1bd1c0cd78c57e",
-    "small": "370158a065b0fd3a9d79b02a887f888b",
+    "big": "72785f7c2bb4539f4903be7391fadc62",
+    "small": "c20a891f44fe47b243308dfc17a59758",
     "s": 152
    }
   }

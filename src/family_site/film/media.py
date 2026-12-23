@@ -62,10 +62,20 @@ def crop(im: np.ndarray, w: int, h: int, at=(0.5, 0.5), zoom: float = 1.0) -> np
     return cv2.resize(part, (w, h), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
 
 
-class Clip:
-    """Frames of a video or Live Photo clip, read in order and cut to fill the frame."""
+def there_and_back(i: int, n: int) -> int:
+    """Which of n frames shows at step i when they play forwards and backwards for ever, neither end shown twice."""
+    if n < 2:
+        return 0
+    i %= 2 * (n - 1)
+    return min(i, 2 * (n - 1) - i)
 
-    def __init__(self, k: str, start: float, length: float, speed: float, fps: int, at=(0.5, 0.5), zoom=1.0):
+
+class Clip:
+    """Frames of a video or Live Photo clip, read in order and cut to fill the frame.
+
+    `back`: how many seconds of the clip to play forwards and backwards, over and over; 0 plays it once through."""
+
+    def __init__(self, k: str, start: float, length: float, speed: float, fps: int, at=(0.5, 0.5), zoom=1.0, back=0.0):
         p = photos()[k]
         key = p.get("pv") or p["live"]
         if not key:
@@ -73,14 +83,23 @@ class Clip:
         z = f"scale={round(W * zoom)}:{round(H * zoom)}:force_original_aspect_ratio=increase:flags=bicubic"
         cut = f"crop={W}:{H}:(iw-{W})*{at[0]}:(ih-{H})*{at[1]}"
         vf = f"setpts=(PTS-STARTPTS)/{speed},fps={fps},{z},{cut}"
-        cmd = ["ffmpeg", "-loglevel", "error", "-threads", "2", "-ss", str(start), "-t", str(length * speed)]
+        cmd = ["ffmpeg", "-loglevel", "error", "-threads", "2", "-ss", str(start), "-t", str(back or length * speed)]
         cmd += ["-i", str(blob(key)), "-an", "-vf", vf, "-pix_fmt", "bgr24", "-f", "rawvideo", "-"]
         self.fps, self.n, self.frame = fps, -1, np.zeros((H, W, 3), "u1")
         # it is stopped early when the scene ends, so its complaint about that is not worth showing
         self.p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=W * H * 3)
+        self.loop = None
+        if back:
+            data = np.frombuffer(self.p.stdout.read(), "u1")
+            self.close()
+            self.loop = data[: len(data) // self.frame.size * self.frame.size].reshape(-1, H, W, 3)
+            if len(self.loop) < 2:
+                raise RuntimeError(f"{k} has nothing to play back and forwards from {start} s")
 
     def at(self, t: float) -> np.ndarray:
         """The frame t seconds in; the last one stays when the clip runs out."""
+        if self.loop is not None:
+            return self.loop[there_and_back(int(t * self.fps + 1e-6), len(self.loop))]
         while self.p and self.n < int(t * self.fps + 1e-6):
             b = self.p.stdout.read(W * H * 3)
             if len(b) < W * H * 3:
@@ -92,6 +111,7 @@ class Clip:
         return self.frame
 
     def close(self) -> None:
+        self.loop = None
         if self.p:
             self.p.stdout.close()
             self.p.wait()
