@@ -19,6 +19,9 @@
   "A few taps, then it opens like an app.": {
    "vi": "Vài lần chạm là trang mở như một ứng dụng."
   },
+  "A friend landed, the pink church is 150 and our dessert had a face.": {
+   "vi": "Đón một người bạn, nhà thờ hồng tròn 150 tuổi, còn món tráng miệng thì có cả mặt."
+  },
   "A night in Ho Chi Minh City before flying out to the island.": {
    "vi": "Một đêm ở TP. Hồ Chí Minh trước khi bay ra đảo."
   },
@@ -120,6 +123,9 @@
   },
   "Cartagena, Medellín and the coffee country.": {
    "vi": "Cartagena, Medellín và vùng cà phê."
+  },
+  "Cau Sai Gon": {
+   "vi": "Cầu Sài Gòn"
   },
   "Cherry blossom season in Japan": {
    "vi": "Mùa hoa anh đào ở Nhật Bản"
@@ -232,6 +238,9 @@
   "Ecuador": {
    "vi": "Ecuador"
   },
+  "Exit full screen": {
+   "vi": "Thoát toàn màn hình"
+  },
   "Film": {
    "vi": "Phim"
   },
@@ -264,6 +273,15 @@
   },
   "Flew to Phu Quoc. Gym once, sunset beers by the pool, then sushi again.": {
    "vi": "Bay ra Phú Quốc. Tập gym một lần, bia hoàng hôn bên hồ bơi, rồi lại sushi."
+  },
+  "From midway": {
+   "vi": "Từ giữa bài"
+  },
+  "From the start": {
+   "vi": "Từ đầu bài"
+  },
+  "Full screen": {
+   "vi": "Toàn màn hình"
   },
   "Get a ping when we add photos": {
    "vi": "Nhận thông báo khi tụi mình thêm ảnh"
@@ -450,12 +468,6 @@
   },
   "Live Photo: press and hold to play": {
    "vi": "Live Photo: chạm và giữ để phát"
-  },
-  "From the start": {
-   "vi": "Từ đầu bài"
-  },
-  "From midway": {
-   "vi": "Từ giữa bài"
   },
   "Loading the film…": {
    "vi": "Đang tải phim…"
@@ -738,6 +750,9 @@
   },
   "Resume the trip": {
    "vi": "Xem tiếp chuyến đi"
+  },
+  "Round two in Saigon: Cu Chi's tunnels, two anniversary dinners, a 150-year-old pink church and wontons in Chinatown with a friend.": {
+   "vi": "Trở lại Sài Gòn: địa đạo Củ Chi, hai bữa tối kỷ niệm, nhà thờ hồng 150 tuổi và hoành thánh ở Chợ Lớn cùng một người bạn."
   },
   "Round two in Saigon: rice cakes in banana leaves, the Cu Chi tunnels and pizza for our tenth anniversary.": {
    "vi": "Sài Gòn lần hai: bánh gói lá chuối, địa đạo Củ Chi và pizza mừng 10 năm bên nhau."
@@ -1111,6 +1126,9 @@
   "near District 1": {
    "vi": "gần Quận 1"
   },
+  "near District 2": {
+   "vi": "gần Quận 2"
+  },
   "near District 3": {
    "vi": "gần Quận 3"
   },
@@ -1234,6 +1252,9 @@
   "{n} days · {m} minutes with music": {
    "vi": "{n} ngày · {m} phút, có nhạc"
   },
+  "{n} days · {m} with music": {
+   "vi": "{n} ngày · {m}, có nhạc"
+  },
   "{n} days · {p} photos": {
    "vi": "{n} ngày · {p} ảnh"
   },
@@ -1275,24 +1296,6 @@
   },
   "✕ Close": {
    "vi": "✕ Đóng"
-  },
-  "Loading the film…": {
-   "vi": "Đang tải phim…"
-  },
-  "The film did not load. Close it and try again.": {
-   "vi": "Phim chưa tải được. Đóng lại rồi thử lần nữa nhé."
-  },
-  "Full screen": {
-   "vi": "Toàn màn hình"
-  },
-  "Exit full screen": {
-   "vi": "Thoát toàn màn hình"
-  },
-  "Where in the film": {
-   "vi": "Vị trí trong phim"
-  },
-  "{n} days · {m} with music": {
-   "vi": "{n} ngày · {m}, có nhạc"
   }
  }
 }
