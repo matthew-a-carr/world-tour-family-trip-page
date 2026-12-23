@@ -31,7 +31,7 @@ publish this"). For every country:
 3. The branch has its own preview address, so one country's film never mixes with another's. Changes happen there.
 4. When he says go, it is merged through a pull request. That is the only way a film reaches the real page.
 
-Vietnam's film in `films.json` is the trial the look was agreed on. When we have left, it is made again from the start:
+Vietnam's film in `films.json` is the trial the look and the song were agreed on. When we have left, it is made again from the start:
 all the photos looked at afresh, with Christmas and Ben Tre in it, `days` to the day we left, and the numbers and facts
 brought up to date.
 
@@ -64,11 +64,13 @@ What to pick, the shape, the words and the song: the `country-film` skill. This 
 1. `uv run --group film film kh --sheets --days FIRST LAST` puts every photo and clip on numbered sheets in
    `film-out/sheets/`, with `list.txt` giving each number's id. **Look at all of them.** Funny, full of character or
    beautiful wins; we two are the subject, never strangers or children. No hotel names, prices or tickets in view.
-2. **Song** (indie pop, dreamy and upbeat, like Alvvays or Matilda Mann; Matt can name one; it must be free to use on a public page): Creative Commons BY, CC0, or our own.
-   joshwoodward.com (real songs with singing), scottbuckley.com.au, freemusicarchive.org and ccmixter.org have them; read
-   the song's own licence page. Upbeat, with one quiet stretch; if it has words, put pictures on the lines they fit. A chart song
-   can't be used at any length. Pick one that starts small, builds, and falls away at the end.
-   `film --song URL` prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
+2. **Song**: driven, with good beats and some character, soulful more than polished; no singing, nothing that sounds
+   1980s. Vietnam's, "My Baby's Gone", is the one to measure others against. It must be free with no payment or trial, and
+   free to use on a public page (see Music rules): mobygratis.com, freemusicarchive.org and archive.org's netlabels have
+   them. One with a quiet stretch and a clear lift after it. Check the whole song for voices by splitting it with a
+   voice separator; tags miss them. A song from a site that needs a login is kept in the private project folder,
+   `family-map/film-songs/`, never in this repo, and `file` is just its name.
+   `film --song URL` (or that name) prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
    of the original, joined where the loudness either side is alike and always 8 beats apart. `slip` (seconds) lines a
    later part up when the band drifts from an even beat.
 3. **Write the story** in `films.json`; copy Vietnam's and change it. Words: short, only what we did, warm or funny,

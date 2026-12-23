@@ -11,25 +11,20 @@
    "2026-12-23"
   ],
   "song": {
-   "name": "First Glance",
-   "by": "Oh Yeah, the Future",
-   "link": "https://freemusicarchive.org/music/Oh_Yeah_the_Future_1152/New_brave_face/Oh_Yeah_the_Future_-_New_Brave_Face_-_03_First_Glance/",
-   "licence": "CC BY 4.0",
-   "file": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Ziklibrenbib/Oh_Yeah_the_Future/New_brave_face/Oh_Yeah_the_Future_-_03_-_First_Glance.mp3",
-   "b0": 0.475,
-   "bp": 0.5249,
+   "name": "My Baby’s Gone",
+   "by": "mobygratis",
+   "link": "https://mobygratis.com/license-agreement",
+   "licence": "free for non-commercial use",
+   "file": "vietnam-my-babys-gone.mp3",
+   "b0": 0.282,
+   "bp": 0.61234,
    "use": [
     [
      0,
-     104
-    ],
-    [
-     192,
-     376
+     288
     ]
    ],
-   "slip": 0.055,
-   "fade": 2
+   "fade": 8
   },
   "towns": {
    "london": {
@@ -381,7 +376,7 @@
       ]
      ]
     },
-    "beats": 7
+    "beats": 6
    },
    {
     "prints": [
@@ -527,7 +522,7 @@
    },
    {
     "k": "bd63f4d7629fa274",
-    "beats": 5,
+    "beats": 6,
     "play": 2,
     "speed": 1.8
    },
@@ -578,7 +573,7 @@
     "k": "051c066b929f7623",
     "beats": 5,
     "play": 0,
-    "speed": 0.9
+    "speed": 0.71
    },
    {
     "k": "b9dabb5f5335e51f",
@@ -598,7 +593,7 @@
    },
    {
     "k": "c1ef448cfb6b0368",
-    "beats": 5,
+    "beats": 7,
     "at": [
      0.5,
      0.5
@@ -619,7 +614,7 @@
     "k": "87c47ddfc3bed361",
     "beats": 5,
     "play": 0.7,
-    "speed": 0.6
+    "speed": 0.54
    },
    {
     "k": "1af4bc7363d9207a",
@@ -658,7 +653,7 @@
    },
    {
     "k": "fd7be32370382331",
-    "beats": 13,
+    "beats": 11,
     "play": 5.5,
     "speed": 3.3,
     "say": {
@@ -685,13 +680,13 @@
       ]
      }
     ],
-    "beats": 8,
+    "beats": 10,
     "first": 0.1,
-    "every": 2.5
+    "every": 3
    },
    {
     "k": "53eebbc671c5327d",
-    "beats": 7,
+    "beats": 10,
     "at": [
      0.5,
      0.55
@@ -703,7 +698,7 @@
    },
    {
     "k": "fd08c58d37b8f0aa",
-    "beats": 9,
+    "beats": 12,
     "at": [
      0.5,
      0.55
@@ -874,7 +869,7 @@
      "en": "How we got around",
      "vi": "Đi bằng gì"
     },
-    "beats": 20
+    "beats": 18
    },
    {
     "stats": [
@@ -921,7 +916,7 @@
     },
     "first": 1,
     "every": 1.5,
-    "beats": 16
+    "beats": 14
    },
    {
     "facts": [
@@ -983,7 +978,7 @@
     "y": 190,
     "first": 1,
     "every": 3.6,
-    "beats": 22
+    "beats": 20
    },
    {
     "map": 1,
@@ -998,7 +993,7 @@
       ]
      ]
     },
-    "beats": 14,
+    "beats": 12,
     "go": 0.3,
     "arrive": 0.6,
     "close": 21,
@@ -1009,64 +1004,26 @@
     },
     "size": 104,
     "settle": 0.45,
-    "title_beat": 3,
+    "title_beat": 2,
     "y": 330,
-    "credits_beat": 4,
+    "credits_beat": 3,
     "credits": {
-     "en": "Music: ‘First Glance’ by Oh Yeah, the Future\nCC BY 4.0, shortened · freemusicarchive.org\nRoads © OpenStreetMap",
-     "vi": "Nhạc: ‘First Glance’ của Oh Yeah, the Future\nCC BY 4.0, đã cắt ngắn · freemusicarchive.org\nĐường bộ © OpenStreetMap"
+     "en": "Music: ‘My Baby’s Gone’ by mobygratis\nfree for non-commercial use, shortened · mobygratis.com\nRoads © OpenStreetMap",
+     "vi": "Nhạc: ‘My Baby’s Gone’ của mobygratis\nmiễn phí khi phi thương mại, đã cắt ngắn · mobygratis.com\nĐường bộ © OpenStreetMap"
     }
    }
   ],
   "out": {
    "en": {
-    "big": "57d84ecf7855795a65d916217e9d4587",
-    "small": "f82068da42e00b2ed44e851cdc4f1b3e",
-    "s": 152
+    "big": "7f724845a8b029e540c343f3c746bf15",
+    "small": "1d6e9892bd13151dbcc91ef2ad6fe881",
+    "s": 177
    },
    "vi": {
-    "big": "72785f7c2bb4539f4903be7391fadc62",
-    "small": "c20a891f44fe47b243308dfc17a59758",
-    "s": 152
+    "big": "f0fe06bc1e3904b2c384662de09182dd",
+    "small": "dc32262a2ce066289a95a9d4c5ca1dc9",
+    "s": 177
    }
-  },
-  "tries": [
-   {
-    "name": "My Baby’s Gone",
-    "by": "mobygratis",
-    "link": "https://mobygratis.com/license-agreement",
-    "licence": "free for non-commercial use",
-    "out": {
-     "start": "d810620cd1336d1f12dac487e895d66f"
-    }
-   },
-   {
-    "name": "Roost",
-    "by": "Andy G. Cohen",
-    "link": "https://freemusicarchive.org/music/Andy_G_Cohen/prisma/roost/",
-    "licence": "CC BY 4.0",
-    "out": {
-     "start": "75ae286c92e117b7044693fef4296d21"
-    }
-   },
-   {
-    "name": "Big Green",
-    "by": "Wax Lyricist",
-    "link": "https://freemusicarchive.org/music/wax-lyricist/the-wax-lyricist/big-green/",
-    "licence": "CC0 1.0",
-    "out": {
-     "start": "c8bddf756b969ec7ad487ed5e00c0545"
-    }
-   },
-   {
-    "name": "Funk City",
-    "by": "Geoff Harvey",
-    "link": "https://freemusicarchive.org/music/geoff-harvey-purple-planet-music/open-road/funk-city/",
-    "licence": "CC BY 4.0",
-    "out": {
-     "start": "a3aa5ae91b7766d67614f4a1ee275f82"
-    }
-   }
-  ]
+  }
  }
 }

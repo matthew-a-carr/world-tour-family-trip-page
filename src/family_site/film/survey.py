@@ -78,7 +78,7 @@ def sheets(keys: list[str], out: Path) -> None:
 
 def beat(url: str) -> None:
     """Print a song's tempo, first beat and loudness every 8 beats: b0, bp and where to cut it (`use`)."""
-    src = media.fetch(url, "song-" + url.rsplit("/", 1)[-1])
+    src = media.song_file(url)
     sr, hop, size = 22050, 256, 2048
     cmd = ["ffmpeg", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"]
     x = np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, "f4")

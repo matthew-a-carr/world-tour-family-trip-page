@@ -51,7 +51,9 @@ def test_the_song_fits_the_story_and_is_free_to_use_with_its_credit(cc):
     f = FILMS[cc]
     s = f["song"]
     assert sum(x["beats"] for x in f["scenes"]) == sum(b - a for a, b in s["use"])
-    assert s["licence"].startswith(("CC BY 4", "CC BY 3", "CC0", "Ours"))
+    assert s["licence"].startswith(("CC BY 4", "CC BY 3", "CC0", "Ours", "free for non-commercial use"))
+    if s["by"] == "mobygratis":  # its licence: one unbroken stretch of the song, and a file kept off the public repo
+        assert len(s["use"]) == 1 and not s["file"].startswith("http")
     credit = " ".join(x["en"] for x in walk(f["scenes"]) if isinstance(x, dict) and "en" in x)
     for word in (s["name"], s["by"], s["licence"]):
         assert word in credit, f"the end of the film must name {word}"
