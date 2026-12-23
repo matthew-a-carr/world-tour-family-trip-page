@@ -15907,5 +15907,57 @@
   "place": "near District 5",
   "p": "62cb8913f4707f5feb989cee06d8ed17",
   "v": "62cb8913"
+ },
+ {
+  "id": "Ach3s3IYOSmYcnLAXxgny310wyem",
+  "file": "2413b6f88c864a23.jpg",
+  "taken": "2026-12-23T19:00:51",
+  "off": "+07:00",
+  "date": "2026-12-23",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAAAwBgCdASoUABsAPu1qrlCppaQiqAqpMB2JZACdIO7l/7cEYIELkiXeN+mjbz7otYa7IlOoivVQLpAAAPgu75p2xvMIQr5rPHVDK7wSv0ThzAlVu9rrnvQEHctllfllxQnA199LihOscVVxdqMb+kvMNWLCgVgTYD9ZYdLxLkp80hc4ws6vFEvabD/VxBm7TIJ3TR1kh+g3s7IDds7+RQztaBuGSxSCIMAXaWSa3IHdRVouCcObXMBAXTSV1Q85xahL46vYfI0E5Os++aJPnwRlGtVg502ecatAEQ9EJzmZfH5OjdpcAA==",
+  "dhash": "d8d9697bb5e56775",
+  "added": "2026-12-23T14:52Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 5",
+  "p": "9c810782dfacd4c724a4470e006ee279",
+  "v": "9c810782"
+ },
+ {
+  "id": "AZAFzFoZcwzP84A+Jbm/UTZG65wm",
+  "file": "242e99e6b6badffb.jpg",
+  "taken": "2026-12-23T19:27:25",
+  "off": "+07:00",
+  "date": "2026-12-23",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABQBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JQBdiP/wHjuEuAvvELoVMaU1NqcnJ5zu89QAA/ujlHUctWaQgDIoojA41o0YE2IF3O7QQw8Sliz6fWOV0HKpJwtsOhtm9bd7ImYwYQf/ZTckqT2P1PPFfj9TVrF24nDijg728/9FAk9f2/lDoZSD5LvtWe9dzjOygXeDosziQu8Bbkx4bt0LeGf48TZ3sIQ2AmZ9qp/LFBKlObWOq12xdtzLiTlgA",
+  "dhash": "6ccd0f2e9dcf171d",
+  "added": "2026-12-23T14:52Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 5",
+  "p": "8f8ff1b1690d21c7ac4ea9926938776e",
+  "v": "8f8ff1b1"
+ },
+ {
+  "id": "ATdmaWY86hE3kc5XevyEjYgqV39g",
+  "file": "8565ac7661edeb10.jpg",
+  "taken": "2026-12-23T21:49:02.297000",
+  "off": "+07:00",
+  "date": "2026-12-23",
+  "w": 454,
+  "h": 380,
+  "lq": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBACdASoUABEAPu1ur1IppiQiqAgBMB2JZgCsISABVyX4+Ole3rGUqrfM10QAAP3SBuskFBqu6+/pgBJkPua0eCSSlfhoTTrm+gxwjC09WQz4iC776E698O1pcqLKkmq4MzaNgKaI2HX1MqaBSQJZZ3b9TkzxOLLlWVFmtsCN/xNUTfkltGZv9yJUa302Oh2VQUKkVak4J0rEiFS7vg1iYt1NWHXGgAA=",
+  "dhash": "1b0b0b8b6ad43c2b",
+  "added": "2026-12-23T14:52Z",
+  "p": "266433b9fc5a7e89a4ae565e4bc05c6a",
+  "v": "266433b9"
  }
 ]
