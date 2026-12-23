@@ -1,0 +1,36 @@
+name: Prune previews
+# By hand: delete the preview deployments of branches that are gone (uv run prune-previews). Previews of branches that
+# still exist and all live deployments stay. Prints counts only.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Count what would be deleted, change nothing
+        type: boolean
+        default: true
+  push:  # one-off, removed again once the clean-up of 23 Dec 2026 is done
+    branches: [claude/charming-pasteur-yg7hl9]
+    paths: [.github/workflows/prune-previews.yml]
+permissions:
+  contents: read
+concurrency:
+  group: prune-previews
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # no floating v10 tag upstream
+      - run: uv sync --locked --no-dev
+      - name: Delete previews of branches that are gone
+        env:
+          DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}
+        run: |
+          set -o pipefail
+          uv run --no-sync prune-previews $DRY_RUN | tee -a "$GITHUB_STEP_SUMMARY"
