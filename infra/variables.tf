@@ -39,3 +39,11 @@ variable "worker_github_token" {
   sensitive = true
   default   = ""
 }
+
+# Who may open preview links (infra/access.tf): email addresses separated by commas, from the GitHub secret
+# ACCESS_EMAILS, never from a file (public repo). Empty = Access is off and previews stay open.
+variable "access_emails" {
+  type      = string
+  sensitive = true
+  default   = ""
+}
