@@ -75,7 +75,7 @@ def future_days(data: Path = DATA, cut: str | None = None) -> list[str]:
     """Errors for days after tomorrow in familymap/*.json, and for night train/bus keys from the plan."""
     errs = []
     for p in sorted(data.glob("*.json")):
-        ahead = dated_ahead(p.read_text(encoding="utf-8"), cut)
+        ahead = dated_ahead(p.read_text(encoding="utf-8"), cut, yearless=False)
         if ahead:
             errs.append(f"familymap/{p.name}: {len(ahead)} day(s) still to come (only months: uv run sync-inputs)")
     route = data / "route.json"
@@ -100,10 +100,10 @@ def repo_days(root: Path | None = None, cut: str | None = None) -> list[str]:
         except UnicodeDecodeError, FileNotFoundError, IsADirectoryError:
             continue
         allowed = {d for g, d in ALLOWED if g == f or f == "src/family_site/check_site.py"}  # this list itself
-        ahead = [d for d in dated_ahead(text, cut) if d not in allowed]
+        ahead = [d for d in dated_ahead(text, cut, yearless=False) if d not in allowed]
         if ahead:
             errs.append(f"{f}: {len(ahead)} day(s) still to come (use made-up data, or add it to ALLOWED)")
-    tpl = dated_ahead((DATA / "template.html").read_text(encoding="utf-8"), cut)
+    tpl = dated_ahead((DATA / "template.html").read_text(encoding="utf-8"), cut, yearless=False)
     if [d for d in tpl if ("familymap/template.html", d) not in ALLOWED]:
         errs.append("familymap/template.html: a day still to come")
     return errs
@@ -111,7 +111,7 @@ def repo_days(root: Path | None = None, cut: str | None = None) -> list[str]:
 
 def commit_days(commits: str, cut: str | None = None) -> list[str]:
     """Errors for commit messages in a git range ("<before>..<after>") that name a day after tomorrow. CI runs this
-    after the push, so it raises the alarm rather than stops it."""
+    after the push, so it raises the alarm rather than stops it. Only new text, so a day with no year counts here."""
     if not commits:
         return []
     before, _, after = commits.partition("..")
@@ -131,9 +131,9 @@ def main() -> None:
     site = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE
     n, errs = check(site, os.environ.get("ALBUM_TOKEN", "").strip())
     # the template's own fixed days (the trip's planned end, for "Day n of N") are written and reviewed by hand
-    fixed = set(dated_ahead((DATA / "template.html").read_text(encoding="utf-8")))
+    fixed = set(dated_ahead((DATA / "template.html").read_text(encoding="utf-8"), yearless=False))
     for p in site.rglob("*.html"):
-        ahead = set(dated_ahead(p.read_text(encoding="utf-8", errors="replace"))) - fixed
+        ahead = set(dated_ahead(p.read_text(encoding="utf-8", errors="replace"), yearless=False)) - fixed
         if ahead:
             errs.append(f"site/{p.relative_to(site).as_posix()}: {len(ahead)} day(s) still to come")
     errs += future_days() + repo_days() + commit_days(os.environ.get("COMMITS", "").strip())

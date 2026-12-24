@@ -115,7 +115,7 @@ def sanitise_route(route: dict, cut: str | None = None) -> dict:
 
 
 _MON = (
-    r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?"
+    r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|(?-i:May|MAY)|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?"
     r"|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
 )
 _ISO = re.compile(r"(?<!\d)(20\d\d)[-/.]([01]\d)[-/.]([0-3]\d)(?!\d)")
@@ -127,9 +127,10 @@ _MD = re.compile(
 )
 
 
-def days_named(text: str, today: dt.date | None = None) -> set[str]:
+def days_named(text: str, today: dt.date | None = None, yearless: bool = True) -> set[str]:
     """Every day named in some text, as YYYY-MM-DD: "2099-01-12" (also with / or . and in timestamps), "12 Jan 2099",
-    "Jan 12, 2099", and a day and month with no year (taken as the nearest such day to today)."""
+    "Jan 12, 2099", and, with `yearless`, a day and month with no year (taken as the nearest such day to today).
+    "May" counts only with a capital, so the verb doesn't."""
     today = today or (dt.datetime.now(dt.UTC) + dt.timedelta(hours=7)).date()
     out = {f"{y}-{m}-{d}" for y, m, d in _ISO.findall(text)}
     named = [(d, mo, y) for d, mo, y in _DM.findall(text)] + [(d, mo, y) for mo, d, y in _MD.findall(text)]
@@ -137,17 +138,20 @@ def days_named(text: str, today: dt.date | None = None) -> set[str]:
         m, d = MONTHS.index(mo[:3].lower()) + 1, int(d)
         if not 1 <= d <= 31:
             continue
+        if not y and not yearless:
+            continue
         if not y:
             y = min((today.year - 1, today.year, today.year + 1), key=lambda Y: abs(dt.date(Y, m, min(d, 28)) - today))
         out.add(f"{int(y):04d}-{m:02d}-{d:02d}")
     return out
 
 
-def dated_ahead(text: str, cut: str | None = None) -> list[str]:
+def dated_ahead(text: str, cut: str | None = None, yearless: bool = True, today: dt.date | None = None) -> list[str]:
     """Days after `cut` (default: tomorrow, Vietnam time) named in some text: what must never be public. Years from
-    2090 on are made up (tests use them) and don't count."""
+    2090 on are made up (tests use them) and don't count. Pass yearless=False for text that stays put, such as files:
+    an old "Matt, 9 Dec" there would turn into next December's date once the year moves on."""
     cut = cut or cut_day()
-    return sorted(d for d in days_named(text) if cut < d < "2090")
+    return sorted(d for d in days_named(text, today, yearless) if cut < d < "2090")
 
 
 def days(cut: str | None = None) -> dict:

@@ -132,6 +132,27 @@ def test_a_day_with_no_year_is_the_nearest_one():
     assert days_named("MAX_SHARE = 0.10\nMARKS = 1; may 2099; v1.2 Mar", today) == set()
 
 
+def test_may_the_verb_is_not_a_month():
+    today = dt.date(2099, 4, 20)
+    assert days_named("you may 3 times; may 25 MiB", today) == set()
+    assert days_named("May 25", today) == {"2099-05-25"}
+
+
+def test_files_ignore_days_with_no_year():
+    """A file's old "Matt, 9 Dec" must not turn into next December once the year moves on (review, 24 Dec)."""
+    today, dec = dt.date(2099, 6, 25), "De" + "c"
+    assert days_named(f"Matt, 9 {dec}", today) == {"2099-12-09"}  # commit messages: still caught
+    assert days_named(f"Matt, 9 {dec}", today, yearless=False) == set()
+
+
+@pytest.mark.parametrize("months", [3, 6, 9, 12])
+def test_the_repo_still_passes_as_the_year_moves_on(months):
+    """The guard must not start failing deploys on its own later in the trip."""
+    cut = (dt.date.today() + dt.timedelta(days=30 * months)).isoformat()
+    assert not check_site.future_days(cut=cut)
+    assert not check_site.repo_days(DATA.parent, cut=cut)
+
+
 def test_made_up_years_never_count():
     assert dated_ahead("2099-01-12") == []
     assert dated_ahead(SOON.isoformat()) == [SOON.isoformat()]
