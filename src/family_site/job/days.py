@@ -5,7 +5,7 @@
 Source, in order (later wins):
   1. The day-by-day plan on the project's "Our trip at a glance" page (its DD array), title and subtitle only.
      Never the detail text: it holds times, refs and where we stay.
-  2. days-extra.json in the project's family-map folder: {"2027-01-20": {"t": "Chiang Mai", "s": "Elephant sanctuary"}}.
+  2. days-extra.json in the project's family-map folder: {"2099-01-20": {"t": "Atown", "s": "Cooking class"}}.
      It holds corrections (what we actually did) and names for legs with no day-by-day plan yet.
 A day that has neither just gets "Day N · date" on the page.
 

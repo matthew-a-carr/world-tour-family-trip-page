@@ -144,17 +144,17 @@ def test_a_boomerang_clip_turns_round_at_both_ends_without_a_pause():
 
 LEGS = {"Vietnam": {"cc": "vn"}, "Cambodia": {"cc": "kh"}}
 STOPS = [
-    {"leg": "Vietnam", "first": "2026-12-02", "last": "2026-12-12"},
-    {"leg": "Vietnam", "first": "2026-12-13", "last": "2026-12-27"},
-    {"leg": "Cambodia", "first": "2026-12-28", "last": "2027-01-02"},
+    {"leg": "Vietnam", "first": "2099-12-02", "last": "2099-12-12"},
+    {"leg": "Vietnam", "first": "2099-12-13", "last": "2099-12-27"},
+    {"leg": "Cambodia", "first": "2099-12-28", "last": "2100-01-02"},
 ]
 
 
 def film(last):
     words = dict(name="n", by="b", link="l", licence="CC0")
     return {
-        "landed": "2026-12-03",
-        "days": ["2026-12-02", last],
+        "landed": "2099-12-03",
+        "days": ["2099-12-02", last],
         "card": [],
         "out": {"en": {}, "vi": {}},
         "song": words,
@@ -164,9 +164,9 @@ def film(last):
 @pytest.mark.parametrize(
     ("last", "today", "shown"),
     [
-        ("2026-12-28", "2026-12-28", False),  # still the day we leave
-        ("2026-12-28", "2026-12-29", True),
-        ("2026-12-23", "2026-12-29", False),  # a trial made while we were there
+        ("2099-12-28", "2099-12-28", False),  # still the day we leave
+        ("2099-12-28", "2099-12-29", True),
+        ("2099-12-23", "2099-12-29", False),  # a trial made while we were there
     ],
 )
 def test_a_film_shows_only_when_the_country_is_finished_and_all_in_it(last, today, shown):
@@ -177,10 +177,10 @@ def test_a_film_shows_only_when_the_country_is_finished_and_all_in_it(last, toda
 
 def test_a_film_is_due_the_day_after_we_leave_until_it_is_finished():
     due = lambda f, today: [s["cc"] for s in films.due(f, STOPS, LEGS, today)]  # noqa: E731
-    assert due({}, "2026-12-28") == []
-    assert due({"vn": film("2026-12-23")}, "2026-12-29") == ["vn"]
-    assert due({"vn": film("2026-12-28")}, "2026-12-29") == []
-    assert due({"vn": film("2026-12-28")}, "2027-01-04") == ["kh"]
+    assert due({}, "2099-12-28") == []
+    assert due({"vn": film("2099-12-23")}, "2099-12-29") == ["vn"]
+    assert due({"vn": film("2099-12-28")}, "2099-12-29") == []
+    assert due({"vn": film("2099-12-28")}, "2100-01-04") == ["kh"]
 
 
 def test_the_trial_on_file_stays_off_the_real_page():
@@ -189,4 +189,4 @@ def test_the_trial_on_file_stays_off_the_real_page():
     vn = {"vn": FILMS["vn"]}
     stay = next(s for s in films.stays(route, legs) if s["cc"] == "vn")
     if vn["vn"]["days"][1] < stay["leave"]:
-        assert not films.on_page(vn, route, {"vn": 1}, legs, "2027-06-01", preview=False)
+        assert not films.on_page(vn, route, {"vn": 1}, legs, "2099-06-01", preview=False)

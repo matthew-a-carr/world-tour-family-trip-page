@@ -182,6 +182,11 @@ def build_nodes(route, P, today):
             )
         )
         nodes[-1]["_cont"] = nodes[-1].get("_cont") or bool(s.get("cont"))
+    # The repo's route has days only up to tomorrow as of its last sync. If syncs were missed and today is past them,
+    # the last stop with days runs on to today, so photos still land somewhere (a stop we may have left, not nowhere).
+    dated = [n for n in nodes if "last" in n and n["kind"] != "start"]
+    if dated and dated[-1]["last"] < today and len(dated) < len(nodes) - 1:
+        dated[-1]["last"], dated[-1]["_cont"] = today, True
     # DAYS, not nights (Matt 8 Dec): a place shows from its first day to the day we leave = last night + 1.
     # A stop that runs past tomorrow (cont) has no public leaving day yet.
     for n in nodes:
@@ -370,6 +375,9 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     v1080 = set(json.loads((REPO / "media-1080.json").read_text())) if (REPO / "media-1080.json").exists() else set()
     nodes = build_nodes(route, P, today)
     assign_photos(nodes, photos, today, hq, v1080)
+    lost = sum(on_page(p, today) for p in photos) - sum(len(n["photos"]) for n in nodes)
+    if lost:
+        sys.exit(f"PHOTO CHECK failed: {lost} photo(s) for the page belong to no stop")
     add_km(nodes, _load("trail.json", {}))
     for n in nodes:
         w = {}

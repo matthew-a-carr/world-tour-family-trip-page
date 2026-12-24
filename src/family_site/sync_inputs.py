@@ -75,6 +75,7 @@ def transport(how: str) -> str:
 
 
 TRANSIT = ("Night train", "Night bus")
+MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 
 
 def cut_day(now: dt.datetime | None = None) -> str:
@@ -107,16 +108,46 @@ def sanitise_route(route: dict, cut: str | None = None) -> dict:
             out["m"] = (first or s["m"])[:7]
         else:
             out["first"], out["last"] = first, min(s["last"], cut)
-            if s["last"] > cut or s.get("cont"):
+            if s["last"] >= cut or s.get("cont"):  # last night tomorrow: the day we leave is after tomorrow
                 out["cont"] = True
         stops.append(out)
     return {"stops": stops}
 
 
+_MON = (
+    r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?"
+    r"|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+)
+_ISO = re.compile(r"(?<!\d)(20\d\d)[-/.]([01]\d)[-/.]([0-3]\d)(?!\d)")
+_DM = re.compile(
+    r"(?<![\d.])([0-3]?\d)(?:st|nd|rd|th)?[ \t]+" + _MON + r"\.?(?![a-z])(?:,?[ \t]+(20\d\d)(?!\d))?", re.I
+)
+_MD = re.compile(
+    r"(?<![a-z])" + _MON + r"\.?[ \t]+([0-3]?\d)(?:st|nd|rd|th)?(?![\d:])(?:,?[ \t]+(20\d\d)(?!\d))?", re.I
+)
+
+
+def days_named(text: str, today: dt.date | None = None) -> set[str]:
+    """Every day named in some text, as YYYY-MM-DD: "2099-01-12" (also with / or . and in timestamps), "12 Jan 2099",
+    "Jan 12, 2099", and a day and month with no year (taken as the nearest such day to today)."""
+    today = today or (dt.datetime.now(dt.UTC) + dt.timedelta(hours=7)).date()
+    out = {f"{y}-{m}-{d}" for y, m, d in _ISO.findall(text)}
+    named = [(d, mo, y) for d, mo, y in _DM.findall(text)] + [(d, mo, y) for mo, d, y in _MD.findall(text)]
+    for d, mo, y in named:
+        m, d = MONTHS.index(mo[:3].lower()) + 1, int(d)
+        if not 1 <= d <= 31:
+            continue
+        if not y:
+            y = min((today.year - 1, today.year, today.year + 1), key=lambda Y: abs(dt.date(Y, m, min(d, 28)) - today))
+        out.add(f"{int(y):04d}-{m:02d}-{d:02d}")
+    return out
+
+
 def dated_ahead(text: str, cut: str | None = None) -> list[str]:
-    """Exact days after `cut` (default: tomorrow, Vietnam time) in some text: what must never be public."""
+    """Days after `cut` (default: tomorrow, Vietnam time) named in some text: what must never be public. Years from
+    2090 on are made up (tests use them) and don't count."""
     cut = cut or cut_day()
-    return sorted({d for d in re.findall(r"\b20\d\d-[01]\d-[0-3]\d\b", text) if d > cut})
+    return sorted(d for d in days_named(text) if cut < d < "2090")
 
 
 def days(cut: str | None = None) -> dict:
