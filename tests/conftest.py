@@ -9,7 +9,7 @@ def no_weather(monkeypatch):
     real = urllib.request.urlopen
 
     def urlopen(url, *a, **k):
-        if "open-meteo.com" in getattr(url, "full_url", url):
+        if getattr(url, "full_url", url).startswith("https://api.open-meteo.com/"):
             raise OSError("no weather in tests")
         return real(url, *a, **k)
 
