@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = sorted([*ROOT.glob(".github/workflows/*.yml"), *ROOT.glob(".github/actions/*/action.yml")])
+FILES = sorted([*ROOT.glob(".github/workflows/*.y*ml"), *ROOT.glob(".github/actions/*/action.y*ml")])
 USES = re.compile(r"^\s*(?:- )?uses:\s*(\S+)(.*)$")
 PINNED = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
 VERSION = re.compile(r"^\s*# v\d+\.\d+\.\d+$")
@@ -58,6 +58,8 @@ def _token_places(text):
             job, step = m.group(1), ""
         elif m := re.match(r"      - (.*)", line):
             step = m.group(1)
+        elif re.match(r"    \w", line):  # a key of the job itself, which may also come after its steps
+            step = ""
         if "secrets.CLOUDFLARE_API_TOKEN" in line:
             yield job, step
 
