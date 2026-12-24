@@ -7,6 +7,7 @@ empty or of the wrong type. Run nightly by .github/workflows/photo-check.yml; no
 
 import argparse
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -15,6 +16,7 @@ from family_site import live, photolist
 
 SITE = "https://world-tour.matthewcarr.dev"
 UA = "family-site-photo-check/1"
+RETRY_S = 5
 
 
 def wanted(photos: list[dict], clips: dict[str, str]) -> list[tuple[str, str, str]]:
@@ -69,9 +71,11 @@ def main() -> None:
 
     def one(item):
         k, kind, label = item
-        why = problem(head(args.site, k), kind)
-        if why and why.startswith("HTTP 0"):  # a dropped connection: ask once more before calling it missing
-            why = problem(head(args.site, k), kind)
+        got = head(args.site, k)
+        if got[0] == 0 or got[0] >= 500:  # a dropped connection or a server hiccup: ask again before calling it missing
+            time.sleep(RETRY_S)
+            got = head(args.site, k)
+        why = problem(got, kind)
         return (k, kind, label, why) if why else None
 
     with ThreadPoolExecutor(args.workers) as pool:

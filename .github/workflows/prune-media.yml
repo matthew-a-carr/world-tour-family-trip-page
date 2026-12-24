@@ -40,4 +40,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CONFIRM_PRUNE: ${{ inputs.confirm_prune }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: uv run --no-sync prune-media $DRY_RUN | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          uv run --no-sync prune-media $DRY_RUN | tee -a "$GITHUB_STEP_SUMMARY"
