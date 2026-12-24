@@ -1,10 +1,14 @@
 """Delete preview deployments whose branch is gone (run by .github/workflows/prune-previews.yml).
 
-    uv run prune-previews [--dry-run]
+    uv run prune-previews [--dry-run] [--older-than-live]
 
 Cloudflare keeps every preview online at its own address after the branch is merged and deleted, still showing the page
 and photos as they were. A preview goes when its branch is no longer on origin; every preview of a branch that still
 exists stays. Live deployments are never touched: they are what a rollback goes back to.
+
+--older-than-live (Matt, 24 Dec 2026, security review: old copies showed exact days still to come) also deletes every
+deployment, live or preview, made before the one serving the site now, which always stays. There is then no rollback
+to an older copy, and old addresses stop working.
 
 Prints counts only: no preview addresses and no names of deleted branches (the Actions log is public).
 """
@@ -35,17 +39,37 @@ def call(method: str, path: str) -> dict:
     return body
 
 
-def list_previews() -> list[dict]:
-    """Every preview deployment: {id, env, branch}."""
+def list_previews(env: str = "preview") -> list[dict]:
+    """Every deployment of one environment: {id, env, branch, made}."""
     out, page = [], 1
     while True:
-        batch = call("GET", f"?env=preview&per_page={PER_PAGE}&page={page}")["result"]
+        batch = call("GET", f"?env={env}&per_page={PER_PAGE}&page={page}")["result"]
         for d in batch:
             branch = ((d.get("deployment_trigger") or {}).get("metadata") or {}).get("branch") or ""
-            out.append({"id": d["id"], "env": d.get("environment"), "branch": branch})
+            out.append({"id": d["id"], "env": d.get("environment"), "branch": branch, "made": d.get("created_on", "")})
         if len(batch) < PER_PAGE:
             return out
         page += 1
+
+
+def live() -> dict:
+    """The deployment serving the site now: {id, made}."""
+    token, acct = os.environ["CLOUDFLARE_API_TOKEN"], os.environ["CLOUDFLARE_ACCOUNT_ID"]
+    url = f"{API}/accounts/{acct}/pages/projects/{PROJECT}"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        body = json.load(r)
+    d = (body.get("result") or {}).get("canonical_deployment") or {}
+    if not body.get("success") or not d.get("id") or not d.get("created_on"):
+        raise RuntimeError("could not tell which deployment is live: not deleting old ones")
+    return {"id": d["id"], "made": d["created_on"]}
+
+
+def older(deployments: list[dict], now_live: dict) -> list[dict]:
+    """Every deployment made before the live one; never the live one, never one with no time."""
+    if now_live["id"] not in {d["id"] for d in deployments}:
+        raise RuntimeError("the live deployment is not in the list: not trusting it")
+    return [d for d in deployments if d["id"] != now_live["id"] and d["made"] and d["made"] < now_live["made"]]
 
 
 def live_branches() -> set[str]:
@@ -75,6 +99,7 @@ def delete(deployment_id: str) -> bool:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="count what would be deleted; change nothing")
+    ap.add_argument("--older-than-live", action="store_true", help="also every deployment older than the live one")
     args = ap.parse_args()
 
     # Deployments first, branches second: a branch pushed in between is then seen as existing, so its preview stays.
@@ -83,8 +108,21 @@ def main() -> None:
     due = plan(previews, branches)
     gone = {d["branch"] for d in due}
     print(f"{len(previews)} previews; {len(due)} to delete from {len(gone)} branches that are gone.")
-    for b in sorted({d["branch"] for d in previews} & branches):
-        print(f"  keeping {sum(d['branch'] == b for d in previews)} of {b}")
+    if args.older_than_live:
+        now_live = live()
+        prod = list_previews("production")
+        old = older(prod + previews, now_live)
+        ids = {d["id"] for d in due}
+        due += [d for d in old if d["id"] not in ids]
+        print(
+            f"{len(prod)} live deployments; keeping the one serving the site, deleting "
+            f"{sum(d['env'] == 'production' for d in old)} older ones and "
+            f"{sum(d['env'] == 'preview' and d['id'] not in ids for d in old)} more previews made before it."
+        )
+        assert now_live["id"] not in {d["id"] for d in due}
+    kept = [d for d in previews if d["id"] not in {x["id"] for x in due}]
+    for b in sorted({d["branch"] for d in kept} & branches):
+        print(f"  keeping {sum(d['branch'] == b for d in kept)} of {b}")
     if args.dry_run:
         print("Dry run: nothing deleted.")
         return
@@ -92,7 +130,7 @@ def main() -> None:
         done = sum(pool.map(delete, [d["id"] for d in due]))
     print(f"Deleted {done} of {len(due)}.")
     if done < len(due):
-        sys.exit("Some previews are still online: run it again.")
+        sys.exit("Some deployments are still online: run it again.")
 
 
 if __name__ == "__main__":

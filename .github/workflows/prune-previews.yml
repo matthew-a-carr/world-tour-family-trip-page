@@ -1,11 +1,23 @@
 name: Prune previews
-# By hand: delete the preview deployments of branches that are gone (uv run prune-previews). Previews of branches that
-# still exist and all live deployments stay. Prints counts only.
+# Daily (Matt, 24 Dec 2026), and by hand. First deletes stale branches (uv run prune-branches: pull request closed
+# and no commit for 7 days; never main), then the preview deployments of branches that are gone (uv run
+# prune-previews). Previews of branches that still exist and all live deployments stay, unless "older than live" is
+# ticked by hand: then every deployment made before the one serving the site goes too. Prints counts only.
 on:
+  schedule:
+    - cron: '23 21 * * *'  # 04:23 ICT, after prune-media; a scheduled run is a real run
   workflow_dispatch:
     inputs:
       dry_run:
         description: Count what would be deleted, change nothing
+        type: boolean
+        default: true
+      older_than_live:
+        description: Also delete every deployment older than the live one (no rollback to them afterwards)
+        type: boolean
+        default: false
+      branches:
+        description: Also delete stale branches first
         type: boolean
         default: true
 permissions:
@@ -15,7 +27,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  branches:
+    if: github.event_name == 'schedule' || inputs.branches
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # delete branches; the ruleset still protects main
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --no-dev
+      - name: Delete stale branches
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          set -o pipefail
+          uv run --no-sync prune-branches $DRY_RUN | tee -a "$GITHUB_STEP_SUMMARY"
+
   prune:
+    needs: branches
+    if: ${{ !cancelled() && needs.branches.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -28,6 +61,7 @@ jobs:
       - name: Delete previews of branches that are gone
         env:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          OLDER: ${{ inputs.older_than_live && '--older-than-live' || '' }}
         run: |
           set -o pipefail
-          uv run --no-sync prune-previews $DRY_RUN | tee -a "$GITHUB_STEP_SUMMARY"
+          uv run --no-sync prune-previews $DRY_RUN $OLDER | tee -a "$GITHUB_STEP_SUMMARY"

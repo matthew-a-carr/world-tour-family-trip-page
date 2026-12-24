@@ -82,8 +82,15 @@ Check afterwards, signed out: a preview link asks for an email address; `https:/
 straight away with photos, on a laptop and from the iPhone home screen. Anything that opens previews without a person
 (a Claude session, say) then needs a service token.
 
-**Old previews:** Actions → *Prune previews* deletes the previews of branches that are gone. It starts as a dry run;
-untick it to delete. Live deployments are never touched.
+**Old branches and previews:** Actions → *Prune previews* runs every day at 04:23 ICT (Matt, 24 Dec 2026). It first
+deletes stale branches: not `main`, a pull request that is closed (merged or not) and none open, and no commit for 7
+days (it stops without deleting if more than 10 are stale). A branch that never had a pull request is kept and counted,
+since it could not be brought back. Then it deletes the previews of branches that are gone. A deleted branch can be
+brought back with *Restore branch* on its pull request page; give it a new commit or an open pull request that day, or
+the next run deletes it again. Run by hand, it starts as a dry run; untick it to delete. Live deployments are never touched, unless *older than live* is ticked: then every deployment
+(live or preview) made before the one serving the site is deleted too, so old copies at their own addresses stop
+working. The one serving the site always stays; afterwards there is no rollback to an older copy. Used once on 24 Dec
+2026, when old copies still showed exact days still to come (Matt's call in the security review).
 
 ## Local test
 ```
