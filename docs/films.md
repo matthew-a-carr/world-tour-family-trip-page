@@ -1,7 +1,7 @@
 # Country films
 
 When we leave a country, its film goes in the timeline, on a card right above that country's newest stop. One tap plays
-it full screen with sound. It is a finished video, about two and a half minutes long, one per language, so an iPhone plays it like
+it full screen with sound. It is a finished video, about three minutes long, one per language, so an iPhone plays it like
 any other video: the song is inside it, nothing has to be assembled on the phone, and the silent switch doesn't mute it.
 
 | Piece | Where |
@@ -32,7 +32,7 @@ publish this"). For every country:
 4. When he says go, it is merged through a pull request. That is the only way a film reaches the real page.
 
 Vietnam's film in `films.json` is the trial the look and the song were agreed on. When we have left, it is made again from the start:
-all the photos looked at afresh, with Christmas and Ben Tre in it, `days` to the day we left, and the numbers and facts
+all the photos looked at afresh, with Christmas Day and Ben Tre in it, `days` to the day we left, and the numbers and facts
 brought up to date.
 
 ## The look
