@@ -107,7 +107,7 @@ class Film:
     def seen(self, m) -> list[tuple[str, np.ndarray]]:
         ks = [m.spec["from"]]
         ks += [k for s in self.legs(m) for k in (*s.spec.get("via", []), s.spec["to"])]
-        close = m.spec.get("close")  # small places are named only on a close-up map
+        close = m.spec.get("close", 0) > 40  # small places are named only on a close-up map
         return [(k, self.town(k)) for k in dict.fromkeys(ks) if close or not self.towns[k].get("minor")]
 
     def line(self, a: str, b: str, by: str) -> np.ndarray:

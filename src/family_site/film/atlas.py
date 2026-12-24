@@ -14,6 +14,7 @@ from family_site.film import look
 from family_site.film.look import BOIL, INK, RED, H, W
 from family_site.paths import DATA
 
+CLOSE, RIVER = 100, 0.028  # pixels per map unit from which a map is a close-up; how wide its rivers are (map units)
 HEADING = {"plane": -42.0, "aeroplane": -12.0}  # which way each doodle points as drawn (degrees, clockwise)
 L0 = 155.0  # the page map's middle longitude (template.html, proj)
 SEA, LAND, HERE = (226, 228, 208), (222, 238, 244), (158, 206, 240)  # BGR
@@ -35,6 +36,43 @@ def countries() -> list[tuple[str, np.ndarray]]:
             p = np.array([[float(v) for v in q.split(",")] for q in re.findall(r"-?[\d.]+,-?[\d.]+", sub)])
             if len(p) > 2:
                 res.append((c[0], p))
+    return res
+
+
+@lru_cache(1)
+def shapes() -> dict[str, list[tuple[str, np.ndarray]]]:
+    """Detailed islands, coasts and rivers, for close-ups where the page's coastline is too coarse."""
+    d = json.loads((DATA / "film-shapes.json").read_text())
+    return {
+        k: [(x.get("cc", ""), np.array([proj(*p) for p in x["line"]])) for x in d[k]]
+        for k in ("land", "coast", "water")
+    }
+
+
+def splice(land: np.ndarray, coast: np.ndarray) -> np.ndarray:
+    """An outline with one stretch of its coast (the short way round) swapped for a detailed one."""
+    i, j = (int(np.argmin(np.hypot(*(land - end).T))) for end in (coast[0], coast[-1]))
+    if i > j:
+        i, j, coast = j, i, coast[::-1]
+    if j - i <= len(land) / 2:
+        return np.vstack([land[:i], coast, land[j + 1 :]])
+    return np.vstack([land[i + 1 : j], coast[::-1]])
+
+
+@lru_cache(1)
+def close_up() -> list[tuple[str, np.ndarray]]:
+    """The countries with the detailed islands and coasts in place of the coarse ones."""
+    new = shapes()
+    middles = [[float(v) for v in p.mean(0)] for _, p in new["land"]]
+    main = {cc: max(outline(cc), key=len) for cc, _ in new["coast"]}
+    res = list(new["land"])
+    for c, p in countries():
+        if p is main.get(c):
+            for cc, line in new["coast"]:
+                p = splice(p, line) if cc == c else p
+        elif any(cv2.pointPolygonTest(p.astype("f4"), m, False) > 0 for m in middles):
+            continue
+        res.append((c, p))
     return res
 
 
@@ -92,7 +130,8 @@ def ground(v: View, cc: str, n: int, fill=HERE) -> np.ndarray:
     img = cv2.multiply(tone, np.full_like(tone, SEA), scale=1 / 240)
     k = n // BOIL % 3
     here = []
-    for c, p in countries():
+    close = v.s > CLOSE
+    for c, p in close_up() if close else countries():
         q = v.px(p)
         if q[:, 0].max() < 0 or q[:, 1].max() < 0 or q[:, 0].min() > W or q[:, 1].min() > H:
             continue
@@ -105,6 +144,10 @@ def ground(v: View, cc: str, n: int, fill=HERE) -> np.ndarray:
     for q in here:
         cv2.fillPoly(img, [look.fixed(q)], fill, cv2.LINE_AA, 4)
         cv2.polylines(img, [look.fixed(q)], True, INK, 4, cv2.LINE_AA, 4)
+    for _, p in shapes()["water"] if close else []:
+        q, wide = [look.fixed(v.px(p))], max(5, round(RIVER * v.s))
+        cv2.polylines(img, q, False, INK, wide + 6, cv2.LINE_AA, 4)
+        cv2.polylines(img, q, False, SEA, wide, cv2.LINE_AA, 4)
     return img
 
 
