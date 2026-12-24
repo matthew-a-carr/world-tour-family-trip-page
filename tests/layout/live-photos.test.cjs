@@ -43,6 +43,10 @@ async function page(b, srv, dev) {
   await p.goto(`http://localhost:${srv.address().port}/`);
   await p.addStyleTag({ content: '.a2c{display:none!important}' });
   p.ctx = ctx;
+  // SLOW=8 runs the page as on a machine 8 times slower (how the late clip start was found, 24 Dec 2026)
+  if (process.env.SLOW) await (await ctx.newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW });
+  // was the clip still showing just after the page handled the finger lifting? (a clip that runs to its end stops by itself)
+  await p.evaluate(() => document.addEventListener('touchend', () => { window.__onAfterRelease = !!document.querySelector('.sl .lvv.on'); }));
   return p;
 }
 
@@ -58,6 +62,11 @@ const state = (p, id) => p.evaluate((id) => {
   const f = document.querySelector('#' + id + ' .sl'), v = f.querySelector('.lvv');
   return { on: !!(v && v.classList.contains('on')), viewer: document.getElementById('vw').classList.contains('on') };
 }, id);
+
+// Wait for the clip itself, never a fixed time: on a busy CI machine it starts 1 to 2.5 s after the press, not 0.5 s
+// (24 Dec 2026: a check after 900 ms failed now and then).
+const WAIT = 15000;
+const turns = (p, id, on) => p.waitForFunction(([id, on]) => !!document.querySelector('#' + id + ' .sl .lvv.on') === on, [id, on], { timeout: WAIT }).then(() => true, () => false);
 
 test('there are Live Photos on the page', () => {
   assert.ok(KEYS.size > 0, 'no photo has a Live Photo clip (familymap/live.json)');
@@ -111,22 +120,26 @@ test('press and hold plays the clip; a hold never opens the full-screen view', {
     const x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
     const touch = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
     // hold: plays while held, stops on release, no viewer
-    await touch('touchStart'); await p.waitForTimeout(900);
-    assert.strictEqual((await state(p, id)).on, true, 'holding the photo did not play the clip');
+    await touch('touchStart');
+    assert.ok(await turns(p, id, true), 'holding the photo did not play the clip');
     await touch('touchEnd'); await p.waitForTimeout(900);
-    let s = await state(p, id);
-    assert.strictEqual(s.on, false, 'clip kept playing after letting go');
+    assert.strictEqual(await p.evaluate(() => window.__onAfterRelease), false, 'clip kept playing after letting go');
+    const s = await state(p, id);
+    assert.strictEqual(s.on, false, 'clip started again after letting go');
     assert.strictEqual(s.viewer, false, 'letting go of a hold opened the full-screen view');
     // hold longer than the 2 s clip: still no viewer on release
-    await touch('touchStart'); await p.waitForTimeout(2800); await touch('touchEnd'); await p.waitForTimeout(900);
+    await touch('touchStart');
+    assert.ok(await turns(p, id, true), 'a second hold did not play the clip');
+    assert.ok(await turns(p, id, false), 'clip did not hand back to the photo while still held');
+    await touch('touchEnd'); await p.waitForTimeout(900);
     assert.strictEqual((await state(p, id)).viewer, false, 'a hold longer than the clip opened the full-screen view');
     // tapping the badge plays once
-    await p.tap('#' + id + ' .sl .live'); await p.waitForTimeout(700);
-    assert.strictEqual((await state(p, id)).on, true, 'tapping LIVE did not play');
-    await p.waitForTimeout(2500);
-    assert.strictEqual((await state(p, id)).on, false, 'clip did not hand back to the photo at the end');
+    await p.tap('#' + id + ' .sl .live');
+    assert.ok(await turns(p, id, true), 'tapping LIVE did not play');
+    assert.ok(await turns(p, id, false), 'clip did not hand back to the photo at the end');
     // a quick tap still opens the full-screen view, which plays the Live Photo on arrival and shows its badge
-    await p.tap('#' + id + ' .sl', { position: { x: bb.width / 2, y: bb.height / 2 } }); await p.waitForTimeout(1300);
+    await p.tap('#' + id + ' .sl', { position: { x: bb.width / 2, y: bb.height / 2 } });
+    await p.waitForFunction(() => document.querySelector('#vw.on .lvv.on'), null, { timeout: WAIT }).catch(() => {});
     const v = await p.evaluate(() => {
       const vw = document.getElementById('vw'), car = vw.querySelector('.vcar');
       const f = car.children[Math.round(car.scrollLeft / car.clientWidth)], c = f && f.querySelector('.lvv');
@@ -155,18 +168,16 @@ test('many Live Photos in a row all play, with one shared player', { skip: !CLIP
       const bb = await p.locator('#' + id + ' .sl').first().boundingBox();
       const pt = [{ x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 }];
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt });
-      await p.waitForTimeout(900);
-      const s = await state(p, id);
-      if (!s.on) bad.push(`Live Photo ${i + 1} did not play`);
+      if (!await turns(p, id, true)) bad.push(`Live Photo ${i + 1} did not play`);
       // the 2nd, 4th… are let go early (mid-clip), the others play to the end
-      await p.waitForTimeout(i % 2 ? 0 : 1800);
+      if (i % 2 === 0 && !await turns(p, id, false)) bad.push(`Live Photo ${i + 1} did not hand back to the photo`);
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await p.waitForTimeout(250);
       const n = await p.evaluate(() => document.querySelectorAll('video.lvv').length);
       if (n > 1) bad.push(`${n} clip players on the page after Live Photo ${i + 1}`);
       if ((await state(p, id)).viewer) bad.push(`Live Photo ${i + 1} opened the full-screen view`);
     }
-    await p.waitForTimeout(800);
+    await p.waitForFunction(() => !document.querySelector('video.lvv')?.getAttribute('src'), null, { timeout: WAIT }).catch(() => {});
     const left = await p.evaluate(() => { const v = document.querySelector('video.lvv'); return v ? (v.getAttribute('src') || '') : ''; });
     if (left) bad.push('the clip stayed loaded after it finished');
     if (p.errs.length) bad.push('page error ' + p.errs[0]);
@@ -181,8 +192,8 @@ test('laptop: hovering LIVE plays; real video posts still autoplay', { skip: !CL
     const p = await page(b, srv, { viewport: { width: 1280, height: 800 } });
     const id = await firstLive(p);
     await p.waitForTimeout(800);
-    await p.hover('#' + id + ' .sl .live'); await p.waitForTimeout(900);
-    assert.strictEqual((await state(p, id)).on, true, 'hovering LIVE did not play');
+    await p.hover('#' + id + ' .sl .live');
+    assert.ok(await turns(p, id, true), 'hovering LIVE did not play');
     await p.mouse.move(2, 2); await p.waitForTimeout(800);
     assert.strictEqual((await state(p, id)).on, false, 'moving off LIVE did not stop it');
     // the Live Photo clip <video> must never count as a video post
