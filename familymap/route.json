@@ -4,424 +4,388 @@
    "key": "hanoi-1",
    "leg": "Vietnam",
    "place": "Hanoi",
-   "first": "2026-12-02",
-   "last": "2026-12-03",
    "firm": "fixed",
-   "how": "✈"
+   "how": "✈",
+   "first": "2026-12-02",
+   "last": "2026-12-03"
   },
   {
    "key": "ha-giang",
    "leg": "Vietnam",
    "place": "Ha Giang",
-   "first": "2026-12-04",
-   "last": "2026-12-06",
    "firm": "fixed",
-   "how": "🚌"
+   "how": "🚌",
+   "first": "2026-12-04",
+   "last": "2026-12-06"
   },
   {
    "key": "hanoi-2",
    "leg": "Vietnam",
    "place": "Hanoi",
-   "first": "2026-12-07",
-   "last": "2026-12-07",
    "firm": "fixed",
-   "how": "🚐"
+   "how": "🚐",
+   "first": "2026-12-07",
+   "last": "2026-12-07"
   },
   {
-   "key": "sleeper-se1",
+   "key": "night-train-1",
    "leg": "Vietnam",
    "place": "Night train",
-   "first": "2026-12-08",
-   "last": "2026-12-08",
    "firm": "fixed",
-   "how": "🚆"
+   "how": "🚆",
+   "first": "2026-12-08",
+   "last": "2026-12-08"
   },
   {
    "key": "da-nang",
    "leg": "Vietnam",
    "place": "Da Nang",
-   "first": "2026-12-09",
-   "last": "2026-12-11",
    "firm": "fixed",
-   "how": "🚆"
+   "how": "🚆",
+   "first": "2026-12-09",
+   "last": "2026-12-11"
   },
   {
-   "key": "sleeper-bus-saigon",
+   "key": "night-bus-1",
    "leg": "Vietnam",
    "place": "Night bus",
-   "first": "2026-12-12",
-   "last": "2026-12-12",
    "firm": "fixed",
-   "how": "🚌"
+   "how": "🚌",
+   "first": "2026-12-12",
+   "last": "2026-12-12"
   },
   {
    "key": "saigon-1",
    "leg": "Vietnam",
    "place": "Saigon",
-   "first": "2026-12-13",
-   "last": "2026-12-13",
    "firm": "fixed",
-   "how": "🚌"
+   "how": "🚌",
+   "first": "2026-12-13",
+   "last": "2026-12-13"
   },
   {
    "key": "phu-quoc",
    "leg": "Vietnam",
    "place": "Phu Quoc",
-   "first": "2026-12-14",
-   "last": "2026-12-19",
    "firm": "fixed",
-   "how": "✈"
+   "how": "✈",
+   "first": "2026-12-14",
+   "last": "2026-12-19"
   },
   {
    "key": "saigon-2",
    "leg": "Vietnam",
    "place": "Saigon",
-   "first": "2026-12-20",
-   "last": "2026-12-24",
    "firm": "fixed",
-   "how": "✈"
+   "how": "✈",
+   "first": "2026-12-20",
+   "last": "2026-12-24"
   },
   {
    "key": "ben-tre",
    "leg": "Vietnam",
    "place": "Ben Tre",
-   "first": "2026-12-25",
-   "last": "2026-12-26",
    "firm": "fixed",
-   "how": "🚗"
+   "how": "🚗",
+   "first": "2026-12-25",
+   "last": "2026-12-25",
+   "cont": true
   },
   {
    "key": "saigon-3",
    "leg": "Vietnam",
    "place": "Saigon",
-   "first": "2026-12-27",
-   "last": "2026-12-27",
    "firm": "fixed",
-   "how": "🚗"
+   "how": "🚗",
+   "m": "2026-12"
   },
   {
    "key": "phnom-penh",
    "leg": "Cambodia",
    "place": "Phnom Penh",
-   "first": "2026-12-28",
-   "last": "2026-12-30",
    "firm": "fixed",
-   "how": "🚌"
+   "how": "🚌",
+   "m": "2026-12"
   },
   {
    "key": "siem-reap",
    "leg": "Cambodia",
    "place": "Siem Reap",
-   "first": "2026-12-31",
-   "last": "2027-01-02",
    "firm": "fixed",
-   "how": "🚌"
+   "how": "🚌",
+   "m": "2026-12"
   },
   {
    "key": "don-det",
    "leg": "Laos",
    "place": "Don Det",
-   "first": "2027-01-03",
-   "last": "2027-01-05",
    "firm": "fixed",
-   "how": "🚐"
+   "how": "🚐",
+   "m": "2027-01"
   },
   {
-   "key": "sleeper-bus-vientiane",
+   "key": "night-bus-2",
    "leg": "Laos",
    "place": "Night bus",
-   "first": "2027-01-06",
-   "last": "2027-01-06",
    "firm": "fixed",
-   "how": "🚐🚌"
+   "how": "🚐🚌",
+   "m": "2027-01"
   },
   {
    "key": "luang-prabang",
    "leg": "Laos",
    "place": "Luang Prabang",
-   "first": "2027-01-07",
-   "last": "2027-01-08",
    "firm": "fixed",
-   "how": "🚆"
+   "how": "🚆",
+   "m": "2027-01"
   },
   {
    "key": "vang-vieng",
    "leg": "Laos",
    "place": "Vang Vieng",
-   "first": "2027-01-09",
-   "last": "2027-01-10",
    "firm": "fixed",
-   "how": "🚆"
+   "how": "🚆",
+   "m": "2027-01"
   },
   {
-   "key": "sleeper-134",
+   "key": "night-train-2",
    "leg": "Laos",
    "place": "Night train",
-   "first": "2027-01-11",
-   "last": "2027-01-11",
    "firm": "fixed",
-   "how": "🚐🚆"
+   "how": "🚐🚆",
+   "m": "2027-01"
   },
   {
    "key": "bangkok",
    "leg": "Thailand",
    "place": "Bangkok",
-   "first": "2027-01-12",
-   "last": "2027-01-14",
    "firm": "fixed",
-   "how": "🚆"
+   "how": "🚆",
+   "m": "2027-01"
   },
   {
    "key": "chiang-mai",
    "leg": "Thailand",
    "place": "Chiang Mai",
-   "first": "2027-01-15",
-   "last": "2027-01-19",
    "firm": "fixed",
-   "how": "🚌"
+   "how": "🚌",
+   "m": "2027-01"
   },
   {
    "key": "pai",
    "leg": "Thailand",
    "place": "Pai",
-   "first": "2027-01-20",
-   "last": "2027-01-23",
    "firm": "planned",
-   "how": "🚐"
+   "how": "🚐",
+   "m": "2027-01"
   },
   {
-   "key": "sleeper-10",
+   "key": "night-train-3",
    "leg": "Thailand",
    "place": "Night train",
-   "first": "2027-01-24",
-   "last": "2027-01-24",
    "firm": "planned",
-   "how": "🚐🚆"
+   "how": "🚐🚆",
+   "m": "2027-01"
   },
   {
    "key": "bangkok-2",
    "leg": "Thailand",
    "place": "Bangkok",
-   "first": "2027-01-25",
-   "last": "2027-01-26",
    "firm": "planned",
-   "how": "🚆"
+   "how": "🚆",
+   "m": "2027-01"
   },
   {
-   "key": "sleeper-85",
+   "key": "night-train-4",
    "leg": "Thailand",
    "place": "Night train",
-   "first": "2027-01-27",
-   "last": "2027-01-27",
    "firm": "planned",
-   "how": "🚆"
+   "how": "🚆",
+   "m": "2027-01"
   },
   {
    "key": "koh-samui",
    "leg": "Thailand",
    "place": "Koh Samui",
-   "first": "2027-01-28",
-   "last": "2027-01-31",
    "firm": "planned",
-   "how": "⛴"
+   "how": "⛴",
+   "m": "2027-01"
   },
   {
    "key": "krabi",
    "leg": "Thailand",
    "place": "Krabi (Ao Nang)",
-   "first": "2027-02-01",
-   "last": "2027-02-04",
    "firm": "planned",
-   "how": "⛴"
+   "how": "⛴",
+   "m": "2027-02"
   },
   {
    "key": "koh-lipe",
    "leg": "Thailand",
    "place": "Koh Lipe",
-   "first": "2027-02-05",
-   "last": "2027-02-08",
    "firm": "planned",
-   "how": "⛴"
+   "how": "⛴",
+   "m": "2027-02"
   },
   {
    "key": "malaysia",
    "leg": "Malaysia",
    "place": "Malaysia",
-   "first": "2027-02-09",
-   "last": "2027-03-05",
    "firm": "rough",
-   "how": "⛴"
+   "how": "⛴",
+   "m": "2027-02"
   },
   {
    "key": "singapore",
    "leg": "Singapore",
    "place": "Singapore",
-   "first": "2027-03-06",
-   "last": "2027-03-08",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-03"
   },
   {
    "key": "sri-lanka",
    "leg": "Sri Lanka",
    "place": "Sri Lanka",
-   "first": "2027-03-09",
-   "last": "2027-03-23",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-03"
   },
   {
    "key": "dubai",
    "leg": "Dubai",
    "place": "Dubai",
-   "first": "2027-03-24",
-   "last": "2027-03-27",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-03"
   },
   {
    "key": "japan",
    "leg": "Japan",
    "place": "Japan",
-   "first": "2027-03-28",
-   "last": "2027-04-16",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-03"
   },
   {
    "key": "south-korea",
    "leg": "South Korea",
    "place": "South Korea",
-   "first": "2027-04-17",
-   "last": "2027-04-30",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-04"
   },
   {
    "key": "philippines",
    "leg": "Philippines",
    "place": "Philippines",
-   "first": "2027-05-01",
-   "last": "2027-05-19",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-05"
   },
   {
    "key": "indonesia",
    "leg": "Indonesia",
    "place": "Indonesia",
-   "first": "2027-05-20",
-   "last": "2027-06-24",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-05"
   },
   {
    "key": "mexico",
    "leg": "Mexico",
    "place": "Mexico",
-   "first": "2027-06-25",
-   "last": "2027-07-15",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-06"
   },
   {
    "key": "guatemala",
    "leg": "Guatemala",
    "place": "Guatemala",
-   "first": "2027-07-16",
-   "last": "2027-07-29",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-07"
   },
   {
    "key": "nicaragua",
    "leg": "Nicaragua",
    "place": "Nicaragua",
-   "first": "2027-07-30",
-   "last": "2027-08-08",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-07"
   },
   {
    "key": "costa-rica",
    "leg": "Costa Rica",
    "place": "Costa Rica",
-   "first": "2027-08-09",
-   "last": "2027-08-19",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-08"
   },
   {
    "key": "colombia",
    "leg": "Colombia",
    "place": "Colombia",
-   "first": "2027-08-20",
-   "last": "2027-09-12",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-08"
   },
   {
    "key": "ecuador",
    "leg": "Ecuador",
    "place": "Ecuador",
-   "first": "2027-09-13",
-   "last": "2027-09-26",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-09"
   },
   {
    "key": "peru",
    "leg": "Peru",
    "place": "Peru",
-   "first": "2027-09-27",
-   "last": "2027-10-21",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-09"
   },
   {
    "key": "bolivia",
    "leg": "Bolivia",
    "place": "Bolivia",
-   "first": "2027-10-22",
-   "last": "2027-11-07",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-10"
   },
   {
    "key": "brazil",
    "leg": "Brazil",
    "place": "Brazil",
-   "first": "2027-11-08",
-   "last": "2027-11-21",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-11"
   },
   {
    "key": "argentina-central-chile",
    "leg": "Argentina & central Chile",
    "place": "Argentina & central Chile",
-   "first": "2027-11-22",
-   "last": "2027-12-16",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-11"
   },
   {
    "key": "patagonia",
    "leg": "Patagonia",
    "place": "Patagonia",
-   "first": "2027-12-17",
-   "last": "2028-01-05",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2027-12"
   },
   {
    "key": "australia",
    "leg": "Australia",
    "place": "Australia",
-   "first": "2028-01-06",
-   "last": "2028-01-31",
    "firm": "rough",
-   "how": ""
+   "how": "",
+   "m": "2028-01"
   }
  ]
 }

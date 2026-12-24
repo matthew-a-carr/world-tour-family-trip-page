@@ -28,3 +28,21 @@ def test_every_action_is_pinned_to_a_sha_with_its_version():
 def test_dependabot_covers_the_local_composite_actions():
     cfg = (ROOT / ".github/dependabot.yml").read_text()
     assert "/.github/actions/*" in cfg
+
+
+def test_npx_tools_run_an_exact_version():
+    """`npx --yes <tool>@4` would fetch whatever 4.x is newest, with the Cloudflare token in reach (review, 24 Dec).
+    Dependabot can't see these, so bump them by hand: the workflows, and r2.WRANGLER for the Python tools."""
+    from family_site import r2
+
+    assert re.fullmatch(r"wrangler@\d+\.\d+\.\d+", r2.WRANGLER)
+    assert r2.WRANGLER in (ROOT / ".github/actions/deploy/action.yml").read_text()
+    src = [p for p in (ROOT / "src").rglob("*.py")]
+    assert not [p for p in src if re.search(r"[\"']wrangler@", p.read_text()) and p.name != "r2.py"]
+    loose = []
+    for f in FILES:
+        for n, line in enumerate(f.read_text().splitlines(), 1):
+            for m in re.finditer(r"\b(?:npx(?: --yes)?|npm i[^@]*?)\s+(@?[\w./-]+)@([\w.^~*-]+)", line):
+                if not re.fullmatch(r"\d+\.\d+\.\d+", m.group(2)):
+                    loose.append(f"{f.relative_to(ROOT)}:{n}: {m.group(0)}")
+    assert not loose, "\n".join(loose)

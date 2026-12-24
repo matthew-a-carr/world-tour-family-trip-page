@@ -115,20 +115,20 @@ def test_day_name_follows_the_photos_not_the_plan():
 @pytest.mark.parametrize(
     ("how", "want", "mode"),
     [
-        ("🚌 Long Phuong bus Saigon → Phnom Penh, 09:30 28 Dec", "🚌", ["bus"]),
-        ("✈️ VN1827 SGN → PQC", "✈", ["flight"]),
-        ("⛴️ Boat + van to Pakse 11:00, then 🚌 night bus to Vientiane", "⛴🚌", ["boat", "bus"]),
-        ("🚍 Giant Ibis to Siem Reap", "🚌", ["bus"]),
+        ("🚌 Acme Coaches bus Atown → Btown, 09:30 on the day", "🚌", ["bus"]),
+        ("✈️ XX0000 AAA → BBB", "✈", ["flight"]),
+        ("⛴️ Boat + van to Ctown 11:00, then 🚌 night bus to Dtown", "⛴🚌", ["boat", "bus"]),
+        ("🚍 Acme Express to Etown", "🚌", ["bus"]),
         ("🚄 Fast train", "🚆", ["train"]),
         ("🛺 Tuk-tuk to the border", "🚗", ["car"]),
-        ("Bus Phnom Penh → Siem Reap, ~08:00 31 Dec", "🚌", ["bus"]),
+        ("Bus Atown → Etown, ~08:00 31 Dec 2099", "🚌", ["bus"]),
         ("Ferry then a minibus", "⛴🚐", ["boat", "van"]),
         ("Business class lounge", "", []),
         ("", "", []),
     ],
 )
 def test_route_mode_is_picked_up(how, want, mode):
-    stop = dict(key="k", leg="L", place="P", first="2026-12-28", last="2026-12-30", firm="fixed", how=how)
+    stop = dict(key="k", leg="L", place="P", first="2099-12-28", last="2099-12-30", firm="fixed", how=how)
     got = sanitise_route({"stops": [stop]})["stops"][0]["how"]
     assert got == want
     assert modes(got) == mode

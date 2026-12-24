@@ -84,6 +84,7 @@ jobs:
       - name: Privacy and size checks
         env:
           ALBUM_TOKEN: ${{ secrets.ALBUM_TOKEN }}
+          COMMITS: ${{ github.event_name == 'push' && format('{0}..{1}', github.event.before, github.sha) || '' }}  # no future days in commit messages
         run: uv run check-site
       - name: Function and Worker
         run: node --check "functions/_blob/[id].js" && node --check functions/api/push.js && node --check site/sw.js && node --check worker/src/index.js && node --test worker/watcher.test.mjs functions/push.test.mjs

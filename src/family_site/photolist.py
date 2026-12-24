@@ -49,7 +49,7 @@ def place_for(g, date: str, route: dict, places: dict) -> str | None:
     lo, hi = (d0 - dt.timedelta(days=1)).isoformat(), (d0 + dt.timedelta(days=1)).isoformat()
     ccs = {"uk"} if date <= "2026-12-02" else set()
     for s in route["stops"]:
-        if s["first"] <= hi and s["last"] >= lo:
+        if "first" in s and s["first"] <= hi and s["last"] >= lo:
             cc = places["legs"].get(s["leg"], {}).get("cc")
             if cc:
                 ccs.add(cc)

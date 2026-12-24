@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 
+from family_site import r2
 from family_site.paths import FAMILY_MAP, REPO
 
 BUCKET = "family-trip-media"
@@ -37,7 +38,7 @@ def main() -> None:
         cmd = [
             "npx",
             "--yes",
-            "wrangler@4",
+            r2.WRANGLER,
             "r2",
             "object",
             "put",

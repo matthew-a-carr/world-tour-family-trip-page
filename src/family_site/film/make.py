@@ -126,14 +126,18 @@ class Film:
         a, b = self.story["landed"], self.story["days"][1]
         days = (date.fromisoformat(b) - date.fromisoformat(a)).days
         mine = [p for p in media.photos().values() if self.story["days"][0] <= p["date"] <= b and not p.get("hide")]
-        stops = [s for s in json.loads((DATA / "route.json").read_text())["stops"] if s["last"] >= a and s["first"] < b]
+        stops = [
+            s
+            for s in json.loads((DATA / "route.json").read_text())["stops"]
+            if "first" in s and s["last"] >= a and s["first"] < b
+        ]
         legs = [x for s in self.story["scenes"] if s.get("map") and not s.get("far") for x in ways.legs(s)]
         inside = [x[:3] for x in legs if not any(self.towns[k].get("away") for k in x[:2])]
         return {
             "km": round(sum(self.km(*x) for x in inside), -2),
             "days": days + 1,
             "nights": days,
-            "places": len({s["place"] for s in stops if not s["key"].startswith("sleeper")}),
+            "places": len({s["place"] for s in stops if s["place"] not in ("Night train", "Night bus")}),
             "photos": sum(not p.get("pv") for p in mine),
             "videos": sum(bool(p.get("pv")) for p in mine),
         }

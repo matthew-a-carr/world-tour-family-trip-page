@@ -101,7 +101,7 @@ def plan(
 
 
 def delete(key: str) -> None:
-    cmd = ["npx", "--yes", "wrangler@4", "r2", "object", "delete", f"{r2.BUCKET}/{key}", "--remote"]
+    cmd = ["npx", "--yes", r2.WRANGLER, "r2", "object", "delete", f"{r2.BUCKET}/{key}", "--remote"]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
 
 

@@ -143,8 +143,27 @@ and "Whole trip") and `test_every_journey_in_the_route_has_a_mode_on_the_map`.
 
 **Stops to come show only a month** (Matt, 24 Dec 2026), booked or not: no days, no countdown, and where we are now says
 "Now" with no leaving date. `hide_dates` in `fm/build.py` takes the days out of the page's data, not just off the
-screen, and the build stops if a day still to come is left in. Places we have been keep their dates. The exact days are
-still in `familymap/route.json`, which the build needs and which is public with the repo.
+screen, and the build stops if a day still to come is left in. Places we have been keep their dates.
+
+**The repo holds no day after tomorrow either** (security review, 24 Dec 2026). `uv run sync-inputs`
+(`sanitise_route`) keeps a stop's days only up to tomorrow, Vietnam time: a stop that starts later keeps only its month
+(`"m": "2027-01"`), and the stop we're at, if its last night is tomorrow or later, keeps `last` = tomorrow and
+`cont: true` (no leaving day yet). Tomorrow, not today, so the 00:05 rebuild and the next day's album syncs still work
+without a nightly run; the 6:41 brief also re-syncs the route each morning. If syncs are missed for longer, the build
+lets the last stop with days run on to today, so photos still land on a stop, and it stops ("PHOTO CHECK") if any
+photo for the page would belong to none. `days.json` stops at tomorrow too. Night trains and buses are keyed
+`night-train-<n>` / `night-bus-<n>`, because the plan's own keys named train numbers. The full plan stays in the
+Claude project.
+
+`uv run check-site` (and a test) fail if any `familymap/*.json`, the built page, any other tracked text file (code,
+tests and docs are public too) or the messages of the commits being pushed name a day after tomorrow. It finds
+`2099-01-12` (also with `/` or `.`, and inside timestamps), `12 Jan 2099`, `Jan 12, 2099` and a bare day and month (the
+nearest such day). Tests and examples use made-up places and years from 2090 on, which never count; the few real
+days that say nothing about where we'll be (the trip's planned end in the template, Cloudflare's price change) are in
+`ALLOWED` in `check_site.py`. CI passes the push's range as `COMMITS` (a new branch: everything it adds to `main`);
+it runs after the push, so for commit messages it raises the alarm rather than stops it. Its errors never quote the
+day or key they found, because Actions logs are public. Earlier versions of `route.json` are still in the git
+history.
 
 No hotels, refs, flight/bus numbers, times, prices or third-party names; towns only once fixed/started; photos are
 re-encoded without EXIF/GPS; exact GPS is used in memory during ingest only (place name, area, trail km) and never

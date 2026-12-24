@@ -7,15 +7,21 @@ real page never does.
 
 import datetime as dt
 
+OPEN = "9999-12-31"  # the leaving day of a stay that isn't over: later than any today
+
 
 def stays(stops: list[dict], legs: dict) -> list[dict]:
-    """Every stay on the route, in order: country, first day and the day we leave."""
+    """Every stay on the route, in order: country, first day and the day we leave. A stay that runs past tomorrow
+    (`cont`, or stops with only a month: sync_inputs.sanitise_route) has no leaving day yet, so it is never over."""
     out = []
     for s in stops:
         cc = legs.get(s["leg"], {}).get("cc")
         if not (out and out[-1]["cc"] == cc):
-            out.append({"cc": cc, "first": s["first"]})
-        out[-1]["leave"] = (dt.date.fromisoformat(s["last"]) + dt.timedelta(days=1)).isoformat()
+            out.append({"cc": cc, "first": s.get("first") or s["m"]})
+        if "first" not in s or s.get("cont"):
+            out[-1]["leave"] = OPEN
+        elif out[-1].get("leave") != OPEN:
+            out[-1]["leave"] = (dt.date.fromisoformat(s["last"]) + dt.timedelta(days=1)).isoformat()
     return out
 
 
