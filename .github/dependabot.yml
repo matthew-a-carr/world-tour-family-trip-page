@@ -3,8 +3,10 @@
 # runs the checks and browser tests but skips Terraform and the preview deploy (see ci-cd.yml).
 version: 2
 updates:
+  # Actions are pinned to a full commit SHA with the version in a comment (`@<sha> # v7.0.1`); Dependabot moves both.
+  # "/" covers .github/workflows; the local composite actions in .github/actions/ are listed too.
   - package-ecosystem: github-actions
-    directory: /
+    directories: ['/', '/.github/actions/*']
     schedule: { interval: weekly, day: monday, time: '06:00', timezone: Asia/Bangkok }
     commit-message: { prefix: ci, include: scope }
     groups:
