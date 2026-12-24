@@ -1,6 +1,6 @@
 // Headings and the full-screen title bar.
 //  1. Every photo post has a heading: its title or day number, the date and how many photos. Also stops we stayed at for one day.
-//  2. The full-screen title and place line end before the Close button and stay inside the bar, however long the title is.
+//  2. Full screen shows only the count, no title or place (Matt, 24 Dec 2026). It ends before Close and stays inside the bar.
 //  3. Swiping between photos raises no script error, and the counter is in the page's language.
 //  4. The home-screen card stays short on the smallest phones, in Vietnamese too.
 // Run: node --test tests/layout/headings-viewer.test.cjs  (after build-site)
@@ -32,7 +32,7 @@ test('every photo post has a heading with the day and the photo count', async ()
 });
 
 for (const [width, locale] of [[320, 'vi-VN'], [390, 'en-GB'], [440, 'vi-VN']]) {
-  test(`full-screen title clears Close, swipes cleanly (${width} px, ${locale})`, async () => {
+  test(`full screen shows only the count, clear of Close, and swipes cleanly (${width} px, ${locale})`, async () => {
     const p = await open(width, locale);
     await p.addStyleTag({ content: '.a2c{display:none!important}' });
     const id = await p.evaluate(() => {
@@ -43,18 +43,17 @@ for (const [width, locale] of [[320, 'vi-VN'], [390, 'en-GB'], [440, 'vi-VN']]) 
     });
     await p.waitForTimeout(500);
     await p.locator(`#${id} .sl`).first().click();
-    await p.waitForSelector('#vw .vtop b:not(:empty)', { state: 'visible' });
+    await p.waitForSelector('#vw .vtop small:not(:empty)', { state: 'visible' });
     const bar = () => p.evaluate(() => {
       const r = (s) => { const x = document.querySelector('#vw ' + s).getBoundingClientRect(); return { l: x.left, r: x.right, t: x.top, b: x.bottom }; };
-      return { bar: r('.vtop'), b: r('.vtop b'), small: r('.vtop small'), x: r('.vx'), text: document.querySelector('#vw .vtop small').textContent };
+      return { bar: r('.vtop'), small: r('.vtop small'), x: r('.vx'), text: document.querySelector('#vw .vtop small').textContent, title: document.querySelector('#vw .vtop').textContent };
     });
     for (let k = 0; k < 3; k++) {
       await p.waitForTimeout(700);
       const m = await bar();
-      for (const el of ['b', 'small']) {
-        assert.ok(m[el].r <= m.x.l, `${el} runs under Close: ${JSON.stringify(m)}`);
-        assert.ok(m[el].t >= m.bar.t && m[el].b <= m.bar.b, `${el} is cut off by the bar: ${JSON.stringify(m)}`);
-      }
+      assert.ok(m.small.r <= m.x.l, `the count runs under Close: ${JSON.stringify(m)}`);
+      assert.ok(m.small.t >= m.bar.t && m.small.b <= m.bar.b, `the count is cut off by the bar: ${JSON.stringify(m)}`);
+      assert.doesNotMatch(m.title, /A long day title/);
       assert.match(m.text, locale === 'vi-VN' ? new RegExp(`${k + 1}/\\d+`) : new RegExp(`${k + 1} of \\d+`));
       await p.evaluate(() => { const c = document.querySelector('#vw .vcar'); c.scrollLeft += c.clientWidth; });
     }
