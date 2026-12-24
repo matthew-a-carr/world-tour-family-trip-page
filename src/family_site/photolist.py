@@ -41,6 +41,21 @@ def area(g) -> list[float] | None:
     return [round(g[0], 1), round(g[1], 1)] if g else None
 
 
+# Stays at a relative's home: {town: (lat, lon)}. This repo is public, so a photo taken within FAMILY_KM of the town
+# keeps only the town's own area and no place name: nothing says where the home is (security review, 24 Dec 2026).
+FAMILY_STAYS = {"Ben Tre": (10.24, 106.38)}
+FAMILY_KM = 45  # the whole province, well short of Saigon
+
+
+def where(g, date: str, route: dict, places: dict) -> tuple[list[float] | None, str | None]:
+    """(rounded area, place name) to store for a photo's exact location: the only way a location reaches the repo."""
+    if g:
+        for town in FAMILY_STAYS.values():
+            if geo.hav(tuple(g), town) <= FAMILY_KM:
+                return area(town), None
+    return area(g), place_for(g, date, route, places)
+
+
 def place_for(g, date: str, route: dict, places: dict) -> str | None:
     """Place name for an exact location: try the countries we were in that day (± a day for border crossings)."""
     if not g or not date:

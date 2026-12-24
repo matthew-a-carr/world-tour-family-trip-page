@@ -1,8 +1,8 @@
 name: Prune previews
 # Daily (Matt, 24 Dec 2026), and by hand. First deletes stale branches (uv run prune-branches: pull request closed
 # and no commit for 7 days; never main), then the preview deployments of branches that are gone (uv run
-# prune-previews). Previews of branches that still exist and all live deployments stay, unless "older than live" is
-# ticked by hand: then every deployment made before the one serving the site goes too. Prints counts only.
+# prune-previews) and live deployments older than the one serving the site. Previews of branches that still exist stay,
+# unless "older than live" is ticked by hand: then those made before the one serving the site go too. Prints counts only.
 on:
   schedule:
     - cron: '23 21 * * *'  # 04:23 ICT, after prune-media; a scheduled run is a real run
@@ -13,7 +13,7 @@ on:
         type: boolean
         default: true
       older_than_live:
-        description: Also delete every deployment older than the live one (no rollback to them afterwards)
+        description: Also delete previews of open branches made before the live deployment
         type: boolean
         default: false
       branches:
@@ -61,7 +61,7 @@ jobs:
       - name: Delete previews of branches that are gone
         env:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
-          OLDER: ${{ inputs.older_than_live && '--older-than-live' || '' }}
+          OLDER: ${{ inputs.older_than_live && '--older-than-live' || '--old-live' }}
         run: |
           set -o pipefail
           uv run --no-sync prune-previews $DRY_RUN $OLDER | tee -a "$GITHUB_STEP_SUMMARY"

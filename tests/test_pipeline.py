@@ -1,5 +1,6 @@
 import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -264,3 +265,25 @@ def test_stops_to_come_carry_only_a_month(tmp_path, monkeypatch, today):
     assert all(m["d"] <= today for m in data["moments"] if len(m["d"]) == 10)
     rest = [{k: v for k, v in n.items() if k != "photos"} for n in data["nodes"]] + data["moments"]
     assert not [d for d in re.findall(r"20\d\d-\d\d-\d\d", json.dumps(rest)) if d > today]
+
+
+def test_a_relatives_home_is_never_placed(monkeypatch):
+    """The repo is public: near a family stay only the town's own area is kept, and no place name (review, 24 Dec)."""
+    monkeypatch.setattr(PL, "FAMILY_STAYS", {"Atown": (10.0, 106.0)})
+    monkeypatch.setattr(PL, "place_for", lambda *a: "near Somewhere")
+    assert PL.where((10.21, 106.13), "2099-01-02", {}, {}) == ([10.0, 106.0], None)
+    assert PL.where((10.6, 106.3), "2099-01-02", {}, {}) == ([10.6, 106.3], "near Somewhere")
+    assert PL.where(None, "2099-01-02", {}, {})[0] is None
+
+
+def test_the_family_stay_covers_the_province_but_not_saigon():
+    from family_site.fm import geo
+
+    town = PL.FAMILY_STAYS["Ben Tre"]
+    assert geo.hav(town, (10.78, 106.70)) > PL.FAMILY_KM + 15  # Saigon photos keep their place
+
+
+def test_every_new_photo_goes_through_the_family_stay_rule():
+    for f in ("ingest.py", "seed_photos.py"):
+        src = (Path(PL.__file__).parent / f).read_text(encoding="utf-8")
+        assert "PL.where(" in src and "PL.area(" not in src and "PL.place_for(" not in src

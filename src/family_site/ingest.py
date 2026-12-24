@@ -191,8 +191,7 @@ def main() -> None:
             e["ed"] = "" if album.is_video(mst) else edit_mark(live[mid])
             e["date"] = local.date().isoformat() if local else ""
             e |= {"w": img.width, "h": img.height, "lq": PL.lq(img), "dhash": PL.dhash(img), "added": now}
-            e["area"] = PL.area(g)
-            e["place"] = PL.place_for(g, e["date"], route, places)
+            e["area"], e["place"] = PL.where(g, e["date"], route, places)
             e["p"] = hashlib.sha256(webp).hexdigest()[:32]
             e["v"] = e["p"][:8]
             with tempfile.TemporaryDirectory() as td:

@@ -56,6 +56,9 @@ A part without one shows the day's caption only if the other part doesn't: the s
 `geo.tidy_place` turns GeoNames names into ones a reader knows: Saigon's districts are numbers ("near District 1", from
 "Quận Một"), and a few sights get their usual English name.
 
+At a relative's home (`FAMILY_STAYS` in `photolist.py`) a photo within 45 km of the town keeps only the town's own area
+and no place name, so nothing in this public repo says where the home is. Add a town there before each family stay.
+
 The page never shows or holds them (Matt, 24 Dec 2026): the build uses them to pick doodles, then drops them, and stops
 if one is left in the page data. The nightly job reads them from `photos.json` when it writes captions.
 
