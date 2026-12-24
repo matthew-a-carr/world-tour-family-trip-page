@@ -23,6 +23,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from family_site import photolist as PL
 from family_site.fm import doodles, films, i18n, places_auto
 from family_site.fm import geo as GX
 from family_site.job.days import label
@@ -68,11 +69,13 @@ def day_check(nodes, photos):
 
     A day whose title names a day-trip town (resolves in GeoNames, more than DAY_NEAR_KM from where we stay) but
     whose photos (3+ with an area) were all taken further than DAY_NEAR_KM from it shows the stay town instead,
-    with no plan subtitle. Returns {date: note}; the nightly job then writes the right name to days-extra.json.
+    with no plan subtitle. Photos at a family stay all hold the town's area, so they say nothing about the day and are
+    left out. Returns {date: note}; the nightly job then writes the right name to days-extra.json.
     """
     by_day = {}
+    unplaced = [PL.area(town) for town in PL.FAMILY_STAYS.values()]
     for ph in photos:
-        if ph.get("area") and ph.get("date") and not ph.get("hide"):
+        if ph.get("area") and list(ph["area"]) not in unplaced and ph.get("date") and not ph.get("hide"):
             by_day.setdefault(ph["date"], []).append(tuple(ph["area"]))
     notes = {}
     for n in nodes:

@@ -36,8 +36,7 @@ def main() -> None:
             for k in ("id", "file", "taken", "date", "off", "w", "h", "video", "dur", "added", "caption")
             if ph.get(k)
         }
-        e["area"] = PL.area(ph.get("gps"))
-        e["place"] = PL.place_for(ph.get("gps"), ph.get("date"), route, places)
+        e["area"], e["place"] = PL.where(ph.get("gps"), ph.get("date"), route, places)
         t = thumbs.get(ph["file"], {})
         e["v"] = t.get("sha", p)[:8]
         if t.get("lq"):
