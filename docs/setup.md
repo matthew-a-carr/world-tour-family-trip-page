@@ -83,7 +83,10 @@ straight away with photos, on a laptop and from the iPhone home screen. Anything
 (a Claude session, say) then needs a service token.
 
 **Old previews:** Actions → *Prune previews* deletes the previews of branches that are gone. It starts as a dry run;
-untick it to delete. Live deployments are never touched.
+untick it to delete. Live deployments are never touched, unless *older than live* is ticked: then every deployment
+(live or preview) made before the one serving the site is deleted too, so old copies at their own addresses stop
+working. The one serving the site always stays; afterwards there is no rollback to an older copy. Used once on 24 Dec
+2026, when old copies still showed exact days still to come (Matt's call in the security review).
 
 ## Local test
 ```

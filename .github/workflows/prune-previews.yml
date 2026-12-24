@@ -1,6 +1,7 @@
 name: Prune previews
 # By hand: delete the preview deployments of branches that are gone (uv run prune-previews). Previews of branches that
-# still exist and all live deployments stay. Prints counts only.
+# still exist and all live deployments stay, unless "older than live" is ticked: then every deployment made before the
+# one serving the site goes too (Matt, 24 Dec 2026). Prints counts only.
 on:
   workflow_dispatch:
     inputs:
@@ -8,6 +9,10 @@ on:
         description: Count what would be deleted, change nothing
         type: boolean
         default: true
+      older_than_live:
+        description: Also delete every deployment older than the live one (no rollback to them afterwards)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -28,6 +33,7 @@ jobs:
       - name: Delete previews of branches that are gone
         env:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          OLDER: ${{ inputs.older_than_live && '--older-than-live' || '' }}
         run: |
           set -o pipefail
-          uv run --no-sync prune-previews $DRY_RUN | tee -a "$GITHUB_STEP_SUMMARY"
+          uv run --no-sync prune-previews $DRY_RUN $OLDER | tee -a "$GITHUB_STEP_SUMMARY"
