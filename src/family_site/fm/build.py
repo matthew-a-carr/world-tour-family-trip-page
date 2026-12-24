@@ -338,6 +338,22 @@ def hide_dates(nodes: list[dict], moments: list[dict], today: str) -> None:
             m["d"] = m["d"][:7]
 
 
+# photo-of-the-day fields that are hashes or image bytes, not words: the file id (k), the version hash (v, e.g.
+# "9c810782" tripped the guard on 23 Dec) and the blurred preview (lq, a base64 data URL)
+POTD_HASH_FIELDS = ("k", "v", "lq")
+PRIVACY_RE = re.compile(r"\b(?:VN|SE|TO|GYG|12GO)\d{2,}|[£$€]\s?\d|\d{6,}")
+
+
+def potd_guard_view(potds: list[dict]) -> list[dict]:
+    """The photos of the day as the privacy guard scans them: everything but the hash fields."""
+    return [{k: v for k, v in x.items() if k not in POTD_HASH_FIELDS} for x in potds]
+
+
+def privacy_hits(text: str) -> list[str]:
+    """Anything that looks like a booking ref, transport number or price."""
+    return PRIVACY_RE.findall(text)
+
+
 def build(today: str, out: Path, template: Path | None = None, captions: Path | None = None) -> dict:
     route = _load("route.json", None)
     P = _load("places.json", None)
@@ -457,7 +473,7 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
             # photo-of-the-day keys are hex photo file ids (same as the feed's, which aren't scanned either):
             # "6741791a…" is a hash, not a booking number
             potd=None,
-            potds=[{k: v for k, v in x.items() if k != "k"} for x in data.get("potds", [])],
+            potds=potd_guard_view(data.get("potds", [])),
             # films are named by the hash of their bytes; their words are checked in films.json (tests/test_film.py)
             films=None,
         ),
@@ -467,7 +483,7 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     if ahead:
         sys.exit(f"PRIVACY GUARD: {len(ahead)} exact day(s) still to come in page data (only months: hide_dates)")
     caps = " ".join(p.get("caption", "") for n in nodes for p in n["photos"]) + " " + " ".join(CAPS.values())
-    bad = re.findall(r"\b(?:VN|SE|TO|GYG|12GO)\d{2,}|[£$€]\s?\d|\d{6,}", guard + " " + caps)
+    bad = privacy_hits(guard + " " + caps)
     if re.search(r'"(lat|lon|gps|area)"', json.dumps([n["photos"] for n in nodes])):
         sys.exit("PRIVACY GUARD: photo coordinates in page data")
     if bad:
