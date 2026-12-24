@@ -74,3 +74,18 @@ def test_only_the_steps_that_upload_or_deploy_get_the_cloudflare_token():
         "prune-media.yml": {("prune", "name: Prune unused media")},
         "prune-previews.yml": {("prune", "name: Delete previews of branches that are gone")},
     }
+
+
+def test_a_command_copied_to_the_summary_can_still_fail_its_run():
+    """`command | tee file` ends well even when the command fails, unless the step sets pipefail. Without it the nightly
+    photo check showed green whatever it found. `shell: bash` in the local actions sets it already."""
+    bad = []
+    for f in FILES:
+        if f.parent.name != "workflows":
+            continue
+        for step in re.split(r"^      - ", f.read_text(), flags=re.M)[1:]:
+            code = [line for line in step.splitlines() if not line.strip().startswith("#")]
+            tee = next((i for i, line in enumerate(code) if re.search(r"\| *tee\b", line)), None)
+            if tee is not None and not any("set -o pipefail" in line for line in code[:tee]):
+                bad.append(f"{f.name}: {step.splitlines()[0]}")
+    assert not bad, "\n".join(bad)

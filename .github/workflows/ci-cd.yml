@@ -157,7 +157,9 @@ jobs:
       - run: terraform init -input=false -backend-config="endpoints={s3=\"https://${TF_VAR_cloudflare_account_id}.r2.cloudflarestorage.com\"}"
       - run: terraform validate
       - name: Plan
-        run: terraform plan -input=false -out=tfplan | tee plan.txt
+        run: |
+          set -o pipefail
+          terraform plan -input=false -out=tfplan | tee plan.txt
       - name: Plan summary
         run: |
           { echo '### Terraform plan'; echo '```'; tail -40 plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
