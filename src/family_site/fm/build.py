@@ -118,7 +118,9 @@ def build_nodes(route, P, today):
         leg = s["leg"]
         L = P["legs"].get(leg, {})
         transit = s["place"] in ("Night train", "Night bus")
-        town_ok = s["first"] <= today or s["firm"] == "fixed" or (s["place"] in shown and s["firm"] != "rough")
+        # a stop after tomorrow has only its month in the repo (sync_inputs.sanitise_route): {"m": "2027-01"}
+        when = dict(first=s["first"], last=s["last"]) if "first" in s else dict(m=s["m"])
+        town_ok = s.get("first", "9") <= today or s["firm"] == "fixed" or (s["place"] in shown and s["firm"] != "rough")
         m = modes(s.get("how"))
         if transit and town_ok:
             nodes.append(
@@ -128,12 +130,12 @@ def build_nodes(route, P, today):
                     name=s["place"],
                     cc=L.get("cc"),
                     leg=leg,
-                    first=s["first"],
-                    last=s["last"],
+                    **when,
                     mode=(m[0] if m else None),
                     modes=m,
                 )
             )
+            nodes[-1]["_cont"] = nodes[-1].get("_cont") or bool(s.get("cont"))
             continue
         pl = P["stops"].get(s["key"])
         if town_ok and pl and not transit:
@@ -147,20 +149,20 @@ def build_nodes(route, P, today):
                     leg=leg,
                     lat=pl["lat"],
                     lon=pl["lon"],
-                    first=s["first"],
-                    last=s["last"],
+                    **when,
                     mode=(m[0] if m else None),
                     modes=m + pl.get("extra", []),
                     line=pl.get("line", ""),
                 )
             )
+            nodes[-1]["_cont"] = nodes[-1].get("_cont") or bool(s.get("cont"))
             continue
         prev = nodes[-1]
-        if prev["kind"] == "country" and prev["leg"] == leg:
-            prev["last"] = s["last"]
-            continue
-        if prev.get("leg") == leg and prev["kind"] == "town":
-            prev["last"] = s["last"]
+        if (prev["kind"] == "country" and prev["leg"] == leg) or (prev.get("leg") == leg and prev["kind"] == "town"):
+            if "first" in s and "last" in prev:
+                prev["last"] = s["last"]
+            # a stay that goes on into stops with only a month has no public leaving day yet either
+            prev["_cont"] = prev.get("_cont") or bool(s.get("cont")) or ("first" not in s and "last" in prev)
             continue
         nodes.append(
             dict(
@@ -172,17 +174,18 @@ def build_nodes(route, P, today):
                 leg=leg,
                 lat=L["lat"],
                 lon=L["lon"],
-                first=s["first"],
-                last=s["last"],
+                **when,
                 mode=(m[0] if m else None),
                 modes=m,
                 approx=s["firm"] == "rough",
                 line=L.get("line", ""),
             )
         )
+        nodes[-1]["_cont"] = nodes[-1].get("_cont") or bool(s.get("cont"))
     # DAYS, not nights (Matt 8 Dec): a place shows from its first day to the day we leave = last night + 1.
+    # A stop that runs past tomorrow (cont) has no public leaving day yet.
     for n in nodes:
-        if n["kind"] in ("town", "country"):
+        if n["kind"] in ("town", "country") and "last" in n and not n.pop("_cont", False):
             n["leave"] = (dt.date.fromisoformat(n["last"]) + dt.timedelta(days=1)).isoformat()
     for i, n in enumerate(nodes):
         if n["kind"] == "transit":
@@ -196,6 +199,8 @@ def build_nodes(route, P, today):
                 + "."
             )
             n["to"] = b["name"]
+    for n in nodes:
+        n.pop("_cont", None)
     return nodes
 
 
@@ -206,7 +211,7 @@ def stop_for(nodes, ph):
         return nodes[0]
     tgt, ti = None, 0
     for i, n in enumerate(nodes):
-        if n["kind"] != "start" and n["first"] <= d <= n["last"]:
+        if n["kind"] != "start" and "first" in n and n["first"] <= d <= n["last"]:
             tgt, ti = n, i
     # Overnight journeys have no gallery. Boarding-day photos stay with the departure stop, even without GPS.
     if tgt and tgt["kind"] == "transit":
@@ -312,7 +317,7 @@ def add_km(nodes, trail):
             if g:
                 n["geo"] = g
         # day trips: per-day trail km (trail.json, from ingest); travel days are skipped
-        if n["kind"] in ("town", "country"):
+        if n["kind"] in ("town", "country") and "first" in n:
             t = sum(km for d, km in trail.items() if n["first"] < d <= n["last"])
             if t:
                 n["kmLocal"] = t
@@ -324,7 +329,7 @@ def hide_dates(nodes: list[dict], moments: list[dict], today: str) -> None:
     """Only months for what is still to come (Matt 24 Dec): the page's code is as public as the page, so the exact days
     of a stop we haven't reached, and the day we leave where we are now, never get into it."""
     for n in nodes:
-        if n["kind"] == "start":
+        if n["kind"] == "start" or "first" not in n:
             continue
         if n["first"] > today or (n["kind"] == "transit" and n["first"] == today):
             n["m"] = n.pop("first")[:7]
@@ -394,6 +399,8 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
             n["cap"] = caps_by_stop[n["id"]]
     cur = None
     for n in nodes:
+        if "first" not in n:
+            continue
         if n["kind"] in ("town", "country") and n["first"] <= today or n["kind"] == "transit" and n["first"] < today:
             cur = n
     weather = None
@@ -418,7 +425,7 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     for m in P["moments"]:
         s = by_key.get(m["at"])
         if s:
-            moments.append(dict(d=s["first"], t=m["t"], e=m["e"], about=s["firm"] == "rough"))
+            moments.append(dict(d=s.get("first") or s["m"], t=m["t"], e=m["e"], about=s["firm"] == "rough"))
     tpl = (template or DATA / "template.html").read_text(encoding="utf-8")
     data = dict(
         built=today,
@@ -454,7 +461,7 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     geo_bytes = (DATA / "geo.json").read_bytes()
     data["geov"] = "".join(chr(97 + int(c, 16)) for c in hashlib.sha256(geo_bytes).hexdigest()[:10])
     # DATE CHECK (8 Dec): ranges are days; 'today' never sits on a night bus/train on its boarding day
-    seq = [n for n in nodes if n["kind"] in ("town", "country")]
+    seq = [n for n in nodes if n["kind"] in ("town", "country") and "leave" in n]
     for a, c in zip(seq, seq[1:], strict=False):
         if not (a["first"] <= a["last"] < a["leave"] and c["first"] >= a["last"]):
             sys.exit(

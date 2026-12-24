@@ -143,8 +143,18 @@ and "Whole trip") and `test_every_journey_in_the_route_has_a_mode_on_the_map`.
 
 **Stops to come show only a month** (Matt, 24 Dec 2026), booked or not: no days, no countdown, and where we are now says
 "Now" with no leaving date. `hide_dates` in `fm/build.py` takes the days out of the page's data, not just off the
-screen, and the build stops if a day still to come is left in. Places we have been keep their dates. The exact days are
-still in `familymap/route.json`, which the build needs and which is public with the repo.
+screen, and the build stops if a day still to come is left in. Places we have been keep their dates.
+
+**The repo holds no day after tomorrow either** (security review, 24 Dec 2026). `uv run sync-inputs`
+(`sanitise_route`) keeps a stop's days only up to tomorrow, Vietnam time: a stop that starts later keeps only its month
+(`"m": "2027-01"`), and the stop we're at, if it runs on past tomorrow, keeps `last` = tomorrow and `cont: true` (no
+leaving day yet). Tomorrow, not today, so the 00:05 rebuild and the next day's album syncs still work without a
+nightly run; the 6:41 brief also re-syncs the route each morning. `days.json` stops at tomorrow too. Night trains and
+buses are keyed `night-train-<n>` / `night-bus-<n>`, because the plan's own keys named train numbers. The full plan
+stays in the Claude project. `uv run check-site` (and a test) fail if any `familymap/*.json`, the built page or the
+messages of the commits being pushed (CI passes the push's range as `COMMITS`) hold a day after tomorrow; the
+template's fixed trip end ("Day n of N") is the one exception. Earlier versions of `route.json` are still in the git
+history.
 
 No hotels, refs, flight/bus numbers, times, prices or third-party names; towns only once fixed/started; photos are
 re-encoded without EXIF/GPS; exact GPS is used in memory during ingest only (place name, area, trail km) and never

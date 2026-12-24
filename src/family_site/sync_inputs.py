@@ -5,7 +5,8 @@
 
 Copies places.json, captions.json, i18n.json and geo.json as they are; writes days.json
 (day names from the day-by-day plan, people's names removed: family_site.job.days) and route.json SANITISED:
-each stop keeps only key, leg, place, first, last, firm and the transport emoji of 'how' (no numbers, times or text).
+each stop keeps only key, leg, place, firm, the transport emoji of 'how' (no numbers, times or text) and its days up
+to tomorrow; later stops keep only their month, and later days aren't in days.json (security review, 24 Dec 2026).
 template.html is NOT copied: since 10 Dec (artifact retired) familymap/template.html in the repo is the master.
 The photo list is NOT copied: GitHub Actions owns familymap/photos.json and trail.json (uv run ingest).
 
@@ -73,18 +74,55 @@ def transport(how: str) -> str:
     return "".join(out)
 
 
-def sanitise_route(route: dict) -> dict:
-    stops = []
+TRANSIT = ("Night train", "Night bus")
+
+
+def cut_day(now: dt.datetime | None = None) -> str:
+    """The last day whose exact dates may be public: tomorrow, Vietnam time (Matt 24 Dec, security review). Tomorrow,
+    not today, so the 00:05 rebuild and the next day's album syncs still know where we are without a nightly run."""
+    now = now or dt.datetime.now(dt.UTC)
+    return ((now + dt.timedelta(hours=7)).date() + dt.timedelta(days=1)).isoformat()
+
+
+def sanitise_route(route: dict, cut: str | None = None) -> dict:
+    """Each stop keeps only key, leg, place, firm and the transport emoji of 'how', plus its days up to `cut`:
+    - a stop that starts after `cut` keeps only its month (`m`), never its days;
+    - a stop that runs past `cut` keeps `last` = `cut` and `cont: true` (the day we leave isn't public yet);
+    - night trains and buses get keys of their own ("night-train-2"), as the plan's keys name train numbers.
+    Safe to run on its own output."""
+    cut = cut or cut_day()
+    stops, n = [], {}
     for s in route["stops"]:
         how = transport(s.get("how") or "")
         if s.get("how") and not how:
             print(f"MODE? {s['key']}: no transport emoji or word in 'Getting there'", file=sys.stderr)
-        stops.append({k: s[k] for k in ("key", "leg", "place", "first", "last", "firm")} | {"how": how})
+        key = s["key"]
+        if s["place"] in TRANSIT:
+            kind = re.sub(r"[^a-z]+", "-", s["place"].lower())
+            n[kind] = n.get(kind, 0) + 1
+            key = f"{kind}-{n[kind]}"
+        out = {"key": key} | {k: s[k] for k in ("leg", "place", "firm")} | {"how": how}
+        first = s.get("first")
+        if not first or first > cut:
+            out["m"] = (first or s["m"])[:7]
+        else:
+            out["first"], out["last"] = first, min(s["last"], cut)
+            if s["last"] > cut or s.get("cont"):
+                out["cont"] = True
+        stops.append(out)
     return {"stops": stops}
 
 
-def days() -> dict:
-    return dict(sorted(job_days.load().items()))
+def dated_ahead(text: str, cut: str | None = None) -> list[str]:
+    """Exact days after `cut` (default: tomorrow, Vietnam time) in some text: what must never be public."""
+    cut = cut or cut_day()
+    return sorted({d for d in re.findall(r"\b20\d\d-[01]\d-[0-3]\d\b", text) if d > cut})
+
+
+def days(cut: str | None = None) -> dict:
+    """Day names up to `cut` (tomorrow): the plan's later days stay in the Claude project."""
+    cut = cut or cut_day()
+    return dict(sorted((d, e) for d, e in job_days.load().items() if d <= cut))
 
 
 def route_age_note(route: dict, now: dt.datetime | None = None) -> str:
