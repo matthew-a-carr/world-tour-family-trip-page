@@ -157,7 +157,7 @@ Claude project.
 
 `uv run check-site` (and a test) fail if any `familymap/*.json`, the built page, any other tracked text file (code,
 tests and docs are public too) or the messages of the commits being pushed name a day after tomorrow. It finds
-`2027-01-12` (also with `/` or `.`, and inside timestamps), `12 Jan 2027`, `Jan 12, 2027` and a bare `12 Jan` (the
+`2099-01-12` (also with `/` or `.`, and inside timestamps), `12 Jan 2099`, `Jan 12, 2099` and a bare day and month (the
 nearest such day). Tests and examples use made-up places and years from 2090 on, which never count; the few real
 days that say nothing about where we'll be (the trip's planned end in the template, Cloudflare's price change) are in
 `ALLOWED` in `check_site.py`. CI passes the push's range as `COMMITS` (a new branch: everything it adds to `main`);
