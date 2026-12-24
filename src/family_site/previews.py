@@ -1,10 +1,14 @@
 """Delete preview deployments whose branch is gone (run by .github/workflows/prune-previews.yml).
 
-    uv run prune-previews [--dry-run] [--older-than-live]
+    uv run prune-previews [--dry-run] [--old-live] [--older-than-live]
 
 Cloudflare keeps every preview online at its own address after the branch is merged and deleted, still showing the page
 and photos as they were. A preview goes when its branch is no longer on origin; every preview of a branch that still
-exists stays. Live deployments are never touched: they are what a rollback goes back to.
+exists stays.
+
+--old-live (the daily run) also deletes live deployments made before the one serving the site now, which always stays.
+Every deploy leaves its copy online at its own address, still showing what a later fix took off the page. To undo a
+bad deploy, revert the commit; there is no older copy to roll back to.
 
 --older-than-live (Matt, 24 Dec 2026, security review: old copies showed exact days still to come) also deletes every
 deployment, live or preview, made before the one serving the site now, which always stays. There is then no rollback
@@ -99,6 +103,7 @@ def delete(deployment_id: str) -> bool:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="count what would be deleted; change nothing")
+    ap.add_argument("--old-live", action="store_true", help="also live deployments older than the one serving the site")
     ap.add_argument("--older-than-live", action="store_true", help="also every deployment older than the live one")
     args = ap.parse_args()
 
@@ -108,10 +113,10 @@ def main() -> None:
     due = plan(previews, branches)
     gone = {d["branch"] for d in due}
     print(f"{len(previews)} previews; {len(due)} to delete from {len(gone)} branches that are gone.")
-    if args.older_than_live:
+    if args.old_live or args.older_than_live:
         now_live = live()
         prod = list_previews("production")
-        old = older(prod + previews, now_live)
+        old = older(prod + (previews if args.older_than_live else []), now_live)
         ids = {d["id"] for d in due}
         due += [d for d in old if d["id"] not in ids]
         print(

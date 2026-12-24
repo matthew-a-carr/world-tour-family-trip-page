@@ -148,3 +148,12 @@ def test_older_than_live_dry_run_deletes_nothing(run, monkeypatch):
     monkeypatch.setattr(previews, "live", lambda: LIVE)
     deleted, out = run("--dry-run", "--older-than-live")
     assert deleted == [] and "Dry run" in out
+
+
+def test_the_daily_run_deletes_old_live_copies_but_keeps_previews_of_open_branches(run, monkeypatch):
+    prev = [dict(d, made="2026-12-22T00:00:00Z") for d in ALL]
+    monkeypatch.setattr(previews, "list_previews", lambda env="preview": PROD if env == "production" else prev)
+    monkeypatch.setattr(previews, "live", lambda: LIVE)
+    deleted, out = run("--old-live")
+    assert deleted == ["id-1", "id-10", "id-2", "id-5"]  # not id-11 (live), nor id-3 and id-4 (an open branch)
+    assert "keeping 2 of fix/open" in out

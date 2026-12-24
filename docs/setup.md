@@ -87,10 +87,12 @@ deletes stale branches: not `main`, a pull request that is closed (merged or not
 days (it stops without deleting if more than 10 are stale). A branch that never had a pull request is kept and counted,
 since it could not be brought back. Then it deletes the previews of branches that are gone. A deleted branch can be
 brought back with *Restore branch* on its pull request page; give it a new commit or an open pull request that day, or
-the next run deletes it again. Run by hand, it starts as a dry run; untick it to delete. Live deployments are never touched, unless *older than live* is ticked: then every deployment
-(live or preview) made before the one serving the site is deleted too, so old copies at their own addresses stop
-working. The one serving the site always stays; afterwards there is no rollback to an older copy. Used once on 24 Dec
-2026, when old copies still showed exact days still to come (Matt's call in the security review).
+the next run deletes it again. Last, it deletes live deployments older than the one serving the site: each deploy leaves
+its copy online, still showing what a later fix took off the page. The one serving the site always stays. To undo a bad
+deploy, revert the commit; there is no older copy to roll back to.
+
+Run by hand, it starts as a dry run; untick it to delete. *Older than live* also deletes previews of open branches made
+before the live deployment; the daily run never does.
 
 ## Local test
 ```
