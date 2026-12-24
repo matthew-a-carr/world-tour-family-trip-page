@@ -16451,5 +16451,24 @@
   "place": "near District 3",
   "p": "8f3c1a53dc555aa922f16d4305cff8ee",
   "v": "8f3c1a53"
+ },
+ {
+  "id": "AcrzAQGXIKLR2cQtOFTr9II/H3sv",
+  "file": "6eccedbf6981cb12.jpg",
+  "taken": "2026-12-24T20:35:36",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAADQBgCdASoUABsAPu1mq0+ppSOiMBgIATAdiWwAnTKEdWeBYVQtjuirtavExRcvz1j1nkApqMh9ocvW5A3RgAAA/tbZMk/mtZXmKOlc8nK+zI7Wh1OhJxbVJaI2Spi8Z5egx7m2QuSsQuMi3cX5Eqyu/yCFzb18gk/gnq+2WyKxtD4wMDWa2ivX5gE50ysLdoHnOmLBR+GwyxkZMS1wN0w3ZtJrbyaZUzUSu/IKU2fqiS8UZekS5GK4lGN+Z3kEzAmDNIkZ5KPKF+bo93tm6vkz2492KPh8acDfgxLO82X4AxpOJMMoxAxxXnUNOmc6QwLhe7OhAgAAAA==",
+  "dhash": "b0f364a4314e3e3e",
+  "added": "2026-12-24T13:57Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 3",
+  "p": "6dbe1609d2660042ae056c8d203af53c",
+  "v": "6dbe1609"
  }
 ]
