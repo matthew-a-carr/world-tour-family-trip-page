@@ -37,7 +37,7 @@ the gutter by the day's heading, and hanging off the photo's left and right edge
 
 ## Never over text
 
-Doodles are placed by hand-picked CSS, so CI runs `node --test tests/layout/doodles-clear.test.cjs` after the build: it loads the page at every
+Doodles are placed by hand-picked CSS, so CI runs `node --test tests/layout/screen-sizes.test.cjs` after the build: it loads the page at every
 phone width from 320 to 460 px (all iPhones and Android phones), tablets and laptops, and fails the deploy if the drawn part
 of any doodle touches visible text. Run it locally after `uv run build-site` before pushing a template change. Fix a
 failure by reserving space (padding beside the text) rather than nudging the doodle a few pixels.
@@ -45,7 +45,7 @@ failure by reserving space (padding beside the text) rather than nudging the doo
 ## Over the timeline line
 
 Feed doodles that hang into the gutter cross the timeline line, which is each day's left border. They sit at z-index 4 so they
-draw over it (a negative z-index puts them under it). `tests/layout/feed-layers.test.cjs` fails if one crossing the line is
+draw over it (a negative z-index puts them under it). `tests/layout/screen-sizes.test.cjs` fails if one crossing the line is
 under it, or if the page is wider than the screen (a wider page pans sideways in the home-screen app; `html` and `body` clip
 sideways overflow, so doodles may hang off the edges).
 
@@ -54,7 +54,7 @@ sideways overflow, so doodles may hang off the edges).
 The hero stats show a doodle (or flag) to the left of each number: `pack` by days, the flags of countries visited,
 `compass` by km, and one transport doodle per journey type (`aeroplane`, `bus`, `car`, `boat`, `moped`, `train`; emoji if one is
 missing). Syne's figures are old-style, so each icon is centred on the short figures (baseline to the top of "0") with a
-`translateY(.064em)`. `tests/layout/stats-align.test.cjs` (CI, same sizes as above) fails if an icon is more than 1.5 px off
+`translateY(.064em)`. `tests/layout/screen-sizes.test.cjs` (CI, same sizes as above) fails if an icon is more than 1.5 px off
 that centre, touches its number, or a stat spills out of its column. Shared sizes and server: `tests/layout/common.cjs`.
 
 ## Adding a doodle (nightly job step 1b3, or by hand)

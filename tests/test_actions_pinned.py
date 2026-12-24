@@ -46,3 +46,12 @@ def test_npx_tools_run_an_exact_version():
                 if not re.fullmatch(r"\d+\.\d+\.\d+", m.group(2)):
                     loose.append(f"{f.relative_to(ROOT)}:{n}: {m.group(0)}")
     assert not loose, "\n".join(loose)
+
+
+def test_tests_and_installs_never_see_the_cloudflare_token():
+    """In the jobs that run tests or install packages, the token is set only on the steps that upload or deploy."""
+    for name, jobs in {"ci-cd.yml": ("check", "deploy"), "album-sync.yml": ("ingest",)}.items():
+        text = (ROOT / ".github/workflows" / name).read_text()
+        for job in jobs:
+            head = re.search(rf"^  {job}:\n(.*?)^    steps:\n", text, re.M | re.S).group(1)
+            assert "secrets." not in head, f"{name}: {job} gives a secret to every step"

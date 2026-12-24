@@ -36,7 +36,11 @@ prune-previews = "family_site.previews:main"
 film = "family_site.film.make:main"
 
 [dependency-groups]
-dev = ["pytest>=9", "ruff>=0.14"]
+dev = [
+    "pytest>=9",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.14",
+]
 film = [
     "numpy>=2.5.5",
     "opencv-python-headless>=5.1.0.95",

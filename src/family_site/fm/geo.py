@@ -180,7 +180,10 @@ def geonames_file(name: str) -> Path:
         data = urllib.request.urlopen(
             urllib.request.Request("https://download.geonames.org/export/dump/" + name, headers=UA), timeout=180
         ).read()
-        p.write_bytes(data)
+        # whole or not at all: another test process may be reading it
+        tmp = p.with_name(f"{name}.{os.getpid()}.tmp")
+        tmp.write_bytes(data)
+        tmp.replace(p)
     return p
 
 
