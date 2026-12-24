@@ -54,8 +54,10 @@ A part without one shows the day's caption only if the other part doesn't: the s
 ## Photo place names
 
 `geo.tidy_place` turns GeoNames names into ones a reader knows: Saigon's districts are numbers ("near District 1", from
-"Quận Một"), and a few sights get their usual English name. A place added since the last nightly run shows as "gần …" in
-Vietnamese until that night's translation.
+"Quận Một"), and a few sights get their usual English name.
+
+The page never shows or holds them (Matt, 24 Dec 2026): the build uses them to pick doodles, then drops them, and stops
+if one is left in the page data. The nightly job reads them from `photos.json` when it writes captions.
 
 ## How it knows what's new
 
@@ -121,7 +123,7 @@ A photo update takes about 2 runner minutes instead of 8. If the daily layout ru
 
 Its steps are `jobs/family-page.md` in this repo (the scheduled task names a pointer file in the Claude project
 folder, which sends the session here). Under the job's lock: captions and photo of the day for days that are over (rechecked when late photos land), `uv run i18n-todo`
-(page text and place names with no Vietnamese, from the repo build) → translate into the project's i18n.json →
+(page text with no Vietnamese, from the repo build) → translate into the project's i18n.json →
 `uv run sync-inputs` → pytest (includes the translation check) → commit `familymap/` → push to `main`. New photos show with no caption and in English
 until that night's run.
 
@@ -157,8 +159,9 @@ Claude project.
 
 `uv run check-site` (and a test) fail if any `familymap/*.json`, the built page, any other tracked text file (code,
 tests and docs are public too) or the messages of the commits being pushed name a day after tomorrow. It finds
-`2099-01-12` (also with `/` or `.`, and inside timestamps), `12 Jan 2099`, `Jan 12, 2099` and a bare day and month (the
-nearest such day). Tests and examples use made-up places and years from 2090 on, which never count; the few real
+`2099-01-12` (also with `/` or `.`, and inside timestamps), `12 Jan 2099` and `Jan 12, 2099`. A day and month with no year (taken as the nearest such day) counts only in commit messages. In a
+file it isn't caught, because an old one would turn into a day to come as the year moves on: never write one that is
+still ahead of us. Tests and examples use made-up places and years from 2090 on, which never count; the few real
 days that say nothing about where we'll be (the trip's planned end in the template, Cloudflare's price change) are in
 `ALLOWED` in `check_site.py`. CI passes the push's range as `COMMITS` (a new branch: everything it adds to `main`);
 it runs after the push, so for commit messages it raises the alarm rather than stops it. Its errors never quote the
@@ -167,7 +170,7 @@ history.
 
 No hotels, refs, flight/bus numbers, times, prices or third-party names; towns only once fixed/started; photos are
 re-encoded without EXIF/GPS; exact GPS is used in memory during ingest only (place name, area, trail km) and never
-stored; today's photos show no place. The iCloud album link and token never appear in the repo (CI blocks them).
+stored; the page never says where a photo was taken. The iCloud album link and token never appear in the repo (CI blocks them).
 
 ## The feed builds days as you reach them (12 Dec 2026)
 

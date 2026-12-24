@@ -465,6 +465,11 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     # doodles (10 Dec): the library + each photo day's picks (familymap/doodles/, doodles.json, fm/doodles.py)
     data["doodles"] = doodles.library(DATA)
     doodles.pick(nodes, P["countries"], DATA)
+    # where each photo was taken picks its doodles above and goes no further (Matt, 24 Dec 2026: no one needs to know)
+    for n in nodes:
+        n.pop("where", None)
+        for p in n["photos"]:
+            p.pop("place", None)
     data["langs"], data["tr"] = i18n.embed(data, tpl)
     geo_bytes = (DATA / "geo.json").read_bytes()
     data["geov"] = "".join(chr(97 + int(c, 16)) for c in hashlib.sha256(geo_bytes).hexdigest()[:10])
@@ -501,6 +506,8 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     bad = privacy_hits(guard + " " + caps)
     if re.search(r'"(lat|lon|gps|area)"', json.dumps([n["photos"] for n in nodes])):
         sys.exit("PRIVACY GUARD: photo coordinates in page data")
+    if any("where" in n or any("place" in p for p in n["photos"]) for n in nodes):
+        sys.exit("PRIVACY GUARD: photo place names in page data")
     if bad:
         sys.exit(f"PRIVACY GUARD tripped: {bad[:5]}")
     # BUILD VERSION (Matt 14 Dec: the installed app kept showing an old feed). The installed app resumes the page it

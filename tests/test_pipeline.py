@@ -235,12 +235,15 @@ def test_check_catches_a_word_joining_two_values():
     assert any("' of '" in x for x in unmarked("<script>s.textContent=k+' of '+n;</script>"))
 
 
-def test_a_new_photo_place_is_not_english_before_it_is_translated():
-    from family_site.fm.i18n import _until_translated
+def test_the_page_never_says_where_a_photo_was_taken(tmp_path):
+    """Matt, 24 Dec 2026: no one needs to know. Places only pick doodles and help with captions."""
+    from family_site.fm.build import build, ict_today
 
-    assert _until_translated("near Hoc Mon", "vi") == "gần Hoc Mon"
-    assert _until_translated("near District 4", "vi") == "gần Quận 4"
-    assert _until_translated("Hang Mua", "vi") is None
+    data = build(ict_today(), tmp_path)
+    assert sum(len(n["photos"]) for n in data["nodes"]) > 0
+    assert not any("where" in n or any("place" in p for p in n["photos"]) for n in data["nodes"])
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "data-place" not in page and '"near ' not in page
 
 
 def test_day_title_does_not_repeat_itself():
