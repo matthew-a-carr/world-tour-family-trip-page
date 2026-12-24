@@ -16108,6 +16108,44 @@
   "v": "79f607eb"
  },
  {
+  "id": "AUxIyPg9+Gq/uOFpkF8lkGHIE3CI",
+  "file": "2bf42cd2ec5ad526.jpg",
+  "taken": "2026-12-24T14:59:13",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAAAQBgCdASoUABsAPu1qrVCppaQiqAqpMB2JYgC7IVz4AWjQcNlVdn/I3h+PkuCq7mGq/RFYqTmeAUAA/vKiIzs8qO1g8q7N9TZgZHx4XYCKnLaqN7W7R8EJPl25FUZQxCm7d/XwR9HAzXUnynpkF4AEHbuxdeU3hL2Y9wkfK+U5Rfj9uLhC/90W/OXFpHnROBF4WGj/5bIYXoxzFXXL19w+zEv9shWBxDFscy6hWQt6s+eiEKJ2HZxjkx6SlmqU5BWPnkCvE2QYU+EBuX29qQtXTp3xrA4Y2SENkJaEirTOOqtXeP+PiJVbVCG6JYUGED1RAAAA",
+  "dhash": "0230ca9a86e62681",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 3",
+  "p": "3df0ed6a5a8cba8b51ee48fb83dbdf23",
+  "v": "3df0ed6a"
+ },
+ {
+  "id": "ARQX++vQFYkxC1kDSkf7Brf6luv9",
+  "file": "47ae1d544fb27e80.jpg",
+  "taken": "2026-12-24T15:47:39",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBACdASoUABsAPu1iq1AppSOisBgIATAdiUAXYAGPAj4p/l652PP2mM+VcqL5EuAA/mCQinvQ4zjUZR0lx58ZtdVW1Pnq7Qx7pAzcEh0veJdSVEVn5iKIxeapAlQR3C0jepOETUI9EDnlrephwhCiK3yPGKUMnzUCjraulfBeYyMeEWWHn/XSlD6/suvpzDMlbxihHBDq1i03eGwAAA==",
+  "dhash": "933f96b1383ebfff",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "Nha Hat Thanh pho",
+  "p": "96a540fff7378e23b30e7fe1312b79f5",
+  "v": "96a540ff"
+ },
+ {
   "id": "AVXvzh0m2Z9qZ80OpL9OhuYEW2R7",
   "file": "4ccb962a8f774d5f.jpg",
   "taken": "2026-12-24T15:48:37",
@@ -16244,6 +16282,101 @@
   "v": "efbc3865"
  },
  {
+  "id": "AU1QUgBxgeq9GrDOsShmorf51GZC",
+  "file": "bc710202b38853ab.jpg",
+  "taken": "2026-12-24T15:57:08",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAADwBgCdASoUABsAPu1krFAppSQisBgIATAdiWwAnTKEfwestoFUDLAqm0tqeHA9Hm33EENEXS8cHablSNh+IgAAAPiuR3MSAALZxkaCuuHfQHo28/mMqyM8pa7trJFfrxBbOFU7hBXe8xIECRRZpUgW2z7L9qW/LYFIzdX7PxoHKhtkXIk/5yyJG4sj5UkFDGKo2Ytwmp2otePdPeEThlpt7umhS+hXrpetNPF/eeQg3lo6CdUtqAEF9JtWpu6AA0hcadlgEhK9LM9DedAW/Tk67VbVfxhSL6IXKUBg/hQvX/aM57Kht9RG4NXNipFUM3+f7j9u9Ab22DyO6y1mWKjHPdcAAA==",
+  "dhash": "c50b4b919bf2e934",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 1",
+  "p": "f73e82b45d189283eca3895488cfb073",
+  "v": "f73e82b4"
+ },
+ {
+  "id": "AfcXCHd/zNrAp1p/Hrs54PHPVRY7",
+  "file": "7fc84a68f1d763b1.jpg",
+  "taken": "2026-12-24T16:09:07",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAwBQCdASoUABsAPu1gp02ppSMiMAgBMB2JZAC06dwAOiupjOPp0iv9CyN9vBt3ZB9DgAD7dLtmh918J0XWAlWPDd9nB6P/33wR4aZLqHJavpuPwJJz1DXVieMkewMTWo90E841PT2DbErGKlfuLJyU12+WNEPk2HHgmQrfxozcyE1nvGLPQDTB5H2lHw5zu+QiFT7Flo/LaGdZks3nc2dDd4AAWru8eQOv0hybBvFTumbgzoAAAA==",
+  "dhash": "e6e4e6a6c7c1d112",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 4",
+  "p": "6d33ffc77b88b567f086dfc159c255e9",
+  "v": "6d33ffc7"
+ },
+ {
+  "id": "ARe+Z/cTlDk6Ff/Wsehz1j1A08TH",
+  "file": "3fe55781bf7d7b04.jpg",
+  "taken": "2026-12-24T16:09:33",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoUABsAPu1qrVCppaQiqAqpMB2JQAACKzD3J2BgKMB9YcmvHHgCQDAAAP6T0CUi0iaQVF7TkTD26SojDiDr1vrQCjuAiAwEvvaEJb3/VbFk0z9nGH6ghiGzmjEBgisPyelG+AXChkDBGc9mdtdzGCgwg9LaSCxhxhkumBF/XqPTT1C6olbmCVciYWq8gAAA",
+  "dhash": "71f8f1f3f164378b",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 4",
+  "p": "c0fe899192ba1bf53ec45cad5b85d9e4",
+  "v": "c0fe8991"
+ },
+ {
+  "id": "AUFo4sDrzTYIFrAZ5/6IgpXm+T6m",
+  "file": "ff7577c4e0b02fe8.jpg",
+  "taken": "2026-12-24T16:36:27",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoUABsAPu1sq1EppaOiqAqpMB2JZwDM0A9j0br5D9DZGSCVG4SbAa5Ms+0AAP7SA35SA80vetbV5Z1GfGsbxfGItu1ihCr+yD1EPscq0t05RapJXfIyXZ1EQCLDj4dNi3XAw0yrXD2RM4uwS6ToPmcRzyVtvue8WUqSJ83rurU6FUT425MBsoaPNxg2hy/Fo0lSaUPN640EiOQlzeV/IwY+AAA=",
+  "dhash": "b81898381998a88c",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 4",
+  "p": "48566ecc9f3d3b10d6bb8a9a4ebae86b",
+  "v": "48566ecc"
+ },
+ {
+  "id": "ATRz+zEhiuJ8CdepUmJGlUDRd/ap",
+  "file": "cce4c24eedb89b21.jpg",
+  "taken": "2026-12-24T16:40:44",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBACdASoUABsAPu1qrlCppaQiqAqpMB2JQBhUJ3uAANw7Fsa4n4heHjCwuQAA4SHaLi4XIvU3yuQ8QR3JqfXv1xfGk0KkBo5C9Re5I+pvX88R92iO9k9VgY8JTHS42qObnXTZ58yFKh93nIF9OdULGbosUK7Zk2V6tuYpX43BOuW/fdVHdyIsciFlCbAAAAA=",
+  "dhash": "0802a2020132641c",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near District 1",
+  "p": "b54c3a53799dfc50a523c2a03fc5795f",
+  "v": "b54c3a53"
+ },
+ {
   "id": "AQ3OgUIbE2X9oh/wero4tBqAIL6d",
   "file": "b3d76b1684c49c03.jpg",
   "taken": "2026-12-24T16:56:25",
@@ -16261,6 +16394,45 @@
   "place": "near Binh Thanh",
   "p": "386774847243b07935910a30e7727483",
   "v": "38677484"
+ },
+ {
+  "id": "AYNtNHjTHk97OACWoVQNwsPx77MH",
+  "file": "a806d39fcfc2e631.jpg",
+  "taken": "2026-12-24T16:56:30",
+  "off": "+07:00",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoUABsAPu1mqk8ppaOiKA1RMB2JYwC/OEYB4LqWdkMRaeLOQtBCDY9MkAD+7FuIyDBNXcVnR6iu2Gqp3wjUEukE6sRhfN05dPbWfDV9a3aevPDw9LrvRQ97LoNs1E60ScCURnL9fz0efu5chYAKPMcVb2wjy/k0cBN6BMwKymKxL4j9SxSxjBp7PDID75TFdZTSe24AAAA=",
+  "dhash": "040a020e88808080",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Binh Thanh",
+  "p": "625ac2aacdf66234226c496f69ca1fc2",
+  "v": "625ac2aa"
+ },
+ {
+  "id": "AWsUAjelkdqKEWAwTGCsDxsm0GiG",
+  "file": "98dab709ed6f909a.jpg",
+  "taken": "2026-12-24T16:57:04",
+  "off": "+07:00",
+  "ed": "Adbxkc/NJkf6BcJl2COpDj/xQOVH",
+  "date": "2026-12-24",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBQCdASoUABsAPt1Yo02opSMiN/qoARAbiUAX/YQtju+0bIs/3pGz1EwMasGPVb2sAAD+6E8KCzXI89k1QhNRs7Mp7OJMIyPfy1+wLx01BLpUvncybgO+bSwJsdlE3IBzoSBJwpLr+oKtK19ZymQnejRNuuKEMBBAI1ud0eSMQ2VPInZwzmeans/w72Kmo5aiwm0QAAA=",
+  "dhash": "4d4f63319adeff7e",
+  "added": "2026-12-24T16:17Z",
+  "area": [
+   10.8,
+   106.7
+  ],
+  "place": "near Binh Thanh",
+  "p": "3c857f9a60e6e2958fdde8f0be93fcdd",
+  "v": "3c857f9a"
  },
  {
   "id": "AQiwCaRUM/S7vlwUX7aUzI+PziqH",
