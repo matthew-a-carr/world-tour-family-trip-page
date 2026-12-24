@@ -30,17 +30,17 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: main }
-      - uses: astral-sh/setup-uv@v10.4.2  # no floating v10 tag upstream
-      - uses: actions/setup-node@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: '22' }
       - name: ffmpeg
         # From packages saved by an earlier run; the Ubuntu mirror, which can stall, is only needed for a new runner image.
         timeout-minutes: 12
         uses: ./.github/actions/ffmpeg
       - name: GeoNames cache (place names, offline)
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/geonames
           key: geonames-v1-${{ hashFiles('familymap/places.json') }}
