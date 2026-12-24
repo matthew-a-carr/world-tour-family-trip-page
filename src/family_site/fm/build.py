@@ -320,6 +320,24 @@ def add_km(nodes, trail):
         GX.save_cache(kmc)
 
 
+def hide_dates(nodes: list[dict], moments: list[dict], today: str) -> None:
+    """Only months for what is still to come (Matt 24 Dec): the page's code is as public as the page, so the exact days
+    of a stop we haven't reached, and the day we leave where we are now, never get into it."""
+    for n in nodes:
+        if n["kind"] == "start":
+            continue
+        if n["first"] > today or (n["kind"] == "transit" and n["first"] == today):
+            n["m"] = n.pop("first")[:7]
+            n.pop("last")
+            n.pop("leave", None)
+        elif n["last"] >= today or n.get("leave", "") > today:
+            n["last"] = min(n["last"], today)
+            n.pop("leave", None)
+    for m in moments:
+        if m["d"] > today:
+            m["d"] = m["d"][:7]
+
+
 def build(today: str, out: Path, template: Path | None = None, captions: Path | None = None) -> dict:
     route = _load("route.json", None)
     P = _load("places.json", None)
@@ -430,6 +448,7 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         sys.exit("DATE CHECK failed: today shown on a transit")
     if "range(n.first,n.last)" in tpl or "fmt(n.last)" in tpl:
         sys.exit("DATE CHECK failed: template shows nights (use n.leave)")
+    hide_dates(nodes, moments, today)
     # PRIVACY GUARD: nothing like a booking ref, transport number or price; no coordinates on photos
     guard = json.dumps(
         dict(
@@ -444,6 +463,9 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         ),
         ensure_ascii=False,
     )
+    ahead = sorted({d for d in re.findall(r"\b20\d\d-\d\d-\d\d\b", guard) if d > max(today, ict_today())})
+    if ahead:
+        sys.exit(f"PRIVACY GUARD: {len(ahead)} exact day(s) still to come in page data (only months: hide_dates)")
     caps = " ".join(p.get("caption", "") for n in nodes for p in n["photos"]) + " " + " ".join(CAPS.values())
     bad = re.findall(r"\b(?:VN|SE|TO|GYG|12GO)\d{2,}|[£$€]\s?\d|\d{6,}", guard + " " + caps)
     if re.search(r'"(lat|lon|gps|area)"', json.dumps([n["photos"] for n in nodes])):

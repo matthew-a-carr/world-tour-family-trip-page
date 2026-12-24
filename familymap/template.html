@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .when{font-size:13px;color:var(--soft)}
 .card h3{font:600 21px/1.25 var(--serif);margin:4px 0 6px}
 .card p{margin:0;font-size:15px;color:var(--soft)}
-.card .cd{font-size:13px;font-weight:500;color:var(--c,var(--acc));margin-top:8px}
+
 .moments{list-style:none;padding:0;margin:26px 0 0}
 .moments li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .moments li span:last-child{font-size:13px;color:var(--soft);white-space:nowrap}
@@ -227,7 +227,7 @@ body{background:var(--bg)}
 .wkl li:nth-child(5n+2)::before{background:var(--p3)}.wkl li:nth-child(5n+3)::before{background:var(--khaki)}.wkl li:nth-child(5n+4)::before{background:var(--p2)}.wkl li:nth-child(5n+5)::before{background:var(--p4)}
 .wkth button{border-radius:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:4px}
-.card p,.card .when{color:var(--soft)}.card .cd{color:var(--hi);font-weight:600}
+.card p,.card .when{color:var(--soft)}
 .tag{background:var(--matcha);color:#fff;border-radius:2px}
 .tl>li.here::before{background:var(--matcha);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--p1)}
 .views button,.ctl button{border-radius:4px;background:var(--card)}
@@ -386,7 +386,7 @@ h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
   -webkit-mask:linear-gradient(90deg,#0000 0 2px,#000 2px calc(100% - 2px),#0000 0)}
 .cards .card:nth-child(2)::before{background:var(--t1);transform:rotate(-4deg)}.cards .card:nth-child(3)::before{background:var(--t2)}
 .cards{gap:22px 18px}
-.card .cd{color:var(--acc)}
+
 .tag,.nb{background:var(--acc);color:#fff}
 .dots i.on{background:var(--acc)}
 .dcap{font-size:16.5px}
@@ -813,7 +813,7 @@ const day=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864
 const dd_=n=>new Date(n*864e5);
 const WDV=['CN','T2','T3','T4','T5','T6','T7'];
 const fmt=(s,o={})=>{const x=dd_(day(s));if(LG==='vi')return (o.wd?WDV[x.getUTCDay()]+', ':'')+x.getUTCDate()+'/'+(x.getUTCMonth()+1)+(o.y?'/'+x.getUTCFullYear():'');return (o.wd?WD[x.getUTCDay()]+' ':'')+x.getUTCDate()+' '+MON[x.getUTCMonth()]+(o.y?' '+x.getUTCFullYear():'')};
-const mon=s=>{const x=dd_(day(s));return LG==='vi'?'tháng '+(x.getUTCMonth()+1)+'/'+x.getUTCFullYear():MON[x.getUTCMonth()]+' '+x.getUTCFullYear()};
+const mon=s=>{const x=dd_(day(s.slice(0,7)+'-01'));return LG==='vi'?'tháng '+(x.getUTCMonth()+1)+'/'+x.getUTCFullYear():MON[x.getUTCMonth()]+' '+x.getUTCFullYear()};
 const range=(a,b)=>{if(a===b)return fmt(a);const A=dd_(day(a)),B=dd_(day(b));return A.getUTCMonth()===B.getUTCMonth()&&LG!=='vi'?A.getUTCDate()+'–'+fmt(b):fmt(a)+' – '+fmt(b)};
 const MODE={flight:['✈️',U('by plane')],train:['🚆',U('by train')],bus:['🚌',U('by bus')],van:['🚐',U('by minibus')],car:['🚗',U('by car')],boat:['⛴️',U('by boat')],moto:['🏍️',U('by motorbike')]};
 const tzOf=n=>(C[n&&n.cc]||[])[3]||'Asia/Ho_Chi_Minh';
@@ -823,6 +823,9 @@ const curIdx=t=>{let i=0;N.forEach((n,j)=>{if(n.kind!=='start'&&(n.kind==='trans
 let today=localDate('Asia/Ho_Chi_Minh'),ci=curIdx(today);today=localDate(tzOf(N[ci]));ci=curIdx(today);
 const T=day(today),started=T>=day('2026-12-02'),cur=N[ci],nx=N[ci+1];
 const been=n=>n.kind==='start'||(started&&(n.kind==='transit'?n.first<today:n.first<=today));
+// Stops to come carry only a month (n.m, set in build.py): no day, no countdown, no leaving date (Matt 24 Dec).
+const soon=n=>{const m=mon(n.first||n.m);return n.kind==='country'?U('Around {m}',{m}):m};
+const whenAt=n=>!been(n)?soon(n):n===cur?U('Now'):n.kind==='country'?mon(n.first):range(n.first,n.leave||n.last);
 // geometry: same Mercator as the world file (centred on 155°E so the whole loop fits)
 const W=3600,SC=W/(2*Math.PI),L0=155,TOP=-SC*Math.log(Math.tan(Math.PI/4+70*Math.PI/360));
 const proj=(la,lo)=>{let dl=lo-L0;while(dl>180)dl-=360;while(dl<-180)dl+=360;return[W/2+SC*dl*Math.PI/180,-SC*Math.log(Math.tan(Math.PI/4+la*Math.PI/360))-TOP]};
@@ -845,15 +848,15 @@ else{$('wtxt').textContent=U('Day {n}',{n:dayNo})+' · '+placeName(cur);
   let sub='';try{sub=U('It’s {t} there',{t:new Intl.DateTimeFormat(LOC,{timeZone:tzOf(cur),hour:'numeric',minute:'2-digit',hour12:LG==='en'}).format(new Date()).replace(/\s/g,LG==='en'?'':' ')})}catch(e){}
   const w=D.weather;if(w&&w.at===cur.id&&w.date===today){const c=w.code,ww=c===0?'☀️ '+U('clear'):c<=2?'⛅ '+U('some cloud'):c===3?'☁️ '+U('cloudy'):c<=48?'🌫️ '+U('fog'):c<=57?'🌦️ '+U('drizzle'):c<=67?'🌧️ '+U('rain'):c<=77?'🌨️ '+U('snow'):c<=82?'🌦️ '+U('showers'):'⛈️ '+U('storms');sub+=(sub?' · ':'')+ww+', '+U('{lo}–{hi}°C today',{lo:w.lo,hi:w.hi})}
   $('wsub').textContent=sub}
-if(nx){const d=Math.round(day(nx.first)-T),m=MODE[nx.mode];$('next').innerHTML=esc(d>1?U('Next in {n} days',{n:d}):d===1?U('Next tomorrow'):U('Next'))+'<b>'+esc(nx.kind==='transit'?trName(nx):TX(nx.name)+' '+flag(nx))+'</b>'+esc((nx.kind==='country'?U('around {m}',{m:mon(nx.first)}):fmt(nx.first,{wd:1}))+(m?' · '+m[1]:''))}
+if(nx){const m=MODE[nx.mode];$('next').innerHTML=esc(U('Next'))+'<b>'+esc(nx.kind==='transit'?trName(nx):TX(nx.name)+' '+flag(nx))+'</b>'+esc(soon(nx)+(m?' · '+m[1]:''))}
 const legTxt=Object.entries(legs).map(([k,v])=>MODE[k][0]+' '+v).join('  ')||'–';
 $('stats').innerHTML=[[started?dayNo:0,U('days on the road')],[countries.size,U(countries.size===1?'country so far':'countries so far')],[Math.round(km).toLocaleString(LOC),U('km travelled')],[legTxt,U('journeys')]].map(([b,s],i)=>'<div class="stat"><b'+(i===3?' class="j"':'')+'>'+esc(b)+'</b><span>'+s+'</span></div>').join('');
 const pct=started?Math.max(0,Math.min(100,dayNo/total*100)):0;$('pbar').style.width=pct+'%';$('plab').textContent=started?U('{p}% of the way round',{p:Math.max(1,Math.round(pct))}):'';
 // ---------- coming up ----------
 const up=N.slice(ci+1).filter(n=>n.kind!=='transit').slice(0,3);
-$('upnext').innerHTML=up.map(n=>{const d=Math.round(day(n.first)-T),m=MODE[n.mode];return '<div class="card" style="--c:'+n.col+'"><div class="when">'+esc(n.kind==='country'?U('Around {m}',{m:mon(n.first)}):range(n.first,n.leave||n.last))+(m?' · '+m[0]+' '+m[1]:'')+'</div><h3>'+esc(TX(n.name))+' '+flag(n)+'</h3><p>'+esc(TX(n.line))+'</p><div class="cd">'+(d>1?U('In {n} days',{n:d}):d===1?U('Tomorrow'):'')+'</div></div>'}).join('')||'<p class="sub">'+U('That’s the lot.')+'</p>';
-$('moments').innerHTML=D.moments.map(m=>{const d=Math.round(day(m.d)-T),done=d<0;return '<li class="'+(done?'done':'')+'"><span>'+esc(m.e)+'</span><span>'+esc(TX(m.t))+'</span><span>'+(done?'✓ '+U('done'):d===0?U('today'):m.about?U('around {m}',{m:mon(m.d)}):d<60?U('in {n} days',{n:d}):fmt(m.d,{y:1}))+'</span></li>'}).join('');
-$('ahead').innerHTML=N.slice(ci+1).filter(n=>n.kind!=='transit').map(n=>'<li><span>'+flag(n)+'</span><span><b>'+esc(TX(n.name))+'</b><small>'+esc(TX(n.line))+'</small></span><span>'+esc(n.kind==='country'?mon(n.first):range(n.first,n.leave||n.last))+'</span></li>').join('');
+$('upnext').innerHTML=up.map(n=>{const m=MODE[n.mode];return '<div class="card" style="--c:'+n.col+'"><div class="when">'+esc(soon(n))+(m?' · '+m[0]+' '+m[1]:'')+'</div><h3>'+esc(TX(n.name))+' '+flag(n)+'</h3><p>'+esc(TX(n.line))+'</p></div>'}).join('')||'<p class="sub">'+U('That’s the lot.')+'</p>';
+$('moments').innerHTML=D.moments.map(m=>{const done=m.d.length>7&&m.d<today;return '<li class="'+(done?'done':'')+'"><span>'+esc(m.e)+'</span><span>'+esc(TX(m.t))+'</span><span>'+(done?'✓ '+U('done'):m.d===today?U('today'):m.about?U('around {m}',{m:mon(m.d)}):mon(m.d))+'</span></li>'}).join('');
+$('ahead').innerHTML=N.slice(ci+1).filter(n=>n.kind!=='transit').map(n=>'<li><span>'+flag(n)+'</span><span><b>'+esc(TX(n.name))+'</b><small>'+esc(TX(n.line))+'</small></span><span>'+esc(mon(n.first||n.m))+'</span></li>').join('');
 // ---------- laptop side panel + jump bar (9 Dec) ----------
 (()=>{
   const jl=[...document.querySelectorAll('#jump a:not(.brand)')],secs=jl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -863,9 +866,9 @@ $('ahead').innerHTML=N.slice(ci+1).filter(n=>n.kind!=='transit').map(n=>'<li><sp
   const lg=document.getElementById('lang'),home=lg&&lg.parentNode,mq=matchMedia('(min-width:900px)'),place=()=>{if(!lg)return;if(mq.matches)$('jump').appendChild(lg);else if(lg.parentNode!==home)home.insertBefore(lg,home.firstChild)};
   place();mq.addEventListener('change',place)})();
 // ---------- stamps ----------
-const order=[],firstIn={};N.forEach(n=>{if(n.kind==='start')return;[n.cc,n.cc2].forEach(c=>{if(c&&C[c]&&!order.includes(c)){order.push(c);firstIn[c]=n.first}})});
+const order=[],firstIn={};N.forEach(n=>{if(n.kind==='start')return;[n.cc,n.cc2].forEach(c=>{if(c&&C[c]&&!order.includes(c)){order.push(c);firstIn[c]=n.first||n.m}})});
 let seen=[];try{seen=JSON.parse(localStorage.getItem('lwr-stamps')||'[]')}catch(e){}
-const inked=order.filter(c=>started&&firstIn[c]<=today);
+const inked=order.filter(c=>started&&firstIn[c].length>7&&firstIn[c]<=today);
 $('stamps').innerHTML=order.map((c,i)=>{const k=C[c],on=inked.includes(c),r=(i*37)%15-7;return '<div class="st'+(on?' in':'')+(on&&!seen.includes(c)?' new':'')+'" style="--c:'+k[2]+';--r:'+r+'deg"><span>'+k[1]+'</span><b>'+esc(TX(k[0]))+'</b><small>'+esc(on?fmt(firstIn[c]):mon(firstIn[c]))+'</small></div>'}).join('');
 try{localStorage.setItem('lwr-stamps',JSON.stringify(inked))}catch(e){}
 $('stampsub').textContent=U('{a} of {b} countries stamped so far. Each one inks in the day we cross the border.',{a:inked.length,b:order.length});
@@ -889,7 +892,7 @@ $('story').innerHTML=N.filter(n=>(n.kind!=='start'||(n.photos||[]).length)&&been
   const days=Object.keys(byDay).sort().reverse();
   const cnt=a=>{const v=a.filter(p=>p.video).length,f=a.length-v,nw=a.filter(isNew).length;return [f?U(f>1?'{n} photos':'{n} photo',{n:f}):'',v?U(v>1?'{n} videos':'{n} video',{n:v}):'',nw?U('{n} new',{n:nw}):''].filter(Boolean).join(' · ')};
   const ph=days.map(d=>{const a=byDay[d],hd='<h4 class="dayh">'+(n.days&&n.days[d]?esc(TX(n.days[d]))+'<span>'+U('Day {n}',{n:day(d)-START+1})+' · '+esc(fmt(d,{wd:1}))+' · '+cnt(a)+'</span>':U('Day {n}',{n:day(d)-START+1})+' · '+esc(fmt(d,{wd:1}))+'<span>'+cnt(a)+'</span>')+'</h4>'+(n.where&&n.where[d]?'<p class="dwhere">📍 '+esc(n.where[d].map(TX).join(' · '))+'</p>':''),dc=n.cap&&n.cap[d]?'<p class="dcap">'+esc(TX(n.cap[d]))+'</p>':'';if(a.length>1)LZ['p-'+n.id+'-'+d]=()=>a.slice(1).map(card).join('');return '<div class="post" id="p-'+esc(n.id)+'-'+d+'"'+(a.some(isNew)?' data-nw="1"':'')+' data-dd="'+esc(((n.dd||{})[d]||[]).join(' '))+'">'+(hd||dc?'<div class="ph">'+hd+dc+'</div>':'')+'<div class="frame"><div class="car" tabindex="0" aria-label="'+esc(cnt(a))+'">'+card(a[0])+'</div>'+(a.length>1?'<span class="cnt">1/'+a.length+'</span><button type="button" class="nav pv" aria-label="'+U('Previous')+'" disabled>‹</button><button type="button" class="nav nx" aria-label="'+U('Next')+'">›</button></div><div class="dots">'+(a.length<=15?a.map((_,k)=>'<i'+(k?'':' class="on"')+'></i>').join(''):'')+'</div>':'</div>')+'<p class="pcap">'+(a[0].place?'📍 '+esc(TX(a[0].place)):'')+'</p></div>'}).join('');
-  return '<li id="s-'+esc(n.id)+'" class="'+(here?'here':'')+'" style="--c:'+n.col+'"><div class="when">'+esc(here?((n.leave||n.last)>today?U('Now, until {d}',{d:fmt(n.leave||n.last)}):U('Now')):range(n.first,n.leave||n.last))+(m?' · '+U('arrived {how}',{how:m[1]}):'')+'</div><h3>'+esc(TX(n.name))+' '+flag(n)+(here?'<span class="tag">'+U('we’re here')+'</span>':'')+(newStop(n)?'<span class="nb">'+U('NEW')+'</span>':'')+'</h3><p>'+esc(TX(n.line))+'</p>'+(ph?ph:here?'<p class="empty">'+U('No photos from here yet.')+'</p>':'')+'</li>'}).join('')||'<li><p>'+U('Nothing yet. We fly on 2 Dec 2026.')+'</p></li>';
+  return '<li id="s-'+esc(n.id)+'" class="'+(here?'here':'')+'" style="--c:'+n.col+'"><div class="when">'+esc(whenAt(n))+(m?' · '+U('arrived {how}',{how:m[1]}):'')+'</div><h3>'+esc(TX(n.name))+' '+flag(n)+(here?'<span class="tag">'+U('we’re here')+'</span>':'')+(newStop(n)?'<span class="nb">'+U('NEW')+'</span>':'')+'</h3><p>'+esc(TX(n.line))+'</p>'+(ph?ph:here?'<p class="empty">'+U('No photos from here yet.')+'</p>':'')+'</li>'}).join('')||'<li><p>'+U('Nothing yet. We fly on 2 Dec 2026.')+'</p></li>';
 $('built').textContent=U('Last updated {d}.',{d:fmt(D.built,{y:1})});
 // ---------- posts: Instagram-style swipe, in place ----------
 const posts=[...document.querySelectorAll('#story .post')];posts.forEach(p=>p.querySelectorAll('.sl').forEach(PK.watch));
@@ -1121,7 +1124,7 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
   const ph=[];N.forEach(n=>(n.photos||[]).forEach(p=>{if(inWk(p.date||''))ph.push([n,p])}));
   const vids=ph.filter(x=>x[1].video).length,pics=ph.length-vids;
   let km=0;N.forEach(n=>{if(n.kind==='start'||!been(n))return;if(inWk(n.first))km+=n.km||0;if(n.kmLocal&&n.last>=wk0)km+=n.kmLocal});
-  const newC=order.filter(c=>firstIn[c]&&inWk(firstIn[c])&&firstIn[c]<=today);
+  const newC=inked.filter(c=>inWk(firstIn[c]));
   const trips=N.filter(n=>n.kind!=='start'&&been(n)&&inWk(n.first)).map(n=>(MODE[n.mode]||[''])[0]).filter(Boolean);
   $('wkr').textContent=range(wk0<'2026-12-02'?'2026-12-02':wk0,today);
   const L=[];
@@ -1129,7 +1132,7 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
   if(km)L.push('🧭 '+Math.round(km).toLocaleString(LOC)+' km'+(trips.length?' · '+trips.join(' '):''));
   if(ph.length)L.push('📸 '+[pics?U(pics>1?'{n} photos':'{n} photo',{n:pics}):'',vids?U(vids>1?'{n} videos':'{n} video',{n:vids}):''].filter(Boolean).join(' '+U('and')+' '));
   if(newC.length)L.push('🛂 '+U(newC.length>1?'New stamps':'New stamp')+': '+newC.map(c=>esc(TX(C[c][0]))+' '+C[c][1]).join(', '));
-  if(nx&&nx.kind!=='transit')L.push('➡️ '+U('Next')+': '+esc(nx.kind==='country'?TX(nx.name)+' '+flag(nx)+', '+U('around {m}',{m:mon(nx.first)}):TX(nx.name)+' '+flag(nx)+', '+fmt(nx.first,{wd:1})));
+  if(nx&&nx.kind!=='transit')L.push('➡️ '+U('Next')+': '+esc(TX(nx.name)+' '+flag(nx)+', '+(nx.kind==='country'?U('around {m}',{m:mon(nx.first||nx.m)}):soon(nx))));
   $('wkl').innerHTML=L.map(x=>'<li>'+x+'</li>').join('');
   // one picture per day, newest day first (max 4); tap opens it full screen
   const byD={};ph.forEach(x=>{const d=x[1].date;if(!byD[d])byD[d]=x});
@@ -1343,7 +1346,7 @@ function replay(){cancelAnimationFrame(anim);if(reduce){prog=ci;fly(nowView(),0)
 let touring=0;const tcap=$('tcap'),rb=$('replay');
 const stops=N.filter(n=>n.kind!=='transit'),LAST=stops.length-1;
 const TS={s:0,on:false,playing:false,speed:1,tok:0,t:0};
-function capFor(n,i){const fut=!been(n),dn=day(n.first)-START+1;const when=n.kind==='country'?(fut?U('Around {m}',{m:mon(n.first)}):mon(n.first)):range(n.first,n.leave||n.last);
+function capFor(n,i){const fut=!been(n),dn=fut?0:day(n.first)-START+1,when=whenAt(n);
   return '<b>'+esc(TX(n.name))+' '+flag(n)+(n===cur&&started?'<span class="soon">'+U('we’re here')+'</span>':fut?'<span class="soon">'+U('to come')+'</span>':'')+'</b><small>'+(n.kind==='start'?U('The start'):(dn>=1?U('Day {n}',{n:dn})+' · ':'')+esc(when))+' · '+(i+1)+'/'+stops.length+'</small>'}
 tcap.innerHTML='<div class="tc"></div><input class="tscrub" type="range" min="0" max="'+LAST+'" value="0" aria-label="'+U('Choose a stop')+'"><div class="tctl"><button type="button" data-t="first" aria-label="'+U('Back to the start')+'">⏮</button><button type="button" data-t="prev" aria-label="'+U('Previous stop')+'">◀</button><button type="button" data-t="play" class="tpl" aria-label="'+U('Pause')+'">❚❚</button><button type="button" data-t="next" aria-label="'+U('Next stop')+'">▶</button><button type="button" data-t="speed" aria-label="'+U('Speed')+'">1×</button><button type="button" data-t="close" aria-label="'+U('Close the tour')+'">✕</button></div>';
 const tc=tcap.querySelector('.tc'),tscrub=tcap.querySelector('.tscrub'),tpl=tcap.querySelector('.tpl');
@@ -1384,7 +1387,7 @@ const lift=e=>{const had=ptr.delete(e.pointerId);cv.classList.remove('drag');if(
 cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
 cv.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);zoomAt(p[0],p[1],Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)))},{passive:false});
 function tap([px,py]){let best=null,bd=26*26;N.forEach(n=>{if(n.kind==='start')return;const dx=n.p[0]*view.k+view.x-px,dy=n.p[1]*view.k+view.y-py,d=dx*dx+dy*dy;if(d<bd){bd=d;best=n}});const pop=$('pop');if(!best){pop.style.display='none';return}
-  const n=best;pop.innerHTML='<b>'+esc(n.kind==='transit'?trName(n):TX(n.name)+' '+flag(n))+'</b><span>'+esc(n.kind==='country'?U('Around {m}',{m:mon(n.first)}):range(n.first,n.leave||n.last))+'</span>'+(n.kind!=='transit'?'<br>'+esc(TX(n.line)):'')+(been(n)&&n.kind!=='transit'?'<br><a href="#s-'+esc(n.id)+'">'+U('See the story ↓')+'</a>':'');
+  const n=best;pop.innerHTML='<b>'+esc(n.kind==='transit'?trName(n):TX(n.name)+' '+flag(n))+'</b><span>'+esc(whenAt(n))+'</span>'+(n.kind!=='transit'?'<br>'+esc(TX(n.line)):'')+(been(n)&&n.kind!=='transit'?'<br><a href="#s-'+esc(n.id)+'">'+U('See the story ↓')+'</a>':'');
   pop.style.display='block';const w=pop.offsetWidth,h=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(vw-w-8,px-w/2))+'px';pop.style.top=(py-h-16<60?py+18:py-h-16)+'px'}
 const mo=new MutationObserver(()=>{cols();draw()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{cols();draw()});
