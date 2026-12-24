@@ -8,7 +8,7 @@ runs:
       id: deploy
       shell: bash
       run: |
-        out=$(npx --yes wrangler@4 pages deploy site --project-name world-tour-family-trip-page --branch "${GITHUB_REF_NAME}" --commit-hash "${GITHUB_SHA}" --commit-dirty=true 2>&1 | tee /dev/stderr)
+        out=$(npx --yes wrangler@4.177.0 pages deploy site --project-name world-tour-family-trip-page --branch "${GITHUB_REF_NAME}" --commit-hash "${GITHUB_SHA}" --commit-dirty=true 2>&1 | tee /dev/stderr)
         url=$(printf '%s\n' "$out" | grep -Eo 'https://[a-z0-9.-]+\.pages\.dev' | tail -1)
         echo "url=$url" >> "$GITHUB_OUTPUT"
     - name: Link

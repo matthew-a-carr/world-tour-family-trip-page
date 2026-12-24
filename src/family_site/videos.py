@@ -20,6 +20,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+from family_site import r2
 from family_site.album import album_token, lookup
 from family_site.paths import FAMILY_MAP, REPO
 from family_site.sync_media import BUCKET
@@ -153,7 +154,7 @@ def main() -> None:
                     [
                         "npx",
                         "--yes",
-                        "wrangler@4",
+                        r2.WRANGLER,
                         "r2",
                         "object",
                         "put",
