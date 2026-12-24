@@ -82,10 +82,9 @@ def test_after_missed_syncs_the_last_stop_with_days_runs_on_to_today():
 
 
 @pytest.mark.parametrize("synced", [0, 1, 2, 4])
-def test_no_photo_drops_off_the_page_when_syncs_are_missed(tmp_path, monkeypatch, synced):
+def test_no_photo_drops_off_the_page_when_syncs_are_missed(tmp_path, monkeypatch, no_weather, synced):
     """Review, 24 Dec: with the route last synced days ago, every photo still lands on a stop. The real route and
     photos, at a day we have been; the route re-cut as if the last sync was `synced` days before."""
-    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("no weather in tests")))
     today = "2026-12-23"
     real = json.loads((DATA / "route.json").read_text())
     cut = (dt.date.fromisoformat(today) - dt.timedelta(days=synced - 1)).isoformat()
