@@ -64,10 +64,11 @@ def _token_places(text):
 
 def test_only_the_steps_that_upload_or_deploy_get_the_cloudflare_token():
     """Tests and package installs run other people's code, so the token is never set for a whole workflow or job."""
-    places = {
-        f: set(_token_places((ROOT / ".github/workflows" / f).read_text())) for f in ("ci-cd.yml", "album-sync.yml")
+    places = {f.name: set(_token_places(f.read_text())) for f in FILES if f.parent.name == "workflows"}
+    assert {name: found for name, found in places.items() if found} == {
+        "album-sync.yml": {("ingest", "name: Ingest new album items")},
+        # infra runs only Terraform, which needs the token in every step
+        "ci-cd.yml": {("check", "name: Deploy"), ("deploy", "uses: ./.github/actions/deploy"), ("infra", "")},
+        "prune-media.yml": {("prune", "name: Prune unused media")},
+        "prune-previews.yml": {("prune", "name: Delete previews of branches that are gone")},
     }
-    assert places["album-sync.yml"] == {("ingest", "name: Ingest new album items")}
-    # infra runs only Terraform, which needs the token in every step
-    deploy = {("check", "name: Deploy"), ("deploy", "uses: ./.github/actions/deploy"), ("infra", "")}
-    assert places["ci-cd.yml"] == deploy
