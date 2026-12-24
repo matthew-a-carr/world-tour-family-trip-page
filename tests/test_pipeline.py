@@ -276,11 +276,28 @@ def test_a_relatives_home_is_never_placed(monkeypatch):
     assert PL.where(None, "2099-01-02", {}, {})[0] is None
 
 
-def test_the_family_stay_covers_the_province_but_not_saigon():
+def test_the_family_stay_stops_short_of_halfway_to_saigon():
     from family_site.fm import geo
 
     town = PL.FAMILY_STAYS["Ben Tre"]
-    assert geo.hav(town, (10.78, 106.70)) > PL.FAMILY_KM + 15  # Saigon photos keep their place
+    assert geo.hav(town, (10.78, 106.70)) / 2 > PL.FAMILY_KM  # past halfway, a travel-day photo belongs to Saigon
+
+
+def test_the_day_total_never_gives_the_distance_to_a_relatives_home(monkeypatch):
+    monkeypatch.setattr(PL, "FAMILY_STAYS", {"Atown": (10.0, 106.0)})
+    totals = [
+        PL.trail({"2026-12-10": [("08:00", (10.8, 106.7)), ("12:00", home), ("18:00", (10.01, 106.02))]})
+        for home in [(10.0, 106.0), (10.05, 106.0), (9.9, 105.9)]
+    ]
+    assert totals[0] and totals[0] == totals[1] == totals[2]
+
+
+def test_a_day_trip_from_a_family_stay_keeps_its_name():
+    from family_site.fm.build import day_check
+
+    n = dict(kind="town", name="Ben Tre", cc="vn", lat=10.24, lon=106.38, _days={"2026-12-10": {"t": "My Tho"}})
+    photos = [dict(date="2026-12-10", area=PL.area(PL.FAMILY_STAYS["Ben Tre"])) for _ in range(3)]
+    assert day_check([n], photos) == {} and n["_days"]["2026-12-10"] == {"t": "My Tho"}
 
 
 def test_every_new_photo_goes_through_the_family_stay_rule():

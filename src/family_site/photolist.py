@@ -44,15 +44,18 @@ def area(g) -> list[float] | None:
 # Stays at a relative's home: {town: (lat, lon)}. This repo is public, so a photo taken within FAMILY_KM of the town
 # keeps only the town's own area and no place name: nothing says where the home is (security review, 24 Dec 2026).
 FAMILY_STAYS = {"Ben Tre": (10.24, 106.38)}
-FAMILY_KM = 45  # the whole province, well short of Saigon
+FAMILY_KM = 33  # wide enough to hide the home, less than halfway to Saigon so travel-day photos keep their stop
+
+
+def family_town(g) -> tuple[float, float] | None:
+    """The town whose family stay an exact location falls in."""
+    return next((t for t in FAMILY_STAYS.values() if geo.hav(tuple(g), t) <= FAMILY_KM), None) if g else None
 
 
 def where(g, date: str, route: dict, places: dict) -> tuple[list[float] | None, str | None]:
-    """(rounded area, place name) to store for a photo's exact location: the only way a location reaches the repo."""
-    if g:
-        for town in FAMILY_STAYS.values():
-            if geo.hav(tuple(g), town) <= FAMILY_KM:
-                return area(town), None
+    """(rounded area, place name) to store for a photo's exact location."""
+    if town := family_town(g):
+        return area(town), None
     return area(g), place_for(g, date, route, places)
 
 
@@ -77,8 +80,10 @@ def place_for(g, date: str, route: dict, places: dict) -> str | None:
 
 
 def trail(points_by_day: dict[str, list]) -> dict[str, int]:
-    """{date: km} from [(taken, (lat, lon))] per day. Only totals are stored."""
-    out = {d: geo.day_trail_km(pts) for d, pts in points_by_day.items()}
+    """{date: km} from [(taken, (lat, lon))] per day. Only totals are stored.
+
+    A point at a family stay counts as the town's own, so a total never gives the distance to the home."""
+    out = {d: geo.day_trail_km([(t, family_town(g) or g) for t, g in pts]) for d, pts in points_by_day.items()}
     return {d: km for d, km in sorted(out.items()) if km}
 
 
