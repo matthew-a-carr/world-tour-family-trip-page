@@ -140,8 +140,15 @@ def load_cache() -> dict:
         return {}
 
 
+def _write_whole(p: Path, data: bytes) -> None:
+    """Replace a file in one go: another build running at the same time (parallel tests) never reads half of it."""
+    tmp = p.with_name(f"{p.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(data)
+    tmp.replace(p)
+
+
 def save_cache(c: dict) -> None:
-    KMC.write_text(json.dumps(c, indent=0, sort_keys=True))
+    _write_whole(KMC, json.dumps(c, indent=0, sort_keys=True).encode())
 
 
 # ---------------- place names ----------------
@@ -180,10 +187,7 @@ def geonames_file(name: str) -> Path:
         data = urllib.request.urlopen(
             urllib.request.Request("https://download.geonames.org/export/dump/" + name, headers=UA), timeout=180
         ).read()
-        # whole or not at all: another test process may be reading it
-        tmp = p.with_name(f"{name}.{os.getpid()}.tmp")
-        tmp.write_bytes(data)
-        tmp.replace(p)
+        _write_whole(p, data)
     return p
 
 
