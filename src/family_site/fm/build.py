@@ -320,6 +320,24 @@ def add_km(nodes, trail):
         GX.save_cache(kmc)
 
 
+def hide_dates(nodes: list[dict], moments: list[dict], today: str) -> None:
+    """Only months for what is still to come (Matt 24 Dec): the page's code is as public as the page, so the exact days
+    of a stop we haven't reached, and the day we leave where we are now, never get into it."""
+    for n in nodes:
+        if n["kind"] == "start":
+            continue
+        if n["first"] > today or (n["kind"] == "transit" and n["first"] == today):
+            n["m"] = n.pop("first")[:7]
+            n.pop("last")
+            n.pop("leave", None)
+        elif n["last"] >= today or n.get("leave", "") > today:
+            n["last"] = min(n["last"], today)
+            n.pop("leave", None)
+    for m in moments:
+        if m["d"] > today:
+            m["d"] = m["d"][:7]
+
+
 # photo-of-the-day fields that are hashes or image bytes, not words: the file id (k), the version hash (v, e.g.
 # "9c810782" tripped the guard on 23 Dec) and the blurred preview (lq, a base64 data URL)
 POTD_HASH_FIELDS = ("k", "v", "lq")
@@ -446,6 +464,7 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         sys.exit("DATE CHECK failed: today shown on a transit")
     if "range(n.first,n.last)" in tpl or "fmt(n.last)" in tpl:
         sys.exit("DATE CHECK failed: template shows nights (use n.leave)")
+    hide_dates(nodes, moments, today)
     # PRIVACY GUARD: nothing like a booking ref, transport number or price; no coordinates on photos
     guard = json.dumps(
         dict(
@@ -460,6 +479,9 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         ),
         ensure_ascii=False,
     )
+    ahead = sorted({d for d in re.findall(r"\b20\d\d-\d\d-\d\d\b", guard) if d > max(today, ict_today())})
+    if ahead:
+        sys.exit(f"PRIVACY GUARD: {len(ahead)} exact day(s) still to come in page data (only months: hide_dates)")
     caps = " ".join(p.get("caption", "") for n in nodes for p in n["photos"]) + " " + " ".join(CAPS.values())
     bad = privacy_hits(guard + " " + caps)
     if re.search(r'"(lat|lon|gps|area)"', json.dumps([n["photos"] for n in nodes])):

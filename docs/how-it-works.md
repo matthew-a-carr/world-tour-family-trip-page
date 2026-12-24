@@ -141,6 +141,11 @@ and "Whole trip") and `test_every_journey_in_the_route_has_a_mode_on_the_map`.
 
 ## Privacy
 
+**Stops to come show only a month** (Matt, 24 Dec 2026), booked or not: no days, no countdown, and where we are now says
+"Now" with no leaving date. `hide_dates` in `fm/build.py` takes the days out of the page's data, not just off the
+screen, and the build stops if a day still to come is left in. Places we have been keep their dates. The exact days are
+still in `familymap/route.json`, which the build needs and which is public with the repo.
+
 No hotels, refs, flight/bus numbers, times, prices or third-party names; towns only once fixed/started; photos are
 re-encoded without EXIF/GPS; exact GPS is used in memory during ingest only (place name, area, trail km) and never
 stored; today's photos show no place. The iCloud album link and token never appear in the repo (CI blocks them).
