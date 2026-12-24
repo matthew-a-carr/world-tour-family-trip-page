@@ -5,8 +5,8 @@
  "bao":      {"countries": ["vn", "th", "my", "sg"], "words": ["bao", "dumpling", "dim sum", "street food", "dinner", "market"], "days": ["2026-12-23"]},
  "beers":    {"countries": ["*"], "words": ["beer", "beers", "bia", "bar", "cheers", "drinks", "pub", "sundowner"], "days": ["2026-12-03", "2026-12-10", "2026-12-11", "2026-12-16", "2026-12-22", "2026-12-23"], "anim": "hop"},
  "bike":     {"countries": ["*"], "words": ["bike", "bikes", "bicycle", "cycle", "cycled", "cycling"], "days": ["2026-12-08"], "anim": "fly"},
- "boat":     {"countries": ["*"], "words": ["boat", "rowed", "rowing", "trang an", "tam coc", "river", "cruise", "kayak", "ferry", "ha long"], "days": ["2026-12-08", "2026-12-19"], "anim": "sway"},
- "bowl":     {"countries": ["vn", "kh", "la", "th"], "words": ["pho", "phở", "noodle", "noodles", "bun", "bún", "dinner", "lunch", "food", "hotpot"], "days": ["2026-12-12", "2026-12-13", "2026-12-15", "2026-12-22", "2026-12-23"]},
+ "boat":     {"countries": ["*"], "words": ["boat", "rowed", "rowing", "trang an", "tam coc", "river", "cruise", "kayak", "ferry", "ha long"], "days": ["2026-12-08", "2026-12-19", "2026-12-24"], "anim": "sway"},
+ "bowl":     {"countries": ["vn", "kh", "la", "th"], "words": ["pho", "phở", "noodle", "noodles", "bun", "bún", "dinner", "lunch", "food", "hotpot"], "days": ["2026-12-12", "2026-12-13", "2026-12-15", "2026-12-22", "2026-12-23", "2026-12-24"]},
  "buddha":   {"countries": ["vn", "kh", "la", "th", "lk", "id", "kr", "jp", "mm"], "words": ["buddha", "pagoda", "temple", "chua", "monastery", "wat"], "days": ["2026-12-08", "2026-12-12", "2026-12-15"]},
  "bus":      {"countries": ["*"], "words": ["bus", "coach", "minibus", "night bus", "sleeper bus"], "days": ["2026-12-04"]},
  "camera":   {"countries": ["*"], "words": ["photo", "view", "viewpoint", "sights", "old quarter", "walk"]},
@@ -40,7 +40,7 @@
  "moped":    {"countries": ["vn", "kh", "la", "th", "id"], "words": ["bike", "bikes", "loop", "pillion", "motorbike", "ride", "riding", "scooter", "ha giang", "easy rider", "moped"], "days": ["2026-12-10", "2026-12-11", "2026-12-15"], "anim": "fly"},
  "mountains": {"countries": ["*"], "words": ["mountain", "mountains", "pass", "peak", "hike", "trek", "climb", "loop", "ha giang", "mua cave", "patagonia", "andes"], "days": ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"]},
  "pack":     {"countries": ["*"], "words": ["packed", "bags", "flight", "flew", "bus", "train", "arrival", "landed", "left", "house"]},
- "palm":     {"days": ["2026-12-09", "2026-12-10", "2026-12-14", "2026-12-16"], "countries": ["*"], "words": ["beach", "island", "palm", "coast", "phu quoc", "bali", "tropical"], "anim": "sway"},
+ "palm":     {"days": ["2026-12-09", "2026-12-10", "2026-12-14", "2026-12-16", "2026-12-24"], "countries": ["*"], "words": ["beach", "island", "palm", "coast", "phu quoc", "bali", "tropical"], "anim": "sway"},
  "plane":    {"countries": ["*"], "words": ["flight", "flew", "fly", "plane", "landed", "airport"], "anim": "fly"},
  "roo":      {"countries": ["au"], "words": ["australia", "kangaroo", "sydney", "melbourne"], "anim": "hop"},
  "sleeper":  {"countries": ["*"], "words": ["sleeper", "night bus", "night train", "overnight", "bunk", "sleeper bus"], "days": ["2026-12-04", "2026-12-08", "2026-12-12"]},
@@ -66,6 +66,7 @@
  "xmastree": {"countries": ["*"], "words": ["christmas", "xmas", "christmas tree", "gingerbread", "santa", "festive"], "days": ["2026-12-20", "2026-12-22", "2026-12-23"], "anim": "sway"},
  "tunnel":   {"countries": ["vn"], "words": ["tunnel", "tunnels", "cu chi", "hatch", "trapdoor", "underground"], "days": ["2026-12-21"]},
  "pizza":    {"countries": ["*"], "words": ["pizza", "pizzas", "slice"], "days": ["2026-12-21"]},
- "church":   {"countries": ["*"], "words": ["church", "cathedral", "steeple"], "days": ["2026-12-23"]},
+ "church":   {"countries": ["*"], "words": ["church", "cathedral", "steeple"], "days": ["2026-12-23", "2026-12-24"]},
+ "crab": {"countries": ["*"], "words": ["crab", "crabs", "seafood", "lobster"], "days": ["2026-12-24"], "anim": "hop"},
  "film":     {"countries": ["films-only"], "words": []}
 }
