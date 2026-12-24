@@ -854,9 +854,9 @@ $('stats').innerHTML=[[started?dayNo:0,U('days on the road')],[countries.size,U(
 const pct=started?Math.max(0,Math.min(100,dayNo/total*100)):0;$('pbar').style.width=pct+'%';$('plab').textContent=started?U('{p}% of the way round',{p:Math.max(1,Math.round(pct))}):'';
 // ---------- coming up ----------
 const up=N.slice(ci+1).filter(n=>n.kind!=='transit').slice(0,3);
-$('upnext').innerHTML=up.map(n=>{const m=MODE[n.mode];return '<div class="card" style="--c:'+n.col+'"><div class="when">'+esc(soon(n))+(m?' · '+m[0]+' '+m[1]:'')+'</div><h3>'+esc(TX(n.name))+' '+flag(n)+'</h3><p>'+esc(TX(n.line))+'</p></div>'}).join('')||'<p class="sub">'+U('That’s the lot.')+'</p>';
+$('upnext').innerHTML=up.map(n=>{const m=MODE[n.mode];return '<div class="card" style="--c:'+esc(n.col)+'"><div class="when">'+esc(soon(n))+(m?' · '+esc(m[0]+' '+m[1]):'')+'</div><h3>'+esc(TX(n.name))+' '+esc(flag(n))+'</h3><p>'+esc(TX(n.line))+'</p></div>'}).join('')||'<p class="sub">'+U('That’s the lot.')+'</p>';
 $('moments').innerHTML=D.moments.map(m=>{const done=m.d.length>7&&m.d<today;return '<li class="'+(done?'done':'')+'"><span>'+esc(m.e)+'</span><span>'+esc(TX(m.t))+'</span><span>'+(done?'✓ '+U('done'):m.d===today?U('today'):m.about?U('around {m}',{m:mon(m.d)}):mon(m.d))+'</span></li>'}).join('');
-$('ahead').innerHTML=N.slice(ci+1).filter(n=>n.kind!=='transit').map(n=>'<li><span>'+flag(n)+'</span><span><b>'+esc(TX(n.name))+'</b><small>'+esc(TX(n.line))+'</small></span><span>'+esc(mon(n.first||n.m))+'</span></li>').join('');
+$('ahead').innerHTML=N.slice(ci+1).filter(n=>n.kind!=='transit').map(n=>'<li><span>'+esc(flag(n))+'</span><span><b>'+esc(TX(n.name))+'</b><small>'+esc(TX(n.line))+'</small></span><span>'+esc(mon(n.first||n.m))+'</span></li>').join('');
 // ---------- laptop side panel + jump bar (9 Dec) ----------
 (()=>{
   const jl=[...document.querySelectorAll('#jump a:not(.brand)')],secs=jl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
