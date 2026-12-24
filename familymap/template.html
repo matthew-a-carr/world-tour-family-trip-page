@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #vw .vs{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
 #vw .vs img,#vw .vs video{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 #vw .vtop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:linear-gradient(rgb(0 0 0/.55),transparent);color:#fff;z-index:2;pointer-events:none}
-#vw .vtop b{font:500 15px/1.3 Inter,system-ui,sans-serif}#vw .vtop small{display:block;font-size:12px;opacity:.8}
+#vw .vtop small{display:block}
 #vw .vx{pointer-events:auto;height:44px;border-radius:22px;border:0;background:rgb(255 255 255/.22);color:#fff;font:600 16px/44px Inter,system-ui,sans-serif;padding:0 16px}
 #vw .vbot{position:absolute;left:0;right:0;bottom:0;padding:14px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgb(0 0 0/.55));color:#fff;font-size:14px;text-align:center;z-index:2;pointer-events:none}
 #vw .vsnd{position:absolute;right:14px;bottom:max(54px,calc(env(safe-area-inset-bottom) + 40px));z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255/.18);color:#fff;font-size:17px;display:none}
@@ -264,8 +264,8 @@ html{scroll-padding-top:56px;scroll-behavior:smooth}
 #vw .vtop{height:var(--vb);background:rgb(20 18 16/.28);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgb(255 255 255/.08);padding-bottom:8px}
 #vw .vcar{top:var(--vb)}
 #vw .vbot{display:none}
-#vw .vtop small{font-size:13px;opacity:.85;margin-top:2px}#vw .vtop .vh{display:block;font-size:12px;opacity:.7}
-#vw .vtop>div{min-width:0;flex:1;padding-right:10px}#vw .vx{flex:0 0 auto;white-space:nowrap}#vw .vtop:has(.vh){padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}#vw .vtop b,#vw .vtop small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the count alone, no title (Matt, 24 Dec 2026) */#vw .vtop small{font:500 15px/1.3 Inter,system-ui,sans-serif}#vw .vtop .vh{display:block;font-size:12px;font-weight:400;opacity:.7}
+#vw .vtop>div{min-width:0;flex:1;padding-right:10px}#vw .vx{flex:0 0 auto;white-space:nowrap}#vw .vtop:has(.vh){padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}#vw .vtop small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 details.later{margin-top:18px;border-top:0}
 details.later summary{list-style:none;display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);font:500 15px var(--sans);transition:background .15s}
 details.later summary::-webkit-details-marker{display:none}
@@ -732,7 +732,7 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 
 
 
-<div id="vw" role="dialog" aria-modal="true" aria-label="Photos"><div class="vbg" aria-hidden="true"></div><div class="vcar"></div><div class="vtop"><div><b></b><small></small></div><button class="vx" type="button" aria-label="Close" data-u>✕ Close</button></div><button class="vnav p" type="button" aria-label="Previous">‹</button><button class="vnav n" type="button" aria-label="Next">›</button><button class="vsnd" type="button" aria-label="Sound">🔊</button><div class="vbot"></div></div>
+<div id="vw" role="dialog" aria-modal="true" aria-label="Photos"><div class="vbg" aria-hidden="true"></div><div class="vcar"></div><div class="vtop"><div><small></small></div><button class="vx" type="button" aria-label="Close" data-u>✕ Close</button></div><button class="vnav p" type="button" aria-label="Previous">‹</button><button class="vnav n" type="button" aria-label="Next">›</button><button class="vsnd" type="button" aria-label="Sound">🔊</button><div class="vbot"></div></div>
 <script id="data" type="application/json">/*DATA*/null</script>
 <script>
 {
@@ -1160,14 +1160,13 @@ function vIdx(){return Math.round(vcar.scrollLeft/(vcar.clientWidth||1))}
 function vSync(){const k=vIdx(),it=vItems(),f=it[k];if(!f)return;{const m=f.querySelector('img'),v=f.querySelector('video:not(.lvv)'),s=m&&(m.currentSrc||m.getAttribute('src'))||v&&v.getAttribute('poster');const bg=VW.querySelector('.vbg'),fs=vPost&&vPost.querySelector('.car').children[k],lq=fs&&fs.style.backgroundImage;
   // the blurred backdrop uses the tiny placeholder (it is blurred anyway): blurring the full 2048 px photo made swipes stutter on
   // iPhone. It cross-fades to the next photo's colours instead of snapping.
-  const bs=lq&&/^url\(/.test(lq)?lq:s?'url("'+s.replace(/["\\]/g,'')+'")':'';if(bg&&bs&&bg._s!==bs){const was=bg._s;bg._s=bs;bg.style.backgroundImage=bs;if(was&&bg.animate&&!VRM)bg.animate([{opacity:.6},{opacity:1}],{duration:380,easing:'ease-out'})}}VW.querySelector('.vtop small').innerHTML=U('{n} of {total}',{n:k+1,total:it.length})+(vHint?'<span class="vh">'+U('Swipe sideways for more · swipe down to close')+'</span>':'');
+  const bs=lq&&/^url\(/.test(lq)?lq:s?'url("'+s.replace(/["\\]/g,'')+'")':'';if(bg&&bs&&bg._s!==bs){const was=bg._s;bg._s=bs;bg.style.backgroundImage=bs;if(was&&bg.animate&&!VRM)bg.animate([{opacity:.6},{opacity:1}],{duration:380,easing:'ease-out'})}}VW.querySelector('.vtop small').innerHTML=(it.length>1?U('{n} of {total}',{n:k+1,total:it.length}):'')+(vHint?'<span class="vh">'+U('Swipe sideways for more · swipe down to close')+'</span>':'');
   VW.querySelector('.vbot').innerHTML='';VW.querySelector('.vnav.p').disabled=k===0;VW.querySelector('.vnav.n').disabled=k===it.length-1;
   it.forEach((x,i)=>{const v=x.querySelector('video:not(.lvv)');if(v){if(i===k){if(!v.getAttribute('src')&&!v._ld){v._ld=1;PK.vid(x.dataset.k,x.dataset.v).then(u=>{if(!v.isConnected)return;if(u){v.src=u;if(vOpen&&vIdx()===i)v.play().catch(()=>{})}else v._ld=0})}else v.play().catch(()=>{})}else v.pause()}});
   vLive(it,k,f);
   const cv_=f.querySelector('video:not(.lvv)'),sb=VW.querySelector('.vsnd');sb.style.display=cv_?'block':'none';if(cv_)sb.textContent=cv_.muted?'🔇':'🔊'}
 let vHint=true;function openV(post,k){hyd(post);setTimeout(()=>{vHint=false;if(vOpen)vSync()},3500);vPost=post;posts.forEach(p=>p.querySelectorAll('video:not(.lvv)').forEach(v=>v.pause()));
-  const head=post.querySelector('.ph .dayh');
-  const h4=post.closest('li').querySelector('h3');VW.querySelector('.vtop b').textContent=(head&&head.tagName==='H4'?head.childNodes[0].textContent:'')||(h4?h4.childNodes[0].textContent.trim():'');
+  
   const fs_=[...post.querySelector('.car').children];vcar.innerHTML=fs_.map(f=>{const i=f.querySelector('img'),v=f.querySelector('video:not(.lvv)'),ps=v&&v.getAttribute('poster'),is=i&&i.getAttribute('src');return '<div class="vs" data-k="'+esc(f.dataset.k||'')+'" data-v="'+esc(f.dataset.v||'')+'"'+(f.dataset.lv?' data-lv="1"':'')+'>'+(v?'<video playsinline loop preload="metadata"'+(ps?' poster="'+esc(ps)+'"':'')+(v.getAttribute('src')?' src="'+esc(v.getAttribute('src'))+'"':'')+'></video>':'<img'+(is?' src="'+esc(is)+'"':'')+' alt="'+esc(i.alt)+'">')+'</div>'}).join('');
   fs_.forEach((f,j)=>{const el=vcar.children[j].firstElementChild;if(!f.dataset.k)return;const sz=el.tagName==='VIDEO'?PK.feed():PK.big();PK.get(f.dataset.k,f.dataset.v,sz).then(s=>{if(el.tagName==='VIDEO')el.poster=s;else el.src=s;if(vOpen&&j===vIdx())vSync()})});
   const src=vThumb(post,k);VW.style.setProperty('--va','0');VW.classList.add('on');vOpen=true;document.documentElement.style.overflow='hidden';vcar.style.transform='';vcar.style.opacity='';
