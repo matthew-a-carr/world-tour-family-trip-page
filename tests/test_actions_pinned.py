@@ -85,7 +85,7 @@ def test_a_command_copied_to_the_summary_can_still_fail_its_run():
             continue
         for step in re.split(r"^      - ", f.read_text(), flags=re.M)[1:]:
             code = [line for line in step.splitlines() if not line.strip().startswith("#")]
-            tee = next((i for i, line in enumerate(code) if re.search(r"\| *tee\b", line)), None)
+            tee = next((i for i, line in enumerate(code) if re.search(r"\|&? *tee\b", line)), None)
             if tee is not None and not any("set -o pipefail" in line for line in code[:tee]):
                 bad.append(f"{f.name}: {step.splitlines()[0]}")
     assert not bad, "\n".join(bad)
