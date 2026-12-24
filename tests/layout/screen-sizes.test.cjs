@@ -1,0 +1,155 @@
+// Everything that must hold at every screen size, measured in one pass over the built site/ (loading the page about 100
+// times is the slow part, so each size is loaded once and several pages are open at a time):
+//  1. No doodle sits on text (docs/doodles.md): the drawn part of any doodle (.dd and the hero sun) must not overlap the
+//     glyph boxes of visible text. Layout is the same in dark mode, so only light is loaded.
+//  2. The picture beside each hero stat sits in the middle of its number. Syne has old-style figures (0, 1 and 2 are short;
+//     3, 5, 7 and 9 drop below the line), so "the middle" is the middle of a short figure: halfway between the baseline and
+//     the top of "0". Fails if an icon's centre is more than MAX px off that, touches its number, or a stat spills out of
+//     its column.
+//  3. Feed doodles that cross the timeline line draw above it, and the page is never wider than the screen (a wider page
+//     pans sideways under a swipe that misses the photos, most of all in the home-screen app).
+// Run: node --test tests/layout/screen-sizes.test.cjs  (after build-site)
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+const { ROOT, SIZES, TOL, PAD, serve } = require('./common.cjs');
+
+const MAX = 1.5; // px a stat picture may be off centre
+const PAGES = 4; // open at a time
+
+function measureDoodles(PAD) {
+  const vis = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0 || cs.position === 'fixed') return false; } return true; };
+  const X = scrollX, Y = scrollY, abs = (r) => ({ l: r.left + X, t: r.top + Y, r: r.right + X, b: r.bottom + Y });
+  const texts = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) {
+    if (!n.textContent.trim()) continue;
+    const p = n.parentElement;
+    if (!p || p.closest('.dd,svg,script,style,noscript,.jump,.viewer,dialog') || !vis(p)) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    for (const r of rg.getClientRects()) if (r.width > 1 && r.height > 1) texts.push({ ...abs(r), s: n.textContent.trim().slice(0, 40) });
+  }
+  const dds = [];
+  for (const d of document.querySelectorAll('.dd')) {
+    if (!vis(d)) continue;
+    const g = d.querySelector('svg g') || d.querySelector('svg');
+    if (!g) continue;
+    const r = g.getBoundingClientRect();
+    if (r.width < 2) continue;
+    const a = abs(r);
+    dds.push({ l: a.l - PAD, t: a.t - PAD, r: a.r + PAD, b: a.b + PAD, k: d.dataset.k || d.className });
+  }
+  return { texts, dds };
+}
+function measureStats() {
+  const out = [];
+  const st = document.getElementById('stats');
+  if (!st) return { err: 'no #stats' };
+  for (const n of st.querySelectorAll('.n')) {
+    const ic = n.previousElementSibling;
+    if (!ic || !ic.matches('.si,.fl')) { out.push({ err: 'no icon before "' + n.textContent + '"' }); continue; }
+    const cs = getComputedStyle(n);
+    const c = document.createElement('canvas').getContext('2d');
+    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const xh = c.measureText('0').actualBoundingBoxAscent;
+    const z = document.createElement('i');
+    z.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    n.appendChild(z);
+    const base = z.getBoundingClientRect().top;
+    z.remove();
+    const r = ic.getBoundingClientRect(), nr = n.getBoundingClientRect();
+    const box = n.closest('.stat'), b = box.querySelector('b');
+    out.push({
+      s: n.textContent, off: r.top + r.height / 2 - (base - xh / 2), gap: nr.left - r.right,
+      spill: b.scrollWidth - b.clientWidth, w: box.getBoundingClientRect().width,
+    });
+  }
+  return { out, count: st.querySelectorAll('.si,.fl').length };
+}
+function measureFeed() {
+  const out = [];
+  for (const d of document.querySelectorAll('#story .dd')) {
+    const cs = getComputedStyle(d);
+    if (cs.display === 'none') continue;
+    const li = d.closest('#story>li');
+    const lc = getComputedStyle(li);
+    if (lc.borderLeftStyle === 'none' || lc.borderLeftColor === 'rgba(0, 0, 0, 0)') continue;
+    const lr = li.getBoundingClientRect(), r = d.getBoundingClientRect();
+    const x0 = lr.left, x1 = x0 + parseFloat(lc.borderLeftWidth);
+    const crosses = r.left < x1 && r.right > x0 && r.bottom > lr.top && r.top < lr.bottom;
+    if (crosses && (cs.zIndex === 'auto' || +cs.zIndex < 0)) out.push(`${d.dataset.k} (${d.className}) z ${cs.zIndex}`);
+  }
+  const H = document.documentElement;
+  return { under: out, sw: H.scrollWidth, cw: H.clientWidth };
+}
+async function measureSize(b, url, [W, H]) {
+  const p = await b.newPage({ viewport: { width: W, height: H }, colorScheme: 'light', reducedMotion: 'reduce', isMobile: W < 900, hasTouch: W < 900 });
+  try {
+    await p.route('**/_blob/**', (r) => r.fulfill({ status: 404, body: '' }));
+    await p.goto(url, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(200);
+    const stats = await p.evaluate(measureStats);
+    const feed = await p.evaluate(measureFeed);
+    // doodles wobble: hold them still before comparing them with the text
+    await p.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });
+    await p.waitForTimeout(300);
+    return { size: `${W}x${H}`, stats, feed, doodles: await p.evaluate(measureDoodles, PAD) };
+  } finally { await p.close(); }
+}
+
+async function sweep() {
+  assert.ok(fs.existsSync(path.join(ROOT, 'index.html')), 'run uv run build-site first');
+  const sizes = [...SIZES, [320, 700]], out = [];
+  const srv = await serve();
+  const url = `http://127.0.0.1:${srv.address().port}/${process.env.LAYOUT_QUERY || ''}`; // e.g. LAYOUT_QUERY='?a2hs=safari27' shows the home-screen block
+  const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+  try {
+    let next = 0;
+    await Promise.all(Array.from({ length: PAGES }, async () => {
+      while (next < sizes.length) { const i = next++; out[i] = await measureSize(b, url, sizes[i]); }
+    }));
+  } finally { await b.close(); srv.close(); }
+  assert.ok(sizes.every((_, i) => out[i]), 'a screen size was not measured');
+  return out;
+}
+let pass;
+const measured = () => (pass ??= sweep()); // the first test loads the pages, the others use its results
+
+test('no doodle overlaps text', { timeout: 900000 }, async () => {
+  const bad = [];
+  for (const { size, doodles: { texts, dds } } of await measured()) {
+    assert.ok(texts.length && dds.length, `${size}: no text or no doodles on the page`);
+    for (const d of dds) for (const t of texts) {
+      const ox = Math.min(d.r, t.r) - Math.max(d.l, t.l), oy = Math.min(d.b, t.b) - Math.max(d.t, t.t);
+      if (ox > TOL && oy > TOL) { bad.push(`${size}: doodle "${d.k}" overlaps "${t.s}" (${Math.round(ox)}x${Math.round(oy)}px at y=${Math.round(t.t)})`); break; }
+    }
+  }
+  assert.deepStrictEqual([...new Set(bad)], [], bad.length + ' overlaps');
+});
+
+test('stat pictures sit in the middle of their numbers', { timeout: 900000 }, async () => {
+  const bad = [];
+  for (const { size, stats: m } of await measured()) {
+    if (m.err) { bad.push(`${size}: ${m.err}`); continue; }
+    if (m.count < 4) bad.push(`${size}: only ${m.count} stat pictures`);
+    for (const x of m.out) {
+      if (x.err) { bad.push(`${size}: ${x.err}`); continue; }
+      if (Math.abs(x.off) > MAX) bad.push(`${size}: icon by "${x.s}" is ${x.off.toFixed(1)}px off centre`);
+      if (x.gap < 2) bad.push(`${size}: icon touches "${x.s}" (gap ${x.gap.toFixed(1)}px)`);
+      if (x.spill > 1) bad.push(`${size}: "${x.s}" spills ${x.spill}px out of its column`);
+    }
+  }
+  assert.deepStrictEqual(bad, [], bad.length + ' problems');
+});
+
+test('feed doodles draw over the timeline line and the page never pans sideways', { timeout: 900000 }, async () => {
+  const bad = [];
+  for (const { size, feed: m } of await measured()) {
+    for (const u of m.under) bad.push(`${size}: under the line: ${u}`);
+    if (m.sw > m.cw) bad.push(`${size}: page is ${m.sw - m.cw}px wider than the screen`);
+  }
+  assert.deepStrictEqual(bad, [], bad.length + ' problems');
+});

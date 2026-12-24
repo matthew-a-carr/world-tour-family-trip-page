@@ -255,10 +255,9 @@ def test_day_title_does_not_repeat_itself():
 
 
 @pytest.mark.parametrize("today", ["2026-12-08", "2026-12-12", "2026-12-24", "2026-12-31", "2027-01-01"])
-def test_stops_to_come_carry_only_a_month(tmp_path, monkeypatch, today):
+def test_stops_to_come_carry_only_a_month(tmp_path, no_weather, today):
     """Matt 24 Dec 2026: no exact day of a stop we haven't reached, nor the day we leave this one, anywhere in the
     page's data (it can be read by anyone). Includes days we board a night train or bus."""
-    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("no weather in tests")))
     data = build(today, tmp_path)
     ahead = [n for n in data["nodes"] if "m" in n]
     assert ahead and all(len(n["m"]) == 7 and not {"first", "last", "leave"} & set(n) for n in ahead)

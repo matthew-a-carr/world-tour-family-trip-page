@@ -1,12 +1,24 @@
 name: Deploy the page
 description: Deploy site/ to Cloudflare Pages (production on main, preview on any other branch), then tell subscribed phones about new photos.
-# Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the job's env, Node and uv already set up, and site/ built.
+# Needs Node and uv already set up, and site/ built. The Cloudflare token comes in as an input and reaches only the two
+# steps that use it, so tests and Python or browser installs in the same job never see it. wrangler itself is fetched
+# with the token in reach, so its version is exact.
+inputs:
+  cloudflare-api-token:
+    description: Token that can deploy the page and read and write the media bucket
+    required: true
+  cloudflare-account-id:
+    description: Cloudflare account ID
+    required: true
 runs:
   using: composite
   steps:
     - name: Deploy to Cloudflare Pages
       id: deploy
       shell: bash
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare-api-token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cloudflare-account-id }}
       run: |
         out=$(npx --yes wrangler@4.177.0 pages deploy site --project-name world-tour-family-trip-page --branch "${GITHUB_REF_NAME}" --commit-hash "${GITHUB_SHA}" --commit-dirty=true 2>&1 | tee /dev/stderr)
         url=$(printf '%s\n' "$out" | grep -Eo 'https://[a-z0-9.-]+\.pages\.dev' | tail -1)
@@ -20,11 +32,16 @@ runs:
         else echo "### Preview: ${PREVIEW_URL}" >> "$GITHUB_STEP_SUMMARY"; fi
     # New-photo notifications (docs/notifications.md): after the live deploy, so the photos are there when people tap.
     # Sends only on runs started by album sync (workflow_dispatch); other runs just report. Never fails the deploy.
+    - name: Python env for the notifications
+      if: github.ref == 'refs/heads/main'
+      shell: bash
+      run: uv sync --locked --no-dev || true
     - name: Tell subscribed phones about new photos
       if: github.ref == 'refs/heads/main'
       shell: bash
       env:
+        CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare-api-token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cloudflare-account-id }}
         SEND: ${{ github.event_name == 'workflow_dispatch' && '--send' || '' }}
       run: |
-        uv sync --locked --no-dev || true
         uv run --no-sync notify-photos $SEND | tee -a "$GITHUB_STEP_SUMMARY" || true

@@ -3,6 +3,7 @@
 Only public town/country names are looked up (GeoNames, offline). Unresolved stops show at country level.
 """
 
+import functools
 import re
 import unicodedata
 import zipfile
@@ -34,16 +35,26 @@ def _rows(cc):
             yield r
 
 
+@functools.cache
+def _towns(cc):
+    """Every name in a country -> its biggest town (the capital first, then the earlier row), read once per run."""
+    best = {}
+    for n, r in enumerate(_rows(cc)):
+        pop = int(r[14] or 0) + (10**8 if r[7] == "PPLC" else 0)
+        town = (pop, -n, float(r[4]), float(r[5]), r[17])
+        for name in {_a(r[1]), _a(r[2])} | {_a(x) for x in r[3].split(",")[:40]}:
+            if name not in best or town > best[name]:
+                best[name] = town
+    return best
+
+
 def find_town(name, cc):
-    want = {_a(name), _a(re.sub(r"\s*\(.*\)", "", name))}
-    best = None
-    for r in _rows(cc):
-        names = {_a(r[1]), _a(r[2])} | {_a(x) for x in r[3].split(",")[:40]}
-        if want & names:
-            pop = int(r[14] or 0) + (10**8 if r[7] == "PPLC" else 0)
-            if not best or pop > best[0]:
-                best = (pop, float(r[4]), float(r[5]), r[17])
-    return best and dict(lat=round(best[1], 3), lon=round(best[2], 3), tz=best[3])
+    towns = _towns(cc)
+    found = [towns[n] for n in {_a(name), _a(re.sub(r"\s*\(.*\)", "", name))} if n in towns]
+    if not found:
+        return None
+    _, _, lat, lon, tz = max(found)
+    return dict(lat=round(lat, 3), lon=round(lon, 3), tz=tz)
 
 
 def find_country(leg):

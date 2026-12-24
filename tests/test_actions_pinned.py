@@ -46,3 +46,28 @@ def test_npx_tools_run_an_exact_version():
                 if not re.fullmatch(r"\d+\.\d+\.\d+", m.group(2)):
                     loose.append(f"{f.relative_to(ROOT)}:{n}: {m.group(0)}")
     assert not loose, "\n".join(loose)
+
+
+def _token_places(text):
+    """Where a workflow names the Cloudflare token: (job, the step's first line), "" for outside any job or step."""
+    job = step = ""
+    for line in text.splitlines():
+        if re.match(r"\S", line):
+            job = step = ""
+        elif m := re.match(r"  (\w[\w-]*):", line):
+            job, step = m.group(1), ""
+        elif m := re.match(r"      - (.*)", line):
+            step = m.group(1)
+        if "secrets.CLOUDFLARE_API_TOKEN" in line:
+            yield job, step
+
+
+def test_only_the_steps_that_upload_or_deploy_get_the_cloudflare_token():
+    """Tests and package installs run other people's code, so the token is never set for a whole workflow or job."""
+    places = {
+        f: set(_token_places((ROOT / ".github/workflows" / f).read_text())) for f in ("ci-cd.yml", "album-sync.yml")
+    }
+    assert places["album-sync.yml"] == {("ingest", "name: Ingest new album items")}
+    # infra runs only Terraform, which needs the token in every step
+    deploy = {("check", "name: Deploy"), ("deploy", "uses: ./.github/actions/deploy"), ("infra", "")}
+    assert places["ci-cd.yml"] == deploy
