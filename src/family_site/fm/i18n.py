@@ -119,11 +119,6 @@ def data_strings(data):
             add(v)
         for v in (n.get("cap") or {}).values():
             add(v)
-        for v in (n.get("where") or {}).values():
-            for x in v:
-                add(x)
-        for p in n.get("photos") or []:
-            add(p.get("place"))
     for m in data.get("moments", []):
         add(m.get("t"))
     for c in data.get("countries", {}).values():
@@ -131,27 +126,17 @@ def data_strings(data):
     return out
 
 
-def _until_translated(s, lang):
-    """A photo place newer than the last nightly run: Vietnamese wording round the name until it is translated."""
-    m = re.fullmatch(r"near (?:(District) )?(.+)", s) if lang == "vi" else None
-    return f"gần {'Quận ' if m[1] else ''}{m[2]}" if m else None
-
-
 def embed(data, tpl):
     st = load()
     langs = st.get("langs", ["en"])
     want = ui_strings(tpl) | label_strings(tpl) | data_strings(data)
-    tr = {
-        lang: {s: t for s in want if (t := st["strings"].get(s, {}).get(lang) or _until_translated(s, lang))}
-        for lang in langs
-        if lang != "en"
-    }
+    tr = {lang: {s: t for s in want if (t := st["strings"].get(s, {}).get(lang))} for lang in langs if lang != "en"}
     return langs, tr
 
 
 def todo_main() -> None:
     """`uv run i18n-todo`: JSON {lang: [English strings on the page with no translation]} for the page as it would be
-    built now from familymap/ (template + data, including place names of photos added by album sync). The nightly job
+    built now from familymap/ (template + data). The nightly job
     translates them into the Claude project's i18n.json (`uv run i18n-set`), then `uv run sync-inputs` brings them
     here."""
     import tempfile
