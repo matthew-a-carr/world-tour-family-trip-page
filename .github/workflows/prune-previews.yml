@@ -1,6 +1,6 @@
 name: Prune previews
-# Daily (Matt, 24 Dec 2026), and by hand. First deletes stale branches (uv run prune-branches: no open pull request
-# and no commit for 30 days; never main), then the preview deployments of branches that are gone (uv run
+# Daily (Matt, 24 Dec 2026), and by hand. First deletes stale branches (uv run prune-branches: pull request closed
+# and no commit for 7 days; never main), then the preview deployments of branches that are gone (uv run
 # prune-previews). Previews of branches that still exist and all live deployments stay, unless "older than live" is
 # ticked by hand: then every deployment made before the one serving the site goes too. Prints counts only.
 on:

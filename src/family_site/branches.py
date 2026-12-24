@@ -2,11 +2,14 @@
 
     uv run prune-branches [--dry-run]
 
-A branch is stale when it is not main, not protected, has no open pull request, and its newest commit is more than
-STALE_DAYS old. Its preview goes in the same run (prune-previews runs after this). A run that would delete more than
-MAX_DELETE branches stops: that is more than ever builds up, so something is wrong. Prints counts only.
+A branch is stale when it is not main, not protected, had a pull request that is now closed (merged or not) and none
+open, and its newest commit is more than STALE_DAYS old. A branch that never had a pull request is kept and counted:
+it can't be brought back from GitHub once deleted. Its preview goes in the same run (prune-previews runs after this).
+A run that would delete more than MAX_DELETE branches stops: that is more than ever builds up, so something is wrong.
+Each branch's head is read again just before it is deleted, and a branch that moved is kept. Prints counts only.
 
-A deleted branch can be restored from its pull request page ("Restore branch") or by pushing the commit again.
+A deleted branch can be restored from its pull request page ("Restore branch"). Its age is still its newest commit's,
+so it goes again at the next run unless it gets a new commit or an open pull request that day.
 """
 
 import argparse
@@ -18,7 +21,7 @@ import urllib.request
 from datetime import UTC, datetime, timedelta
 
 API = "https://api.github.com"
-STALE_DAYS = 30
+STALE_DAYS = 7  # Matt, 24 Dec 2026
 MAX_DELETE = 10
 KEEP = {"main"}
 
@@ -49,33 +52,38 @@ def paged(path: str) -> list[dict]:
 
 
 def branches() -> list[dict]:
-    """Every branch: {name, protected, made} where made is its newest commit's committer date."""
+    """Every branch: {name, protected, sha, made} where made is its newest commit's committer date."""
     out = []
     for b in paged("/branches"):
-        c = call("GET", f"/commits/{b['commit']['sha']}")
-        out.append(
-            {"name": b["name"], "protected": b.get("protected", False), "made": c["commit"]["committer"]["date"]}
-        )
+        sha = b["commit"]["sha"]
+        made = call("GET", f"/commits/{sha}")["commit"]["committer"]["date"]
+        out.append({"name": b["name"], "protected": b.get("protected", False), "sha": sha, "made": made})
     return out
 
 
-def open_heads() -> set[str]:
-    """Branches of this repo that an open pull request comes from."""
+def pr_heads() -> tuple[set[str], set[str]]:
+    """Branches of this repo that an open pull request comes from, and those that any pull request ever came from."""
     repo = os.environ["GITHUB_REPOSITORY"]
-    return {
-        p["head"]["ref"] for p in paged("/pulls?state=open") if (p["head"].get("repo") or {}).get("full_name") == repo
-    }
+    pulls = [p for p in paged("/pulls?state=all") if (p["head"].get("repo") or {}).get("full_name") == repo]
+    return {p["head"]["ref"] for p in pulls if p["state"] == "open"}, {p["head"]["ref"] for p in pulls}
 
 
-def plan(all_branches: list[dict], heads: set[str], now: datetime) -> list[str]:
-    if "main" not in {b["name"] for b in all_branches}:
+def plan(every: list[dict], open_: set[str], ever: set[str], now: datetime) -> list[dict]:
+    """The branches to delete, by name."""
+    if "main" not in {b["name"] for b in every}:
         raise RuntimeError("the branch list has no main: not trusting it")
     cut = (now - timedelta(days=STALE_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return sorted(
-        b["name"]
-        for b in all_branches
-        if b["name"] not in KEEP and not b["protected"] and b["name"] not in heads and b["made"] and b["made"] < cut
-    )
+
+    def stale(b: dict) -> bool:
+        kept = b["name"] in KEEP or b["protected"] or b["name"] in open_ or b["name"] not in ever
+        return not kept and bool(b["made"]) and b["made"] < cut
+
+    return sorted(filter(stale, every), key=lambda b: b["name"])
+
+
+def head(name: str) -> str:
+    """The branch's newest commit right now."""
+    return call("GET", f"/git/ref/heads/{urllib.parse.quote(name, safe='/')}")["object"]["sha"]
 
 
 def main() -> None:
@@ -85,23 +93,29 @@ def main() -> None:
 
     # Branches first, pull requests second: a pull request opened in between is then seen, so its branch stays.
     every = branches()
-    heads = open_heads()
-    due = plan(every, heads, datetime.now(UTC))
-    print(f"{len(every)} branches; {len(due)} stale (no open pull request, no commit for {STALE_DAYS} days).")
+    open_, ever = pr_heads()
+    due = plan(every, open_, ever, datetime.now(UTC))
+    never = sum(b["name"] not in KEEP | ever and not b["protected"] for b in every)
+    print(f"{len(every)} branches; {len(due)} stale (pull request closed, no commit for {STALE_DAYS} days).")
+    if never:
+        print(f"  keeping {never} that never had a pull request (they could not be brought back)")
     if len(due) > MAX_DELETE:
         sys.exit(f"More than {MAX_DELETE} stale branches: not deleting any. Check them by hand.")
     if args.dry_run:
         print("Dry run: nothing deleted.")
         return
-    done = 0
-    for name in due:
+    done = moved = 0
+    for b in due:
         try:
-            call("DELETE", f"/git/refs/heads/{urllib.parse.quote(name, safe='/')}")
+            if head(b["name"]) != b["sha"]:
+                moved += 1
+                continue
+            call("DELETE", f"/git/refs/heads/{urllib.parse.quote(b['name'], safe='/')}")
             done += 1
         except Exception as e:  # one failure must not stop the rest; the run still ends red
             print(f"  could not delete one branch: {type(e).__name__}")
-    print(f"Deleted {done} of {len(due)}.")
-    if done < len(due):
+    print(f"Deleted {done} of {len(due)}." + (f" Kept {moved} that moved during the run." if moved else ""))
+    if done + moved < len(due):
         sys.exit("Some stale branches are still there: run it again.")
 
 
