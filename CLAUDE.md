@@ -28,6 +28,10 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   - For ingest and workflow changes, allow for `main` moving mid-run, a failed upload and a photo edited after it was added.
   - Run the tests for the change once, then the full suite (`uv run pytest` and `tests/layout/`) once at the end; run
     them again only after a fix. Changes that move or delete photos or data still get thorough checks.
+- **Bigger or riskier changes get a second review** by a separate Claude session, without Matt asking: security, workflows,
+  `infra/`, the Worker, the privacy checks, anything that moves or deletes photos or data, or a wide change. Not captions,
+  photos, wording or looks. Claude judges which, and starts it, by the trip plugin's `change-review` skill.
+  Ask Matt to merge only once the review is clear.
 - **Infrastructure is Terraform in `infra/`**, applied by Actions on `main`. Never change Cloudflare by hand or with another
   tool (the Vercel `world-tour` CNAME is the one exception, see docs/setup.md); never run `terraform apply` locally. Don't remove `prevent_destroy` on the media bucket.
 - **Cloudflare connector** (on Matt's Claude account): read only. Use it to check Pages deploys, the album watcher's
