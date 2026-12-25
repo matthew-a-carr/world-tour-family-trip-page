@@ -1517,6 +1517,44 @@
     "small": "0a4cf772298f3b860701af22c49f64cc",
     "s": 194
    }
-  }
+  },
+  "tries": [
+   {
+    "name": "Where It Goes",
+    "by": "Jahzzar",
+    "link": "https://freemusicarchive.org/music/Jahzzar/Natural_Therapy/Where_it_goes_1704/",
+    "licence": "CC BY-SA 4.0",
+    "out": {
+     "start": "a6461714cae35a91a2ecafd010117886"
+    }
+   },
+   {
+    "name": "Night Watch",
+    "by": "Blue Dot Sessions",
+    "link": "https://freemusicarchive.org/music/Blue_Dot_Sessions/RadioPink/Night_Watch/",
+    "licence": "CC BY-NC 4.0",
+    "out": {
+     "start": "7ac68f4445dc2251120f03c806adbe26"
+    }
+   },
+   {
+    "name": "Harrison Crates",
+    "by": "Tab & Anitek",
+    "link": "https://freemusicarchive.org/music/Tab__Anitek/Luna/13_Harrison_Crates/",
+    "licence": "CC BY-NC-SA 3.0",
+    "out": {
+     "start": "8631e24c3dfc5db359c21cfb88cf8533"
+    }
+   },
+   {
+    "name": "Room With a View",
+    "by": "Jahzzar",
+    "link": "https://freemusicarchive.org/music/Jahzzar/4_naked_songs_4_autumn_rainy_days/Room_with_a_view/",
+    "licence": "CC BY-SA 3.0",
+    "out": {
+     "start": "cb880684ce0bd6aefb8fe9c7bbc3beb2"
+    }
+   }
+  ]
  }
 }

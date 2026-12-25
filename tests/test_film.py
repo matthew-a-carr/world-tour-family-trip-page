@@ -3,6 +3,8 @@ and allowed, and each story fits its song (docs/films.md)."""
 
 import json
 import re
+import shutil
+import wave
 
 import pytest
 
@@ -204,6 +206,31 @@ def test_a_boomerang_clip_turns_round_at_both_ends_without_a_pause():
     from family_site.film.steps import there_and_back
 
     assert [there_and_back(i, 4) for i in range(10)] == [0, 1, 2, 3, 2, 1, 0, 1, 2, 3]
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_a_film_can_start_part_way_into_its_song(tmp_path, monkeypatch):
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("cv2")
+    from family_site.film import media
+
+    # silent for 4 beats, then sound: a cut from beat 4 is loud from its own first beat
+    x = np.zeros(48000 * 6, "i2")
+    x[48000 * 2 :: 2] = 20000
+    x[48000 * 2 + 1 :: 2] = -20000
+
+    def write(path, data):
+        with wave.open(str(path), "wb") as w:
+            w.setparams((1, 2, 48000, 0, "NONE", ""))
+            w.writeframes(data.tobytes())
+
+    write(tmp_path / "in.wav", x)
+    monkeypatch.setattr(media, "song_file", lambda name: tmp_path / name)
+    secs = media.song({"file": "in.wav", "b0": 0.0, "bp": 0.5, "use": [[4, 12]], "fade": 1}, tmp_path / "out.wav")
+    assert secs == 4.0
+    with wave.open(str(tmp_path / "out.wav")) as w:
+        y = np.frombuffer(w.readframes(w.getnframes()), "i2").reshape(-1, 2)
+    assert abs(len(y) / 48000 - 4) < 0.01 and np.abs(y[0]).max() < 100 and np.abs(y[4800:9600]).mean() > 5000
 
 
 LEGS = {"Vietnam": {"cc": "vn"}, "Cambodia": {"cc": "kh"}}

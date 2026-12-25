@@ -76,7 +76,8 @@ What to pick, the shape, the words and the song: the `country-film` skill. This 
    `family-map/film-songs/`, never in this repo, and `file` is just its name.
    `film --song URL` (or that name) prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
    of the original, joined where the loudness either side is alike and always 8 beats apart. `slip` (seconds) lines a
-   later part up when the band drifts from an even beat.
+   later part up when the band drifts from an even beat. The first part may start part-way in (`[[32, 348]]`), to put
+   the song's quiet stretch under the quiet scenes.
 3. **Write the story** in `films.json`; copy Vietnam's and change it. Words: short, only what we did, warm or funny,
    English and Vietnamese. The scenes' `beats` must add up to the beats in `use`; put the biggest moments where the song
    rises, and the quiet moment where it drops. `landed` is the first day in the country: days and nights count from it.

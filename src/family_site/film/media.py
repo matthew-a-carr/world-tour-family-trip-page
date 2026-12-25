@@ -135,9 +135,12 @@ def song(s: dict, path: Path) -> float:
         fi = 0.0 if i == 0 else s.get("join", 0.25)
         fo = 0.0 if i == len(use) - 1 else s.get("join", 0.25)
         slip = s.get("slip", 0.0) if i else 0.0  # a band drifts from an even beat: how late the later parts are played
-        t0 = 0.0 if i == 0 else b0 + a * bp - fi + slip  # the film opens on the song's own first breath
+        t0 = a * bp if i == 0 else b0 + a * bp - fi + slip  # the film opens on the breath before its first beat
         t1 = b0 + b * bp + fo + slip
         part = x[int(t0 * SR) : int(t1 * SR)].copy()
+        if i == 0 and a:  # a start part-way into the song comes in without a click
+            n = int(0.05 * SR)
+            part[:n] *= np.linspace(0, 1, n, dtype="f4")[:, None]
         for n, up in ((int(2 * fi * SR), True), (int(2 * fo * SR), False)):
             if n:
                 c = np.sin(np.linspace(0, np.pi / 2, n, dtype="f4"))[:, None]
