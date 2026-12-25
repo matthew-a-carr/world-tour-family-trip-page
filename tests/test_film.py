@@ -106,6 +106,40 @@ def test_scenes_stay_long_enough_to_look_at(cc):
 
 
 @pytest.mark.parametrize("cc", FILMS)
+def test_every_scene_starts_on_the_first_beat_of_a_bar(cc):
+    assert not [x for x in FILMS[cc]["scenes"] if x["beats"] % 4]
+
+
+@pytest.mark.parametrize("cc", FILMS)
+def test_no_photo_appears_twice_except_the_clip_that_opens_and_ends_the_film(cc):
+    ks = [x["k"] for s in FILMS[cc]["scenes"][:-1] for x in walk(s) if isinstance(x, dict) and "k" in x]
+    assert len(ks) == len(set(ks))
+
+
+def test_a_slide_starts_on_the_old_picture_and_ends_on_the_new_one():
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("cv2")
+    from family_site.film import look
+
+    old, new = (np.full((look.H, look.W, 3), v, "u1") for v in (50, 200))
+    for up in (False, True):
+        assert abs(look.slide(old, new, 0.0, up).mean() - 50) < 2
+        assert (look.slide(old, new, 1.0, up) == new).all()
+
+
+def test_a_flick_shows_every_photo_and_then_its_last_words():
+    pytest.importorskip("cv2")
+    from family_site.film import scenes
+    from family_site.film.make import Film
+
+    f = Film("vn", "en")
+    for s in (s for s in f.scenes if isinstance(s, scenes.Flick)):
+        lands = s.spec.get("land", [])
+        assert len(lands) == len(s.spec["flick"]) and lands == sorted(lands)
+        assert lands[-1] < s.spec.get("after_at", s.spec["beats"]) < s.spec["beats"] + 0.1
+
+
+@pytest.mark.parametrize("cc", FILMS)
 def test_the_finished_films_are_named(cc):
     out = FILMS[cc].get("out", {})
     for lang in out:

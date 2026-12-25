@@ -44,7 +44,8 @@ scaled and cropped: never recoloured, never drawn on. Words sit on their own str
 
 The shape of every story:
 
-1. **Straight in**: a print or two and the way there. No scene-setting lines.
+1. **A cold open**: the best few seconds of the whole trip, before anything is explained. The film ends on the other half of it.
+   Then a print or two and the way there.
 2. **The map**: the flight or bus in, with the country's name.
 3. **The stops**, in the order we went. Real videos and Live Photos first (movement), stills between them.
    Days out get their own close-up map (a loop, a moped day, a boat or cable car ride), just before their first picture.
@@ -96,13 +97,21 @@ Each has `beats` (its length) and can have `say` (a paper label: `en`, `vi`), wi
 |---|---|
 | Shot | `k` photo id. Still: `at` [across, down] the point to keep in view, `to` where the camera ends, `zoom` [start, end]. Moving: `play` the second to start at (plays its video or Live Photo clip, silent), `speed`; `back` (seconds of the clip, 0.6 to 1.5) plays that much forwards and backwards, over and over, like a boomerang |
 | Prints | `prints`: 1, 2, 3, 4, 6 or 8 photo ids or `{k, at, zoom}`; `first` and `every` in beats; `title` |
+| Flick | `flick`: photos (`{k, at, zoom}`) that land one after another in the same big place: a pile of prints, or with `round` (for bowls) each swapping for the next; `title`; `land` (the beat each lands on) or `every`; `size` [across, down], `y`; `count` numbers them; `after` is written where the number was, at `after_at` |
 | Words | `lines`: `{en, vi, beat, size}` |
 | Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in; about 90 for a loop of small places, 300 for an island, 1,000 for a boat trip in a city; above 100 it uses the close-up shapes; `by` `boat` follows the river, `cablecar` goes straight), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat`. The last map takes `title`, `size`, `credits`, `credits_beat`, and `stay` keeps the bus on it |
 | Recap | `recap`: what we travelled by, each `{en, vi, icon, beat}` with `way` (a list of legs `[from, to, by]`, as in the map scenes; `{km}` in the words becomes their length) or `at` (a town), `off` [x, y] how far the doodle rests from its line, `stop` where along it (0 to 1); `towns` to mark; `title` |
 | Stats | `stats`: six `{en, vi, icon, n}`, with `n` one of `km`, `places`, `days`, `nights`, `photos`, `videos`; `title`, `first` and `every` in beats |
 | Facts | `facts`: four `{en, vi, more: {en, vi}, k, at, zoom}`: a few big words, a line under them and a photo; `title`, `first`, `every` |
 
-A scene dissolves in over 0.8 s, centred on its beat; maps open and close in a circle over 0.85 s.
+Any map can carry the town's name: `title` with `size`, `write` (seconds to write it) and `y`, and `under`, where `{day}` becomes
+the day of the stay of `date`. `stats` and `facts` take `big`: one at a time with the page to itself, `every` that many beats.
+
+How a scene comes in is `cut`: `slide` (the default: the next page slides over from the right and lands on the beat), `up` (from
+below), `melt` (a 0.8 s dissolve; for the quiet part) or `cut`. Maps open and close in a circle over 0.85 s, and one map after
+another carries straight on.
+
+**Every scene is a whole number of bars (4, 8, 12 or 16 beats)**, so each change lands on the first beat of a bar.
 
 ## Playing
 

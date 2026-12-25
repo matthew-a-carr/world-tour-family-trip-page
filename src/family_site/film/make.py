@@ -33,7 +33,7 @@ from family_site.paths import DATA, REPO
 
 FILMS = DATA / "films.json"
 OUT = REPO / "film-out"
-SOFT, ROUND = 0.8, 0.85  # seconds a dissolve and a circle take
+SOFT, ROUND, SLIDE = 0.8, 0.85, 0.5  # seconds a dissolve, a circle and a slide take
 
 
 class Film:
@@ -102,7 +102,8 @@ class Film:
         return [s for s in self.scenes[: self.scenes.index(upto)] if isinstance(s, scenes.Map)]
 
     def travelled(self, m) -> list[np.ndarray]:
-        return [self.way(s.spec)[0] for s in self.legs(m)]
+        """The ways already gone on this side of the world; the long flight in would only cross the towns."""
+        return [self.way(s.spec)[0] for s in self.legs(m) if not s.spec.get("far")]
 
     def seen(self, m) -> list[tuple[str, np.ndarray]]:
         ks = [m.spec["from"]]
@@ -116,6 +117,10 @@ class Film:
 
     def km(self, a: str, b: str, by: str) -> int:
         return ways.saved()["km"][ways.key(a, b, by)]
+
+    def day(self, date_: str) -> int:
+        """Which day of the stay a date was; the day we landed is day 1."""
+        return (date.fromisoformat(date_) - date.fromisoformat(self.story["landed"])).days + 1
 
     def num(self, n: int) -> str:
         """1,234 in English, 1.234 in Vietnamese."""
@@ -154,7 +159,8 @@ class Film:
             return "open", ROUND
         if isinstance(b, scenes.Map) and isinstance(a, scenes.Shot | scenes.Prints) and not b.spec.get("far"):
             return "close", ROUND
-        return b.spec.get("cut", "melt"), b.spec.get("soft", SOFT)
+        how = b.spec.get("cut", "cut" if isinstance(a, scenes.Map) and isinstance(b, scenes.Map) else "slide")
+        return how, {"melt": b.spec.get("soft", SOFT), "cut": 0.0}.get(how, SLIDE)
 
     def frame(self, t: float) -> np.ndarray:
         n = round(t * self.fps * 30 / self.fps)
@@ -163,9 +169,12 @@ class Film:
         for j in (i, i + 1):  # is a change under way?
             if 0 < j < len(self.scenes):
                 how, d = self.change(j)
-                u = (t - (self.starts[j] - d / 2)) / d
+                early = 0.8 if how in ("slide", "up") else 0.5  # a slide lands on the beat, the others straddle it
+                u = (t - (self.starts[j] - early * d)) / d if d else -1
                 if 0 <= u < 1:
-                    img = self.mix(how, look.ease(u) if how != "melt" else u, self.show(j - 1, t, n), j, t, n)
+                    img = self.mix(
+                        how, u if how in ("melt", "slide", "up") else look.ease(u), self.show(j - 1, t, n), j, t, n
+                    )
                     break
         img = self.show(i, t, n) if img is None else img
         for a, b, x in self.captions:
@@ -198,6 +207,8 @@ class Film:
         if how == "melt":
             u = u * u * (3 - 2 * u)
             return cv2.addWeighted(old, 1 - u, new, u, 0)
+        if how in ("slide", "up"):
+            return look.slide(old, new, u, how == "up")
         # a hand-cut circle: a shot opens from its town on the map, or closes into the one we leave
         m = self.scenes[j - 1] if how == "open" else self.scenes[j]
         inner, outer = (new, old) if how == "open" else (old, new)
