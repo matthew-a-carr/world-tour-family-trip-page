@@ -71,6 +71,7 @@ test('the photo of the day swipes smoothly', async () => {
     await touch(p, 'touchEnd');
     s = await state(p);
     assert.ok(s.k === ks[1] && s.ld && s.tops === 1, 'the older photo comes to the front already loaded');
+    assert.deepStrictEqual(s.behind, [ks[0]], 'the card being filled stays out of sight while the other one flies');
     await p.waitForTimeout(950);
     s = await state(p);
     assert.strictEqual(s.running, 0, 'nothing is left running');
@@ -113,15 +114,36 @@ test('the photo of the day swipes smoothly', async () => {
     await touch(p, 'touchEnd');
     await p.waitForTimeout(900);
 
+    // a small drag back that springs home leaves the older photo behind, as before it
+    const nudge = async (by) => { await drag(p, [x, y], by); await p.waitForTimeout(150); await touch(p, 'touchMove', x + by, y + 6); await touch(p, 'touchEnd'); };
+    s = await state(p);
+    const [at, was] = [s.k, s.behind];
+    await nudge(40);
+    await p.waitForTimeout(800);
+    s = await state(p);
+    assert.deepStrictEqual([s.k, s.behind], [at, was], 'the older photo is behind again after a small drag back');
+
     // buttons, and the ends of the album
     await p.evaluate(() => { for (let i = 0; i < 40; i++) document.querySelector('#potd .pn.p').click(); });
     await p.waitForTimeout(950);
     s = await state(p);
     assert.deepStrictEqual([s.k, s.running], [ks[0], 0], 'the newest photo is the first page');
+    // pulled right on the first page, let go, and thrown left at once: the throw counts, wherever the card is by then
+    await drag(p, [x - 40, y], 150);
+    await touch(p, 'touchEnd');
+    await touch(p, 'touchStart', x, y);
+    for (const d of [30, 60, 100]) await touch(p, 'touchMove', x - d, y);
+    await touch(p, 'touchEnd');
+    s = await state(p);
+    assert.strictEqual(s.k, ks[1], 'a throw goes the way the finger went');
+    await p.waitForTimeout(950);
     await p.evaluate((n) => { for (let i = 0; i < n + 5; i++) document.querySelector('#potd .pn.n').click(); }, ks.length);
     await p.waitForTimeout(950);
     s = await state(p);
     assert.deepStrictEqual([s.k, s.behind], [ks[ks.length - 1], []], 'the oldest photo is the last page, nothing behind it');
+    await nudge(40);
+    await p.waitForTimeout(800);
+    assert.deepStrictEqual((await state(p)).behind, [], 'still nothing behind it after a small drag back');
 
     const eases = await p.evaluate(() => [...new Set(window.__eases)]);
     assert.deepStrictEqual(eases, ['linear'], 'every swipe animation is plain keyframes');
@@ -141,6 +163,10 @@ test('with less motion the pages still turn', async () => {
     await p.evaluate(() => document.querySelector('#potd .pn.n').click());
     const s = await state(p);
     assert.deepStrictEqual([s.k, s.behind, s.running], [ks[1], [ks[2]], 0]);
+    await p.evaluate(() => document.getElementById('mapbox').scrollIntoView({ block: 'center' }));
+    await p.waitForFunction(() => !document.getElementById('load') && !document.getElementById('hdot').hidden && !document.getElementById('hdot').classList.contains('off'));
+    const on = await p.evaluate(() => document.getAnimations().filter((a) => !(a instanceof CSSTransition)).map((a) => a.animationName));
+    assert.deepStrictEqual(on, [], 'nothing on the map or beside it keeps moving');
     assert.deepStrictEqual(p.errs, []);
   } finally {
     await b.close();
@@ -219,6 +245,28 @@ test('nothing on the page takes frames from the swipe', async () => {
       assert.deepStrictEqual(p.errs, []);
       await p.context().close();
     }
+  } finally {
+    await b.close();
+    srv.close();
+  }
+});
+
+test('the map is up to date after a tap or a spell in the background', async () => {
+  const srv = await serve();
+  const b = await chromium.launch();
+  try {
+    const p = await open(b, srv);
+    const same = () => p.evaluate(() => { const c = document.getElementById('cv'), a = c.toDataURL(); window.dispatchEvent(new Event('pageshow')); return a === c.toDataURL(); });
+    await p.evaluate(() => document.getElementById('mapbox').scrollIntoView({ block: 'center' }));
+    await p.waitForFunction(() => !document.getElementById('load'));
+    await p.waitForTimeout(700); // part of the way along the opening run
+    const r = await p.evaluate(() => { const q = document.getElementById('cv').getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height * 0.8]; });
+    await p.touchscreen.tap(...r);
+    await p.waitForTimeout(300);
+    assert.ok(await same(), 'a tap during the opening run shows every stop we have been to');
+    const back = await p.evaluate(() => { const c = document.getElementById('cv'), after = (go) => { c.getContext('2d').clearRect(0, 0, 1e4, 1e4); go(); return c.toDataURL(); }, blank = after(() => {}), a = after(() => window.dispatchEvent(new Event('pageshow'))), v = after(() => document.dispatchEvent(new Event('visibilitychange'))); return a === v && a !== blank; });
+    assert.ok(back, 'an emptied map is drawn again when the app comes back');
+    assert.deepStrictEqual(p.errs, []);
   } finally {
     await b.close();
     srv.close();
