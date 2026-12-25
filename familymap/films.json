@@ -1298,11 +1298,17 @@
      "en": "In numbers",
      "vi": "Tính ra thì"
     },
-    "first": 0,
-    "every": 2,
     "beats": 12,
-    "big": 1,
-    "cut": "cut"
+    "cut": "cut",
+    "land": [
+     0,
+     2,
+     4,
+     6,
+     7,
+     8
+    ],
+    "y": 190
    },
    {
     "flick": [
@@ -1502,13 +1508,13 @@
   ],
   "out": {
    "en": {
-    "big": "7cd698d4fc9323b48c6eafda6a0332f5",
-    "small": "100d06314f6f407e36eb54fae7bfe7d5",
+    "big": "3c17a99c2291f8296d079190fcf4f7c4",
+    "small": "38fa176040c9bcda0a1bc32c32d8fc6d",
     "s": 194
    },
    "vi": {
-    "big": "8f8ad720d8c8a3b3ca5b06ae52ff15c7",
-    "small": "262fe9941092c49de0eca253a73ea2b5",
+    "big": "f63ea155ce7ca7a9bfb88d044af3d3cd",
+    "small": "0a4cf772298f3b860701af22c49f64cc",
     "s": 194
    }
   }

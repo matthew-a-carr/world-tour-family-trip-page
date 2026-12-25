@@ -384,8 +384,11 @@ class Page(Scene):
                 self.big(img, i, t - (self.spec.get("first", 0) + i * self.spec["every"]) * self.film.bp)
             return look.framed(img, n)
         for i in range(len(self.rows)):
-            since = t - (self.spec.get("first", 1) + i * self.spec.get("every", 1.5)) * self.film.bp
-            if since > 0:
+            lands = self.spec.get("land") or [
+                self.spec.get("first", 1) + j * self.spec.get("every", 1.5) for j in range(9)
+            ]
+            since = t - lands[i] * self.film.bp
+            if since >= 0:
                 self.row(img, i, since)
         return look.framed(img, n)
 
@@ -394,33 +397,21 @@ class Stats(Page):
     """Numbers, each with its doodle; they count up as they land."""
 
     def load(self) -> None:
-        f, big = self.film, self.spec.get("big")
+        f = self.film
         self.rows = [
-            (
-                atlas.sticker(x["icon"], 460 if big else 190),
-                f.facts()[x["n"]],
-                look.premult(look.words(f.say(x), 130 if big else 60)),
-            )
+            (atlas.sticker(x["icon"], 215), f.facts()[x["n"]], look.premult(look.words(f.say(x), 72)))
             for x in self.spec["stats"]
         ]
 
-    def big(self, img: np.ndarray, i: int, t: float) -> None:
-        icon, number, words = self.rows[i]
-        e = look.out(t / 0.28)
-        look.lay(img, icon, look.place(icon, W / 2, 690, 0.75 + 0.25 * e, (-5, 5)[i % 2] + 14 * (1 - e)))
-        count = look.premult(look.words(self.film.num(round(number * look.out(t / 0.55))), 330))
-        look.lay(img, count, look.place(count, W / 2, 1180, 0.85 + 0.15 * e))
-        look.lay(img, look.wipe(words, (t + 0.05) / 0.4), look.place(words, W / 2, 1430))
-
     def row(self, img: np.ndarray, i: int, t: float) -> None:
         icon, number, words = self.rows[i]
-        x, y = (290, 790)[i % 2], 560 + 440 * (i // 2)
-        e = look.out(t / 0.4)
-        look.lay(img, icon, look.place(icon, x, y - 40 * (1 - e), 1.25 - 0.25 * e, (-4, 4)[i % 2]), min(1.0, t * 5))
-        count = self.film.num(round(number * look.out(t / 0.9)))
-        big = look.premult(look.words(count, 122))
-        look.lay(img, big, look.place(big, x, y + 165), min(1.0, t * 5))
-        look.lay(img, look.wipe(words, (t - 0.25) / 0.7), look.place(words, x, y + 250))
+        x, y = (292, 788)[i % 2], 455 + 505 * (i // 2)
+        e = look.out(t / 0.28)
+        grow, seen = 1.35 - 0.35 * e, min(1.0, 0.3 + t * 6)
+        look.lay(img, icon, look.place(icon, x, y, grow, (-4, 4)[i % 2] + 12 * (1 - e)), seen)
+        count = look.premult(look.words(self.film.num(round(number * look.out(t / 0.55))), 168))
+        look.lay(img, count, look.place(count, x, y + 190, grow), seen)
+        look.lay(img, look.wipe(words, (t - 0.05) / 0.4), look.place(words, x, y + 312))
 
 
 class Facts(Page):

@@ -105,7 +105,9 @@ Each has `beats` (its length) and can have `say` (a paper label: `en`, `vi`), wi
 | Facts | `facts`: four `{en, vi, more: {en, vi}, k, at, zoom}`: a few big words, a line under them and a photo; `title`, `first`, `every` |
 
 Any map can carry the town's name: `title` with `size`, `write` (seconds to write it) and `y`, and `under`, where `{day}` becomes
-the day of the stay of `date`. `stats` and `facts` take `big`: one at a time with the page to itself, `every` that many beats.
+the day of the stay of `date`. `facts` takes `big`: one at a time with the page
+to itself, `every` that many beats. The numbers in `stats` stay on the page as the next ones come (Matt, 25 Dec 2026); `land`
+lists the beat each lands on.
 
 How a scene comes in is `cut`: `slide` (the default: the next page slides over from the right and lands on the beat), `up` (from
 below), `melt` (a 0.8 s dissolve; for the quiet part) or `cut`. Maps open and close in a circle over 0.85 s, and one map after
