@@ -246,6 +246,8 @@ class Map(Scene):
         look.lay(img, icon, look.place(icon, q[0], q[1] - 72 + 5 * math.sin(t * 9), 1.0, 4 * math.sin(t * 7)))
 
     def town(self, img: np.ndarray, v: atlas.View, p: np.ndarray, who: str, a: float) -> None:
+        if self.film.towns[who].get("minor"):  # small places come up as the camera gets close
+            a *= min(1.0, max(0.0, (v.s - 40) / 25))
         if a <= 0:
             return
         q = v.px(p)

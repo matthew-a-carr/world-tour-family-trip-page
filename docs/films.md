@@ -1,13 +1,14 @@
 # Country films
 
 When we leave a country, its film goes in the timeline, on a card right above that country's newest stop. One tap plays
-it full screen with sound. It is a finished video, about two and a half minutes long, one per language, so an iPhone plays it like
+it full screen with sound. It is a finished video, about three minutes long, one per language, so an iPhone plays it like
 any other video: the song is inside it, nothing has to be assembled on the phone, and the silent switch doesn't mute it.
 
 | Piece | Where |
 |---|---|
 | The story | `familymap/films.json`, one per country: `card` (three photos), `days`, `song`, `towns`, `scenes`, and `out` (the finished films' R2 ids, written by `--upload`) |
-| The way we went | `familymap/film-ways.json`: the real roads, railways and flights of each map scene, written by `--ways` |
+| The way we went | `familymap/film-ways.json`: the real roads, railways, rivers, cable cars and flights of each map scene, written by `--ways` |
+| Close-up shapes | `familymap/film-shapes.json`: islands (`land`), stretches of `coast` and rivers (`water`) drawn in detail where the page's coastline is too coarse. Add a country's own from OpenStreetMap (Nominatim gives an island's or river's outline) or Natural Earth |
 | The film maker | `src/family_site/film/` (`uv run --group film film …`; needs ffmpeg) |
 | Card and player | `familymap/template.html` (`country films`) |
 | Tests | `tests/test_film.py` (the stories), `tests/layout/country-film.test.cjs` (card and player) |
@@ -32,7 +33,7 @@ publish this"). For every country:
 4. When he says go, it is merged through a pull request. That is the only way a film reaches the real page.
 
 Vietnam's film in `films.json` is the trial the look and the song were agreed on. When we have left, it is made again from the start:
-all the photos looked at afresh, with Christmas and Ben Tre in it, `days` to the day we left, and the numbers and facts
+all the photos looked at afresh, with Christmas Day and Ben Tre in it, `days` to the day we left, and the numbers and facts
 brought up to date.
 
 ## The look
@@ -46,6 +47,8 @@ The shape of every story:
 1. **Straight in**: a print or two and the way there. No scene-setting lines.
 2. **The map**: the flight or bus in, with the country's name.
 3. **The stops**, in the order we went. Real videos and Live Photos first (movement), stills between them.
+   Days out get their own close-up map (a loop, a moped day, a boat or cable car ride), just before their first picture.
+   When a friend joins us: one picture of us all and a page of prints, with a dry line each. Friends are never named.
 4. **Two running jokes**: eight prints landing on the beat (noodles, faces).
 5. **The quiet moment** where the song drops: one photo that says it all.
 6. **How we got around**: the whole country on one map, and everything we travelled by staying beside its line.
@@ -94,7 +97,7 @@ Each has `beats` (its length) and can have `say` (a paper label: `en`, `vi`), wi
 | Shot | `k` photo id. Still: `at` [across, down] the point to keep in view, `to` where the camera ends, `zoom` [start, end]. Moving: `play` the second to start at (plays its video or Live Photo clip, silent), `speed`; `back` (seconds of the clip, 0.6 to 1.5) plays that much forwards and backwards, over and over, like a boomerang |
 | Prints | `prints`: 1, 2, 3, 4, 6 or 8 photo ids or `{k, at, zoom}`; `first` and `every` in beats; `title` |
 | Words | `lines`: `{en, vi, beat, size}` |
-| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in, for a loop of small places), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat`. The last map takes `title`, `size`, `credits`, `credits_beat`, and `stay` keeps the bus on it |
+| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in; about 90 for a loop of small places, 300 for an island, 1,000 for a boat trip in a city; above 100 it uses the close-up shapes; `by` `boat` follows the river, `cablecar` goes straight), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat`. The last map takes `title`, `size`, `credits`, `credits_beat`, and `stay` keeps the bus on it |
 | Recap | `recap`: what we travelled by, each `{en, vi, icon, beat}` with `way` (a list of legs `[from, to, by]`, as in the map scenes; `{km}` in the words becomes their length) or `at` (a town), `off` [x, y] how far the doodle rests from its line, `stop` where along it (0 to 1); `towns` to mark; `title` |
 | Stats | `stats`: six `{en, vi, icon, n}`, with `n` one of `km`, `places`, `days`, `nights`, `photos`, `videos`; `title`, `first` and `every` in beats |
 | Facts | `facts`: four `{en, vi, more: {en, vi}, k, at, zoom}`: a few big words, a line under them and a photo; `title`, `first`, `every` |

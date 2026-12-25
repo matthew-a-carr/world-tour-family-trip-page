@@ -18,9 +18,10 @@ from family_site.film import media
 from family_site.paths import DATA
 
 FILE = DATA / "film-ways.json"
+SHAPES = DATA / "film-shapes.json"  # detailed islands and rivers for close-up maps
 ROADS = "https://router.project-osrm.org/route/v1/driving/{}?overview=full&geometries=geojson"
 RAILS = "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_railroads.zip"
-AIR = {"plane", "aeroplane"}
+KIND = {"plane": "air", "aeroplane": "air", "train": "rail", "boat": "river", "cablecar": "wire"}  # the rest: road
 
 
 @lru_cache(1)
@@ -29,7 +30,7 @@ def saved() -> dict[str, list]:
 
 
 def key(a: str, b: str, by: str) -> str:
-    return f"{a} {b} {'air' if by in AIR else 'rail' if by == 'train' else 'road'}"
+    return f"{a} {b} {KIND.get(by, 'road')}"
 
 
 def legs(spec: dict) -> list[tuple[str, str, str, list]]:
@@ -114,6 +115,23 @@ def air(points: list) -> list:
     return [tuple(x) for x in np.vstack([*out, p[-1:]])]
 
 
+def river(points: list) -> list:
+    """Along the nearest river we have a shape for, between its points closest to where we got on and off."""
+    best = None
+    for x in json.loads(SHAPES.read_text())["water"]:
+        p = np.array(x["line"], "f8")
+        i, j = (int(np.argmin(np.hypot(*(p - q).T))) for q in (points[0], points[-1]))
+        miss = math.dist(p[i], points[0]) + math.dist(p[j], points[-1])
+        if best is None or miss < best[0]:
+            best = miss, p[i : j + 1] if i <= j else p[j : i + 1][::-1]
+    return [tuple(float(v) for v in x) for x in best[1]]
+
+
+def wire(points: list) -> list:
+    """A cable car: straight from station to station."""
+    return points
+
+
 def thin(line: list, far: float) -> list:
     """The line without the points that lie closer than `far` degrees to it."""
     p = np.array(line, "f8")
@@ -129,7 +147,7 @@ def thin(line: list, far: float) -> list:
         if off[i] > far:
             keep.add(a + 1 + i)
             todo += [(a, a + 1 + i), (a + 1 + i, b)]
-    return [[round(float(v), 3) for v in p[i]] for i in sorted(keep)]
+    return [[round(float(v), 3 if far > 0.002 else 4) for v in p[i]] for i in sorted(keep)]
 
 
 def length(line: list) -> int:
@@ -150,11 +168,11 @@ def find(story: dict, towns: dict) -> None:
         for a, b, by, through in legs(spec):
             points = [towns[a]["at"], *through, towns[b]["at"]]
             k = key(a, b, by)
-            line = {"air": air, "rail": rail, "road": road}[k.split()[-1]](points)
+            line = {"air": air, "rail": rail, "road": road, "river": river, "wire": wire}[k.split()[-1]](points)
             km[k] = length(line)
-            out[k] = thin(
-                [points[0], *line, points[-1]], 0.05 if spec.get("far") else 0.003 if spec.get("close") else 0.012
-            )
+            close = spec.get("close")  # the closer the map, the finer the line
+            far = 0.05 if spec.get("far") else min(0.003, 0.3 / close) if close else 0.012
+            out[k] = thin([points[0], *line, points[-1]], far)
             print(f"{k}: {km[k]} km, {len(out[k])} points")
     rows = ",\n".join(
         f" {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in [("km", km), *sorted(out.items())]

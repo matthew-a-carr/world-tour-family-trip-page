@@ -90,9 +90,12 @@ def test_every_journey_on_the_map_follows_the_real_way(cc):
         towns = [s["from"], *s.get("via", []), s["to"]]
         by = [s["by"]] * (len(towns) - 1) if isinstance(s["by"], str) else s["by"]
         for a, b, how in zip(towns[:-1], towns[1:], by, strict=True):
-            kind = "air" if how in ("plane", "aeroplane") else "rail" if how == "train" else "road"
-            assert len(ways[f"{a} {b} {kind}"]) >= (2 if kind == "air" else 5), f"run film {cc} --ways"
-            assert kind != "road" or "OpenStreetMap" in said
+            kind = {"plane": "air", "aeroplane": "air", "train": "rail", "boat": "river", "cablecar": "wire"}.get(
+                how, "road"
+            )
+            straight = kind in ("air", "wire")
+            assert len(ways[f"{a} {b} {kind}"]) >= (2 if straight else 5), f"run film {cc} --ways"
+            assert straight or kind == "rail" or "OpenStreetMap" in said
 
 
 @pytest.mark.parametrize("cc", FILMS)
@@ -134,6 +137,33 @@ def test_one_map_after_another_carries_on_from_the_one_before():
     for a, b in pairs:
         b.ready()
         assert b.v0 is a.v1
+
+
+def test_close_up_maps_swap_in_the_detailed_islands_and_coast():
+    pytest.importorskip("cv2")
+    from family_site.film import atlas
+
+    new = atlas.shapes()
+    close, page = atlas.close_up(), atlas.countries()
+    for _, island in new["land"]:
+        spot = [float(v) for v in island.mean(0)]
+        here = [p for _, p in close if atlas.cv2.pointPolygonTest(p.astype("f4"), spot, False) > 0]
+        assert len(here) == 1 and here[0] is island
+    size = lambda p: abs(atlas.cv2.contourArea(p.astype("f4")))  # noqa: E731
+    main = [max((p for c, p in x if c == "vn"), key=size) for x in (page, close)]
+    assert size(main[1]) == pytest.approx(size(main[0]), rel=0.01)  # one stretch of coast changed, not the country
+    assert len(main[1]) > len(main[0])
+
+
+def test_small_places_are_named_only_on_close_ups():
+    pytest.importorskip("cv2")
+    from family_site.film import scenes
+    from family_site.film.make import Film
+
+    f = Film("vn", "en")
+    for m in (s for s in f.scenes if isinstance(s, scenes.Map)):
+        small = {k for k, _ in f.seen(m) if f.towns[k].get("minor")}
+        assert not small or m.spec["close"] > 40
 
 
 def test_a_boomerang_clip_turns_round_at_both_ends_without_a_pause():
