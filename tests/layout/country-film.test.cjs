@@ -60,6 +60,14 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     });
     assert.match(r.next || '', /^s-/, 'the card is followed by a stop');
     assert.ok(r.l >= 0 && r.r <= r.vw + 1 && r.sw <= r.vw + 1, 'inside the screen');
+    // the card's wobbling line runs only while the card is on screen, so it never takes frames from the photo of the day
+    const wobble = () => p.evaluate(() => document.querySelector('.fmcard').getAnimations({ subtree: true }).filter((a) => a.animationName === 'fmboil').map((a) => a.playState));
+    await p.evaluate(() => scrollTo(0, 0));
+    await p.waitForFunction(() => !document.querySelector('.fmc').classList.contains('on'));
+    assert.deepStrictEqual(await wobble(), ['paused', 'paused', 'paused'], 'the line rests off screen');
+    await p.locator('.fmcard').first().scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => document.querySelector('.fmc').classList.contains('on'));
+    assert.deepStrictEqual(await wobble(), ['running', 'running', 'running'], 'and wobbles on screen');
     await tapCard(p);
     await plays(p);
     const b = await p.evaluate(() => ['.fmst', '.fmbar', '.fmui a', '.fmx'].map((q) => { const x = document.querySelector('#fm ' + q).getBoundingClientRect(); return [x.left, x.top, x.right, x.bottom]; }));
