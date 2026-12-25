@@ -4,6 +4,8 @@
 //  2. Every swipe animation is plain keyframes. WebKit runs a linear() spring on the page's own thread, where it stutters.
 //  3. The card that comes to the front already holds its photo, both ways, and a photo is never swapped on a card that shows.
 //  4. A new swipe while a card is still flying, or while one is springing back, follows the finger and lands on the right photo.
+//  5. Nothing at all may loop on the page's own thread while the page rests, and whatever keeps moving near the photo must be
+//     something an iPhone can run on its graphics chip: this is what stops the next new thing from bringing the jitter back.
 // Photos are a small test picture made at run time (no media in the repo).
 // Run: node --test tests/layout/potd-swipe.test.cjs  (after build-site)
 const test = require('node:test');
@@ -23,6 +25,9 @@ async function open(b, srv, opts = {}) {
     window.__draws = 0;
     const f = CanvasRenderingContext2D.prototype.fillRect;
     CanvasRenderingContext2D.prototype.fillRect = function (...a) { if (this.canvas.id === 'cv') window.__draws++; return f.apply(this, a); };
+    window.__loops = {}; // who asked for a frame, by the code that ran in it
+    const raf = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (f) => raf((n) => { const k = String(f).slice(0, 120); window.__loops[k] = (window.__loops[k] || 0) + 1; f(n); });
     window.__eases = [];
     const an = Element.prototype.animate;
     Element.prototype.animate = function (k, o) {
@@ -163,6 +168,57 @@ test('the map rests while it is on screen', async () => {
     d = await at();
     assert.ok(d.off < 1, `and stays there when the map zooms (${d.off})`);
     assert.deepStrictEqual(p.errs, []);
+  } finally {
+    await b.close();
+    srv.close();
+  }
+});
+
+// Plain English for whoever sees this fail: something new on the page redraws itself all the time, or moves in a way an iPhone
+// has to work out on the page's own thread. Either makes the photo of the day stutter. Draw only when something changes, and
+// animate only transform and opacity (in CSS or element.animate), with no linear() or steps().
+test('nothing on the page takes frames from the swipe', async () => {
+  const srv = await serve();
+  const b = await chromium.launch();
+  try {
+    for (const [name, opts] of [['phone', {}], ['laptop', { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } }]]) {
+      const p = await open(b, srv, opts);
+      await p.waitForFunction(() => !document.getElementById('load'));
+      // the photo of the day and the top of the map on screen together, where it used to stutter
+      await p.evaluate(() => { const m = document.getElementById('mapbox').getBoundingClientRect().top; scrollTo(0, Math.max(0, m - innerHeight + 60)); });
+      const seen = await p.evaluate(() => [document.getElementById('potd').getBoundingClientRect().bottom > 100, document.getElementById('mapbox').getBoundingClientRect().top < innerHeight]);
+      assert.deepStrictEqual(seen, [true, true], `${name}: the photo and the map are both on screen`);
+      await p.waitForTimeout(1500);
+      const rest = await p.evaluate(async () => { window.__loops = {}; const a = window.__draws; await new Promise((r) => setTimeout(r, 1500)); return { loops: window.__loops, draws: window.__draws - a }; });
+      const busy = Object.entries(rest.loops).filter(([, n]) => n > 3);
+      assert.deepStrictEqual(busy, [], `${name}: no code runs every frame while the page rests`);
+      assert.ok(rest.draws <= 1, `${name}: the map is not redrawn (${rest.draws})`);
+      const [x, y] = await mid(p);
+      const moving = () => p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.target).map((a) => {
+        const ks = a.effect.getKeyframes(), t = a.effect.target, what = new Set(), not = ['offset', 'computedOffset', 'easing', 'composite'];
+        ks.forEach((k) => Object.keys(k).forEach((q) => { if (!not.includes(q)) what.add(q); }));
+        return { on: (t.id || t.getAttribute('class') || t.tagName) + (a.effect.pseudoElement || ''), what: [...what], eases: [...new Set([a.effect.getTiming().easing, ...ks.map((k) => k.easing)])], forever: a.effect.getTiming().iterations === Infinity };
+      }));
+      const check = (list, when) => list.forEach((m) => {
+        assert.ok(!m.eases.some((e) => /linear\(|steps\(/.test(e)), `${name}, ${when}: ${m.on} moves with ${m.eases}`);
+        if (m.forever) assert.ok(m.what.every((q) => ['transform', 'opacity', 'transformOrigin'].includes(q)), `${name}, ${when}: ${m.on} keeps changing ${m.what}`);
+      });
+      const rested = await moving();
+      assert.ok(rested.some((m) => m.on.startsWith('hdot')), `${name}: the dot on the map pulses`);
+      check(rested, 'at rest');
+      if (name === 'phone') {
+        const d0 = await p.evaluate(() => window.__draws);
+        await drag(p, [x + 40, y], -110);
+        await touch(p, 'touchEnd');
+        const flying = await moving();
+        assert.ok(flying.length > rested.length, 'the cards are flying');
+        check(flying, 'mid-swipe');
+        await p.waitForTimeout(900);
+        assert.strictEqual(await p.evaluate(() => window.__draws), d0, 'the map is not redrawn during a swipe');
+      }
+      assert.deepStrictEqual(p.errs, []);
+      await p.context().close();
+    }
   } finally {
     await b.close();
     srv.close();
