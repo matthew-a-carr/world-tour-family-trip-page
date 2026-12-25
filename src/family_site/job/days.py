@@ -3,8 +3,9 @@
     uv run day-names    # one line per day: date and its name
 
 Source, in order (later wins):
-  1. The day-by-day plan on the project's "Our trip at a glance" page (its DD array), title and subtitle only.
-     Never the detail text: it holds times, refs and where we stay.
+  1. names.json in the project's days folder, which the trip tools write from the day-by-day plan: title and subtitle
+     only, never its ideas (`captions todo` shows those to whoever writes the caption). A day whose plan no longer
+     fits the route is not in it.
   2. days-extra.json in the project's family-map folder: {"2099-01-20": {"t": "Atown", "s": "Cooking class"}}.
      It holds corrections (what we actually did) and names for legs with no day-by-day plan yet.
 A day that has neither just gets "Day N · date" on the page.
@@ -13,17 +14,10 @@ A line that names anyone but the two of us is dropped, because the page is publi
 are data, not code: private-words.json in the family-map folder, a JSON list. Without that file nothing is named.
 """
 
-import datetime as dt
 import json
 import re
 
 from family_site.paths import FAMILY_MAP
-
-MON = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
-
-
-def glance():
-    return FAMILY_MAP.parent / "trip-itinerary-dec-jan" / "Our-trip-at-a-glance.html"
 
 
 def block() -> re.Pattern:
@@ -37,27 +31,18 @@ def block() -> re.Pattern:
     return re.compile(r"\b(" + "|".join(map(re.escape, words)) + r")\b", re.I)
 
 
-def iso(label, year_hint):
-    _, d, m = label.split()[:3]
-    y = year_hint if MON[m] >= 6 else year_hint + 1
-    return dt.date(y, MON[m], int(d)).isoformat()
-
-
-def plan_days():
-    """The plan's days as it lists them, one at a time: [label, title, subtitle, detail?]."""
-    s = glance().read_text(encoding="utf-8")
-    i = s.index("const DD=") + 9
-    for ch in json.loads(s[i : s.index(";\n", i)]):
-        yield from ch[4]
+def plan() -> dict:
+    """day -> the plan for it: t, s and ideas. A missing file stops the run, or the page would lose its headings."""
+    f = FAMILY_MAP.parent / "days" / "names.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise SystemExit("days/names.json is missing from the project folder: no day names written") from None
 
 
 def load():
-    out, blocked = {}, block()
-    try:
-        for d in plan_days():
-            out[iso(d[0], 2026)] = {"t": d[1], "s": d[2]}
-    except Exception as e:
-        print(f"days: no day-by-day plan read ({e})")
+    blocked = block()
+    out = {day: {"t": p["t"], "s": p["s"]} for day, p in plan().items()}
     try:
         out.update(json.loads((FAMILY_MAP / "days-extra.json").read_text()))
     except FileNotFoundError:

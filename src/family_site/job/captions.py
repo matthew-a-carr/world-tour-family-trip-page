@@ -80,13 +80,9 @@ def check(text):
 
 
 def plan_detail():
-    out, blocked = {}, _days.block()
-    try:
-        for d in _days.plan_days():
-            out[_days.iso(d[0], 2026)] = d[3] if len(d) > 3 and not blocked.search(d[3] or "") else ""
-    except Exception:
-        pass
-    return out
+    """day -> what the plan had in mind for it, unless that names someone else."""
+    blocked = _days.block()
+    return {day: ideas for day, p in _days.plan().items() if (ideas := p.get("ideas")) and not blocked.search(ideas)}
 
 
 def today():
