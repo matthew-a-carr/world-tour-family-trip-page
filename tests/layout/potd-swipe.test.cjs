@@ -1,0 +1,170 @@
+// Swiping the photo of the day is smooth on an iPhone (Matt, 25 Dec 2026: "jittery and isn't smooth").
+//  1. The map does not redraw itself while nothing on it changes, even with its pulsing dot on screen: that loop took the frames
+//     the swipe needed. The dot is an element moved by CSS and sits exactly on the place we are.
+//  2. Every swipe animation is plain keyframes. WebKit runs a linear() spring on the page's own thread, where it stutters.
+//  3. The card that comes to the front already holds its photo, both ways, and a photo is never swapped on a card that shows.
+//  4. A new swipe while a card is still flying, or while one is springing back, follows the finger and lands on the right photo.
+// Photos are a small test picture made at run time (no media in the repo).
+// Run: node --test tests/layout/potd-swipe.test.cjs  (after build-site)
+const test = require('node:test');
+const assert = require('node:assert');
+const { chromium, devices } = require('playwright');
+const { serve } = require('./common.cjs');
+
+async function open(b, srv, opts = {}) {
+  const ctx = await b.newContext({ ...devices['iPhone 15 Pro'], ...opts });
+  const p = await ctx.newPage();
+  p.errs = [];
+  p.on('pageerror', (e) => p.errs.push(e.message));
+  // the smallest picture that decodes: a 1×1 PNG
+  const pic = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  await p.route('**/_blob/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: pic }));
+  await p.addInitScript(() => {
+    window.__draws = 0;
+    const f = CanvasRenderingContext2D.prototype.fillRect;
+    CanvasRenderingContext2D.prototype.fillRect = function (...a) { if (this.canvas.id === 'cv') window.__draws++; return f.apply(this, a); };
+    window.__eases = [];
+    const an = Element.prototype.animate;
+    Element.prototype.animate = function (k, o) {
+      if (this.closest && this.closest('#potd')) window.__eases.push(String((o && o.easing) || 'linear'), ...[].concat(k).map((q) => String(q.easing || 'linear')));
+      return an.call(this, k, o);
+    };
+  });
+  await p.goto(`http://localhost:${srv.address().port}/`);
+  await p.addStyleTag({ content: '.a2c{display:none!important}html{scroll-behavior:auto!important}' });
+  await p.waitForFunction(() => document.querySelectorAll('#potd .pc img.ld').length >= 2);
+  p.cdp = await ctx.newCDPSession(p);
+  return p;
+}
+
+const picks = (p) => p.evaluate(() => JSON.parse(document.getElementById('data').textContent).potds.map((x) => x.k));
+const state = (p) => p.evaluate(() => {
+  const tops = [...document.querySelectorAll('#potd .pc:not(.bk)')], c = tops[0];
+  const seen = [...document.querySelectorAll('#potd .pc.bk:not(.un):not(.gone)')];
+  return { tops: tops.length, k: c.querySelector('.pol').dataset.k, ld: !!c.querySelector('img.ld'), behind: seen.map((q) => q.querySelector('.pol').dataset.k), x: new DOMMatrix(getComputedStyle(c).transform).e, href: document.getElementById('potd').getAttribute('href'), running: document.getElementById('potd').getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition)).length };
+});
+const mid = (p) => p.evaluate(() => { const r = document.getElementById('potd').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+const touch = (p, type, x, y) => p.cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+async function drag(p, from, by, steps = 6) {
+  await touch(p, 'touchStart', from[0], from[1]);
+  for (let i = 1; i <= steps; i++) { await touch(p, 'touchMove', from[0] + (by * i) / steps, from[1] + i); await p.waitForTimeout(16); }
+}
+
+test('the photo of the day swipes smoothly', async () => {
+  const srv = await serve();
+  const b = await chromium.launch();
+  try {
+    const p = await open(b, srv);
+    const ks = await picks(p);
+    assert.ok(ks.length > 4, 'enough photos of the day to flip through');
+    const [x, y] = await mid(p);
+
+    // back and forth, one at a time
+    await drag(p, [x + 40, y], -110);
+    let s = await state(p);
+    assert.deepStrictEqual([s.k, s.behind], [ks[0], [ks[1]]], 'the older photo waits behind while dragging left');
+    await touch(p, 'touchEnd');
+    s = await state(p);
+    assert.ok(s.k === ks[1] && s.ld && s.tops === 1, 'the older photo comes to the front already loaded');
+    await p.waitForTimeout(950);
+    s = await state(p);
+    assert.strictEqual(s.running, 0, 'nothing is left running');
+    assert.deepStrictEqual(s.behind, [ks[2]], 'the next one waits behind');
+    await p.waitForFunction(() => document.querySelectorAll('#potd .pc img.ld').length >= 3);
+    const imgs = () => p.evaluate(() => { window.__im = [...document.querySelectorAll('#potd .pc:not(.gone) img')]; });
+    const same = () => p.evaluate(() => window.__im.every((i) => i.isConnected && i.classList.contains('ld')));
+    await imgs();
+    await drag(p, [x - 40, y], 110);
+    s = await state(p);
+    assert.deepStrictEqual(s.behind, [ks[0]], 'the newer photo waits behind while dragging right');
+    assert.ok(await same(), 'no photo is swapped while the finger is down');
+    await touch(p, 'touchEnd');
+    s = await state(p);
+    assert.ok(s.k === ks[0] && s.ld, 'going back lands on the newer photo, already loaded');
+
+    // quick flicks, each while the card before is still flying
+    for (let i = 1; i <= 4; i++) {
+      await drag(p, [x + 40, y], -110, 4);
+      s = await state(p);
+      assert.ok(s.x < -60, `flick ${i}: the card follows the finger (${s.x})`);
+      await touch(p, 'touchEnd');
+      await p.waitForTimeout(120);
+    }
+    await p.waitForTimeout(1000);
+    s = await state(p);
+    assert.deepStrictEqual([s.k, s.behind, s.running], [ks[4], [ks[5]].filter(Boolean), 0], 'four quick flicks turn four pages');
+    assert.ok(s.href.endsWith(await p.evaluate(() => JSON.parse(document.getElementById('data').textContent).potds[4].date)), 'a tap opens the day of the photo on top');
+
+    // let go early, then catch the card while it springs back
+    await drag(p, [x, y], -50, 8);
+    await p.waitForTimeout(150); // held still, so not a throw
+    await touch(p, 'touchMove', x - 50, y + 8);
+    await touch(p, 'touchEnd');
+    await p.waitForTimeout(40);
+    await drag(p, [x, y], -90, 5);
+    s = await state(p);
+    assert.ok(s.x < -80, `a card caught while springing back follows the finger (${s.x})`);
+    assert.strictEqual(s.k, ks[4]);
+    await touch(p, 'touchEnd');
+    await p.waitForTimeout(900);
+
+    // buttons, and the ends of the album
+    await p.evaluate(() => { for (let i = 0; i < 40; i++) document.querySelector('#potd .pn.p').click(); });
+    await p.waitForTimeout(950);
+    s = await state(p);
+    assert.deepStrictEqual([s.k, s.running], [ks[0], 0], 'the newest photo is the first page');
+    await p.evaluate((n) => { for (let i = 0; i < n + 5; i++) document.querySelector('#potd .pn.n').click(); }, ks.length);
+    await p.waitForTimeout(950);
+    s = await state(p);
+    assert.deepStrictEqual([s.k, s.behind], [ks[ks.length - 1], []], 'the oldest photo is the last page, nothing behind it');
+
+    const eases = await p.evaluate(() => [...new Set(window.__eases)]);
+    assert.deepStrictEqual(eases, ['linear'], 'every swipe animation is plain keyframes');
+    assert.deepStrictEqual(p.errs, []);
+  } finally {
+    await b.close();
+    srv.close();
+  }
+});
+
+test('with less motion the pages still turn', async () => {
+  const srv = await serve();
+  const b = await chromium.launch();
+  try {
+    const p = await open(b, srv, { reducedMotion: 'reduce' });
+    const ks = await picks(p);
+    await p.evaluate(() => document.querySelector('#potd .pn.n').click());
+    const s = await state(p);
+    assert.deepStrictEqual([s.k, s.behind, s.running], [ks[1], [ks[2]], 0]);
+    assert.deepStrictEqual(p.errs, []);
+  } finally {
+    await b.close();
+    srv.close();
+  }
+});
+
+test('the map rests while it is on screen', async () => {
+  const srv = await serve();
+  const b = await chromium.launch();
+  try {
+    const p = await open(b, srv);
+    await p.evaluate(() => document.getElementById('mapbox').scrollIntoView({ block: 'center' }));
+    await p.waitForFunction(() => !document.getElementById('load'));
+    await p.waitForTimeout(5000); // the opening run along the route
+    const n = await p.evaluate(async () => { const a = window.__draws; await new Promise((r) => setTimeout(r, 1000)); return window.__draws - a; });
+    assert.ok(n <= 1, `the map is not redrawn while nothing changes (${n} times in a second)`);
+    const at = () => p.evaluate(() => {
+      const d = document.getElementById('hdot').getBoundingClientRect(), r = document.getElementById('cv').getBoundingClientRect();
+      return { off: Math.hypot(d.left - r.left - __mapIcons.here[0], d.top - r.top - __mapIcons.here[1]), hidden: document.getElementById('hdot').hidden };
+    });
+    let d = await at();
+    assert.ok(!d.hidden && d.off < 1, `the dot sits on the place we are (${d.off})`);
+    await p.evaluate(() => document.getElementById('zin').click());
+    d = await at();
+    assert.ok(d.off < 1, `and stays there when the map zooms (${d.off})`);
+    assert.deepStrictEqual(p.errs, []);
+  } finally {
+    await b.close();
+    srv.close();
+  }
+});
