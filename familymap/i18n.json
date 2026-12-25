@@ -148,14 +148,23 @@
   "Choose “Add to Home screen” or “Install app”.": {
    "vi": "Chọn “Thêm vào màn hình chính” hoặc “Cài đặt ứng dụng”."
   },
+  "Christmas Day with family: banh xeo on banana leaves, giant grilled prawns, then cake after dark.": {
+   "vi": "Giáng Sinh bên gia đình: bánh xèo trên lá chuối, tôm nướng thật to, rồi ăn bánh ngọt khi trời tối."
+  },
   "Christmas Eve by boat at sunset, then crab in bibs. The table came off worst.": {
    "vi": "Đêm Giáng sinh: đi thuyền ngắm hoàng hôn, rồi đeo yếm ăn cua. Cái bàn thảm nhất."
+  },
+  "Christmas Eve by boat at sunset, then lobster in bibs. The table came off worst.": {
+   "vi": "Đêm Giáng Sinh đi thuyền ngắm hoàng hôn, rồi đeo yếm ăn tôm hùm. Cái bàn là khổ nhất."
   },
   "Christmas Eve in the city": {
    "vi": "Đêm Giáng sinh giữa thành phố"
   },
   "Christmas at the end of the world, Patagonia": {
    "vi": "Giáng sinh ở tận cùng thế giới, Patagonia"
+  },
+  "Christmas morning matcha, served in jam jars, before the road south.": {
+   "vi": "Sáng Giáng Sinh uống matcha trong hũ mứt, rồi lên đường xuôi Nam."
   },
   "Christmas with family in Ben Tre": {
    "vi": "Giáng sinh cùng gia đình ở Bến Tre"
@@ -760,6 +769,9 @@
   "Round two in Saigon: Cu Chi's tunnels, two anniversary dinners, a 150-year-old pink church and a very messy Christmas Eve crab.": {
    "vi": "Trở lại Sài Gòn: địa đạo Củ Chi, hai bữa tối kỷ niệm, nhà thờ hồng 150 tuổi và bữa cua đêm Giáng sinh lấm lem tay."
   },
+  "Round two in Saigon: Cu Chi's tunnels, two anniversary dinners, a 150-year-old pink church and lobster in bibs on Christmas Eve.": {
+   "vi": "Trở lại Sài Gòn: địa đạo Củ Chi, hai bữa tối kỷ niệm, nhà thờ hồng 150 tuổi và đeo yếm ăn tôm hùm đêm Giáng Sinh."
+  },
   "Round two in Saigon: Cu Chi's tunnels, two anniversary dinners, a 150-year-old pink church and wontons in Chinatown with a friend.": {
    "vi": "Trở lại Sài Gòn: địa đạo Củ Chi, hai bữa tối kỷ niệm, nhà thờ hồng 150 tuổi và hoành thánh ở Chợ Lớn cùng một người bạn."
   },
@@ -852,6 +864,9 @@
   },
   "Style": {
    "vi": "Kiểu"
+  },
+  "Swapped turkey for banh xeo, giant prawns on sticks and cake with the family.": {
+   "vi": "Giáng Sinh không gà tây: bánh xèo, tôm xiên thật to và bánh ngọt cùng gia đình."
   },
   "Swipe sideways for more · swipe down to close": {
    "vi": "Vuốt ngang để xem thêm · vuốt xuống để đóng"
