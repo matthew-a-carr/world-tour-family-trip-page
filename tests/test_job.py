@@ -4,9 +4,11 @@ import json
 
 import pytest
 
-PLAN = """<script>const DD=[["c","x","y","z",[["Sat 5 Dec","Loop, day 1","On the road","detail"],
-["Sun 6 Dec","Lunch with Zed","",""],["Thu 7 Jan","Atown","Market",""]]]];
-</script>"""
+PLAN = {
+    "2026-12-05": {"t": "Loop, day 1", "s": "On the road", "ideas": "Rode the pass"},
+    "2026-12-06": {"t": "Lunch with Zed", "s": ""},
+    "2027-01-07": {"t": "Atown", "s": "Market"},
+}
 
 PLACES = {
     "start": {"lat": 51.5, "lon": -0.1},
@@ -20,8 +22,8 @@ PLACES = {
 def folder(tmp_path, monkeypatch):
     fm = tmp_path / "travel-plan" / "family-map"
     fm.mkdir(parents=True)
-    (tmp_path / "travel-plan" / "trip-itinerary-dec-jan").mkdir()
-    (tmp_path / "travel-plan" / "trip-itinerary-dec-jan" / "Our-trip-at-a-glance.html").write_text(PLAN, "utf-8")
+    (tmp_path / "travel-plan" / "days").mkdir()
+    (tmp_path / "travel-plan" / "days" / "names.json").write_text(json.dumps(PLAN), "utf-8")
     (tmp_path / "travel-plan" / "route").mkdir()
     stop = {"key": "atown", "place": "Atown", "first": "2026-12-05", "last": "2026-12-06", "leave": "2026-12-07"}
     (tmp_path / "travel-plan" / "route" / "route.json").write_text(json.dumps({"stops": [stop]}), "utf-8")
@@ -47,9 +49,16 @@ def test_day_names_come_from_the_plan_then_corrections_and_never_name_someone_el
     fm, _, days, _, _ = folder
     (fm / "days-extra.json").write_text(json.dumps({"2027-01-07": {"t": "Atown", "s": "Cooking class"}}), "utf-8")
     got = days.load()
-    assert got["2026-12-05"] == {"t": "Loop, day 1", "s": "On the road"}
+    assert got["2026-12-05"] == {"t": "Loop, day 1", "s": "On the road"}  # and never the ideas
     assert "2026-12-06" not in got  # its only line names someone else
-    assert days.label(got["2027-01-07"], "Atown") == "Cooking class"  # the year rolls over, the town is not repeated
+    assert days.label(got["2027-01-07"], "Atown") == "Cooking class"  # the correction wins, the town is not repeated
+
+
+def test_day_names_stop_without_the_plan_and_say_so(folder):
+    fm, _, days, _, _ = folder
+    (fm.parent / "days" / "names.json").unlink()
+    with pytest.raises(SystemExit, match="names.json is missing"):
+        days.load()
 
 
 def test_day_names_stop_without_the_list_of_private_words(folder):
@@ -63,6 +72,7 @@ def test_captions_todo_set_and_recheck(folder, capsys, tmp_path):
     fm, captions, _, _, _ = folder
     captions.main(["todo"])
     (todo,) = json.loads(capsys.readouterr().out)
+    assert todo["plan"] == "Rode the pass"
     assert todo["kind"] == "new" and todo["photo_places"] == ["Atown"] and todo["look_at"] == ["2026-12-05/p1.webp"]
     f = tmp_path / "c.json"
     bad = {"2026-12-05": "Back at the hotel", "2026-12-04": "With Zed", "2026-12-03": "A vibrant day"}
