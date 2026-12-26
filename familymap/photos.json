@@ -17104,5 +17104,89 @@
   ],
   "p": "1956ec859b276c20b3f955d19a26affe",
   "v": "1956ec85"
+ },
+ {
+  "id": "ASKtjJ/1MQYG9iKirlfJw1iur1+b",
+  "file": "63cf612a8c55090f.jpg",
+  "taken": "2026-12-26T11:54:55",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 311,
+  "h": 554,
+  "lq": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAACwBgCdASoUACQAPu1urlCppqQiqqgBMB2JQBTo98g9Q/nmlGDsMbn0A48lpZeyA6nhJtGHkElYySPt1XU3AAD+FlhYB2WT005x/tVElafwSPWBHKjl7GTn6zG90/LJ7xRYR0QeTU7pnxzLSHijgAsx4iXDYrT6mjlrdPpKffyKv07esCczP95w/7b1yoEAqg/qbMi/1/yPow+OHxeO9P1R0QyE5T4GId066upC9fM/kf68SII5IHJniqDi5hTv2bWZo6di6LVHYBOeDc0sZlF9pB81yQ6J+rWfrlFhEMed17+FRyEblEGT7PTkU/uIgHx3UVvmEYgAAA==",
+  "dhash": "3c64664a1bb3e76e",
+  "added": "2026-12-26T07:22Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "25e49235385b7a43186b90581db02171",
+  "v": "25e49235",
+  "dur": 11,
+  "pv": "85e50bcbc676a6441a8026ae15785e57",
+  "video": "63cf612a8c55090f.mp4"
+ },
+ {
+  "id": "AYDqirRyhoBO1FaC4MuEleYlaTcg",
+  "file": "cfc3008499da44a3.jpg",
+  "taken": "2026-12-26T12:11:53",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 311,
+  "h": 554,
+  "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAQBgCdASoUACQAPu1yr1GppyQiqrgIATAdiWUAyRAjDNLaru2gNvcGqG+LhWH1wHJpubMFBU4w86AA/szZPimS6dT0Af4bSrM3EaAOc9gHHiu5IA3FtvkvgoMiH0RblJ9+Rmz+KoI76iJZi2jUJhlns8iR3WZvmH/+g5sc1wZwqN10gvakXLo1cjDTFj6QMsh/XCQyVDQXnWuWAKXf1g0/oTt7OJUjutKh2S5Ys4Jf1GsAbSDpZ9yfUJAWQknOZJoRljUA7KZOQo+jBgAAAA==",
+  "dhash": "cc8b2c5938207c19",
+  "added": "2026-12-26T07:22Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "435c0f0d94177fd9253e86fae44bbae0",
+  "v": "435c0f0d",
+  "dur": 3,
+  "pv": "bfbc12cc361b83268c1da8bf987aeca9",
+  "video": "cfc3008499da44a3.mp4"
+ },
+ {
+  "id": "Aaoikifpbgl/AGW9GWf8qeNmHIsY",
+  "file": "f8aa8c93f3c52f79.jpg",
+  "taken": "2026-12-26T12:12:11",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 311,
+  "h": 554,
+  "lq": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBQCdASoUACQAPu1gqE2ppaOiKq35MB2JZwDJTBQ4qDdjwOFVM/Y5bNvR+wiCC4bFuwVR7l+vwAD9OI+Bvaq/Hiiy4gA2Qr0l5ZOnKoMFAOtM4PYIj/SuEgxvrsiXtklHEGYLDv+U0+vu9230zOKhd0jY9qhAE3g089+ULnFgMjlw/7MEMoIum8DOVSlGPrgFxdP+l6ikZRu9mtNtP2Qx7rFgpWf8Xto62TUjjaEZH5booLwdF8AA",
+  "dhash": "0410910719be4619",
+  "added": "2026-12-26T07:22Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "26c6c6bee255b2948503988c2b60c3c4",
+  "v": "26c6c6be",
+  "dur": 11,
+  "pv": "c596e9e15a548d868debfce38e5e0c4e",
+  "video": "f8aa8c93f3c52f79.mp4"
+ },
+ {
+  "id": "AZRk3UtGn5eCx13bxLRj1sYa+G4C",
+  "file": "1ec75e63503392fa.jpg",
+  "taken": "2026-12-26T12:59:16",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAABQBgCdASoUACQAPu1iqU8ppSOiKrgN+TAdiUAZGXAQY2z7C8AFhQ47SPBU+3W3W/qeJC9g9Gs1mQ80AAD+rbYZGu+BwVWWuCsJ/oUB+2S1/WXsdAfV446W7ZhsNDhjKx9Jo2PVXJYINX2JsP7LHWMIP7rokez+EUT517rmVfAAnaSIPlgSELDm96214RxH0R7Yq9i+/gwOAe9tL1wyljrI0CDaZHCsANktQUgm6SC25avc/RtQ3nkjGH1WwYHur4lZc+jGA7ghxJR/o1q3xTgXkgzCbsgAAAA=",
+  "dhash": "d6f42c0670787440",
+  "added": "2026-12-26T07:22Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "23f3104dd975ed3a94479d2211360a69",
+  "v": "23f3104d",
+  "dur": 7,
+  "pv": "6d56fa55079611c572edd5de45e45266",
+  "video": "1ec75e63503392fa.mp4"
  }
 ]
