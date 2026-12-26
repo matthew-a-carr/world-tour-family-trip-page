@@ -97,8 +97,7 @@
    "firm": "fixed",
    "how": "🚗",
    "first": "2026-12-27",
-   "last": "2026-12-27",
-   "cont": true
+   "last": "2026-12-27"
   },
   {
    "key": "phnom-penh",
@@ -106,7 +105,9 @@
    "place": "Phnom Penh",
    "firm": "fixed",
    "how": "🚌",
-   "m": "2026-12"
+   "first": "2026-12-28",
+   "last": "2026-12-28",
+   "cont": true
   },
   {
    "key": "siem-reap",
