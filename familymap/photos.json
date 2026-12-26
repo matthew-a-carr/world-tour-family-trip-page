@@ -17106,67 +17106,265 @@
   "v": "1956ec85"
  },
  {
-  "id": "ASKtjJ/1MQYG9iKirlfJw1iur1+b",
-  "file": "63cf612a8c55090f.jpg",
+  "id": "AU1fearfaY8CROVczQ1YLOGeN7si",
+  "file": "7df004455f8b41a0.jpg",
+  "taken": "2026-12-26T08:45:20",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADwBQCdASoUABsAPu1qrVCppaQiqAqpMB2JZACw/f/gFxH1t7vUphoojGHH1FPnY4gWKYoeloaKAAD+0MwGFucIpQYDFcYWQ5grPD8qlkDokGnM5mKjskEYTqbH52N82tODvHyurCVs5JspKZ6ygNE/yMTmQqvIU0XjGzukbweDXPHCu/PtXyLAEpaEyfwqbF8ofPqxCP2NDTPu3fiSUoQLmWvMjojBkZoWdW8GsHMp12fawpeNZidVOhHIeyfACigJkvnzuRjhE1myWuynDTdhXlqMNSE9n2zpSDgPV0FanW6AAAA=",
+  "dhash": "59d6b63462662434",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "9247095651b2375034cf7a270d770179",
+  "v": "92470956"
+ },
+ {
+  "id": "AQtrdc0m8TbEuF/cf4G//g/hDxFv",
+  "file": "68493788cb98fa0e.jpg",
+  "taken": "2026-12-26T11:43:59",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAADwBQCdASoUABsAPu1oqk8ppiOiMBgIATAdiUATpnB2yhoAfF6yli6IRXLXr9O8BzYJp0/leaaMAAD+QJoeUnswhuNJd/X6z86FQGxR+aRVP6Ndi8aqslyr4LitqHzDRqjzobpQgcz8WLvDKLsAaFb9OA5eimetjefRuQZIEiXe33h3T2owaojZWeiHO9CAyleUBwdk+uO45lZMLs9g/nIJEWQlf6VvDO4065/Y8juz8lobrBU3D5wiMSlAy8l9tcZ7XTgJ/1ITwbOYlKzz5ny0eq5WBwFW50VrYiznkVYrLCvQnnoLL9KV69j1wNxxv+OjdiAA",
+  "dhash": "cb4b635754777f34",
+  "added": "2026-12-26T07:41Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "53dc37210382dc553e97be174957bc57",
+  "v": "53dc3721"
+ },
+ {
+  "id": "AZMX9fq0Mch/4D2Ny5MVlZMHAAUp",
+  "file": "839cc5f69ee72115.jpg",
+  "taken": "2026-12-26T11:44:07",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACQBQCdASoUABsAPu1iq1AppSOisBgIATAdiWQAnTOKhgGe2kvQcwL86N51BeQsb9wSmbLEAADhqCc79hHzZho0KavCCYNAda7qHrqN2mcsqY/HH4xfOg7ZP1d86r2ghMMrcoBEvLvKnUd4FSZYZOwUO9edueSEfidhwYFHom5tf8FeQggqoQnT4gjM5uw3ZidiUe5nEVSv8bHdYB8V//FK6aB5UVYnHhVrNQPlrjjdqp1lNbdZV/a26mly1tOOBslVoSM92IybFk/+0Of5tSW5OyikRGDxnzV5vCfhFtnjfGIiHR2AAA==",
+  "dhash": "8c98a7ab9a7c7f9f",
+  "added": "2026-12-26T07:41Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "69b83e05ebadb690a8317be3583c4d71",
+  "v": "69b83e05"
+ },
+ {
+  "id": "AQZvbNeffEXdfnI7+mtvo0WTq/oW",
+  "file": "1fa63c2665c7c4d0.jpg",
+  "taken": "2026-12-26T11:52:27",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoUABsAPu1qr1CppaQiqAqpMB2JYwC3uA020ZaAtfXzpjSLiHEl0+GFv4JJgAD+qhkfSds586v7ovkh6e0TBYYUQ+g2bM7hlvCxTLh8The19XHUZHhQuYT46tsu948X+WMBXgbz4tGzxqQFElGpoxYjUeiPeaLOlqQloXBNIvnuIZhoMUOrirThBhfMD3YJmqEQEDVx5b5em5gw9rrboFE+xaitRzIOuq7xB+UApW0LvY9E+tYh+uzhgAA=",
+  "dhash": "18bd67026223934a",
+  "added": "2026-12-26T07:41Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "360ac1123666ce2780f6f859d60fc200",
+  "v": "360ac112"
+ },
+ {
+  "id": "AdRuZewLEgyi9Gb6RFTtER8jsRL1",
+  "file": "68a70163e57842db.jpg",
   "taken": "2026-12-26T11:54:55",
   "off": "+07:00",
   "date": "2026-12-26",
-  "w": 311,
-  "h": 554,
-  "lq": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAACwBgCdASoUACQAPu1urlCppqQiqqgBMB2JQBTo98g9Q/nmlGDsMbn0A48lpZeyA6nhJtGHkElYySPt1XU3AAD+FlhYB2WT005x/tVElafwSPWBHKjl7GTn6zG90/LJ7xRYR0QeTU7pnxzLSHijgAsx4iXDYrT6mjlrdPpKffyKv07esCczP95w/7b1yoEAqg/qbMi/1/yPow+OHxeO9P1R0QyE5T4GId066upC9fM/kf68SII5IHJniqDi5hTv2bWZo6di6LVHYBOeDc0sZlF9pB81yQ6J+rWfrlFhEMed17+FRyEblEGT7PTkU/uIgHx3UVvmEYgAAA==",
-  "dhash": "3c64664a1bb3e76e",
-  "added": "2026-12-26T07:22Z",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAAAQBwCdASoUACQAPu1urlCppqQiqqgBMB2JZgCdMsW/UCuAJtXNYInM5Gu0T04WpWvXMwaYd1ovLLgOE5GYab48QAD56mOWwV0r17iqx+OMy3uj/hqgBjc2s2E3EtTvxjwiwwEvZTgP5hkZBWJLJmeDjv9sEn3lQYHQcwe/qb5uxu93I7W8w+XEfVNpv2oP/kjHcUIw6t6jMFSLvJf10nyx9LkPKRPzv8HrYfdo8IUzkPx/lEEJxwAXV69X9k+MGjpJ1GKmpQ7aJGycKabnUqUsO1AzzJCfwCTDLzja2+XSrecl8OpHGVsHoYEuJqQRRt5FeqyGEgtGxYOQeC9spFII3kTupZBagwL7/qpRoQAAAA==",
+  "dhash": "3c64664a1b93ef6e",
+  "added": "2026-12-26T07:41Z",
   "area": [
    10.2,
    106.4
   ],
-  "p": "25e49235385b7a43186b90581db02171",
-  "v": "25e49235",
+  "p": "9f03d78c4bd80632df36eb15afb46add",
+  "v": "9f03d78c",
   "dur": 11,
-  "pv": "85e50bcbc676a6441a8026ae15785e57",
-  "video": "63cf612a8c55090f.mp4"
+  "pv": "ac802d94c1d5e50bc0ac3378b8e8771c",
+  "video": "68a70163e57842db.mp4"
  },
  {
-  "id": "AYDqirRyhoBO1FaC4MuEleYlaTcg",
-  "file": "cfc3008499da44a3.jpg",
+  "id": "AbwWcWMLR5AueP4opOutRxLPTsbd",
+  "file": "64a2ee3074a391c8.jpg",
   "taken": "2026-12-26T12:11:53",
   "off": "+07:00",
   "date": "2026-12-26",
-  "w": 311,
-  "h": 554,
-  "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAQBgCdASoUACQAPu1yr1GppyQiqrgIATAdiWUAyRAjDNLaru2gNvcGqG+LhWH1wHJpubMFBU4w86AA/szZPimS6dT0Af4bSrM3EaAOc9gHHiu5IA3FtvkvgoMiH0RblJ9+Rmz+KoI76iJZi2jUJhlns8iR3WZvmH/+g5sc1wZwqN10gvakXLo1cjDTFj6QMsh/XCQyVDQXnWuWAKXf1g0/oTt7OJUjutKh2S5Ys4Jf1GsAbSDpZ9yfUJAWQknOZJoRljUA7KZOQo+jBgAAAA==",
-  "dhash": "cc8b2c5938207c19",
-  "added": "2026-12-26T07:22Z",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAADQBQCdASoUACQAPu1wrlIppqQiqrgIATAdiUAVw4PppNlWI8LgnedB5q3m28Wqso5oni+TWEkEAP6+A4Ew9Jjv8USrkHetmhQF+uqmRXC6fvuoR4ZwETgbYunxn/PV7QiJfLL8snoVeVG2RWDvptAFJJYuJF4jfY//0HNd6JcscMmkHwRR/EOcpGzKacipfxdA4KT/UWKNi6zTzIgU09QHrKjjq2eH+C6fb/Z7Uglds2SraJVNhnW5E6CKxIdTRAefBXPiDU74Ek6rA8UUHrfY3EAAAA==",
+  "dhash": "cc8b2c5838207c19",
+  "added": "2026-12-26T07:41Z",
   "area": [
    10.2,
    106.4
   ],
-  "p": "435c0f0d94177fd9253e86fae44bbae0",
-  "v": "435c0f0d",
+  "p": "d21587a3760def7e1430865a02a086fe",
+  "v": "d21587a3",
   "dur": 3,
-  "pv": "bfbc12cc361b83268c1da8bf987aeca9",
-  "video": "cfc3008499da44a3.mp4"
+  "pv": "f1d3563ba9064e147b81b122f323e345",
+  "video": "64a2ee3074a391c8.mp4"
  },
  {
-  "id": "Aaoikifpbgl/AGW9GWf8qeNmHIsY",
-  "file": "f8aa8c93f3c52f79.jpg",
+  "id": "Ab5kpKjhzolwN5R5KJepKLPZvFZI",
+  "file": "9445a21f7b0d1084.jpg",
   "taken": "2026-12-26T12:12:11",
   "off": "+07:00",
   "date": "2026-12-26",
-  "w": 311,
-  "h": 554,
-  "lq": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBQCdASoUACQAPu1gqE2ppaOiKq35MB2JZwDJTBQ4qDdjwOFVM/Y5bNvR+wiCC4bFuwVR7l+vwAD9OI+Bvaq/Hiiy4gA2Qr0l5ZOnKoMFAOtM4PYIj/SuEgxvrsiXtklHEGYLDv+U0+vu9230zOKhd0jY9qhAE3g089+ULnFgMjlw/7MEMoIum8DOVSlGPrgFxdP+l6ikZRu9mtNtP2Qx7rFgpWf8Xto62TUjjaEZH5booLwdF8AA",
-  "dhash": "0410910719be4619",
-  "added": "2026-12-26T07:22Z",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAwBgCdASoUACQAPu1oqE6ppiOiKqwBMB2JZQDE2BPoQDNyxrDLdcXrRAheRmjOE9vC9JS4oK7hDEXAAPo9fhomiUGDsbAd6QvHaMt0DbldTZ0Jd4Xb4XwR7C1CqnPkBc4Q4qfkGhgfMZ26VQgyHhEA4Ng9AtN32qrAB+mAS7TLyUMpwAHIyZlBFGs70Z5IFhbDcgN73xfzpEQeeLDeRHmuK/ftLqcbU919Q72UtKNkYu/C/kx9Xs0YFURzaxXh7k7l+XE1ggn9OUcaLAAAAA==",
+  "dhash": "0410900719be461f",
+  "added": "2026-12-26T07:41Z",
   "area": [
    10.2,
    106.4
   ],
-  "p": "26c6c6bee255b2948503988c2b60c3c4",
-  "v": "26c6c6be",
+  "p": "49208390029fb28b4dbc1cb2d5aebc43",
+  "v": "49208390",
   "dur": 11,
-  "pv": "c596e9e15a548d868debfce38e5e0c4e",
-  "video": "f8aa8c93f3c52f79.mp4"
+  "pv": "f1cccf5f1859d5743a60aa628b410de5",
+  "video": "9445a21f7b0d1084.mp4"
+ },
+ {
+  "id": "AQQ/eVWrp9Lj4/iJvkr85/a4GL0f",
+  "file": "e7b1119844dbdac4.jpg",
+  "taken": "2026-12-26T12:17:40",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBQCdASoUABsAPu1irFAppSQisBgIATAdiWgAnTLQwX+a0GdyeYwVmTxtpjCUqVa5Aw52gAD6b1tTpkFIUhSZVmKu0tQvSPdgz5niepP8id6t6WWH6akSIygNFq15c39ni69I5zU2AxQnF2Eom3EaLlxuZFWOZZ9x6i8XS1Lb4nbbjcj+64lktAQq7LtekaAojamL0lugCTNDhq38j9CSDcxTMPkjIMLvhi+luu4g9cgAAAA=",
+  "dhash": "2f1b3b3b39f6fa7d",
+  "added": "2026-12-26T07:41Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "eb6d676e27ac6135142843d8e4da6243",
+  "v": "eb6d676e"
+ },
+ {
+  "id": "Abc+iZmUE26r0WXNlaUlHSAV9ofH",
+  "file": "f07fddfbef9c7e7d.jpg",
+  "taken": "2026-12-26T12:22:25",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAwBQCdASoUABsAPu1qq1EppaOiqAqpMB2JZgC1GuiBRSVf+4dpyC3aj8q/cAEOLYaEAAD+WqtioutTtjZcKNlhBTkfpFuiCju8OrH6VvHFBQ7c1gHV/ADU6/Denx+FUCDU7DSKgU2RXsDvupPKokHNwxA9HL47GCIVETp6o8VPwh56nzkGItTHHql+uY3db+CQNeK+gYNSODcjZGWdcAJ9YlOQo30J6rKwG6RiBYy6dFqQkv+A2EchFPoSXaAT9l0FO80QAAA=",
+  "dhash": "370e989c66c4cd0d",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "56f3c3a5fee6905d2c011688a5888a70",
+  "v": "56f3c3a5"
+ },
+ {
+  "id": "ARGjoPtyDDZZXH+8USS+LG0jOigD",
+  "file": "d075317648efd6e8.jpg",
+  "taken": "2026-12-26T12:55:17",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAQBgCdASoUABsAPu1oq08ppiOiMBgIATAdiWUAwoMsAMABkzeP7xwbrRWvBx8rRDX6KgCXBFLMUQAA/O/yFZWLWzQ4rI0I2afBAjNyM/45eo/gJ+oI7KPr9aoOCapBMMi1EFx9LZZRHcC99+FNPJk7BbfJo9E+AeQ6A2DTJV4KeIil1NS5irB9r6sY4zNJAPRp120Kifx7Vyz56G3s5ygUgoywcLGoZPlSgAAA",
+  "dhash": "dbdcf8f95d3170e0",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "168ee45d7225bc87292a1137216bf45c",
+  "v": "168ee45d"
+ },
+ {
+  "id": "Aa50UQSTYjnIKcA9L0yjHZaxL5+g",
+  "file": "e1f6e8824ceba19a.jpg",
+  "taken": "2026-12-26T12:56:08",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBQCdASoUABsAPu1oq08ppiOiMBgIATAdiUAToAFu8OcfohxEG98JN2kg3qHDccH34RgbcAD9mP58BYzegRsRacEVeMquPouaimckfPy7jPWzsQm/7Ntr3unemh9fGhZBXBU4nUpFPp2JQoUostnETDAhf4s1v0I4D9C7FpE5Dyzhgv51HdjMJagLAb20FLVPSdVq7KjdPHxRUjuiTsXKiaJVchXvc2MKctMZ7WWaL9EHhczj94sAjYmORsauqg8sAA==",
+  "dhash": "2086deedcb61e1e4",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "4c24265ae3ca946ea5a4157bd167700d",
+  "v": "4c24265a"
+ },
+ {
+  "id": "AUe1TKlaIHVQbIcrt+RWqqKKged8",
+  "file": "3091f5792497a7b5.jpg",
+  "taken": "2026-12-26T12:56:46",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAAAQBgCdASoUABsAPu1sq08ppiOiMBgIATAdiWwAtSFBPNDWAqoYqQYWBGouL+jHzCFUs/z/1ssZaAAA/i/Vwat4E3+18Kryij4R4AK7jJ7ERKNxvp0vlg+TcjwJwqJ2cml3YE8f49QAfyv35jIKHxrN9+K5PPnlj3+HFAYTbkbeHUe6zDaW9W9zK5I60ABKLmF/Po4OV297IRZc43usTJy0diRnuLUIvRmCSCLYLtfVKZ9uPuJL8quQrFHx9CPafrbhTYPNXbC6YtvgEXuDhKU20+nu5kSljADxzPAUrbeS3oJHlhl588evL/bRJIHoOM5h25NM6oAAAA==",
+  "dhash": "a69342e4a6665661",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "1b8bdf4fc926fb2d8061b5a9273ddd90",
+  "v": "1b8bdf4f"
+ },
+ {
+  "id": "ASFB3su5mVTsLSohWTJLueYtw1gv",
+  "file": "6e6e0e1d4dd60c3e.jpg",
+  "taken": "2026-12-26T12:57:12",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADwBACdASoUABsAPu1or1AppaSiqAqpMB2JQBOkHdAM6MTc7thFDpgopoRdM+cCgsAAystkRm61vq33S33FOE1qsHNTRkBELEsuPrjPqfV/fb65onDZNZ2ee5dQuFl4/ZUb7YRx3QUuWSKejhewMekaozugE7pANzuNEP+Nsb3uZrMUkCHaACobB7BpYy6mPmw4gnddA7iYwZwdc3khJW+/NSd3TzMrlJUyNT/RW9RLBX6UJYGwdjy5g3GTxsVkg7ydpogAAAA=",
+  "dhash": "d8d823795d5d7d22",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "766aa4f306d483dc4b1515314af9ba22",
+  "v": "766aa4f3"
+ },
+ {
+  "id": "AScrIpxc7+x5KpyVIZ5j+naPGXq6",
+  "file": "0422d9184bc5c3c5.jpg",
+  "taken": "2026-12-26T12:58:44",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBACdASoUABsAPu1kqU2ppaOiMAgBMB2JQBdgBFMNmdO7335tPz0Jz0F2tCJAAPJT4sbKhFEXtwy9P6jmYtnGxtSrsHz/BZcU2KooxJhIbo+Bun45VuMc8BNAJjFEg8q/oN8W5eFYlkdUwFQUlaHlr7UDpP1kxU9Y5z28/M7qusAVrykG6orBidNJFp214AukAHYdIgaM/AAA",
+  "dhash": "614d090001000107",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "d4c538c0ca28a508621945b9f1492352",
+  "v": "d4c538c0"
  },
  {
   "id": "AZRk3UtGn5eCx13bxLRj1sYa+G4C",
@@ -17188,5 +17386,131 @@
   "dur": 7,
   "pv": "6d56fa55079611c572edd5de45e45266",
   "video": "1ec75e63503392fa.mp4"
+ },
+ {
+  "id": "ATLiZI+M8a3Sair1/0nWA/Ou4Pfy",
+  "file": "923cb06980a00859.jpg",
+  "taken": "2026-12-26T12:59:25",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACQBQCdASoUABsAPu1gq1AppSOisBgIATAdiWMAnTNfQSDlY44UReD1ACE6cIGCCBZwMSqHwAD3i0Sn4ktgZ7pQagyGkyzqCSmvm1vPjXiec3OVBAjaAktjcEwhMaBpiuW01p7BrKrZk3+oTXQr4WXMcAdIXc5b+ARqnIb4sGrw++/qOxeikq0j9eYlH6OrsVklpbRc/dSwDP+pSgr9Yl89xDNhIXCQ3X8IMGjbt5wXOZiJwWlKMJSC4AA=",
+  "dhash": "e9b2b0b0dd0d0d0c",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "fb04d2f10912af4bcd58982e8328564a",
+  "v": "fb04d2f1"
+ },
+ {
+  "id": "AVb4aaD0W5bcIGbb4Ltqhk1zFkV/",
+  "file": "ec59d6db1c190098.jpg",
+  "taken": "2026-12-26T13:01:58",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASoUABsAPu1orlCppaQiqAqpMB2JYgCdABIvvKGLez27VR2vNtW/ahAFK+xCAAD2Q/gps0kEq7XDeSmAS0Y1I1OUsssMVUtu0qFCQ29Ze5GXInNSMwdOlQ5fqDAxy5teKaKLZsPNNQpm2JEsDe7Rp4Rl9ur8o/orX5/J8bfTcKT6Rikema9DKgrMOZA34hUXjHmTaYNxTyFfq91ssZuIDtqYTICzpIoy3PcAAA==",
+  "dhash": "c0e2a1b075639448",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "334a6d7fe0af47a24bf385eb3352d983",
+  "v": "334a6d7f"
+ },
+ {
+  "id": "AYmJwgnYP/fxnxcuqDWD93tiovxH",
+  "file": "b325122326d34049.jpg",
+  "taken": "2026-12-26T13:02:06",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoUABsAPu1qrFEppaQiqAqpMB2JYgCdAzCIox6n/t18wZv9Sonh9nf7IAFL4AD41WvVBpWwXh98As0nkRccRDaM4olrN4A7dwaxqXsMEE0MgF4jaJ/nSNQEruAWVXbE0ucvALHQm2XnQO6S7VQVcQK1KANq4BAW+FT7wq+EudaZtVA7fVXmUO93XOjwMfLVHBnq4JU4ezHS34YrkIbh+k5YXUyYkTOV4RVnHWQ/iJLTuu6U/mOEAAAA",
+  "dhash": "c0606b705161344a",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "499e14d54983fd7fed3bc70af5997a8d",
+  "v": "499e14d5"
+ },
+ {
+  "id": "AWjUgaFaDj1g96bmAYstursVZ0Pr",
+  "file": "30c54a9f722291e9.jpg",
+  "taken": "2026-12-26T13:02:07",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABQBQCdASoUABsAPu1or1AppaSiqAqpMB2JYgC7Mwnlygq/FVMvNZWpsyOfRk6BBT8MfsAA+NmqlN73yPYhkc4MhhGeYvV4fJL/lbNtJOlMoNNrK/OKXC5JJzpfnrsSPXWc/UEDbf7LtlWg72FaKywhAHJGCX9euNUJwJ7gCCNDz0t2mufbWyhnmdKSrjRMteUWdHdffG0dmYp7Z2mW31HVji84nKtKU2yvgNkQidqXMLHrWPPfnKAN12aTjzc5AAA=",
+  "dhash": "406261706163b048",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "a75fd48ae90643aecb7e1264091f2cb4",
+  "v": "a75fd48a"
+ },
+ {
+  "id": "AWpnJaj7iyF/1MsPHSxuKCruylFv",
+  "file": "2ec71a8b600c68bc.jpg",
+  "taken": "2026-12-26T13:06:08",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBQCdASoUABsAPu1qrlCppaQiqAqpMB2JQBfJAig/RTCyfW4v9f5OouN3KBf+55xOZWAA/uj68A7AJFe7br7cNz7uPJN+s0a6n7hWkJWynzFCLOaVqQxx0PKVKUv5e3GWuO9JgZntxqgQJUls/WiInOaUrY5AcHzNnGq7MzsWtPPgVB/bCt5t+VbdaOORoA3eaX6sGYXenKcYzn2Y8DiRJ4d20AAA",
+  "dhash": "bb3e9e184c3f4ea9",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "3326d792a92efb4fdd5636d5880bb1c1",
+  "v": "3326d792"
+ },
+ {
+  "id": "AdOOYwbn3LXolJPk1mZrLL5dc3bx",
+  "file": "58559f1116e98c37.jpg",
+  "taken": "2026-12-26T13:08:25",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACQBQCdASoUABsAPu1kqE2ppaOiMAgBMB2JZgC7EfgAOBxqFTMXVPYLBUNM7pgpHbQ2f7i8oAD+gnvJV/4IDX8868mEJU18STFTcj+0LXvVab0DkFhlDuGnXmYzZO8fyMWOje0qi2tfIfhGs25Ice1Jju+pRF+e97HuqtsLjcX+mJtu9MoXooPqTAxVuRnXnDO4RMxawdMe1/edqhgmWzr6CYte/kRt1GBksKQxWUpNR9RhTW+zQZpzKhIHCYeoCQaLeIAA",
+  "dhash": "d1413a1705099060",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "ec998161ce6472c8b1029c6c240a06bc",
+  "v": "ec998161"
+ },
+ {
+  "id": "Ae8Q85gPpev+Mf813fCmAWNE6vmV",
+  "file": "f0318d95ac8397bb.jpg",
+  "taken": "2026-12-26T13:25:38",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACwBQCdASoUABsAPu1kqE2ppaOiMAgBMB2JQBadMZeZzOUseeS9Edb2xhoqmMEud4Mw411H5gAA/sIMaMqOdtCqvzItR1E7QQXVMuJN2ThggM35O8y7x1aXEuS0L9n8/YhVmFWsAj1BmmHMhP4lVl4pCRzk5uC8MersUNuKXQBlALqnKm2TZHCadgaLFlUjZmOkhBBrzCc7oseAwnKVX9MdDkcLXcJzyXnJPynL23Y/7Rb0l7xUjkEa4/NA2WIIy7rKnNsHrJQInBcMAAA=",
+  "dhash": "657bfcf9e6e6b331",
+  "added": "2026-12-26T07:37Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "4e7159934ca6d7b29de2443a63b33688",
+  "v": "4e715993"
  }
 ]
