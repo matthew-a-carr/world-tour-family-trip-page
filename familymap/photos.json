@@ -17343,6 +17343,27 @@
   "video": "68a70163e57842db.mp4"
  },
  {
+  "id": "AaMW42jWMq7+mxzE4MvW4vvDc9e+",
+  "file": "9eb37db0612fd1cd.jpg",
+  "taken": "2026-12-26T11:56:28",
+  "off": "+07:00",
+  "date": "2026-12-26",
+  "w": 1080,
+  "h": 1920,
+  "lq": "data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAABwBwCdASoUACQAPu1oq1CppaOiqqgBMB2JZACpJ0X75NRLZx1SlCptzMeA+zfqb1FmulW9dqL4iCyCIKJeZoDi8TjeoAD+hppXgmTA/MrXKLBV0LzDmE/vpZYVYcm0BnlvFQOii5oHoEzrXb2OJawof5GX8m7VV+H7FEz/1SJGCXzaTiXeFH0dsKi7hmwh0Wd5WbhJreMuuY43RUQ/DcaPq7pClKtoGfVMbFTHoboA5VJHDaGRC8SV9cpQbxLIAdtmSnwlLAPRl2GMPuuTzKWhTmjNyF9Qw3hNIQGoGbTjEPc8AMUAINSNz5cCuVgSA14cP4H6/ehUNcj+MkMMDkwM1UX6mJhLcEUFo3yo+iyO8nXHQAA=",
+  "dhash": "8ea636e4f23f8c1e",
+  "added": "2026-12-26T12:12Z",
+  "area": [
+   10.2,
+   106.4
+  ],
+  "p": "115a18434882d7edd5bb8055867d3980",
+  "v": "115a1843",
+  "dur": 24,
+  "pv": "f19094add7d0e890e5adf024a509688e",
+  "video": "9eb37db0612fd1cd.mp4"
+ },
+ {
   "id": "AZZ3d+oNt4PlGGFXK5awdTVbyHlu",
   "file": "b9468cc1917289c3.jpg",
   "taken": "2026-12-26T11:58:42",
