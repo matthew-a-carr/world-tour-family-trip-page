@@ -20,6 +20,7 @@ def sync(tmp_path, monkeypatch):
         for name in names:
             monkeypatch.setattr(module, name, tmp_path / getattr(module, name).name)
     monkeypatch.setattr(album, "resolve", lambda token: ("mock", "", {}))
+    monkeypatch.setattr(ingest, "LISTING_WAITS", ())
     monkeypatch.setattr(ingest, "photo", lambda m, a=None: (m["recordName"].encode(), Image.new("RGB", (20, 20))))
     photolist.save([{"id": str(i)} for i in range(20)])
     live.save({"0": "clip"})
@@ -56,6 +57,45 @@ def test_incomplete_listing_never_writes(sync, tmp_path, monkeypatch, last):
     monkeypatch.setenv("CONFIRM_REMOVALS", "1")
     with pytest.raises(RuntimeError, match="Incomplete album"):
         sync(20, page(*range(19)), last, page())
+    assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+def shifting_album(monkeypatch, arrivals):
+    """An album listed newest first, like iCloud's. arrivals: {listing call number: ids that land just before it}."""
+    items = list(range(119, -1, -1))
+    calls = 0
+
+    def post(url, body):
+        nonlocal calls
+        if body["query"]["recordType"] == "HyperionIndexCountLookup":
+            return {"records": [{"fields": {"itemCount": {"value": len(items)}}}]}
+        items[:0] = arrivals.get(calls, [])
+        calls += 1
+        rank = body["query"]["filterBy"][1]["fieldValue"]["value"]
+        return page(*items[rank : rank + 50])
+
+    monkeypatch.setattr(album, "_post", post)
+    waits = []
+    monkeypatch.setattr(ingest, "LISTING_WAITS", (1, 2))
+    monkeypatch.setattr(ingest.time, "sleep", waits.append)
+    return waits
+
+
+def test_photos_landing_while_the_album_is_read_start_the_listing_again(sync, monkeypatch):
+    photolist.save([{"id": str(i)} for i in range(120)])
+    monkeypatch.setattr(r2, "put", Mock())
+    waits = shifting_album(monkeypatch, {1: [120, 121]})
+    ingest.main()
+    assert {p["id"] for p in photolist.load()} == {str(i) for i in range(122)}
+    assert waits == [1]
+
+
+def test_album_that_never_settles_stops_without_writing(sync, tmp_path, monkeypatch):
+    before = {p: p.read_bytes() for p in tmp_path.iterdir()}
+    waits = shifting_album(monkeypatch, {n: [1000 + n] for n in range(1, 100)})
+    with pytest.raises(album.IncompleteAlbum):
+        ingest.main()
+    assert waits == [1, 2]
     assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before
 
 

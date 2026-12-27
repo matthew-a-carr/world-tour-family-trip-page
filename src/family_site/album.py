@@ -21,6 +21,10 @@ HEADERS = {"Content-Type": "text/plain", "Origin": "https://photos.icloud.com", 
 COUNT_INDEX = "CPLAssetByAssetDateWithoutHiddenOrDeleted"
 
 
+class IncompleteAlbum(RuntimeError):
+    """The listing can't be trusted. Usually the album changed while it was read, so reading it again can work."""
+
+
 def _post(url: str, body: dict) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=HEADERS, method="POST")
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -90,7 +94,10 @@ def status(token: str) -> dict:
 
 
 def all_records(token: str) -> tuple[dict, dict]:
-    """Every item in the album: ({asset recordName: CPLAsset}, {master recordName: CPLMaster})."""
+    """Every item in the album: ({asset recordName: CPLAsset}, {master recordName: CPLMaster}).
+
+    Raises IncompleteAlbum rather than return a partial list, e.g. when photos are added or removed while it is read.
+    """
     base, qs, zone = resolve(token)
     expected = _count(base, qs, zone)
     assets: dict[str, dict] = {}
@@ -104,7 +111,7 @@ def all_records(token: str) -> tuple[dict, dict]:
         page = _post(f"{base}/records/query?{qs}", {"query": q, "zoneID": zone, "resultsLimit": 100})
         recs = page.get("records")
         if "serverErrorCode" in page or not isinstance(recs, list) or any("serverErrorCode" in r for r in recs):
-            raise RuntimeError("Incomplete album: invalid records page")
+            raise IncompleteAlbum("Incomplete album: invalid records page")
         if not recs:
             break
         new = 0
@@ -115,16 +122,16 @@ def all_records(token: str) -> tuple[dict, dict]:
             elif r.get("recordType") == "CPLMaster":
                 masters[r["recordName"]] = r
         if not new:
-            raise RuntimeError("Incomplete album: pagination stalled")
+            raise IncompleteAlbum("Incomplete album: pagination stalled")
         rank += new
     else:
-        raise RuntimeError("Incomplete album: pagination limit reached")
+        raise IncompleteAlbum("Incomplete album: pagination limit reached")
     # The index counts visible assets, not masters. Never infer deletions from a partial or changing listing.
     visible = [a for a in assets.values() if is_live(a)]
     if len(visible) != expected or _count(base, qs, zone) != expected:
-        raise RuntimeError("Incomplete album: visible count changed or does not match the listing")
+        raise IncompleteAlbum("Incomplete album: visible count changed or does not match the listing")
     if any(master_of(a) not in masters for a in visible):
-        raise RuntimeError("Incomplete album: missing master")
+        raise IncompleteAlbum("Incomplete album: missing master")
     return assets, masters
 
 

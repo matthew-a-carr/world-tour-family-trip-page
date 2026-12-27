@@ -39,11 +39,23 @@ from family_site.videos import encode
 HQ = REPO / "media-hq.json"
 V1080 = REPO / "media-1080.json"
 LINK_LIFE = 600  # s: the album's download links die after ~20 min (HTTP 410), so list the album again every 10
+LISTING_WAITS = (15, 30, 60, 120)  # s before each new try when photos arrive while the album is being read
 
 
 def _get(url: str, timeout: int = 300) -> bytes:
     with urllib.request.urlopen(url, timeout=timeout) as r:
         return r.read()
+
+
+def list_album(token: str) -> tuple[dict, dict]:
+    """The complete album. The list is newest first and takes about a minute to read, so an upload shifts it."""
+    for wait in LISTING_WAITS:
+        try:
+            return album.all_records(token)
+        except album.IncompleteAlbum as ex:
+            print(f"{ex}; reading it again in {wait} s", flush=True)
+            time.sleep(wait)
+    return album.all_records(token)
 
 
 def edit_mark(asset: dict) -> str:
@@ -94,7 +106,7 @@ def main() -> None:
         sys.exit("CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set")
     route = json.loads((DATA / "route.json").read_text())
     places = json.loads((DATA / "places.json").read_text())
-    assets, masters = album.all_records(token)
+    assets, masters = list_album(token)
     listed = time.monotonic()
     live = {}
     for a in assets.values():

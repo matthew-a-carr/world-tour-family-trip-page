@@ -72,7 +72,9 @@ photo's own "taken" time and offset, so a photo uploaded days later goes on the 
 On overnight train and bus journeys, boarding-day photos stay in the departure stop's gallery with their original date.
 
 Before changing the list, ingest checks every visible item has a master and the visible count matches iCloud both
-before and after pagination. An incomplete read stops the run. Removing 10 or more items or at least 10% of the list
+before and after pagination. Reading the album takes about a minute, so photos that arrive meanwhile make the read
+incomplete: ingest then reads the whole album again, up to four more times with longer waits (`LISTING_WAITS`). If the
+album still hasn't settled, the run stops with nothing changed. Removing 10 or more items or at least 10% of the list
 also stops automatic sync. Check the album first, then run **Album sync** manually with the exact removal count
 in `confirm_removals` (locally, set `CONFIRM_REMOVALS`). This never overrides an incomplete read.
 
