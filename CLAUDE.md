@@ -28,6 +28,11 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   - For ingest and workflow changes, allow for `main` moving mid-run, a failed upload and a photo edited after it was added.
   - Run the tests for the change once, then the full suite (`uv run pytest` and `tests/layout/`) once at the end; run
     them again only after a fix. Changes that move or delete photos or data still get thorough checks.
+- **Keep the photo of the day smooth** (Matt, 25 Dec: it must not regress). Nothing on the page may run every frame while
+  it rests (no `requestAnimationFrame` loop, no canvas redrawn to pulse something): draw only when something changes. Animate
+  only `transform` and `opacity`, never with a CSS `linear()` or `steps()` easing, which iPhones run on the page's own thread (the film card's
+  `steps()` line is the one exception: it stops whenever its card is off screen).
+  Never swap a photo on a card that shows. `tests/layout/potd-swipe.test.cjs` checks this; fix the page, never loosen the test.
 - **Bigger or riskier changes get a second review** by a separate Claude session, without Matt asking: security, workflows,
   `infra/`, the Worker, the privacy checks, anything that moves or deletes photos or data, or a wide change. Not captions,
   photos, wording or looks. Claude judges which, and starts it, by the trip plugin's `change-review` skill.

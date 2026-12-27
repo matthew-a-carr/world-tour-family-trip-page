@@ -77,6 +77,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map{position:relative;height:clamp(380px,64vh,640px);background:var(--sea,#c9d9de);overflow:hidden;border-bottom:1px solid var(--line)}
 .map canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .map canvas.drag{cursor:grabbing}
+.hdot{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.hdot[hidden]{display:none}
+.hdot::before,.hdot::after{content:"";position:absolute;box-sizing:border-box;border-radius:50%;background:var(--here)}
+.hdot::before{inset:-24px;width:48px;height:48px;opacity:0;animation:hdot 2s linear infinite}.hdot.off::before{animation:none}
+.hdot::after{left:-8.25px;top:-8.25px;width:16.5px;height:16.5px;border:2.5px solid #fff}
+@media (prefers-reduced-motion:reduce){.hdot::before{animation:none}}
+@keyframes hdot{from{transform:scale(.333);opacity:.35}to{transform:scale(1);opacity:0}}
 .ctl{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px}
 .ctl button,.views button{min-height:40px;min-width:40px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:14px;font-weight:500;padding:0 12px}
 .ctl button{font-size:19px;padding:0}
@@ -355,7 +361,7 @@ h2 .stk{font-size:.85em;margin-left:.35em;vertical-align:.05em}
 /* photo of the day album: swipe the Polaroid (Matt 11 Dec) */
 /* the next photo waits on a card behind; a swipe flicks the top card round to the back (Matt 11 Dec) */
 .potd .pc.bk{position:absolute;inset:0;z-index:1;transform:translate(-6px,4px) rotate(-5deg) scale(.98);box-shadow:0 6px 16px rgb(30 25 10/.18)}
-.potd .pc.bk .tape,.potd .pc.bk .dst{opacity:0;transition-delay:.25s}.potd .pc .tape,.potd .pc .dst{transition:opacity .3s}.potd .pc.gone{visibility:hidden}
+.potd .pc.bk .tape,.potd .pc.bk .dst{opacity:0;transition-delay:.25s}.potd .pc .tape,.potd .pc .dst{transition:opacity .3s}.potd .pc.gone{visibility:hidden}.potd .pc.un{opacity:.001}
 .potd{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.potd img{-webkit-user-drag:none;pointer-events:none}
 .potd .pn{position:absolute;bottom:4px;width:32px;height:30px;display:flex;align-items:center;justify-content:center;font:500 22px/1 var(--sans);color:#2b2a26;border-radius:6px;cursor:pointer;z-index:3}
 .potd .pn.p{right:36px}.potd .pn.n{right:4px}.potd .pn:hover{background:rgb(0 0 0/.06)}.potd .pn.off{opacity:.25;pointer-events:none}
@@ -627,6 +633,8 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 .fmbd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:fmboil .9s steps(1) infinite;will-change:opacity}
 .fmbd path{fill:none;stroke:#1d2a21;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .fmbd.b2{animation-delay:-.3s}.fmbd.b3{animation-delay:-.6s}
+/* it wobbles only while its card is on screen: steps() runs on the page's own thread on iPhones */
+.fmc:not(.on) .fmbd{animation-play-state:paused}
 @keyframes fmboil{0%{opacity:1}33.3%{opacity:0}}
 .fmcard .fmlb,.fmcard .fmpl{z-index:2}
 #fm{position:fixed;inset:0;z-index:60;display:none;background:#f7f1e4;color:#1d2a21;font-family:var(--sans)}
@@ -699,6 +707,7 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
   </div></section>
 <section class="map" id="mapbox" aria-label="Map of the route">
   <canvas id="cv"></canvas>
+  <i class="hdot" id="hdot" aria-hidden="true" hidden></i>
   <div class="load" id="load" data-u>Drawing the map…</div>
   <div class="views" role="group" aria-label="Map view">
     <button type="button" data-v="now" aria-pressed="true" data-u>Where we are</button>
@@ -976,12 +985,13 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
   // Polaroid: build.py picks D.potd (latest day with photos, one photo, stable for the day; potd.json can override)
   const P=D.potd,box=$('potd');
   if(P&&box&&PK){const LQ=/^data:image\/webp;base64,[A-Za-z0-9+\/=]+$/;
-    // put one photo of the day on a card: low-res blur first, then the photo
-    // put one photo of the day on a card: blur placeholder first; the photo is decoded off the main thread before it goes in (no stutter)
-    const put1=(c,x)=>{const f=c.querySelector('.pol'),im=f.querySelector('img'),st=f.querySelector('.dst'),[y,m,d]=x.date.split('-');c._x=x;f.dataset.k=x.k;f.dataset.v=x.v||'';
+    // put one photo of the day on a card: the blur first, then the photo itself once it is decoded.
+    // Each photo gets its own <img>, so a card can't show the one it held before. A failed download is marked and tried again by deal().
+    const put1=(c,x)=>{const f=c.querySelector('.pol'),st=f.querySelector('.dst'),[y,m,d]=x.date.split('-'),n=new Image();c._x=x;c._bad=false;f.dataset.k=x.k;f.dataset.v=x.v||'';
       const lq=x.lq&&LQ.test(x.lq)?x.lq:'';f.style.backgroundImage=lq?'url('+lq+')':'';st.textContent=d+' '+m+" '"+y.slice(2);stampFit(lq,st);
-      return PK.get(x.k,x.v,PK.feed()).then(s=>{if(!s||c._x!==x)return;const n=new Image();n.src=s;
-        return (n.decode?n.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(c._x!==x)return;im.decoding='async';im.onload=()=>im.classList.add('ld');if(im.getAttribute('src')!==s)im.src=s})})};
+      n.alt='';f.replaceChild(n,f.querySelector('img'));const on=()=>c._x===x&&n.isConnected;
+      PK.get(x.k,x.v,PK.feed()).then(s=>{if(!on())return;if(!s){c._bad=true;return}n.src=s;
+        return (n.decode?n.decode():Promise.resolve()).then(()=>n.classList.add('ld'),()=>{if(!on())return;if(n.complete&&n.naturalWidth)n.classList.add('ld');else c._bad=true})})};
     // the orange date stamp must read on every photo (Matt 11 Dec). Measured on the tiny blur placeholder (cheap, no big decode):
     // only a dark patch keeps the plain film glow; anything lighter or warm gets a thin dark outline + halo (class lt)
     function stampFit(lq,st){st.classList.add('lt');if(!lq)return;const i=new Image();i.onload=()=>{try{const W=i.naturalWidth,H=i.naturalHeight,q=Math.min(W,H),ox=(W-q)/2,oy=(H-q)/2;
@@ -992,73 +1002,77 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
     // earlier photos of the day as an album (Matt 11 Dec): swipe the Polaroid (or ‹ ›, ←/→) to flip back through every pick; tap = that day.
     // The next photo waits on a card behind. Hold the top card and it moves with your finger; let go and it flicks out and tucks
     // behind the pile while the next one lifts to the front. Everything runs as compositor animations with a real spring curve.
-    const PS=(D.potds||[]).filter(x=>x&&x.k&&x.node&&x.date);
-    if(PS.length>1){box.classList.add('more');let pi=0,busy=null;
-      const BK='translate(-6px,4px) rotate(-5deg) scale(.98)',FR='translate(0px,0px) rotate(0deg) scale(1)';
-      // spring (damping .8) sampled into CSS linear(); older browsers get a close cubic-bezier
-      const SPR=(()=>{const z=.8,w=9,wd=w*Math.sqrt(1-z*z),p=[];for(let i=0;i<=48;i++){const t=i/48;p.push(+(1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))).toFixed(4))}p[48]=1;
-        const s='linear('+p.join(',')+')';try{return CSS.supports('transition-timing-function',s)?s:'cubic-bezier(.22,1,.36,1)'}catch(e){return 'cubic-bezier(.22,1,.36,1)'}})();
-      let bk=top.cloneNode(true);bk.classList.add('bk');bk._x=null;bk.setAttribute('aria-hidden','true');box.insertBefore(bk,top);
+    const PS=(D.potds||[]).filter(x=>x&&x.k&&x.node&&x.date);if(PS[0]&&PS[0].k===P.k)PS[0]=P;
+    if(PS.length>1){box.classList.add('more');let pi=0,sh=null,drag=false;
+      // The pile is four cards: the top one, the older and the newer photo, each already drawn behind it, and one for a card still
+      // flying to the back. Turning the page only moves cards: the photo
+      // after next is put on its card while that one is out of sight (.un), and it shows once the flight is over.
+      const cards=[top];for(let i=0;i<3;i++){const c=top.cloneNode(true);c._x=null;c.classList.add('bk','gone');c.setAttribute('aria-hidden','true');box.insertBefore(c,top);cards.push(c)}
       box.insertAdjacentHTML('beforeend','<span class="pn p" role="button" tabindex="-1" aria-label="'+esc(U('Previous'))+'">‹</span><span class="pn n" role="button" tabindex="-1" aria-label="'+esc(U('Next'))+'">›</span>');
       const pv=box.querySelector('.pn.p'),nx=box.querySelector('.pn.n');
       const pre=i=>{if(PS[i])PK.get(PS[i].k,PS[i].v,PK.feed())};
-      // the card behind shows the next (older) photo; none behind on the oldest
-      const behind=()=>{const x=PS[pi+1];bk.classList.toggle('gone',!x);if(x&&bk._x!==x)put1(bk,x)};
+      const T=p=>'translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) rotate('+p.r.toFixed(2)+'deg) scale('+p.s.toFixed(4)+')';
+      const FRp={x:0,y:0,r:0,s:1},BKp={x:-6,y:4,r:-5,s:.98},UP=1-Math.pow(.5,1/2.2);
+      const cardOf=x=>x&&cards.find(c=>c!==top&&c._x===x)||null;
+      // which card peeks out behind the top one; the others wait there unseen but drawn (.un), so showing one costs nothing
+      const show=c=>{if(sh&&sh!==c)sh.style.transform='';sh=c;cards.forEach(q=>{if(q!==top){q.classList.toggle('un',q!==c&&!q._fly);q.classList.toggle('gone',!q._x)}})};
+      const land=c=>{const f=c._fly;if(!f)return;c._fly=null;f.forEach(a=>a.cancel());rest()};
+      // nothing in the air and no finger down: the older photo is the one behind (none on the oldest)
+      const rest=()=>show(drag||cards.some(c=>c._fly)?sh:cardOf(PS[pi+1]));
+      // give the older and the newer photo a card each; only a card nobody needs is refilled
+      const deal=()=>{const need=[PS[pi+1],PS[pi-1]].filter(Boolean);
+        need.forEach(x=>{if(cardOf(x))return;const free=cards.filter(c=>c!==top&&!need.includes(c._x)),c=free.find(c=>!c._fly)||free[0];land(c);put1(c,x)});
+        cards.forEach(c=>{if(c._bad&&c._x)put1(c,c._x)});rest()};
       const ui=()=>{const x=PS[pi];box.href='#p-'+x.node+'-'+x.date;pv.classList.toggle('off',pi===0);nx.classList.toggle('off',pi===PS.length-1)};
-      behind();ui();pre(2);
-      const swap=()=>{const t=top;top=bk;bk=t;top.classList.remove('bk','gone');bk.classList.add('bk');top.removeAttribute('aria-hidden');bk.setAttribute('aria-hidden','true');box.insertBefore(bk,top)};
-      const T=(x,y,r,s)=>'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+r.toFixed(2)+'deg) scale('+s+')';
+      deal();ui();pre(2);
+      // Every move is sampled into plain keyframes. iPhones can only run those on the graphics chip: a CSS linear() spring makes
+      // WebKit work out each frame on the page's own thread, where anything else going on makes it stutter.
+      const spr=t=>{const z=.8,w=9,wd=w*Math.sqrt(1-z*z);return t>=1?1:1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))};
+      // a spring from pose to pose, plus a smooth out-and-back bump to the side (O) so the speed never drops to a standstill mid-way
+      const path=(p0,p1,O,soft)=>{const k=[];for(let i=0;i<=48;i++){const u=i/48,e=spr(u),q0=1-Math.pow(1-u,2.2),bm=O?Math.sin(Math.PI*(soft?q0*q0*(3-2*q0):q0)):0,L=q=>p0[q]+(p1[q]-p0[q])*e+(O&&O[q]||0)*bm;
+        k.push({offset:u,transform:T({x:L('x'),y:L('y'),r:L('r'),s:L('s')})})}return k};
       // z order flips exactly at the turn, in the same animation clock (no timers)
       const zs=(el,a,b,at,dur)=>el.animate([{zIndex:a},{zIndex:a,offset:at},{zIndex:b,offset:at},{zIndex:b}],{duration:dur,fill:'forwards'});
-      // dir +1 = older: the top card flies out the way it was thrown, tucks behind, and the card behind lifts to the front.
-      // dir -1 = newer: the newer photo comes out from behind, swings round and lands on top.
-      // one continuous path per card (Matt 11 Dec: no pause at the turn, no jump at the end): a spring from pose to pose plus a smooth
-      // out-and-back bump to the side, sampled into keyframes so the speed never drops to a standstill mid-way; the z order flips at the far point
-      const spr=t=>{const z=.8,w=9,wd=w*Math.sqrt(1-z*z);return t>=1?1:1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))};
-      const PK2={x:0,y:0,r:0,s:1},BKp={x:-6,y:4,r:-5,s:.98},UP=1-Math.pow(.5,1/2.2);
-      const path=(p0,p1,O,soft)=>{const k=[];for(let i=0;i<=48;i++){const u=i/48,e=spr(u),q0=1-Math.pow(1-u,2.2),bm=Math.sin(Math.PI*(soft?q0*q0*(3-2*q0):q0)),L=q=>p0[q]+(p1[q]-p0[q])*e;
-        k.push({offset:u,transform:T(L('x')+O.x*bm,L('y')+O.y*bm,L('r')+O.r*bm,L('s').toFixed(4))})}return k};
-      // dir +1 = older: the top card swings out the way it was thrown, tucks behind, and the card behind lifts to the front.
-      // dir -1 = newer: the newer photo swings out from behind and lands on top.
-      const go=(dir,from,fromBk,v)=>{if(busy){if(!busy.length)return;busy.forEach(a=>a.finish())}const j=pi+dir,f0=from||PK2;
-        if(!PS[j]){top.animate([{transform:T(f0.x,f0.y,f0.r,1)},{transform:T(-dir*14,0,-dir*1.5,1)},{transform:FR}],{duration:420,easing:SPR});if(fromBk)bk.animate([{transform:fromBk},{transform:BK}],{duration:420,easing:SPR});return}
-        const W=top.offsetWidth||260,D=760,sp=Math.min(1.12,Math.max(1,Math.abs(v||0)/1.2));
+      const stop=c=>{if(c&&c._an){c._an.cancel();c._an=null}};
+      const move=(c,k,o)=>{stop(c);if(!c.animate||VRM){rest();return}const a=c._an=c.animate(k,{fill:'both',...o});a.finished.then(()=>{if(c._an!==a)return;stop(c);if(c===top)rest()},()=>{})};
+      // dir +1 = older, -1 = newer: the top card flies out the way it was pushed and tucks behind the pile, and the card behind,
+      // already holding the photo we are going to, lifts to the front. A new swipe may start while a card is still flying.
+      const go=(dir,from,fromBk,v)=>{const x=PS[pi+dir],f0=from||FRp;
+        if(!x){const out={x:-dir*14,y:0,r:-dir*1.5,s:1};move(top,path(f0,FRp,from?null:out),{duration:420});if(fromBk&&sh)move(sh,path(fromBk,BKp),{duration:420});return}
+        const a=top,b=cardOf(x);land(b);stop(a);stop(b);
+        top=b;pi+=dir;b.classList.remove('bk','un','gone');b.removeAttribute('aria-hidden');b.style.transform='';a.classList.add('bk');a.setAttribute('aria-hidden','true');
+        if(VRM||!a.animate){deal();ui();pre(pi+2);return}
         // only far enough to clear the pile (Matt 11 Dec: off the page was too big), a light tilt, no grow
-        const O=s=>({x:s*W*.6*sp,y:-W*.03,r:s*6}),done=()=>{busy=null;pi=j;bk.getAnimations().concat(top.getAnimations()).forEach(a=>a.cancel());behind();ui();pre(pi+2);pre(pi-1)};
-        if(VRM||!top.animate){if(bk._x!==PS[j])put1(bk,PS[j]);bk.classList.remove('gone');swap();done();return}
-        busy=[];
-        // Both ways work the same (Matt 13 Dec: going back "double jumped"): the top card flies out the way it was pushed and tucks
-        // behind the pile, and the card behind, already holding the photo we are going to, lifts to the front. Going back, the card
-        // behind is switched to the newer photo while the finger is still down (see want()), so nothing changes after letting go.
-        const run=()=>{const a=top,b=bk;b.classList.remove('gone');swap();
-          busy=[a.animate(path(f0,BKp,O(dir>0?-1:1),!v),{duration:D,fill:'forwards'}),zs(a,3,0,UP,D),
-            b.animate([{transform:fromBk||BK},{transform:FR}],{duration:D-100,delay:60,easing:SPR,fill:'both'})];busy[0].finished.then(done,()=>{})};
-        if(bk._x===PS[j])run();
-        else{// the ‹ button: hold the card where it is until the newer photo is decoded on the card behind (at most 180 ms)
-          if(from)top.style.transform=T(f0.x,f0.y,f0.r,1);
-          Promise.race([put1(bk,PS[j]),new Promise(r=>setTimeout(r,180))]).then(()=>{top.style.transform='';run()})}};
+        const W=a.offsetWidth||260,D=760,sp=Math.min(1.12,Math.max(1,Math.abs(v||0)/1.2)),s=dir>0?-1:1;
+        const f=a._fly=[a.animate(path(f0,BKp,{x:s*W*.6*sp,y:-W*.03,r:s*6},!v),{duration:D,fill:'forwards'}),zs(a,3,0,UP,D)];
+        f[0].finished.then(()=>{if(a._fly===f)land(a)},()=>{});
+        move(b,path(fromBk||BKp,FRp),{duration:D-100,delay:60});show(dir<0?a:null);deal();ui();pre(pi+2)};
       // hold: the top card sticks to the finger (both ways, tilting from where it was picked up); the card behind lifts as it uncovers.
       // Let go past a quarter of the card, or throw it, to turn the page; otherwise it springs back.
-      let sx=null,sy0=0,dx=0,dy=0,gy=0,W0=260,drag=false,moved=false,raf=0,trk=[];box.draggable=false;box.addEventListener('dragstart',e=>e.preventDefault());
+      let sx=null,sy0=0,dx=0,dy=0,gy=0,W0=260,moved=false,raf=0,trk=[],o={x:0,y:0,r:0};box.draggable=false;box.addEventListener('dragstart',e=>e.preventDefault());
       // the card behind shows where the drag is heading: dragging right (back) shows the newer photo, left the older one
-      const want=()=>{const x=dx>0&&pi>0?PS[pi-1]:PS[pi+1];bk.classList.toggle('gone',!x);if(x&&bk._x!==x)put1(bk,x)};
-      const rot=()=>dx/W0*16*(gy>.15?-.6:1),paint=()=>{raf=0;want();top.style.transform=T(dx,dy*.4,rot(),1);const k=Math.min(1,Math.abs(dx)/(W0*.9));
-        bk.style.transform=T(-6*(1-k),4*(1-k),-5*(1-k),(.98+.02*k).toFixed(4))};
+      const want=()=>{const c=cardOf(dx+o.x>0&&pi>0?PS[pi-1]:PS[pi+1]);if(c!==sh){if(c)land(c);show(c)}};
+      const held=()=>({x:dx+o.x,y:dy*.4+o.y,r:dx/W0*16*(gy>.15?-.6:1)+o.r,s:1}),
+        lift=()=>{const k=Math.min(1,Math.abs(dx+o.x)/(W0*.9));return {x:-6*(1-k),y:4*(1-k),r:-5*(1-k),s:.98+.02*k}},
+        paint=()=>{raf=0;want();top.style.transform=T(held());if(sh)sh.style.transform=T(lift())};
+      // a card caught while it is still settling is picked up from where it is on screen
+      const grab=()=>{o={x:0,y:0,r:0};if(!top._an)return;const m=new DOMMatrix(getComputedStyle(top).transform);o={x:m.e,y:m.f,r:Math.atan2(m.b,m.a)*180/Math.PI};stop(top);stop(sh)};
       // Touch runs on touch events, not pointer events (Matt 13 Dec, iPhone Chrome: jittery, and in the home-screen app the whole page
       // moved): iOS WebKit ignores touch-action on the link and pans the page under the card. The first move decides: sideways claims the
       // gesture and every touchmove after it is preventDefault'ed, so the page stays still; up/down lets the page scroll as normal.
-      const dn=(x,y,ts)=>{if(busy)busy.forEach(a=>a.finish());const R=top.getBoundingClientRect();
+      const dn=(x,y,ts)=>{const R=top.getBoundingClientRect();
         sx=x;sy0=y;dx=dy=0;W0=R.width||260;gy=(y-R.top)/R.height-.5;drag=false;moved=false;trk=[[ts,x]]};
       // returns true while the card owns the gesture
       const mv=(x,y,ts,touch)=>{if(sx==null)return false;dx=x-sx;dy=y-sy0;
         if(!drag){const ax=Math.abs(dx),ay=Math.abs(dy);if(touch?ax+ay<3:ax<=6)return false;
-          if(ax>ay){drag=true;moved=true;box.classList.add('drag')}else if(touch||ay>10){sx=null;return false}else return false}
+          if(ax>ay){drag=true;moved=true;grab();box.classList.add('drag')}else if(touch||ay>10){sx=null;return false}else return false}
         trk.push([ts,x]);while(trk.length>2&&ts-trk[0][0]>90)trk.shift();if(!raf)raf=requestAnimationFrame(paint);return true};
       const up=(x,ts)=>{if(sx==null)return;sx=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!drag)return;drag=false;box.classList.remove('drag');if(dx||dy)paint();
-        const cur=top.style.transform,cb=bk.style.transform;top.style.transform=bk.style.transform='';
+        const p=held(),pb=lift();top.style.transform='';if(sh)sh.style.transform='';
         const t0=trk[0],v=t0&&ts>t0[0]?(x-t0[1])/(ts-t0[0]):0,thrown=Math.abs(v)>.35&&Math.sign(v)===Math.sign(dx);
-        if(Math.abs(dx)>W0*.25||thrown)go(dx<0?1:-1,{x:dx,y:dy*.4,r:rot(),s:1},cb,v);
-        else if(top.animate){top.animate([{transform:cur},{transform:FR}],{duration:560,easing:SPR});bk.animate([{transform:cb},{transform:BK}],{duration:560,easing:SPR}).finished.then(()=>{if(!busy&&sx==null)behind()},()=>{})}else behind()};
+        // a throw goes the way the finger went, even on a card caught while still off to the other side
+        if(Math.abs(p.x)>W0*.25||thrown)go((thrown?v:p.x)<0?1:-1,p,pb,v);
+        else{move(top,path(p,FRp),{duration:560});if(sh)move(sh,path(pb,BKp),{duration:560})}};
       let tch=null;
       box.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.pn')){if(sx!=null){const t=e.changedTouches[0];up(t?t.clientX:sx+dx,e.timeStamp)}tch=null;return}
         const t=e.touches[0];tch=t.identifier;dn(t.clientX,t.clientY,e.timeStamp)},{passive:true});
@@ -1262,7 +1276,7 @@ const PZ=(()=>{let z=null,raf=0;
   return {on,get active(){return !!z}}})();
 [$('story'),VW,$('potd')].forEach(r=>{if(r)PZ.on(r)});
 // ---------- map ----------
-const box=$('mapbox'),cv=$('cv'),ctx=cv.getContext('2d');
+const box=$('mapbox'),cv=$('cv'),hdot=$('hdot'),ctx=cv.getContext('2d');
 let paths=[],vw=0,vh=0,dpr=1,view={k:1,x:0,y:0},prog=ci,anim=0;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
@@ -1306,7 +1320,7 @@ function draw(){if(!vw)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.
   // overlaps a name; then one further out, with a short tick back to its line.
   // Legs under 70 px get a smaller icon. A leg 26 px or longer always gets one; a shorter one only where there is room (zoom
   // in for it). There and back between the same towns by the same mode share one icon. window.__mapIcons: for the layout test.
-  const dots=N.filter(n=>n.kind!=='transit').map(n=>S(n.p)),put=[],seen={drawn:[],shared:[],small:[],legs:[]};
+  const dots=N.filter(n=>n.kind!=='transit').map(n=>S(n.p)),put=[],seen={drawn:[],shared:[],small:[],legs:[],here};
   const free=(q,r,lv)=>q[0]>=r&&q[0]<=vw-r&&q[1]>=60+r&&q[1]<=vh-r&&!put.some(c=>Math.hypot(c.q[0]-q[0],c.q[1]-q[1])<c.r+r)&&(lv>1||!dots.some(d=>Math.hypot(d[0]-q[0],d[1]-q[1])<r+3))&&(lv>0||!boxes.some(o=>hit([q[0]-r,q[1]-r,2*r,2*r],o)));
   const at=(pts,f)=>{const m=f*(pts.length-1),j=Math.min(pts.length-2,Math.floor(m)),u=m-j;return [pts[j][0]+(pts[j+1][0]-pts[j][0])*u,pts[j][1]+(pts[j+1][1]-pts[j][1])*u]};
   const doodle=md=>MDK[md]||md,legs=[];
@@ -1331,10 +1345,14 @@ function draw(){if(!vw)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.
   N.forEach(n=>{if(n.kind==='transit')return;const [sx,sy]=S(n.p);if(sx<-20||sx>vw+20||sy<-20||sy>vh+20)return;const done=n.i<=prog;ctx.beginPath();ctx.arc(sx,sy,n.kind==='country'?4.2:3.4,0,7);ctx.fillStyle=done?K.ink:K.halo;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=done?K.halo:K.fut;ctx.stroke()});
   ctx.lineJoin='round';
   for(const L of labels){ctx.font=L.font;ctx.lineWidth=3.5;ctx.strokeStyle=K.halo;ctx.strokeText(L.nm,L.bx,L.by+L.h/2);ctx.fillStyle=L.col;ctx.fillText(L.nm,L.bx,L.by+L.h/2)}
-  if(started){const ph=reduce?0:(performance.now()%2000)/2000;ctx.beginPath();ctx.arc(here[0],here[1],8+ph*16,0,7);ctx.fillStyle=K.here;ctx.globalAlpha=.35*(1-ph);ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(here[0],here[1],7,0,7);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke()}
+  if(started){hdot.hidden=false;hdot.style.transform='translate('+here[0]+'px,'+here[1]+'px)';hdot.style.setProperty('--here',K.here)}
 }
-let visible=true;const pulse=()=>{if(visible)draw();requestAnimationFrame(pulse)};
-new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(box);
+// The map is drawn only when something on it changes. The pulsing "we're here" dot is an element above the canvas, moved by CSS:
+// redrawing the whole map for it 60 times a second slowed everything else on the screen, the photo of the day above it most of all.
+// Drawn again when the fonts are in, when the map comes back on screen, and when the app comes back to the front.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});addEventListener('pageshow',()=>draw());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw()).catch(()=>{});
+new IntersectionObserver(es=>{const on=es[es.length-1].isIntersecting;hdot.classList.toggle('off',!on);if(on)draw()}).observe(box);
 function size(){const r=box.getBoundingClientRect();if(!r.width)return;const first=!vw;vw=r.width;vh=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);if(first)view=nowView();draw()}
 const ro=new ResizeObserver(size);ro.observe(box);
 function replay(){cancelAnimationFrame(anim);if(reduce){prog=ci;fly(nowView(),0);return}view=allView();prog=0;const t0=performance.now(),ms=2600;const st=now=>{const t=Math.min(1,(now-t0)/ms);prog=ci*(1-(1-t)**2);draw();if(t<1)anim=requestAnimationFrame(st);else{prog=ci;fly(nowView(),1400)}};anim=requestAnimationFrame(st)}
@@ -1377,7 +1395,7 @@ const zoomAt=(px,py,f)=>{if(TS.playing)tPause();cancelAnimationFrame(anim);const
 $('zin').onclick=()=>zoomAt(vw/2,vh/2,1.8);$('zout').onclick=()=>zoomAt(vw/2,vh/2,1/1.8);
 const ptr=new Map();let moved=0,pinch=0;
 const loc=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.addEventListener('pointerdown',e=>{if(TS.playing)tPause();cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,loc(e));moved=0;cancelAnimationFrame(anim);if(!TS.on)prog=ci;if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+cv.addEventListener('pointerdown',e=>{if(TS.playing)tPause();cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,loc(e));moved=0;cancelAnimationFrame(anim);if(!TS.on&&prog!==ci){prog=ci;draw()}if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
 cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p=loc(e),q=ptr.get(e.pointerId);ptr.set(e.pointerId,p);if(ptr.size===1){moved+=Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1]);if(moved>4)cv.classList.add('drag');view.x+=p[0]-q[0];view.y+=p[1]-q[1];draw()}else if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/pinch);pinch=d;moved=99}});
 const lift=e=>{const had=ptr.delete(e.pointerId);cv.classList.remove('drag');if(ptr.size<2)pinch=0;if(had&&moved<6&&e.type==='pointerup')tap(loc(e))};
 cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
@@ -1389,7 +1407,7 @@ const mo=new MutationObserver(()=>{cols();draw()});mo.observe(document.documentE
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{cols();draw()});
 (async()=>{const id='/pk/geo.json?'+(D.geov||''),c=D.geov&&window.caches&&isSecureContext?await caches.open('mt-photos-1').catch(()=>null):null;if(c){const h=await c.match(id);if(h)return h.json()}const r=await fetch('geo.json');if(c&&r.ok)c.put(id,r.clone()).catch(()=>{});return r.json()})().then(g=>{paths=g.c.map(([k,d])=>({k,p:new Path2D(d)}));$('load').remove();draw();
   if(!reduce&&started){const io=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();replay()}},{threshold:.4});io.observe(box)}
-  if(!reduce&&started)pulse()}).catch(()=>{$('load').textContent=U('The map couldn’t load. Everything else below still works.')});
+  }).catch(()=>{$('load').textContent=U('The map couldn’t load. Everything else below still works.')});
 
 // ---------- add to home screen (10 Dec 2026). No website can add itself on an iPhone, so iPhones get a three-tap guide;
 // Chrome/Samsung/Edge on Android hand us their own install sheet (beforeinstallprompt). Nothing shows once it runs as an app,
@@ -1500,6 +1518,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     el.innerHTML='<button type="button" class="fmcard" data-cc="'+esc(cc)+'"><span class="fmcol">'+f.card.map(k=>'<img alt="" data-k="'+esc(k)+'">').join('')+'</span>'+BORDER+'<span class="fmlb"><b>'+esc(U('Our {c} film',{c:TX(c[0])}))+' '+esc(c[1]||'')+'</b><span>'+esc(U('{n} days · {m} with music',{n:f.days,m:mins(f.out.en.s)}))+'</span></span><span class="fmpl" aria-hidden="true"></span></button>';
     story.insertBefore(el,li);
     const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();el.querySelectorAll('img[data-k]').forEach(i=>{const p=PH[i.dataset.k];if(p)PK.get(i.dataset.k,p.v,720).then(u=>{if(u)i.src=u})})},{rootMargin:'300px'});io.observe(el);
+    new IntersectionObserver(es=>el.classList.toggle('on',es[es.length-1].isIntersecting)).observe(el);
     el.querySelector('button').addEventListener('click',()=>open(cc))});
   // ---- the player: one finished video per language, its song inside it, so an iPhone plays it like any other video ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
