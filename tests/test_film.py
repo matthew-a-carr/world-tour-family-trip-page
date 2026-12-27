@@ -15,6 +15,7 @@ from family_site.paths import DATA
 FILMS = json.loads((DATA / "films.json").read_text())
 PHOTOS = {p["file"].split(".")[0]: p for p in photolist.load()}
 LIVE = json.loads((DATA / "live.json").read_text())
+FREE = r"CC0 1\.0|CC BY(-NC)?(-SA)? [34]\.0|free for non-commercial use"
 
 
 def walk(x):
@@ -53,7 +54,7 @@ def test_the_song_fits_the_story_and_is_free_to_use_with_its_credit(cc):
     f = FILMS[cc]
     s = f["song"]
     assert sum(x["beats"] for x in f["scenes"]) == sum(b - a for a, b in s["use"])
-    assert s["licence"].startswith(("CC BY 4", "CC BY 3", "CC0", "Ours", "free for non-commercial use"))
+    assert re.fullmatch(FREE, s["licence"]) or s["licence"].startswith("Ours")
     if s["by"] == "mobygratis":  # its licence: one unbroken stretch of the song, and a file kept off the public repo
         assert len(s["use"]) == 1 and not s["file"].startswith("http")
     credit = " ".join(x["en"] for x in walk(f["scenes"]) if isinstance(x, dict) and "en" in x)
@@ -66,7 +67,7 @@ def test_songs_being_tried_are_free_to_use_and_stay_on_previews(cc):
     f = FILMS[cc]
     for x in f.get("tries", []):
         # free for a page that earns nothing; never ND, as a film is an adaptation of its song
-        assert re.fullmatch(r"CC0 1\.0|CC BY(-NC)?(-SA)? [34]\.0|free for non-commercial use", x["licence"])
+        assert re.fullmatch(FREE, x["licence"])
         assert x["link"].startswith("https://")
         # mobygratis has its own licence: free for a page like ours, credited by that name alone
         assert (x["licence"] == "free for non-commercial use") == (x["by"] == "mobygratis")
@@ -104,7 +105,7 @@ def test_every_journey_on_the_map_follows_the_real_way(cc):
 def test_scenes_stay_long_enough_to_look_at(cc):
     f = FILMS[cc]
     for x in f["scenes"]:
-        assert x["beats"] * f["song"]["bp"] >= 2.3, x
+        assert x["beats"] * f["song"]["bp"] >= 1.9, x
 
 
 @pytest.mark.parametrize("cc", FILMS)

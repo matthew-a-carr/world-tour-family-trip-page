@@ -8,20 +8,20 @@
   "landed": "2026-12-03",
   "days": [
    "2026-12-02",
-   "2026-12-24"
+   "2026-12-27"
   ],
   "song": {
-   "name": "My Baby’s Gone",
-   "by": "mobygratis",
-   "link": "https://mobygratis.com/license-agreement",
-   "licence": "free for non-commercial use",
-   "file": "vietnam-my-babys-gone.mp3",
-   "b0": 0.282,
-   "bp": 0.61234,
+   "name": "Free Throw",
+   "by": "Jahzzar",
+   "link": "https://freemusicarchive.org/music/Jahzzar/Scenes_from_the_Zoo/free_throw/",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Music_for_Video/Jahzzar/Scenes_from_the_Zoo/Jahzzar_-_13_-_Free_Throw.mp3",
+   "b0": 0.48,
+   "bp": 0.5,
    "use": [
     [
-     0,
-     316
+     80,
+     384
     ]
    ],
    "fade": 8
@@ -124,14 +124,10 @@
     "en": "Hon Thom",
     "vi": "Hòn Thơm"
    },
-   "river-stop": {
-    "at": [
-     10.7995,
-     106.734
-    ],
-    "minor": 1,
-    "en": "District 2",
-    "vi": "Quận 2"
+   "ben-tre": {
+    "stop": "ben-tre",
+    "en": "Ben Tre",
+    "vi": "Bến Tre"
    }
   },
   "scenes": [
@@ -238,9 +234,9 @@
       ]
      ]
     },
-    "beats": 16,
+    "beats": 12,
     "go": 0.1,
-    "arrive": 0.86,
+    "arrive": 0.8,
     "title": {
      "en": "Vietnam",
      "vi": "Việt Nam"
@@ -249,7 +245,7 @@
      "en": "December 2026",
      "vi": "Tháng 12 năm 2026"
     },
-    "title_beat": 11.6
+    "title_beat": 7.6
    },
    {
     "k": "52c9d5413d01a1cc",
@@ -262,17 +258,6 @@
      1.0,
      1.12
     ]
-   },
-   {
-    "k": "a05dbbed0160fafc",
-    "beats": 4,
-    "play": 0.0,
-    "speed": 0.85,
-    "at": [
-     0.64,
-     0.5
-    ],
-    "cut": "up"
    },
    {
     "k": "4b54a901c593e56b",
@@ -430,12 +415,6 @@
     "date": "2026-12-08",
     "size": 170,
     "write": 0.6
-   },
-   {
-    "k": "e4607ef4820d70d6",
-    "beats": 4,
-    "play": 1,
-    "speed": 1.8
    },
    {
     "k": "a1674626dd4d6983",
@@ -645,12 +624,6 @@
     "say_for": 3.05
    },
    {
-    "k": "bd63f4d7629fa274",
-    "beats": 4,
-    "play": 2,
-    "speed": 1.8
-   },
-   {
     "k": "4473165d3bae3b5e",
     "beats": 4,
     "play": 0.0,
@@ -676,6 +649,100 @@
     "beats": 4,
     "play": 2,
     "speed": 1.2
+   },
+   {
+    "flick": [
+     {
+      "k": "cabe5a0564914382",
+      "at": [
+       0.53,
+       0.5
+      ],
+      "zoom": 2.3
+     },
+     {
+      "k": "00be2dd570d99252",
+      "at": [
+       0.62,
+       0.48
+      ],
+      "zoom": 1.8
+     },
+     {
+      "k": "1a0fd850e17253ee",
+      "at": [
+       0.42,
+       0.49
+      ],
+      "zoom": 1.35
+     },
+     {
+      "k": "36a8efae301ad7bb",
+      "at": [
+       0.48,
+       0.6
+      ],
+      "zoom": 1.9
+     },
+     {
+      "k": "dc700de3a30737c9",
+      "at": [
+       0.5,
+       0.41
+      ],
+      "zoom": 1.6
+     },
+     {
+      "k": "1d41c4efd253f5bf",
+      "at": [
+       0.5,
+       0.53
+      ],
+      "zoom": 1.2
+     },
+     {
+      "k": "486cc2e603700e4e",
+      "at": [
+       0.57,
+       0.33
+      ],
+      "zoom": 2.4
+     },
+     {
+      "k": "8b6d2e84678c56d1",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "zoom": 1
+     }
+    ],
+    "size": [
+     860,
+     860
+    ],
+    "y": 900,
+    "count": 1,
+    "land": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "after_at": 8.5,
+    "title": {
+     "en": "Cats met.",
+     "vi": "Mèo đã gặp."
+    },
+    "after": {
+     "en": "None impressed.",
+     "vi": "Chẳng con nào quan tâm."
+    },
+    "beats": 12
    },
    {
     "map": 1,
@@ -758,13 +825,6 @@
     "beats": 4,
     "play": 0.8,
     "speed": 1.3
-   },
-   {
-    "k": "1453e31db3d4e22b",
-    "beats": 4,
-    "play": 1,
-    "speed": 1,
-    "cut": "melt"
    },
    {
     "k": "1af4bc7363d9207a",
@@ -953,7 +1013,7 @@
      1.0
     ],
     "cut": "melt",
-    "beats": 12
+    "beats": 8
    },
    {
     "prints": [
@@ -967,7 +1027,7 @@
     ],
     "first": 0,
     "cut": "melt",
-    "beats": 8
+    "beats": 4
    },
    {
     "k": "b9654719f95503e9",
@@ -1042,15 +1102,6 @@
     "beats": 8
    },
    {
-    "map": 1,
-    "from": "saigon",
-    "to": "river-stop",
-    "by": "boat",
-    "close": 1100,
-    "settle": 0.4,
-    "beats": 4
-   },
-   {
     "k": "98dab709ed6f909a",
     "beats": 4,
     "play": 0.0,
@@ -1076,6 +1127,83 @@
     "say_at": 0.2,
     "say_for": 3.05,
     "cut": "up"
+   },
+   {
+    "map": 1,
+    "from": "saigon",
+    "to": "ben-tre",
+    "by": "car",
+    "close": 150,
+    "settle": 0.4,
+    "beats": 4,
+    "title": {
+     "en": "Ben Tre",
+     "vi": "Bến Tre"
+    },
+    "under": {
+     "en": "Day {day}",
+     "vi": "Ngày {day}"
+    },
+    "date": "2026-12-25",
+    "size": 170,
+    "write": 0.6,
+    "y": 1560
+   },
+   {
+    "k": "c3e594051f3d2116",
+    "at": [
+     0.45,
+     0.6
+    ],
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "beats": 4,
+    "say": {
+     "en": "Christmas dinner.",
+     "vi": "Cỗ Giáng sinh."
+    },
+    "say_at": 0.2,
+    "say_for": 3.05
+   },
+   {
+    "k": "9eb37db0612fd1cd",
+    "play": 12.4,
+    "speed": 1.0,
+    "beats": 4,
+    "say": {
+     "en": "Fish, by the bottle.",
+     "vi": "Cho cá bú bình."
+    },
+    "say_at": 0.2,
+    "say_for": 3.05
+   },
+   {
+    "k": "f07fddfbef9c7e7d",
+    "play": 0.1,
+    "back": 1.6,
+    "speed": 0.9,
+    "beats": 4,
+    "say": {
+     "en": "This one was impressed.",
+     "vi": "Con này thì có quan tâm."
+    },
+    "say_at": 0.2,
+    "say_for": 3.05,
+    "cut": "up"
+   },
+   {
+    "k": "f0318d95ac8397bb",
+    "play": 0.0,
+    "speed": 0.75,
+    "beats": 4,
+    "say": {
+     "en": "The boat trip.\nThrilling.",
+     "vi": "Đi thuyền.\nHồi hộp lắm."
+    },
+    "say_at": 0.2,
+    "say_for": 3.05
    },
    {
     "recap": [
@@ -1112,7 +1240,7 @@
        -165,
        30
       ],
-      "beat": 2.4
+      "beat": 2.27
      },
      {
       "en": "{km} km by motorbike",
@@ -1139,7 +1267,7 @@
        265,
        -95
       ],
-      "beat": 3.8
+      "beat": 3.54
      },
      {
       "en": "rowing boat",
@@ -1157,7 +1285,7 @@
        165,
        55
       ],
-      "beat": 5.2
+      "beat": 4.81
      },
      {
       "en": "night train",
@@ -1174,7 +1302,7 @@
        -140,
        25
       ],
-      "beat": 6.6
+      "beat": 6.08
      },
      {
       "en": "night bus",
@@ -1191,7 +1319,7 @@
        -125,
        -45
       ],
-      "beat": 8.0
+      "beat": 7.35
      },
      {
       "en": "plane",
@@ -1208,7 +1336,7 @@
        150,
        165
       ],
-      "beat": 9.4
+      "beat": 8.62
      },
      {
       "en": "cable car",
@@ -1223,7 +1351,7 @@
        0,
        80
       ],
-      "beat": 10.8
+      "beat": 9.89
      },
      {
       "en": "river bus",
@@ -1238,7 +1366,28 @@
        0,
        80
       ],
-      "beat": 12.2
+      "beat": 11.16
+     },
+     {
+      "en": "car",
+      "vi": "ô tô",
+      "way": [
+       [
+        "saigon",
+        "ben-tre",
+        "car"
+       ]
+      ],
+      "icon": "car",
+      "off": [
+       -215,
+       235
+      ],
+      "tag": [
+       0,
+       80
+      ],
+      "beat": 12.43
      }
     ],
     "towns": [
@@ -1311,115 +1460,7 @@
     "y": 190
    },
    {
-    "flick": [
-     {
-      "k": "cabe5a0564914382",
-      "at": [
-       0.53,
-       0.5
-      ],
-      "zoom": 2.3
-     },
-     {
-      "k": "00be2dd570d99252",
-      "at": [
-       0.62,
-       0.48
-      ],
-      "zoom": 1.8
-     },
-     {
-      "k": "1a0fd850e17253ee",
-      "at": [
-       0.42,
-       0.49
-      ],
-      "zoom": 1.35
-     },
-     {
-      "k": "36a8efae301ad7bb",
-      "at": [
-       0.48,
-       0.6
-      ],
-      "zoom": 1.9
-     },
-     {
-      "k": "dc700de3a30737c9",
-      "at": [
-       0.5,
-       0.41
-      ],
-      "zoom": 1.6
-     },
-     {
-      "k": "1d41c4efd253f5bf",
-      "at": [
-       0.5,
-       0.53
-      ],
-      "zoom": 1.2
-     },
-     {
-      "k": "486cc2e603700e4e",
-      "at": [
-       0.57,
-       0.33
-      ],
-      "zoom": 2.4
-     },
-     {
-      "k": "8b6d2e84678c56d1",
-      "at": [
-       0.5,
-       0.55
-      ],
-      "zoom": 1
-     }
-    ],
-    "size": [
-     860,
-     860
-    ],
-    "y": 900,
-    "count": 1,
-    "land": [
-     0,
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7
-    ],
-    "after_at": 8.5,
-    "title": {
-     "en": "Cats met.",
-     "vi": "Mèo đã gặp."
-    },
-    "after": {
-     "en": "None impressed.",
-     "vi": "Chẳng con nào quan tâm."
-    },
-    "beats": 12
-   },
-   {
     "facts": [
-     {
-      "en": "1,500 m",
-      "vi": "1.500 m",
-      "k": "3ffa7062366d01ea",
-      "at": [
-       0.45,
-       0.5
-      ],
-      "zoom": 1.25,
-      "more": {
-       "en": "our highest road,\non the back of a bike",
-       "vi": "cung đường cao nhất,\nngồi sau xe"
-      }
-     },
      {
       "en": "7.9 km",
       "vi": "7,9 km",
@@ -1449,7 +1490,7 @@
     },
     "y": 190,
     "first": 0,
-    "every": 4,
+    "every": 6,
     "beats": 12,
     "big": 1
    },
@@ -1481,8 +1522,8 @@
     "y": 330,
     "credits_beat": 1,
     "credits": {
-     "en": "Music: ‘My Baby’s Gone’ by mobygratis\nfree for non-commercial use, shortened · mobygratis.com\nRoads and coasts © OpenStreetMap",
-     "vi": "Nhạc: ‘My Baby’s Gone’ của mobygratis\nmiễn phí khi phi thương mại, đã cắt ngắn · mobygratis.com\nĐường và bờ biển © OpenStreetMap"
+     "en": "Music: ‘Free Throw’ by Jahzzar\nCC BY-SA 3.0, shortened · freemusicarchive.org\nRoads and coasts © OpenStreetMap",
+     "vi": "Nhạc: ‘Free Throw’ của Jahzzar\nCC BY-SA 3.0, đã cắt ngắn · freemusicarchive.org\nĐường và bờ biển © OpenStreetMap"
     }
    },
    {
@@ -1520,39 +1561,39 @@
   },
   "tries": [
    {
-    "name": "Where It Goes",
+    "name": "Free Throw",
+    "by": "Jahzzar",
+    "link": "https://freemusicarchive.org/music/Jahzzar/Scenes_from_the_Zoo/free_throw/",
+    "licence": "CC BY-SA 3.0",
+    "out": {
+     "start": "c4d551ae438f83f7136cd3302852df42"
+    }
+   },
+   {
+    "name": "Where It Goes (faster)",
     "by": "Jahzzar",
     "link": "https://freemusicarchive.org/music/Jahzzar/Natural_Therapy/Where_it_goes_1704/",
     "licence": "CC BY-SA 4.0",
     "out": {
-     "start": "a6461714cae35a91a2ecafd010117886"
+     "start": "f264cc5566036ac07a5bda3c03a4cff2"
     }
    },
    {
-    "name": "Night Watch",
-    "by": "Blue Dot Sessions",
-    "link": "https://freemusicarchive.org/music/Blue_Dot_Sessions/RadioPink/Night_Watch/",
-    "licence": "CC BY-NC 4.0",
-    "out": {
-     "start": "7ac68f4445dc2251120f03c806adbe26"
-    }
-   },
-   {
-    "name": "Harrison Crates",
-    "by": "Tab & Anitek",
-    "link": "https://freemusicarchive.org/music/Tab__Anitek/Luna/13_Harrison_Crates/",
-    "licence": "CC BY-NC-SA 3.0",
-    "out": {
-     "start": "8631e24c3dfc5db359c21cfb88cf8533"
-    }
-   },
-   {
-    "name": "Room With a View",
+    "name": "6 a.m taxi",
     "by": "Jahzzar",
-    "link": "https://freemusicarchive.org/music/Jahzzar/4_naked_songs_4_autumn_rainy_days/Room_with_a_view/",
+    "link": "https://freemusicarchive.org/music/Jahzzar/The_Crowd_excerpt/6_am_taxi/",
     "licence": "CC BY-SA 3.0",
     "out": {
-     "start": "cb880684ce0bd6aefb8fe9c7bbc3beb2"
+     "start": "1d6dc9fc1269d22441488df076ff0acb"
+    }
+   },
+   {
+    "name": "Dory Honey",
+    "by": "Jahzzar",
+    "link": "https://freemusicarchive.org/music/Jahzzar/Message/Dory_Honey_1163/",
+    "licence": "CC BY-SA 4.0",
+    "out": {
+     "start": "28c98d2f3ab1a1aacc44c7f9f1401fad"
     }
    }
   ]
