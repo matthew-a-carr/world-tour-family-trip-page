@@ -1,6 +1,8 @@
 """Exercise the real album pagination and file writes without contacting iCloud or R2."""
 
 import sys
+import threading
+import time
 from unittest.mock import Mock
 
 import pytest
@@ -20,6 +22,7 @@ def sync(tmp_path, monkeypatch):
         for name in names:
             monkeypatch.setattr(module, name, tmp_path / getattr(module, name).name)
     monkeypatch.setattr(album, "resolve", lambda token: ("mock", "", {}))
+    monkeypatch.setattr(ingest, "LISTING_WAITS", ())
     monkeypatch.setattr(ingest, "photo", lambda m, a=None: (m["recordName"].encode(), Image.new("RGB", (20, 20))))
     photolist.save([{"id": str(i)} for i in range(20)])
     live.save({"0": "clip"})
@@ -57,6 +60,88 @@ def test_incomplete_listing_never_writes(sync, tmp_path, monkeypatch, last):
     with pytest.raises(RuntimeError, match="Incomplete album"):
         sync(20, page(*range(19)), last, page())
     assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+def shifting_album(monkeypatch, arrivals):
+    """An album listed newest first, like iCloud's. arrivals: {listing call number: ids that land just before it}."""
+    items = list(range(119, -1, -1))
+    calls = 0
+    lock = threading.Lock()  # the pages are asked for at the same time
+
+    def post(url, body):
+        nonlocal calls
+        with lock:
+            if body["query"]["recordType"] == "HyperionIndexCountLookup":
+                return {"records": [{"fields": {"itemCount": {"value": len(items)}}}]}
+            items[:0] = arrivals.get(calls, [])
+            calls += 1
+            rank = body["query"]["filterBy"][1]["fieldValue"]["value"]
+            return page(*items[rank : rank + 50])
+
+    monkeypatch.setattr(album, "_post", post)
+    waits = []
+    monkeypatch.setattr(ingest, "LISTING_WAITS", (1, 2))
+    monkeypatch.setattr(ingest.time, "sleep", waits.append)
+    return waits
+
+
+def test_photos_landing_while_the_album_is_read_start_the_listing_again(sync, monkeypatch):
+    photolist.save([{"id": str(i)} for i in range(120)])
+    monkeypatch.setattr(r2, "put", Mock())
+    waits = shifting_album(monkeypatch, {1: [120, 121]})
+    ingest.main()
+    assert {p["id"] for p in photolist.load()} == {str(i) for i in range(122)}
+    assert waits == [1]
+
+
+def test_album_that_never_settles_stops_without_writing(sync, tmp_path, monkeypatch):
+    before = {p: p.read_bytes() for p in tmp_path.iterdir()}
+    waits = shifting_album(monkeypatch, {n: [1000 + n] for n in range(1, 100)})
+    with pytest.raises(album.IncompleteAlbum):
+        ingest.main()
+    assert waits == [1, 2]
+    assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+def test_album_pages_are_read_at_the_same_time(monkeypatch):
+    items = list(range(250))
+    together = threading.Barrier(2, timeout=5)  # broken, so the read fails, if pages are only asked for in turn
+
+    def post(url, body):
+        if body["query"]["recordType"] == "HyperionIndexCountLookup":
+            return {"records": [{"fields": {"itemCount": {"value": len(items)}}}]}
+        rank = body["query"]["filterBy"][1]["fieldValue"]["value"]
+        if 0 < rank < 250:
+            together.wait()
+        return page(*items[rank : rank + 50])
+
+    monkeypatch.setattr(album, "resolve", lambda token: ("mock", "", {}))
+    monkeypatch.setattr(album, "_post", post)
+    assets, masters = album.all_records("t")
+    assert len(assets) == len(masters) == 250
+
+
+def test_a_big_batch_refreshes_only_the_links_it_still_needs(sync, monkeypatch):
+    """Photos still arriving must not matter here: the album isn't listed again, only the items to do are looked up."""
+    clock = iter(range(0, 10**6, 400))  # each look at the clock is 400 s on, so links expire on every second item
+    monkeypatch.setattr(ingest, "time", Mock(monotonic=lambda: next(clock), sleep=time.sleep))
+    asked, used = [], []
+
+    def lookup(token, names):
+        asked.append(names)
+        found = {n: {"recordName": n, "fields": {"fresh": True}} for n in names}
+        return found | {names[-1]: {"recordName": names[-1], "serverErrorCode": "NOT_FOUND"}}
+
+    def photo(master, asset=None):
+        used.append((master["recordName"], "fresh" in master["fields"]))
+        return master["recordName"].encode(), Image.new("RGB", (20, 20))
+
+    monkeypatch.setattr(album, "lookup", lookup)
+    monkeypatch.setattr(ingest, "photo", photo)
+    monkeypatch.setattr(r2, "put", Mock())
+    sync(24, page(*range(24)), page())
+    assert asked == [["21", "22", "23"], ["23"]]
+    assert used == [("20", False), ("21", True), ("22", True), ("23", False)]  # an item not found keeps what it had
 
 
 def test_complete_listing_allows_a_small_removal(sync):

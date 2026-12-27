@@ -38,12 +38,24 @@ from family_site.videos import encode
 
 HQ = REPO / "media-hq.json"
 V1080 = REPO / "media-1080.json"
-LINK_LIFE = 600  # s: the album's download links die after ~20 min (HTTP 410), so list the album again every 10
+LINK_LIFE = 600  # s: the album's download links die after ~20 min (HTTP 410), so get fresh ones every 10
+LISTING_WAITS = (15, 30, 60, 120)  # s before each new try when photos arrive while the album is being read
 
 
 def _get(url: str, timeout: int = 300) -> bytes:
     with urllib.request.urlopen(url, timeout=timeout) as r:
         return r.read()
+
+
+def list_album(token: str) -> tuple[dict, dict]:
+    """The complete album. The list is newest first, so an upload while it is read shifts it."""
+    for wait in LISTING_WAITS:
+        try:
+            return album.all_records(token)
+        except album.IncompleteAlbum as ex:
+            print(f"{ex}; reading it again in {wait} s", flush=True)
+            time.sleep(wait)
+    return album.all_records(token)
 
 
 def edit_mark(asset: dict) -> str:
@@ -94,7 +106,7 @@ def main() -> None:
         sys.exit("CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set")
     route = json.loads((DATA / "route.json").read_text())
     places = json.loads((DATA / "places.json").read_text())
-    assets, masters = album.all_records(token)
+    assets, masters = list_album(token)
     listed = time.monotonic()
     live = {}
     for a in assets.values():
@@ -143,11 +155,13 @@ def main() -> None:
         print(f"edited {len(edited)}")
     added, fails = [], 0
     now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ")
-    for mid in (new + missing_clips + edited)[:limit]:
+    todo = (new + missing_clips + edited)[:limit]
+    for i, mid in enumerate(todo):
         local, off, g = info[mid]
         if not dry and time.monotonic() - listed > LINK_LIFE:  # big batch: links expired (12 Dec, 10 of 60)
             try:
-                masters = masters | album.all_records(token)[1]
+                fresh = album.lookup(token, todo[i:])
+                masters = masters | {k: m for k, m in fresh.items() if "fields" in m}
                 listed = time.monotonic()
             except Exception as ex:
                 print(f"could not refresh the album links: {type(ex).__name__}")
