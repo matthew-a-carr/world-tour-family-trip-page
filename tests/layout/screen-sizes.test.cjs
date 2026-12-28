@@ -163,8 +163,9 @@ function tryNames(PAD) {
   const dd = document.querySelector('#photos .dd[data-k="camera"]');
   if (!h3 || !when || !dd) return { err: 'no first stop, place line or camera doodle' };
   const vi = document.documentElement.lang === 'vi' && JSON.parse(document.getElementById('data').textContent).tr.vi, U = (s) => (vi ? vi[s] || s : s);
-  if (!h3.querySelector('.tag')) h3.insertAdjacentHTML('beforeend', `<span class="tag">${U('we’re here')}</span>`);
-  if (!h3.querySelector('.nb')) h3.insertAdjacentHTML('beforeend', `<span class="nb">${U('NEW')}</span>`);
+  for (const [cls, text] of [['tag', 'we’re here'], ['nb', 'NEW']]) {
+    if (!h3.querySelector('.' + cls)) h3.append(Object.assign(document.createElement('span'), { className: cls, textContent: U(text) }));
+  }
   const nb = h3.querySelector('.nb'), name = h3.firstChild, line = (when.dataset.line ??= when.textContent), bad = [];
   const word = (n) => 'n'.repeat(n), names = [];
   for (let n = 2; n <= 14; n++) names.push(word(n), `${word(5)} ${word(n)}`, `${word(4)} ${word(3)} ${word(n)}`, `${word(9)} (${word(2)} ${word(n)})`);
