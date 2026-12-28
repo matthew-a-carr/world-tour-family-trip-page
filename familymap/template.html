@@ -67,9 +67,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stat span{font-size:13px;color:var(--hero-soft)}
 .stat b.j{font-size:clamp(19px,2.4vw,24px);line-height:1.6}
 .stat b:has(.si,.fl){display:flex;align-items:center}.stat .si{flex:none;display:inline-block;width:var(--si,30px);height:var(--si,30px);margin-right:8px;transform:translateY(.064em)}.stat .si svg{width:100%;height:100%;display:block;overflow:visible}
-.stat .fl{flex:none;display:inline-block;font-size:calc(var(--si,30px)*.8);line-height:1;margin-right:8px;transform:translateY(.064em)}
+.stat .fl{flex:none;word-spacing:-.14em;display:inline-block;font-size:calc(var(--si,30px)*.8);line-height:1;margin-right:8px;transform:translateY(.064em)}
 .stat b.j{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 16px;align-items:center;font:600 clamp(20px,2.4vw,26px)/1.15 var(--serif)}.stat b.j .jm{display:inline-flex;align-items:center;white-space:nowrap}.stat b.j .si{margin-right:4px}.stat b span{font:inherit;color:inherit;opacity:1}
 @media (max-width:700px){.stat{--si:26px}}
+/* every country: opens under the flags on a tap, or while a mouse is over them; it lies over the page and moves nothing */
+.hero:has(.allw){z-index:3}
+.allw{position:relative;align-self:start}.allw>span::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg)}
+.allb{position:absolute;inset:-6px -6px -8px;border:0;padding:0;background:none;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.allc{position:absolute;top:calc(100% + 8px);right:0;z-index:5;margin:0;padding:10px 14px;list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:5px 18px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgb(30 30 10/.18);font-size:14px;white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s}
+.allw.on .allc{visibility:visible;opacity:1;transition:opacity .15s}
+@media (hover:hover){.allw:hover .allc{visibility:visible;opacity:1;transition:opacity .15s}}
 
 .prog{height:6px;border-radius:3px;background:var(--hero-line);margin-top:22px;overflow:hidden}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--hi));border-radius:3px}
@@ -137,8 +144,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tl>li.here::before{background:var(--hi);box-shadow:0 0 0 4px var(--bg),0 0 0 7px color-mix(in srgb,var(--hi) 30%,transparent)}
 .tl>li.tr{padding-bottom:20px}.tl>li.tr::before{width:10px;height:10px;left:-6px;top:8px;background:var(--bg);border:2px solid var(--soft)}
 .tl .when{font-size:13px;color:var(--soft)}
-/* the first place line sits under the section's corner camera doodle: keep it clear on narrow phones (14 Dec) */
+/* the first place line and name sit under the section's corner camera doodle: keep both clear on narrow phones, whatever
+   the town's name; the name reaches only the doodle's lower corner, so it needs less room */
 #story>li:first-child>.when{padding-right:46px}
+#story>li:first-child>h3{padding-right:34px}
 .tl h3{font:600 23px/1.25 var(--serif);margin:2px 0 4px}
 .tl li.tr h3{font:400 15px/1.45 var(--sans);color:var(--soft)}
 .tl p{margin:0;max-width:62ch}
@@ -1099,7 +1108,14 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
   // stats as pictures (Matt 11 Dec): backpack by days, flags by countries, compass by km, transport doodles for journeys
   (()=>{const st=$('stats');if(!st||st.children.length!==4)return;const ic=k=>DD[k]?'<i class="si">'+svg(k)+'</i>':'';const b=[...st.children].map(c=>c.querySelector('b'));b.slice(0,3).forEach(x=>{x.innerHTML='<span class="n">'+x.innerHTML+'</span>'});
     b[0].insertAdjacentHTML('afterbegin',ic('pack'));
-    const fl=[...countries].map(cc=>(C[cc]||['',''])[1]).filter(Boolean).join(' ');if(fl)b[1].insertAdjacentHTML('afterbegin','<span class="fl">'+esc(fl)+'</span>');
+    // the newest three flags fit beside the total at every width; a tap (or the mouse over them) shows every country by name
+    const all=[...countries].filter(cc=>C[cc]&&C[cc][1]),fl=all.map(cc=>C[cc][1]);if(fl.length)b[1].insertAdjacentHTML('afterbegin','<span class="fl">'+esc(fl.slice(-3).join(' '))+'</span>');
+    if(fl.length>1){const c=st.children[1];c.classList.add('allw');
+      c.insertAdjacentHTML('beforeend','<button type="button" class="allb" aria-expanded="false" aria-controls="allc" aria-label="'+esc(U('See every country'))+'"></button><ul class="allc" id="allc">'+all.map(cc=>'<li>'+esc(C[cc][1])+' '+esc(TX(C[cc][0]))+'</li>').join('')+'</ul>');
+      const bt=c.querySelector('.allb'),set=on=>{c.classList.toggle('on',on);bt.setAttribute('aria-expanded',on)};
+      bt.addEventListener('click',()=>set(!c.classList.contains('on')));
+      document.addEventListener('click',e=>{if(!c.contains(e.target))set(false)});
+      c.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
     b[2].insertAdjacentHTML('afterbegin',ic('compass'));
     const DM={flight:'aeroplane',train:'train',bus:'bus',car:'car',boat:'boat',moto:'moped'},en=Object.entries(legs);
     if(en.length&&en.every(([k])=>DD[DM[k]]))b[3].innerHTML=en.map(([k,v])=>'<span class="jm" role="img" aria-label="'+esc(MODE[k][1]+' '+v)+'">'+ic(DM[k])+'<span class="n" aria-hidden="true">'+v+'</span></span>').join('')})();

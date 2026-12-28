@@ -11,6 +11,9 @@
    asset record; they are used instead of the master's, and a change in them (fingerprint kept as `ed`) re-renders the
    still and its clip.
 4. trail.json (km of day trips per day) is recomputed from the exact locations, in memory.
+5. An item reaches the album a few minutes before iCloud has made its JPEG. Until it is an hour old it counts as
+   waiting, not failed: the run stays green and says `waiting=true`, and the workflow looks again in a few minutes.
+   An edit made later has the same hour.
 Exit 3 means partial success: saved items are safe to publish, missing items and clips are retried next run.
 Never prints the token, the album address or any location.
 """
@@ -38,12 +41,38 @@ from family_site.videos import encode
 
 HQ = REPO / "media-hq.json"
 V1080 = REPO / "media-1080.json"
-LINK_LIFE = 600  # s: the album's download links die after ~20 min (HTTP 410), so list the album again every 10
+LINK_LIFE = 600  # s: the album's download links die after ~20 min (HTTP 410), so get fresh ones every 10
+LISTING_WAITS = (15, 30, 60, 120)  # s before each new try when photos arrive while the album is being read
+ICLOUD_GRACE = 3600  # s: how long a new item may lack its files before that is a failure (iCloud usually needs minutes)
+
+
+class NotReady(RuntimeError):
+    """The item is in the album, but iCloud has no file for it yet."""
+
+
+def still_processing(master: dict, asset: dict) -> bool:
+    """Whether the item reached iCloud, or was edited there, so recently that its missing files are normal.
+
+    Only an edit counts the asset's modified time: any other change to an old item must not start the hour again."""
+    times = [master.get("created"), asset.get("created"), asset.get("modified") if edit_mark(asset) else None]
+    newest = max((t or {}).get("timestamp", 0) for t in times)
+    return time.time() - newest / 1000 < ICLOUD_GRACE
 
 
 def _get(url: str, timeout: int = 300) -> bytes:
     with urllib.request.urlopen(url, timeout=timeout) as r:
         return r.read()
+
+
+def list_album(token: str) -> tuple[dict, dict]:
+    """The complete album. The list is newest first, so an upload while it is read shifts it."""
+    for wait in LISTING_WAITS:
+        try:
+            return album.all_records(token)
+        except album.IncompleteAlbum as ex:
+            print(f"{ex}; reading it again in {wait} s", flush=True)
+            time.sleep(wait)
+    return album.all_records(token)
 
 
 def edit_mark(asset: dict) -> str:
@@ -55,7 +84,7 @@ def photo(master: dict, asset: dict | None = None) -> tuple[bytes, Image.Image]:
     f = asset["fields"] if asset and edit_mark(asset) else master["fields"]
     res = f.get("resJPEGMedRes") or f.get("resJPEGThumbRes")
     if not res:
-        raise RuntimeError("no JPEG rendition")
+        raise NotReady("no JPEG rendition")
     raw = _get(res["value"]["downloadURL"].replace("${f}", "photo.jpg"))
     img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
     icc = img.info.get("icc_profile")
@@ -69,6 +98,8 @@ def photo(master: dict, asset: dict | None = None) -> tuple[bytes, Image.Image]:
 def video(master: dict, dst: Path) -> int:
     f = master["fields"]
     res = f.get("resOriginalRes") or f.get("resVidMedRes")
+    if not res:
+        raise NotReady("no video file")
     src = dst.with_suffix(".mov")
     src.write_bytes(_get(res["value"]["downloadURL"].replace("${f}", "video.mov"), 600))
     encode(src, dst)
@@ -94,7 +125,7 @@ def main() -> None:
         sys.exit("CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set")
     route = json.loads((DATA / "route.json").read_text())
     places = json.loads((DATA / "places.json").read_text())
-    assets, masters = album.all_records(token)
+    assets, masters = list_album(token)
     listed = time.monotonic()
     live = {}
     for a in assets.values():
@@ -141,13 +172,15 @@ def main() -> None:
     ]
     if edited:
         print(f"edited {len(edited)}")
-    added, fails = [], 0
+    added, fails, waiting = [], 0, 0
     now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%MZ")
-    for mid in (new + missing_clips + edited)[:limit]:
+    todo = (new + missing_clips + edited)[:limit]
+    for i, mid in enumerate(todo):
         local, off, g = info[mid]
         if not dry and time.monotonic() - listed > LINK_LIFE:  # big batch: links expired (12 Dec, 10 of 60)
             try:
-                masters = masters | album.all_records(token)[1]
+                fresh = album.lookup(token, todo[i:])
+                masters = masters | {k: m for k, m in fresh.items() if "fields" in m}
                 listed = time.monotonic()
             except Exception as ex:
                 print(f"could not refresh the album links: {type(ex).__name__}")
@@ -219,8 +252,12 @@ def main() -> None:
             added.append(e)
             print(f"added {e['date']} {'video' if e.get('video') else 'photo'} {e['p'][:8]}")
         except Exception as ex:  # one bad item must not stop the rest; retried next run
+            if isinstance(ex, NotReady) and still_processing(mst, live[mid]):
+                waiting += 1
+                print(f"waiting for iCloud: one item has {ex}")
+                continue
             fails += 1
-            print(f"FAILED one item: {type(ex).__name__}")
+            print(f"FAILED one item: {type(ex).__name__}{f' ({ex})' if isinstance(ex, NotReady) else ''}")
     if dry:
         return
     PL.save(photos)
@@ -234,11 +271,15 @@ def main() -> None:
     line = (
         f"added {len(added)} ({', '.join(f'{d}: {n}' for d, n in sorted(by_day.items())) or '-'}), removed {len(gone)}"
     )
+    line += f", waiting for iCloud {waiting}" if waiting else ""
     line += f", failed {fails}" if fails else ""
     print(line)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write(f"### Album sync\n{line}\n")
+    if os.environ.get("GITHUB_OUTPUT"):  # the workflow's second try writes it again; the last value wins
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"waiting={'true' if waiting else 'false'}\n")
     if fails:
         sys.exit(3)
 

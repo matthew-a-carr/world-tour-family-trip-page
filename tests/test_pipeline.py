@@ -303,3 +303,18 @@ def test_every_new_photo_goes_through_the_family_stay_rule():
     for f in ("ingest.py", "seed_photos.py"):
         src = (Path(PL.__file__).parent / f).read_text(encoding="utf-8")
         assert "PL.where(" in src and "PL.area(" not in src and "PL.place_for(" not in src
+
+
+def test_album_sync_looks_again_only_while_icloud_is_preparing_items():
+    from family_site.paths import REPO
+
+    steps = (REPO / ".github/workflows/album-sync.yml").read_text().split("\n      - ")
+    again = next(i for i, step in enumerate(steps) if "album-sync.yml/dispatches" in step)
+    assert "if: steps.ingest.outputs.waiting == 'true'" in steps[again]
+    push, report = (
+        next(i for i, step in enumerate(steps) if step.startswith(f"name: {name}"))
+        for name in ("Commit and push", "Report remaining failures")
+    )
+    assert push < again < report, "publish what is ready first, and look again even when another item failed"
+    assert steps[again].index("status=$status") < steps[again].index("/dispatches"), "never cancel a sync that waits"
+    assert "waiting != 'true'" in steps[report], "one failed run, not one every few minutes while an item waits"

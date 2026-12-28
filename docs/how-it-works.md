@@ -72,13 +72,18 @@ photo's own "taken" time and offset, so a photo uploaded days later goes on the 
 On overnight train and bus journeys, boarding-day photos stay in the departure stop's gallery with their original date.
 
 Before changing the list, ingest checks every visible item has a master and the visible count matches iCloud both
-before and after pagination. An incomplete read stops the run. Removing 10 or more items or at least 10% of the list
+before and after pagination. The album's pages are read five at a time (about 20 s in all). Photos that arrive meanwhile
+make the read incomplete: ingest then reads the whole album again, up to four more times with longer waits (`LISTING_WAITS`). If the
+album still hasn't settled, the run stops with nothing changed. Removing 10 or more items or at least 10% of the list
 also stops automatic sync. Check the album first, then run **Album sync** manually with the exact removal count
 in `confirm_removals` (locally, set `CONFIRM_REMOVALS`). This never overrides an incomplete read.
 
 If individual uploads or Live Photo clips fail, `ingest` saves successes and exits with code 3. Album sync tries
 once more after 15 seconds with fresh links, skipping completed items. If failures remain, the workflow pushes
-successful changes, starts CI/CD for them and marks the sync failed. A daily run at 03:17 ICT catches missed
+successful changes, starts CI/CD for them and marks the sync failed. A new item whose files iCloud is still making
+(they follow within minutes) is not a failure: the run stays green and starts another sync four minutes later. It becomes
+one if the files are still missing an hour after the upload or edit (`ICLOUD_GRACE`). While an item waits, other failed
+items are tried again with it, and only the last run is marked failed. A daily run at 03:17 ICT catches missed
 changes and missing clips even when nobody adds another photo.
 
 ## CI/CD
@@ -106,7 +111,8 @@ covered again by the next run.
 On a branch a newer push also stops the running run (only the latest preview matters). `main` never stops a running
 run: a half-done Terraform apply (the R2 state has no lock) or production deploy is worse than waiting a few minutes.
 Album sync is one run at a time across the repo and never stops a running ingest; a waiting one that gets replaced
-loses nothing, because each ingest compares the whole album with `photos.json`.
+loses nothing, because each ingest compares the whole album with `photos.json`. The one exception is a hand-started sync
+with `confirm_removals`: if it was replaced while waiting, start it again.
 
 **ffmpeg** (album sync and the layout tests) comes from `.github/actions/ffmpeg`, which keeps the Ubuntu packages in
 the Actions cache. Only a new runner image downloads them again, and if the Ubuntu mirror stalls then, the last saved
@@ -114,12 +120,16 @@ set is used. The mirror is needed only when nothing is saved (GitHub drops a cac
 
 A photo update takes about 2 runner minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
 
+"Today", the newest town and the photos change with no change to the code, so a layout that only fits today's content
+fails on a later night. A test beside such content must try more than today's: the camera doodle test puts names of every
+length, in both languages, into the newest stop at every width.
+
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
   in the run summary (`https://<branch-with-dashes>.world-tour-family-trip-page.pages.dev`). Merge to `main` after Matt says go.
   `familymap/template.html` is the master (the Claude artifact became a "we've moved" page on 10 Dec 2026).
 - **Dependabot** (`.github/dependabot.yml`): one grouped pull request a week (Mondays 06:00 ICT) for GitHub Actions
   (`ci(deps): …`) and one for uv packages (`build(deps): …`), plus security updates as soon as GitHub knows of one.
-  Merge when CI is green.
+  A weekly Claude job merges it when CI is green, or fixes what it breaks, by the trip plugin's `dependabot-updates` skill.
 - **CodeQL** (`.github/workflows/codeql.yml`): code scanning of the Python, the JavaScript (template, Functions, Worker) and
   the workflows on pushes to `main` that change code, on pull requests and weekly. Results: Security › Code scanning.
 - Infrastructure lives only in `infra/` (Terraform). The one DNS record (`world-tour` CNAME on Vercel) is managed with Claude's Vercel connector.
@@ -192,4 +202,4 @@ Regression: `tests/layout/lazy-feed.test.cjs`.
 workflow stages all six, pulls with `--autostash` and **fails the run** if the push to `main` does not happen. Before,
 the two Live Photo files were left unstaged, the pull refused, nothing was pushed and the run still went green, so a
 morning's photos never reached the page (`test_album_sync_commits_every_file_ingest_writes`). The album's download links
-expire after ~20 minutes, so `ingest` lists the album again every 10 minutes during a big batch.
+expire after ~20 minutes, so during a big batch `ingest` fetches fresh ones every 10 minutes for the items still to do.

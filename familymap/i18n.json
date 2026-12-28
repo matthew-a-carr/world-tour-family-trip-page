@@ -73,6 +73,9 @@
   "Back in the big city for a few days before Christmas.": {
    "vi": "Trở lại thành phố lớn vài ngày trước Giáng sinh."
   },
+  "Back to Saigon · Evening back in the city": {
+   "vi": "Về lại Sài Gòn · Buổi tối trở lại thành phố"
+  },
   "Back to the start": {
    "vi": "Về điểm xuất phát"
   },
@@ -174,6 +177,9 @@
   },
   "Christmas with family in Ben Tre, a couple of hours south of Saigon.": {
    "vi": "Giáng sinh cùng gia đình ở Bến Tre, cách Sài Gòn vài tiếng về phía nam."
+  },
+  "Christmas with family: banh xeo and grilled prawns, a boat to an island of dragon pillars, and a last morning by the pool.": {
+   "vi": "Giáng sinh bên gia đình: bánh xèo và tôm nướng, đi thuyền ra cồn có những cột rồng, và buổi sáng cuối bên hồ bơi."
   },
   "Christmas with family: banh xeo and grilled prawns, then a boat to an island of dragon pillars, koi and coconut sweets.": {
    "vi": "Giáng sinh bên gia đình: bánh xèo, tôm nướng, rồi đi thuyền ra cồn có cột rồng, cá koi và kẹo dừa."
@@ -652,6 +658,9 @@
   "On the night train to {to}": {
    "vi": "Trên tàu đêm đi {to}"
   },
+  "One evening back in the city: a mall dressed up as a floating market for Christmas, then burrata and pasta.": {
+   "vi": "Một buổi tối trở lại thành phố: trung tâm thương mại trang trí thành chợ nổi đón Giáng sinh, rồi ăn phô mai burrata và mì Ý."
+  },
   "One last stop in Saigon before crossing into Cambodia.": {
    "vi": "Dừng lại Sài Gòn lần cuối trước khi sang Campuchia."
   },
@@ -874,6 +883,9 @@
   "Style": {
    "vi": "Kiểu"
   },
+  "Sunbeds in the pool, beers by noon, then octopus for lunch with the family.": {
+   "vi": "Nằm ghế ngay trong hồ bơi, bia lúc giữa trưa, rồi ăn trưa món bạch tuộc cùng gia đình."
+  },
   "Swapped turkey for banh xeo, giant prawns on sticks and cake with the family.": {
    "vi": "Giáng Sinh không gà tây: bánh xèo, tôm xiên thật to và bánh ngọt cùng gia đình."
   },
@@ -951,6 +963,9 @@
   },
   "The Inca Trail to Machu Picchu": {
    "vi": "Đường mòn Inca đến Machu Picchu"
+  },
+  "The delta followed us to Saigon: a floating-market Christmas inside a mall.": {
+   "vi": "Miền Tây theo chúng mình về Sài Gòn: Giáng sinh chợ nổi ngay trong trung tâm thương mại."
   },
   "The famous hill-country train from Kandy to Ella, then the south coast.": {
    "vi": "Chuyến tàu nổi tiếng qua vùng đồi từ Kandy đến Ella, rồi xuống bờ biển phía nam."
@@ -1332,6 +1347,9 @@
   },
   "✕ Close": {
    "vi": "✕ Đóng"
+  },
+  "See every country": {
+   "vi": "Xem tất cả các nước"
   }
  }
 }
