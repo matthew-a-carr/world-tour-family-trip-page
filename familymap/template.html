@@ -676,6 +676,12 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm .fmwt{position:absolute;left:0;right:0;top:50%;text-align:center;font:600 16px/1.4 var(--sans);display:none}
 #fm .fmwt span{background:#fffdf4;border:2px solid #1d2a21;border-radius:8px;padding:8px 14px}
 #fm.wt .fmwt{display:block}
+/* loading: three dots, with the words kept for screen readers */
+#fm .fmdt{display:none;justify-content:center;gap:12px}
+#fm.wt.ld .fmdt{display:flex}#fm.ld .fmwt span{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+#fm .fmdt i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgb(0 0 0/.45);animation:fmdt 1.1s ease-in-out infinite both}
+#fm .fmdt i:nth-child(2){animation-delay:.16s}#fm .fmdt i:nth-child(3){animation-delay:.32s}
+@keyframes fmdt{0%,70%,100%{transform:scale(.55);opacity:.45}35%{transform:scale(1);opacity:1}}
 #fm .fmui{position:absolute;z-index:7;left:0;right:0;bottom:0;box-sizing:border-box;display:grid;justify-items:center;gap:0;padding:64px 20px max(12px,env(safe-area-inset-bottom));background:linear-gradient(rgb(12 18 14/0),rgb(12 18 14/.78));pointer-events:none;transition:opacity .4s}
 #fm .fmui>*{pointer-events:auto;max-width:560px}
 #fm .fmbar{width:100%;height:36px;margin:0;accent-color:#d6544a;cursor:pointer;touch-action:none}
@@ -1591,7 +1597,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     story.insertBefore(el,li);load(el,320);el.querySelector('button').addEventListener('click',()=>open(cc))});
   // ---- the player: one finished video per language, its song inside it, so an iPhone plays it like any other video ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
-  fm.innerHTML='<canvas class="fmgl" width="32" height="18" aria-hidden="true"></canvas><div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span></div><button type="button" class="fmnx" hidden></button></div>'+
+  fm.innerHTML='<canvas class="fmgl" width="32" height="18" aria-hidden="true"></canvas><div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span><div class="fmdt" aria-hidden="true"><i></i><i></i><i></i></div></div><button type="button" class="fmnx" hidden></button></div>'+
     '<div class="fmui"><div class="fmtr fmso"></div><div class="fmtr fmat"></div><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><a target="_blank" rel="noopener"></a></div>'+
     '<div class="fmtop"><button type="button" class="fmfs" aria-label="'+esc(U('Full screen'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" class="fmsh2" aria-label="'+esc(U('Share'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7 12 2.5 16.5 7M7 10.5H5V21h14V10.5h-2"/></svg></button><button type="button" class="fmx" aria-label="'+esc(U('Close'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>';
   document.body.appendChild(fm);
@@ -1612,16 +1618,16 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   // on a slow signal the next smaller file takes over from the same moment; it stays with it for the rest of this visit
   const last=()=>!!f.tries||size>=2;
   function shrink(){clearTimeout(late);if(!f||last())return;const at=v.currentTime;size++;v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});go();waiting()}
-  const waiting=()=>{if(!want)return;clearTimeout(late);late=setTimeout(()=>{if(!want)return;wt.textContent=U('Loading the film…');cls('wt',true);late=setTimeout(shrink,size?4500:2500)},700)};
+  const waiting=()=>{if(!want)return;clearTimeout(late);late=setTimeout(()=>{if(!want)return;wt.textContent=U('Loading the film…');cls('ld',true);cls('wt',true);late=setTimeout(shrink,size?4500:2500)},400)};
   const hush=()=>{cls('quiet',false);clearTimeout(quiet);quiet=setTimeout(()=>cls('quiet',true),2500)};
   let cur='';v.addEventListener('playing',()=>{if(cur)saw(cur)});
   v.addEventListener('waiting',waiting);
-  v.addEventListener('playing',()=>{clearTimeout(late);cls('wt',false);cls('pl',true);hush()});
+  v.addEventListener('playing',()=>{clearTimeout(late);cls('wt',false);cls('ld',false);cls('pl',true);hush()});
   v.addEventListener('pause',()=>{if(!v.seeking){want=false;clearTimeout(late)}cls('pl',false)});
   v.addEventListener('ended',()=>{want=false;cls('pl',false);nx.hidden=!after()});
   v.addEventListener('seeking',()=>{nx.hidden=true});
   v.addEventListener('timeupdate',()=>{if(!drag&&v.duration)bar.value=v.currentTime/v.duration*1000});
-  v.addEventListener('error',()=>{if(!f||!v.getAttribute('src'))return;if(!last())return shrink();want=false;clearTimeout(late);wt.textContent=U('The film did not load. Close it and try again.');cls('wt',true)});
+  v.addEventListener('error',()=>{if(!f||!v.getAttribute('src'))return;if(!last())return shrink();want=false;clearTimeout(late);cls('ld',false);wt.textContent=U('The film did not load. Close it and try again.');cls('wt',true)});
   // each new picture melts into the last on a tiny canvas stretched over the space the film leaves (laptops blur it too)
   const gl=q('.fmgl').getContext('2d');let glow=0;
   const shine=(a=.12)=>{if(v.readyState<2)return;gl.globalAlpha=a;gl.drawImage(v,0,v.videoHeight*.2,v.videoWidth,v.videoHeight*.6,0,0,32,18)};
@@ -1640,9 +1646,9 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     cls('on',true);cls('pl',false);cls('wt',false);document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
     // played from the tap that opened it, so an iPhone lets the sound through
     start(cc,wait);q('.fmx').focus({preventScroll:true})}
-  function start(cc,wait){f=F[cc];cur=cc;const n=after();tr=0;part='start';tries();credit();bar.value=0;nx.textContent=n?U('Next film: {c}',{c:TX((C[n]||[n])[0])})+' ▶':'';v.src=url();if(wait){v.poster=f.out.poster?'/_blob/'+encodeURIComponent(f.out.poster):'';return}v.removeAttribute('poster');go();waiting()}
+  function start(cc,wait){f=F[cc];cur=cc;const n=after();tr=0;part='start';tries();credit();bar.value=0;nx.textContent=n?U('Next film: {c}',{c:TX((C[n]||[n])[0])})+' ▶':'';v.poster=f.out.poster?'/_blob/'+encodeURIComponent(f.out.poster):'';v.src=url();if(wait)return;go();waiting()}
   function close(fromPop){if(!fm.classList.contains('on'))return;want=false;clearTimeout(late);clearTimeout(quiet);f=null;nx.hidden=true;PK.hold(false);v.pause();v.removeAttribute('src');v.load();gl.clearRect(0,0,32,18);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-    ['on','pl','wt','quiet'].forEach(k=>cls(k,false));document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true});posts.forEach(x=>{if(x._vis)playIn(x)});if(!fromPop)try{history.back()}catch(e){}}
+    ['on','pl','wt','ld','quiet'].forEach(k=>cls(k,false));document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true});posts.forEach(x=>{if(x._vis)playIn(x)});if(!fromPop)try{history.back()}catch(e){}}
   q('.fmx').addEventListener('click',()=>close());
   addEventListener('popstate',()=>close(true));
   addEventListener('keydown',e=>{if(!fm.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key===' '&&e.target!==bar&&!e.target.closest('button')){e.preventDefault();q('.fmst').click()}});
@@ -1651,7 +1657,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   // every film has its own address (/vietnam, made by build-site) to send to people: it opens the page here, at the film
   const sh=q('.fmsh2');sh.addEventListener('click',async()=>{const u=location.origin+'/'+f.path,c=C[cur]||[cur];
     if(navigator.share){try{await navigator.share({title:U('Our {c} film',{c:TX(c[0])}),url:u})}catch(e){}return}
-    try{await navigator.clipboard.writeText(u);wt.textContent=U('Link copied')}catch(e){wt.textContent=u}cls('wt',true);setTimeout(()=>{if(wt.textContent!==U('Loading the film…'))cls('wt',false)},2500)});
+    try{await navigator.clipboard.writeText(u);wt.textContent=U('Link copied')}catch(e){wt.textContent=u}cls('ld',false);cls('wt',true);setTimeout(()=>{if(!fm.classList.contains('ld'))cls('wt',false)},2500)});
   const to=CC.find(k=>F[k].path===new URLSearchParams(location.search).get('film'));
   if(to){try{history.replaceState(history.state,'','/')}catch(e){}open(to,true)}
   window.__film={open,close,state:()=>({t:v.currentTime,playing:!v.paused,small:size>0,size:SIZES[size],src:v.getAttribute('src')||''})};

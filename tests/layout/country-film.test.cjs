@@ -190,7 +190,8 @@ test('one tap plays with sound; pause, move along, close, open again', () => wit
 test('a slow signal steps down to the light film by itself', () => withPage(390, 844, { slow: (id, o) => id !== o.en.lite }, async ({ p, out }) => {
   await tapCard(p);
   await p.waitForSelector('#fm.wt');
-  assert.ok((await p.textContent('#fm .fmwt')).length > 5, 'says it is loading');
+  assert.ok((await p.textContent('#fm .fmwt')).length > 5, 'a screen reader hears it is loading');
+  assert.ok(await p.locator('#fm .fmdt i').first().isVisible(), 'and three dots show it');
   await plays(p);
   assert.match((await state(p)).src, new RegExp(out.en.lite));
   assert.strictEqual(await p.locator('#fm .fmwt').isVisible(), false);
