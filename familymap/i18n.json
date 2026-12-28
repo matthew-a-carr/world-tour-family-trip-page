@@ -22,6 +22,9 @@
   "A friend landed, the pink church is 150 and our dessert had a face.": {
    "vi": "Đón một người bạn, nhà thờ hồng tròn 150 tuổi, còn món tráng miệng thì có cả mặt."
   },
+  "A long bus over the border, then two cold Angkors on a rooftop. Hello, Cambodia.": {
+   "vi": "Xe buýt dài qua biên giới, rồi hai cốc bia Angkor lạnh trên sân thượng. Chào Campuchia."
+  },
   "A night in Ho Chi Minh City before flying out to the island.": {
    "vi": "Một đêm ở TP. Hồ Chí Minh trước khi bay ra đảo."
   },
@@ -397,6 +400,9 @@
   "Iced tea by the bag, matcha by the record player, then up over the city.": {
    "vi": "Trà đá xách túi, matcha bên máy hát đĩa than, rồi bay lên trên thành phố."
   },
+  "In from Saigon by bus, over the border: tuk-tuks at sunset, Angkor beers on a rooftop and a late dinner.": {
+   "vi": "Từ Sài Gòn đi xe buýt qua biên giới: xe tuk-tuk lúc hoàng hôn, bia Angkor trên sân thượng và bữa tối muộn."
+  },
   "In {n} days": {
    "vi": "{n} ngày nữa"
   },
@@ -658,6 +664,9 @@
   "On the night train to {to}": {
    "vi": "Trên tàu đêm đi {to}"
   },
+  "One evening back in the city: a mall dressed as a floating market for Christmas, then a last pho before the bus to Cambodia.": {
+   "vi": "Một buổi tối trở lại thành phố: trung tâm thương mại trang trí thành chợ nổi dịp Giáng Sinh, rồi tô phở cuối trước khi lên xe buýt sang Campuchia."
+  },
   "One evening back in the city: a mall dressed up as a floating market for Christmas, then burrata and pasta.": {
    "vi": "Một buổi tối trở lại thành phố: trung tâm thương mại trang trí thành chợ nổi đón Giáng sinh, rồi ăn phô mai burrata và mì Ý."
   },
@@ -736,6 +745,9 @@
   "Pho for breakfast, one more look at the lake, then into our bunks on the bus.": {
    "vi": "Ăn phở sáng, ngắm hồ thêm lần nữa, rồi chui vào giường trên xe khách."
   },
+  "Pho for breakfast, then we left Vietnam the way we lived in it: full.": {
+   "vi": "Ăn sáng bằng phở, rồi chúng mình rời Việt Nam đúng như những ngày đã sống ở đây: no căng."
+  },
   "Photo from {p}": {
    "vi": "Ảnh ở {p}"
   },
@@ -810,6 +822,9 @@
   },
   "Sections": {
    "vi": "Các mục"
+  },
+  "See every country": {
+   "vi": "Xem tất cả các nước"
   },
   "See the story ↓": {
    "vi": "Xem câu chuyện ↓"
@@ -1014,6 +1029,9 @@
   },
   "To Ha Giang · Pick-up for the loop": {
    "vi": "Đến Hà Giang · Lên đường đi cung đường"
+  },
+  "To Phnom Penh · Bus over the border": {
+   "vi": "Đến Phnom Penh · Xe buýt qua biên giới"
   },
   "To Phu Quoc · Fly to the island": {
    "vi": "Tới Phú Quốc · Bay ra đảo"
@@ -1347,9 +1365,6 @@
   },
   "✕ Close": {
    "vi": "✕ Đóng"
-  },
-  "See every country": {
-   "vi": "Xem tất cả các nước"
   }
  }
 }
