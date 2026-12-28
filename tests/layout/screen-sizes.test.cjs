@@ -203,3 +203,42 @@ test('the camera doodle stays clear of the newest stop, whatever its name', { ti
   } finally { await b.close(); srv.close(); }
   assert.deepStrictEqual(bad, [], `${bad.length} sizes where a name can reach the camera`);
 });
+
+test('a tap on the flags shows every country, and both fit at any number of countries', { timeout: 300000 }, async () => {
+  const srv = await serve(), bad = [];
+  const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+  try {
+    for (const locale of ['en-GB', 'vi-VN']) {
+      const p = await b.newPage({ locale, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
+      await p.route('**/_blob/**', (r) => r.fulfill({ status: 404, body: '' }));
+      await p.goto(`http://127.0.0.1:${srv.address().port}/`, { waitUntil: 'load' });
+      await p.evaluate(() => document.fonts.ready);
+      const shown = () => p.evaluate(() => getComputedStyle(document.querySelector('.allc')).visibility === 'visible' && document.querySelector('.allb').getAttribute('aria-expanded') === 'true');
+      assert.ok(!await shown(), 'the list starts closed');
+      await p.tap('.allb');
+      assert.ok(await shown(), 'a tap opens it');
+      await p.tap('#stats .stat:first-child');
+      await p.waitForTimeout(200);
+      assert.ok(!await shown(), 'a tap elsewhere closes it');
+      // the whole trip: every country the page knows, and a two-figure total
+      await p.evaluate(() => {
+        const D = JSON.parse(document.getElementById('data').textContent), tr = (D.tr && D.tr[document.documentElement.lang]) || {};
+        const all = Object.values(D.countries).filter((c) => c[1]);
+        document.querySelector('.allc').replaceChildren(...all.map((c) => Object.assign(document.createElement('li'), { textContent: `${c[1]} ${tr[c[0]] || c[0]}` })));
+        const row = document.querySelector('.allw b');
+        row.querySelector('.fl').textContent = all.slice(-3).map((c) => c[1]).join(' ');
+        row.querySelector('.n').textContent = '23';
+      });
+      for (const width of [...new Set(SIZES.map(([w]) => w))]) {
+        await p.setViewportSize({ width, height: 850 });
+        const r = await p.evaluate(() => {
+          const l = document.querySelector('.allc').getBoundingClientRect(), row = document.querySelector('.allw b');
+          return { spill: row.scrollWidth - row.clientWidth, left: l.left, right: innerWidth - l.right };
+        });
+        if (r.spill > 1 || r.left < 0 || r.right < 0) bad.push(`${locale} ${width}px: ${JSON.stringify(r)}`);
+      }
+      await p.close();
+    }
+  } finally { await b.close(); srv.close(); }
+  assert.deepStrictEqual(bad, [], `${bad.length} sizes where the flags or the list do not fit`);
+});

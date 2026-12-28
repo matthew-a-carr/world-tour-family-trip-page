@@ -51,7 +51,7 @@ sideways overflow, so doodles may hang off the edges).
 
 ## Stat pictures
 
-The hero stats show a doodle (or flag) to the left of each number: `pack` by days, the flags of countries visited,
+The hero stats show a doodle (or flag) to the left of each number: `pack` by days, the flags of the newest three countries (a tap or the mouse opens the full list),
 `compass` by km, and one transport doodle per journey type (`aeroplane`, `bus`, `car`, `boat`, `moped`, `train`; emoji if one is
 missing). Syne's figures are old-style, so each icon is centred on the short figures (baseline to the top of "0") with a
 `translateY(.064em)`. `tests/layout/screen-sizes.test.cjs` (CI, same sizes as above) fails if an icon is more than 1.5 px off
