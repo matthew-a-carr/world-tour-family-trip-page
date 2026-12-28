@@ -82,7 +82,8 @@ If individual uploads or Live Photo clips fail, `ingest` saves successes and exi
 once more after 15 seconds with fresh links, skipping completed items. If failures remain, the workflow pushes
 successful changes, starts CI/CD for them and marks the sync failed. A new item whose files iCloud is still making
 (they follow within minutes) is not a failure: the run stays green and starts another sync four minutes later. It becomes
-one if the files are still missing an hour after the upload (`ICLOUD_GRACE`). A daily run at 03:17 ICT catches missed
+one if the files are still missing an hour after the upload or edit (`ICLOUD_GRACE`). While an item waits, other failed
+items are tried again with it, and only the last run is marked failed. A daily run at 03:17 ICT catches missed
 changes and missing clips even when nobody adds another photo.
 
 ## CI/CD
@@ -110,7 +111,8 @@ covered again by the next run.
 On a branch a newer push also stops the running run (only the latest preview matters). `main` never stops a running
 run: a half-done Terraform apply (the R2 state has no lock) or production deploy is worse than waiting a few minutes.
 Album sync is one run at a time across the repo and never stops a running ingest; a waiting one that gets replaced
-loses nothing, because each ingest compares the whole album with `photos.json`.
+loses nothing, because each ingest compares the whole album with `photos.json`. The one exception is a hand-started sync
+with `confirm_removals`: if it was replaced while waiting, start it again.
 
 **ffmpeg** (album sync and the layout tests) comes from `.github/actions/ffmpeg`, which keeps the Ubuntu packages in
 the Actions cache. Only a new runner image downloads them again, and if the Ubuntu mirror stalls then, the last saved

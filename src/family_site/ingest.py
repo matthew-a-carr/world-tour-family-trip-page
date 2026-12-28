@@ -13,6 +13,7 @@
 4. trail.json (km of day trips per day) is recomputed from the exact locations, in memory.
 5. An item reaches the album a few minutes before iCloud has made its JPEG. Until it is an hour old it counts as
    waiting, not failed: the run stays green and says `waiting=true`, and the workflow looks again in a few minutes.
+   An edit made later has the same hour.
 Exit 3 means partial success: saved items are safe to publish, missing items and clips are retried next run.
 Never prints the token, the album address or any location.
 """
@@ -49,9 +50,13 @@ class NotReady(RuntimeError):
     """The item is in the album, but iCloud has no file for it yet."""
 
 
-def still_processing(master: dict) -> bool:
-    """Whether the item reached iCloud so recently that its missing files are normal. No upload time counts as old."""
-    return time.time() - master.get("created", {}).get("timestamp", 0) / 1000 < ICLOUD_GRACE
+def still_processing(master: dict, asset: dict) -> bool:
+    """Whether the item reached iCloud, or was edited there, so recently that its missing files are normal.
+
+    Only an edit counts the asset's modified time: any other change to an old item must not start the hour again."""
+    times = [master.get("created"), asset.get("created"), asset.get("modified") if edit_mark(asset) else None]
+    newest = max((t or {}).get("timestamp", 0) for t in times)
+    return time.time() - newest / 1000 < ICLOUD_GRACE
 
 
 def _get(url: str, timeout: int = 300) -> bytes:
@@ -247,7 +252,7 @@ def main() -> None:
             added.append(e)
             print(f"added {e['date']} {'video' if e.get('video') else 'photo'} {e['p'][:8]}")
         except Exception as ex:  # one bad item must not stop the rest; retried next run
-            if isinstance(ex, NotReady) and still_processing(mst):
+            if isinstance(ex, NotReady) and still_processing(mst, live[mid]):
                 waiting += 1
                 print(f"waiting for iCloud: one item has {ex}")
                 continue

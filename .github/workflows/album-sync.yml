@@ -90,17 +90,24 @@ jobs:
           echo "Started CI/CD on main." >> "$GITHUB_STEP_SUMMARY"
       - name: Look again soon (iCloud is still preparing new items)
         # Neither the album's count nor its newest item changes when iCloud finishes, so the Worker would not start a run.
-        # ingest stops saying "waiting" once an item is an hour old, so this cannot go on for ever.
+        # ingest stops saying "waiting" once an item is an hour old, so this cannot go on for ever. GitHub keeps one waiting
+        # run per group and cancels the older: leave a sync that already waits (it may carry confirm_removals) to look again.
         if: steps.ingest.outputs.waiting == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sleep 240
+          runs="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/album-sync.yml/runs"
+          for status in pending queued; do
+            n=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$runs?status=$status&per_page=1" | jq .total_count)
+            if [ "$n" -gt 0 ]; then echo "Some new items are not ready in iCloud yet: the Album sync already waiting will look." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          done
           curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/album-sync.yml/dispatches" -d '{"ref":"main"}'
           echo "Some new items are not ready in iCloud yet: started another Album sync." >> "$GITHUB_STEP_SUMMARY"
       - name: Report remaining failures
-        if: steps.ingest.outputs.partial == 'true'
+        # Not while another item waits for iCloud: the next run tries the failed ones again, and the last one reports them once.
+        if: steps.ingest.outputs.partial == 'true' && steps.ingest.outputs.waiting != 'true'
         run: |
           echo "::error::Some album items or Live Photo clips still failed after retry. The next sync will retry them."
           exit 1

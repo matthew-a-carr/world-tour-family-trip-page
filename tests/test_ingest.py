@@ -276,3 +276,13 @@ def test_an_item_with_no_files_is_not_ready(tmp_path, monkeypatch):
         ingest.photo({"fields": {}})
     with pytest.raises(ingest.NotReady):
         ingest.video({"fields": {}}, tmp_path / "v.mp4")
+
+
+@pytest.mark.parametrize(("edited", "waits"), [(True, True), (False, False)])
+def test_only_an_edit_gives_an_old_item_a_new_hour(edited, waits):
+    now = time.time() * 1000
+    old, recent = {"timestamp": now - 72 * 3600e3}, {"timestamp": now - 120e3}
+    fields = {"resJPEGMedFingerprint": {"value": "e1"}} if edited else {}
+    asset = {"created": old, "modified": recent, "fields": fields}
+    assert ingest.still_processing({"created": old}, asset) is waits
+    assert ingest.still_processing({"created": old}, asset | {"created": recent})

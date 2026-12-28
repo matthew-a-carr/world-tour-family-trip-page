@@ -316,3 +316,5 @@ def test_album_sync_looks_again_only_while_icloud_is_preparing_items():
         for name in ("Commit and push", "Report remaining failures")
     )
     assert push < again < report, "publish what is ready first, and look again even when another item failed"
+    assert steps[again].index("status=$status") < steps[again].index("/dispatches"), "never cancel a sync that waits"
+    assert "waiting != 'true'" in steps[report], "one failed run, not one every few minutes while an item waits"
