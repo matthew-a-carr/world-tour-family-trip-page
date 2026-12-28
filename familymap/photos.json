@@ -18698,6 +18698,25 @@
   "v": "a28afad0"
  },
  {
+  "id": "AVTUIjKGt7+srbyd9cgF2NAJ2AKz",
+  "file": "06a89083b8b02775.jpg",
+  "taken": "2026-12-28T18:45:14",
+  "off": "+07:00",
+  "date": "2026-12-28",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwBACdASoUABsAPu1mq04ppaQiMAgBMB2JQBlABDmkDr/vwY1s4GyZaj4dTGIpAAAA/u7cJaCP0Aj63/bboInx70jO+1NyEjcJR+riAfXVZuunxD1wnDPg1fPpKYpD8B9SjnwDTcRW4ikNRMdZ59VODacbBkVuzRzDgAAA",
+  "dhash": "77fee0b0f1e1ff77",
+  "added": "2026-12-28T16:01Z",
+  "area": [
+   11.6,
+   104.9
+  ],
+  "place": "near Phnom Penh",
+  "p": "500106577a4f28db7402a08f39dd235d",
+  "v": "50010657"
+ },
+ {
   "id": "AQzPS5gpcxpkzApWOVr/CDAEldc0",
   "file": "17d46fe8f3254a75.jpg",
   "taken": "2026-12-28T18:45:20",
@@ -18837,6 +18856,25 @@
   "v": "c03793f3"
  },
  {
+  "id": "AY4qMsBSWNG7UXGFPV6zHWxWnIvB",
+  "file": "d25fb511cd3d97f3.jpg",
+  "taken": "2026-12-28T18:51:43",
+  "off": "+07:00",
+  "date": "2026-12-28",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBQCdASoUABsAPu1iqU2ppaQiMAgBMB2JQBWEJ6E/wGggjgpbGe/RnVNVl0h0FYRTDOiAAAD+8N9Qr+SzTHV15mKWsZ0OnwvxJDfTLoTvqMF5TBmPM31h9jGaqV1+VuFIv1ouuCOkrFkHC6fzfBSEyclcmgaL2al5Jyp1R+nDwBj8j1kT4wX84mmMrfS8bZol+4GPNxR7gUAvpBPHb5tHcawn03znTKrlTG331GwAWr4wnoIUID0DxjdUkWshelYVMR1EkAA=",
+  "dhash": "f1e93e5a5a595919",
+  "added": "2026-12-28T16:01Z",
+  "area": [
+   11.6,
+   104.9
+  ],
+  "place": "near Phnom Penh",
+  "p": "c639399c14ad790d1742195ee555e8dd",
+  "v": "c639399c"
+ },
+ {
   "id": "AeBuHi3Anx7j1MOkNGhH1G0m8xbu",
   "file": "c6a086cc31381d10.jpg",
   "taken": "2026-12-28T18:52:23",
@@ -18930,5 +18968,62 @@
   "place": "near Phnom Penh",
   "p": "426e3b7740ec84b2d82780e92c3aa9b5",
   "v": "426e3b77"
+ },
+ {
+  "id": "AVQ8GOCFl4z66GxJuMNwFdS0uYZ8",
+  "file": "423d866a999db0dc.jpg",
+  "taken": "2026-12-28T21:17:22",
+  "off": "+07:00",
+  "date": "2026-12-28",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAACQBQCdASoUABsAPu1qsFAppaUiqAqpMB2JZACdMoABQDWUMAYcrhnrOc6F8JmsQoc5hGoNoAD90l7Lc5t9Lfd9xfHU4sBRZeRJtGPSbTPAhgG2PicutKeGhNGar4KfZpOzSTai+hJCW3hDTLpcBxJUOdOqAUe9u9qeWRo1hxm/TJbgmc3l8IWDvN1k4aSjP1qlVpPt2+VYNaPFPpI8LWNWYiPMQqnnioUo5PK+25mvuPxokWRL7/a2qQUvw/1txTt+paFr6+Z1DU45OfE6ADBgnAFJdQRvEkkmi2H2f93AUPICMyNypzTEolK5DxyLCCTah2xQAAA=",
+  "dhash": "c8616339f0f3c766",
+  "added": "2026-12-28T16:01Z",
+  "area": [
+   11.6,
+   104.9
+  ],
+  "place": "near Phnom Penh",
+  "p": "2a37567f286358623f01e1f5d9c7ed42",
+  "v": "2a37567f"
+ },
+ {
+  "id": "AW+Z+pesXwVL69oRmUI9a7EjVjMk",
+  "file": "87dbd1395a061a0c.jpg",
+  "taken": "2026-12-28T21:17:25",
+  "off": "+07:00",
+  "date": "2026-12-28",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAwBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JaACdEf/gLDwaVWW0NCRrnqizIMPpfW/daAD+1Z3Q+FiHrSAYYHRm0+mBKH01S8KqZsnD5m6sAITbhTd5O8x3B/pRXpsmkpRgMkGuK5DPV3AL6wOlXBBii9oIUsBfanTLVLsb51a+cbaBI9UGLNKKxYheT/1lz0VlzY+Y+eTXKTzq701PQsLfbiFClvWYgY6V1MM22qjBA7d7nJGvR5nC34itaq2R0F3/jWBumkXbWN+Y/0kNo3eFfrfchIsbXyJovSKbP2AAAA==",
+  "dhash": "6f3ab44646a32343",
+  "added": "2026-12-28T16:01Z",
+  "area": [
+   11.6,
+   104.9
+  ],
+  "place": "near Phnom Penh",
+  "p": "ceb57249a454722fc29dcd7316f730d1",
+  "v": "ceb57249"
+ },
+ {
+  "id": "AfSPjac4vVilYfw0T3feoE9+dQZE",
+  "file": "a82661ac27a42b7f.jpg",
+  "taken": "2026-12-28T21:17:29",
+  "off": "+07:00",
+  "date": "2026-12-28",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAABwBgCdASoUABsAPu1sqlGppaOiqAqpMB2JaACdMoSCv8erAAM7G2w+ZiiGnTnibapSuwyMt913lHJl7oAA/uRTBzE630Jli1/lADAtliF79mCIvT0/fbzBD8lGN7cyaVZpu61wJJh0kXocbWmaDToLFvFgNZ7e6uv1jdgDAjW5syYakQx3ugXJ3pyjZOXusBqaSCKUcVJtWYmDxvtQuX/e4j2b92ZPO7jXLceQMVTqdNof8MQw2lPJzZzGtBuZD1Eq2CrKI5DwumpoJcQnjpMcHftbA+o+EaUE2739BQ1n2/E8BwDnscGlRjPtOAAA",
+  "dhash": "1191f8b636c0c0e7",
+  "added": "2026-12-28T16:01Z",
+  "area": [
+   11.6,
+   104.9
+  ],
+  "place": "near Phnom Penh",
+  "p": "ff8234f79daa7592f8489fd4a5cac473",
+  "v": "ff8234f7"
  }
 ]
