@@ -2,26 +2,73 @@
  "vn": {
   "card": [
    "a5cecd41b0d6f232",
-   "248ede652fae0e61",
+   "5dd8d949ce95484f",
    "d25df4cef9b079c3"
+  ],
+  "trailer": [
+   [
+    2.2,
+    2.0,
+    420
+   ],
+   [
+    46.9,
+    1.5,
+    420
+   ],
+   [
+    37.0,
+    1.3,
+    420
+   ],
+   [
+    60.9,
+    1.7,
+    420
+   ],
+   [
+    109.1,
+    1.3,
+    420
+   ],
+   [
+    117.0,
+    1.4,
+    360
+   ],
+   [
+    168.6,
+    1.1,
+    420
+   ],
+   [
+    145.4,
+    1.4,
+    560
+   ]
+  ],
+  "share": [
+   1.7,
+   3.3,
+   6.75
   ],
   "landed": "2026-12-03",
   "days": [
    "2026-12-02",
-   "2026-12-23"
+   "2026-12-28"
   ],
   "song": {
-   "name": "My Baby’s Gone",
-   "by": "mobygratis",
-   "link": "https://mobygratis.com/license-agreement",
-   "licence": "free for non-commercial use",
-   "file": "vietnam-my-babys-gone.mp3",
-   "b0": 0.282,
-   "bp": 0.61234,
+   "name": "Where It Goes",
+   "by": "Jahzzar",
+   "link": "https://freemusicarchive.org/music/Jahzzar/Natural_Therapy/Where_it_goes_1704/",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Music_for_Video/Jahzzar/Natural_Therapy/Jahzzar_-_01_-_Where_it_goes.mp3",
+   "b0": 0.315,
+   "bp": 0.625,
    "use": [
     [
-     0,
-     288
+     24,
+     364
     ]
    ],
    "fade": 8
@@ -95,9 +142,62 @@
     "stop": "saigon-1",
     "en": "Saigon",
     "vi": "Sài Gòn"
+   },
+   "hoi-an": {
+    "at": [
+     15.88,
+     108.33
+    ],
+    "minor": 1,
+    "en": "Hoi An",
+    "vi": "Hội An"
+   },
+   "an-thoi": {
+    "at": [
+     10.029,
+     104.008
+    ],
+    "minor": 1,
+    "side": "left",
+    "en": "An Thoi",
+    "vi": "An Thới"
+   },
+   "hon-thom": {
+    "at": [
+     9.958,
+     104.016
+    ],
+    "minor": 1,
+    "en": "Hon Thom",
+    "vi": "Hòn Thơm"
+   },
+   "ben-tre": {
+    "stop": "ben-tre",
+    "en": "Ben Tre",
+    "vi": "Bến Tre"
    }
   },
   "scenes": [
+   {
+    "k": "fd7be32370382331",
+    "play": 20.3,
+    "speed": 1.12,
+    "zoom": [
+     1.2,
+     1.2
+    ],
+    "at": [
+     0.12,
+     0.62
+    ],
+    "say": {
+     "en": "This is Vietnam.",
+     "vi": "Đây là Việt Nam."
+    },
+    "say_at": 0.8,
+    "say_for": 6.4,
+    "beats": 8
+   },
    {
     "prints": [
      {
@@ -115,27 +215,21 @@
       ]
      }
     ],
-    "beats": 7,
-    "first": 0.8,
-    "every": 2,
+    "beats": 6,
+    "first": 0,
+    "every": 1.5,
     "say": {
      "en": "Packed light. Sort of.",
      "vi": "Hành lý gọn nhẹ. Đại khái thế."
     },
-    "say_at": 3,
-    "say_for": 3.6
+    "say_at": 1,
+    "say_for": 4.9
    },
    {
-    "k": "b2342e939a033b7e",
-    "beats": 5,
-    "at": [
-     0.62,
-     0.35
-    ],
-    "zoom": [
-     1.0,
-     1.08
-    ]
+    "k": "e7dddb74168c9fdd",
+    "beats": 6,
+    "play": 0.0,
+    "speed": 0.46
    },
    {
     "map": 1,
@@ -187,9 +281,9 @@
       ]
      ]
     },
-    "beats": 15,
+    "beats": 12,
     "go": 0.1,
-    "arrive": 0.86,
+    "arrive": 0.62,
     "title": {
      "en": "Vietnam",
      "vi": "Việt Nam"
@@ -198,22 +292,19 @@
      "en": "December 2026",
      "vi": "Tháng 12 năm 2026"
     },
-    "title_beat": 7
+    "title_beat": 4.6,
+    "y": 165
    },
    {
-    "k": "5d47a8b6390f3319",
-    "beats": 5,
+    "k": "52c9d5413d01a1cc",
+    "beats": 6,
     "at": [
-     0.42,
+     0.45,
      0.5
-    ]
-   },
-   {
-    "k": "a2728dbccc0367bc",
-    "beats": 5,
-    "at": [
-     0.62,
-     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.12
     ]
    },
    {
@@ -230,7 +321,9 @@
     "say": {
      "en": "Sleeper bus. Room for one.",
      "vi": "Xe giường nằm. Vừa đúng một người."
-    }
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
    },
    {
     "map": 1,
@@ -245,7 +338,7 @@
       ]
      ]
     },
-    "beats": 5
+    "beats": 4
    },
    {
     "map": 1,
@@ -284,35 +377,63 @@
       ]
      ]
     },
-    "beats": 9
+    "beats": 8,
+    "title": {
+     "en": "Ha Giang",
+     "vi": "Hà Giang"
+    },
+    "under": {
+     "en": "Day {day}",
+     "vi": "Ngày {day}"
+    },
+    "date": "2026-12-04",
+    "size": 170,
+    "write": 0.8
    },
    {
     "k": "88034f50c7b777d3",
     "beats": 6,
     "play": 0.6,
+    "speed": 1.0,
+    "say_at": 0.3,
+    "say_for": 5.1,
     "say": {
-     "en": "Three days on the back\nof a motorbike.",
-     "vi": "Ba ngày ngồi sau xe máy."
-    },
-    "say_at": 0.8,
-    "say_for": 5
+     "en": "Three days,\nholding on.",
+     "vi": "Ba ngày\nbám cho chắc."
+    }
    },
    {
     "k": "ed087454cef8da33",
     "beats": 6,
     "play": 5.5,
-    "speed": 1.7,
+    "speed": 1.0,
     "say": {
      "en": "The road was mostly there.",
      "vi": "Đường thì gần như còn nguyên."
-    }
+    },
+    "cut": "up",
+    "say_at": 0.3,
+    "say_for": 5.1
+   },
+   {
+    "k": "50948dd442955366",
+    "beats": 6,
+    "play": 17.4,
+    "speed": 0.75,
+    "say": {
+     "en": "Karaoke.\nWe took the sound off.",
+     "vi": "Karaoke.\nXin phép tắt tiếng."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
    },
    {
     "k": "a5cecd41b0d6f232",
-    "beats": 5,
+    "beats": 6,
     "play": 0.15,
     "back": 0.6,
-    "speed": 0.9
+    "speed": 0.9,
+    "cut": "up"
    },
    {
     "map": 1,
@@ -330,20 +451,34 @@
       ]
      ]
     },
-    "beats": 6
+    "beats": 4,
+    "title": {
+     "en": "Ninh Binh",
+     "vi": "Ninh Bình"
+    },
+    "under": {
+     "en": "Day {day}",
+     "vi": "Ngày {day}"
+    },
+    "date": "2026-12-08",
+    "size": 170,
+    "write": 0.6
    },
    {
     "k": "a1674626dd4d6983",
-    "beats": 5,
+    "beats": 6,
     "play": 2.5,
+    "speed": 1,
     "say": {
      "en": "Helping.",
      "vi": "Phụ một tay."
-    }
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
    },
    {
     "k": "d25df4cef9b079c3",
-    "beats": 5,
+    "beats": 6,
     "at": [
      0.55,
      0.6
@@ -351,7 +486,140 @@
     "zoom": [
      1.1,
      1.0
-    ]
+    ],
+    "cut": "up"
+   },
+   {
+    "flick": [
+     {
+      "k": "0e597c15211b17bf",
+      "at": [
+       0.5,
+       0.54
+      ],
+      "zoom": 1
+     },
+     {
+      "k": "37e445b0de965869",
+      "at": [
+       0.51,
+       0.54
+      ],
+      "zoom": 1.12
+     },
+     {
+      "k": "2e68482d6ad20197",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "zoom": 1.06
+     },
+     {
+      "k": "27aa4cff9292b4bb",
+      "at": [
+       0.48,
+       0.54
+      ],
+      "zoom": 1
+     },
+     {
+      "k": "922e264d92ea0b5c",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "zoom": 1.1
+     },
+     {
+      "k": "55b1f246de337ca6",
+      "at": [
+       0.5,
+       0.54
+      ],
+      "zoom": 1.1
+     },
+     {
+      "k": "08459ded388861b5",
+      "at": [
+       0.51,
+       0.58
+      ],
+      "zoom": 1.02
+     },
+     {
+      "k": "5984b16d362cce51",
+      "at": [
+       0.48,
+       0.64
+      ],
+      "zoom": 1.55
+     },
+     {
+      "k": "84cb9ace428eb301",
+      "at": [
+       0.5,
+       0.62
+      ],
+      "zoom": 1
+     },
+     {
+      "k": "6cc58624b04c6980",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "zoom": 1
+     },
+     {
+      "k": "38e5dfa212b51183",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "zoom": 1
+     },
+     {
+      "k": "9f5dd6cd2fd90184",
+      "at": [
+       0.43,
+       0.65
+      ],
+      "zoom": 1.15
+     }
+    ],
+    "round": 1,
+    "count": 1,
+    "size": [
+     930,
+     930
+    ],
+    "y": 930,
+    "land": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     6.5,
+     7,
+     7.5
+    ],
+    "after_at": 8,
+    "title": {
+     "en": "Noodles.",
+     "vi": "Phở, bún, mì."
+    },
+    "after": {
+     "en": "We lost count.",
+     "vi": "Đếm không xuể."
+    },
+    "cut": "cut",
+    "beats": 12
    },
    {
     "map": 1,
@@ -376,155 +644,153 @@
       ]
      ]
     },
-    "beats": 6
-   },
-   {
-    "prints": [
-     {
-      "k": "0e597c15211b17bf",
-      "at": [
-       0.5,
-       0.5
-      ]
-     },
-     {
-      "k": "37e445b0de965869",
-      "at": [
-       0.5,
-       0.5
-      ]
-     },
-     {
-      "k": "2e68482d6ad20197",
-      "at": [
-       0.5,
-       0.5
-      ]
-     },
-     {
-      "k": "922e264d92ea0b5c",
-      "at": [
-       0.5,
-       0.6
-      ]
-     },
-     {
-      "k": "84cb9ace428eb301",
-      "at": [
-       0.5,
-       0.5
-      ]
-     },
-     {
-      "k": "55b1f246de337ca6",
-      "at": [
-       0.5,
-       0.5
-      ]
-     },
-     {
-      "k": "08459ded388861b5",
-      "at": [
-       0.5,
-       0.5
-      ]
-     },
-     {
-      "k": "38e5dfa212b51183",
-      "at": [
-       0.5,
-       0.5
-      ]
-     }
-    ],
     "beats": 8,
-    "first": 0.5,
-    "every": 0.75,
     "title": {
-     "en": "Noodles.\nWe lost count.",
-     "vi": "Phở, bún, mì.\nĐếm không xuể."
+     "en": "Da Nang",
+     "vi": "Đà Nẵng"
     },
-    "y": 160
+    "under": {
+     "en": "Day {day}",
+     "vi": "Ngày {day}"
+    },
+    "date": "2026-12-09",
+    "size": 170,
+    "write": 0.8,
+    "title_beat": 2,
+    "y": 1630
    },
    {
-    "prints": [
+    "k": "934202b0cc6d59c7",
+    "beats": 6,
+    "play": 0.0,
+    "speed": 0.45,
+    "say": {
+     "en": "Night train.\nThere was a menu.",
+     "vi": "Tàu đêm.\nCó cả thực đơn."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
+   },
+   {
+    "k": "4473165d3bae3b5e",
+    "beats": 6,
+    "play": 0.0,
+    "speed": 0.6,
+    "say": {
+     "en": "Local musicians.",
+     "vi": "Nghệ sĩ địa phương."
+    },
+    "cut": "up",
+    "say_at": 0.3,
+    "say_for": 5.1
+   },
+   {
+    "map": 1,
+    "from": "da-nang",
+    "to": "hoi-an",
+    "by": "moped",
+    "close": 300,
+    "beats": 4
+   },
+   {
+    "k": "10b5744738d7322d",
+    "beats": 6,
+    "play": 1.6,
+    "speed": 1.0
+   },
+   {
+    "flick": [
      {
-      "k": "a05dbbed0160fafc",
+      "k": "cabe5a0564914382",
       "at": [
-       0.4,
-       0.62
+       0.53,
+       0.5
       ],
-      "zoom": 1.1
+      "zoom": 2.3
      },
      {
-      "k": "6f8c9ca8c66c06fb",
-      "at": [
-       0.45,
-       0.45
-      ]
-     },
-     {
-      "k": "2a1457d439da11b8",
-      "at": [
-       0.35,
-       0.35
-      ],
-      "zoom": 1.2
-     },
-     {
-      "k": "d1eaf448e5370d7f",
+      "k": "00be2dd570d99252",
       "at": [
        0.62,
-       0.25
+       0.48
       ],
-      "zoom": 1.5
+      "zoom": 1.8
      },
      {
-      "k": "3653829833a17f26",
+      "k": "1a0fd850e17253ee",
       "at": [
-       0.5,
-       0.4
+       0.42,
+       0.49
       ],
-      "zoom": 1.3
+      "zoom": 1.35
      },
      {
-      "k": "5a055a317a32ca61",
+      "k": "36a8efae301ad7bb",
       "at": [
-       0.5,
-       0.5
-      ]
-     },
-     {
-      "k": "36807227eb443891",
-      "at": [
-       0.5,
+       0.48,
        0.6
       ],
+      "zoom": 1.9
+     },
+     {
+      "k": "dc700de3a30737c9",
+      "at": [
+       0.5,
+       0.41
+      ],
+      "zoom": 1.6
+     },
+     {
+      "k": "1d41c4efd253f5bf",
+      "at": [
+       0.5,
+       0.53
+      ],
       "zoom": 1.2
      },
      {
-      "k": "dd83cc3b50971f9d",
+      "k": "486cc2e603700e4e",
       "at": [
-       0.55,
-       0.7
+       0.57,
+       0.33
       ],
-      "zoom": 1.2
+      "zoom": 2.4
+     },
+     {
+      "k": "8b6d2e84678c56d1",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "zoom": 1
      }
     ],
-    "beats": 8,
-    "first": 0.5,
-    "every": 0.75,
+    "size": [
+     860,
+     860
+    ],
+    "y": 900,
+    "count": 1,
+    "land": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "after_at": 8,
     "title": {
-     "en": "Serious travellers.",
-     "vi": "Dân du lịch nghiêm túc."
+     "en": "Cats met.",
+     "vi": "Mèo đã gặp."
     },
-    "y": 200
-   },
-   {
-    "k": "bd63f4d7629fa274",
-    "beats": 6,
-    "play": 2,
-    "speed": 1.8
+    "after": {
+     "en": "None impressed.",
+     "vi": "Chẳng con nào quan tâm."
+    },
+    "beats": 14
    },
    {
     "map": 1,
@@ -544,124 +810,207 @@
        108.79
       ],
       [
-       13.89,
-       109.11
+       13.78,
+       109.2
       ],
       [
-       12.68,
-       108.05
+       13.09,
+       109.3
       ],
       [
-       12.0,
-       107.69
+       12.25,
+       109.19
       ],
       [
-       11.53,
-       106.89
+       11.57,
+       108.99
+      ],
+      [
+       10.93,
+       108.1
       ]
      ]
     },
-    "beats": 9
+    "beats": 8
+   },
+   {
+    "map": 1,
+    "from": "phu-quoc",
+    "via": [
+     "an-thoi"
+    ],
+    "to": "hon-thom",
+    "by": [
+     "moped",
+     "cablecar"
+    ],
+    "close": 330,
+    "settle": 0.35,
+    "through": {
+     "0": [
+      [
+       10.1131,
+       104.0282
+      ]
+     ]
+    },
+    "beats": 8,
+    "title": {
+     "en": "Phu Quoc",
+     "vi": "Phú Quốc"
+    },
+    "under": {
+     "en": "Day {day}",
+     "vi": "Ngày {day}"
+    },
+    "date": "2026-12-14",
+    "size": 170,
+    "write": 0.8,
+    "y": 1560
    },
    {
     "k": "93b3ff72c7c432ca",
-    "beats": 5,
-    "play": 0.8,
-    "speed": 1.3
-   },
-   {
-    "k": "051c066b929f7623",
-    "beats": 5,
-    "play": 0,
-    "speed": 0.71
-   },
-   {
-    "k": "b9dabb5f5335e51f",
-    "beats": 5,
-    "at": [
-     0.5,
-     0.6
-    ],
-    "zoom": [
-     1.0,
-     1.08
-    ],
-    "say": {
-     "en": "Christmas, apparently.",
-     "vi": "Nghe nói là Giáng sinh."
-    }
-   },
-   {
-    "k": "c1ef448cfb6b0368",
-    "beats": 7,
-    "at": [
-     0.5,
-     0.5
-    ],
-    "zoom": [
-     1.0,
-     1.2
-    ]
-   },
-   {
-    "k": "e607f9a3bd1281b5",
     "beats": 6,
-    "play": 5,
-    "speed": 1.0,
-    "back": 1.0
-   },
-   {
-    "k": "87c47ddfc3bed361",
-    "beats": 5,
-    "play": 0.7,
-    "speed": 0.54
+    "play": 0.8,
+    "speed": 1.0
    },
    {
     "k": "1af4bc7363d9207a",
     "beats": 6,
     "play": 0.75,
+    "back": 0.95,
     "speed": 0.95,
-    "back": 0.95
+    "cut": "cut"
    },
    {
-    "k": "3eaf6646dea756c0",
-    "beats": 5,
+    "k": "8bb8201144e6f6b1",
+    "beats": 6,
+    "play": 0.0,
+    "speed": 0.45,
     "at": [
-     0.82,
-     0.4
+     0.45,
+     0.6
     ],
-    "to": [
-     0.88,
-     0.33
-    ],
-    "zoom": [
-     1.05,
-     1.35
-    ]
+    "say": {
+     "en": "Christmas, apparently.",
+     "vi": "Nghe nói là Giáng sinh."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
    },
    {
-    "k": "1453e31db3d4e22b",
-    "beats": 5,
-    "play": 1
+    "k": "e607f9a3bd1281b5",
+    "beats": 6,
+    "play": 5,
+    "back": 1.0,
+    "speed": 1,
+    "cut": "up"
+   },
+   {
+    "flick": [
+     {
+      "k": "6f8c9ca8c66c06fb",
+      "at": [
+       0.45,
+       0.45
+      ],
+      "zoom": 1
+     },
+     {
+      "k": "3653829833a17f26",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "zoom": 1.3
+     },
+     {
+      "k": "2a1457d439da11b8",
+      "at": [
+       0.32,
+       0.35
+      ],
+      "zoom": 1.25
+     },
+     {
+      "k": "80186d2ba5c6dd5c",
+      "at": [
+       0.5,
+       0.45
+      ],
+      "zoom": 1.15
+     },
+     {
+      "k": "6507a33a0312a3cb",
+      "at": [
+       0.42,
+       0.45
+      ],
+      "zoom": 1.35
+     },
+     {
+      "k": "7a58be60e83e49d9",
+      "at": [
+       0.55,
+       0.55
+      ],
+      "zoom": 1.1
+     },
+     {
+      "k": "dd83cc3b50971f9d",
+      "at": [
+       0.55,
+       0.72
+      ],
+      "zoom": 1.2
+     },
+     {
+      "k": "5a055a317a32ca61",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "zoom": 1
+     }
+    ],
+    "size": [
+     820,
+     1000
+    ],
+    "y": 1010,
+    "land": [
+     0,
+     1.5,
+     3,
+     4.5,
+     6,
+     7,
+     8,
+     9.5
+    ],
+    "title": {
+     "en": "Serious travellers.",
+     "vi": "Dân du lịch nghiêm túc."
+    },
+    "beats": 12
    },
    {
     "map": 1,
     "from": "phu-quoc",
     "to": "saigon",
     "by": "aeroplane",
-    "beats": 5
-   },
-   {
-    "k": "fd7be32370382331",
-    "beats": 11,
-    "play": 5.5,
-    "speed": 3.3,
-    "say": {
-     "en": "Now you see her.",
-     "vi": "Vừa thấy đó mà."
+    "beats": 4,
+    "title": {
+     "en": "Saigon",
+     "vi": "Sài Gòn"
     },
-    "say_at": 1,
-    "say_for": 6.5
+    "under": {
+     "en": "Day {day}",
+     "vi": "Ngày {day}"
+    },
+    "date": "2026-12-20",
+    "size": 170,
+    "write": 0.6
    },
    {
     "prints": [
@@ -680,33 +1029,240 @@
       ]
      }
     ],
-    "beats": 10,
-    "first": 0.1,
-    "every": 3
+    "beats": 6,
+    "first": 0,
+    "every": 1.5,
+    "cut": "melt"
    },
    {
-    "k": "53eebbc671c5327d",
-    "beats": 10,
+    "k": "241fd7d69940240d",
     "at": [
-     0.5,
-     0.55
+     0.25,
+     0.5
+    ],
+    "to": [
+     0.77,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "cut": "melt",
+    "beats": 8
+   },
+   {
+    "prints": [
+     {
+      "k": "fd08c58d37b8f0aa",
+      "at": [
+       0.5,
+       0.5
+      ]
+     }
+    ],
+    "first": 0,
+    "cut": "melt",
+    "beats": 4
+   },
+   {
+    "k": "b9654719f95503e9",
+    "beats": 6,
+    "at": [
+     0.6,
+     0.5
     ],
     "zoom": [
      1.0,
      1.12
-    ]
+    ],
+    "cut": "melt"
    },
    {
-    "k": "fd08c58d37b8f0aa",
-    "beats": 12,
+    "k": "5dd8d949ce95484f",
+    "beats": 6,
     "at": [
-     0.5,
-     0.55
+     0.72,
+     0.6
     ],
     "zoom": [
      1.0,
-     1.2
-    ]
+     1.06
+    ],
+    "say": {
+     "en": "And then there were three.",
+     "vi": "Rồi thành ba người."
+    },
+    "cut": "cut",
+    "say_at": 0.3,
+    "say_for": 5.1
+   },
+   {
+    "prints": [
+     {
+      "k": "e54e094dec1d2346",
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "k": "2bf42cd2ec5ad526",
+      "at": [
+       0.5,
+       0.45
+      ]
+     },
+     {
+      "k": "bc710202b38853ab",
+      "at": [
+       0.5,
+       0.6
+      ]
+     },
+     {
+      "k": "cf764f45b4ce6dfe",
+      "at": [
+       0.5,
+       0.65
+      ]
+     }
+    ],
+    "first": 0.5,
+    "every": 1,
+    "y": 190,
+    "title": {
+     "en": "Table for three.\nMostly eating.",
+     "vi": "Bàn ba người.\nChủ yếu là ăn."
+    },
+    "beats": 8
+   },
+   {
+    "k": "ac5e97f0a9364731",
+    "beats": 6,
+    "play": 0.45,
+    "back": 1.0,
+    "speed": 0.8,
+    "say": {
+     "en": "Christmas Eve.\nDressed for it.",
+     "vi": "Đêm Giáng sinh.\nDiện đồ hẳn hoi.",
+     "y": 420
+    },
+    "say_at": 0.3,
+    "say_for": 5.1,
+    "cut": "up"
+   },
+   {
+    "map": 1,
+    "from": "saigon",
+    "to": "ben-tre",
+    "by": "car",
+    "close": 150,
+    "settle": 0.4,
+    "beats": 4,
+    "title": {
+     "en": "Ben Tre",
+     "vi": "Bến Tre"
+    },
+    "under": {
+     "en": "Day {day}",
+     "vi": "Ngày {day}"
+    },
+    "date": "2026-12-25",
+    "size": 170,
+    "write": 0.6,
+    "y": 1560
+   },
+   {
+    "k": "c3e594051f3d2116",
+    "at": [
+     0.45,
+     0.6
+    ],
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "beats": 6,
+    "say": {
+     "en": "Christmas dinner.",
+     "vi": "Cỗ Giáng sinh."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
+   },
+   {
+    "k": "9eb37db0612fd1cd",
+    "play": 12.4,
+    "speed": 1.0,
+    "beats": 6,
+    "say": {
+     "en": "Fish, by the bottle.",
+     "vi": "Cho cá bú bình."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
+   },
+   {
+    "k": "f07fddfbef9c7e7d",
+    "play": 0.1,
+    "back": 1.6,
+    "speed": 0.9,
+    "beats": 6,
+    "say": {
+     "en": "This one was impressed.",
+     "vi": "Con này thì có quan tâm."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1,
+    "cut": "up"
+   },
+   {
+    "k": "f0318d95ac8397bb",
+    "play": 0.0,
+    "speed": 0.5,
+    "beats": 6,
+    "say": {
+     "en": "The boat trip.\nThrilling.",
+     "vi": "Đi thuyền.\nHồi hộp lắm."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
+   },
+   {
+    "k": "380122a8c7321c12",
+    "play": 0.3,
+    "back": 1.9,
+    "speed": 0.9,
+    "at": [
+     0.8,
+     0.5
+    ],
+    "beats": 6,
+    "say": {
+     "en": "Beers by noon.\nHard going.",
+     "vi": "Bia từ trước trưa.\nVất vả lắm."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
+   },
+   {
+    "k": "32b5da84fd446350",
+    "at": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "beats": 6,
+    "say": {
+     "en": "Last day.\nOne more bowl.",
+     "vi": "Ngày cuối.\nThêm một bát nữa."
+    },
+    "say_at": 0.3,
+    "say_for": 5.1
    },
    {
     "recap": [
@@ -723,10 +1279,10 @@
       "icon": "aeroplane",
       "stop": 0.4,
       "off": [
-       -125,
-       0
+       -190,
+       -20
       ],
-      "beat": 1
+      "beat": 0.3
      },
      {
       "en": "sleeper bus",
@@ -743,7 +1299,7 @@
        -165,
        30
       ],
-      "beat": 2.6
+      "beat": 1.1
      },
      {
       "en": "{km} km by motorbike",
@@ -767,10 +1323,10 @@
       ],
       "icon": "moped",
       "off": [
-       225,
-       -50
+       265,
+       -95
       ],
-      "beat": 4.2
+      "beat": 1.9
      },
      {
       "en": "rowing boat",
@@ -788,7 +1344,7 @@
        165,
        55
       ],
-      "beat": 5.8
+      "beat": 2.7
      },
      {
       "en": "night train",
@@ -805,7 +1361,7 @@
        -140,
        25
       ],
-      "beat": 7.4
+      "beat": 3.5
      },
      {
       "en": "night bus",
@@ -822,7 +1378,7 @@
        -125,
        -45
       ],
-      "beat": 9
+      "beat": 4.3
      },
      {
       "en": "plane",
@@ -839,7 +1395,7 @@
        150,
        165
       ],
-      "beat": 10.6
+      "beat": 5.1
      },
      {
       "en": "cable car",
@@ -854,7 +1410,43 @@
        0,
        80
       ],
-      "beat": 12.2
+      "beat": 5.9
+     },
+     {
+      "en": "river bus",
+      "vi": "buýt sông",
+      "at": "saigon",
+      "icon": "boat",
+      "off": [
+       205,
+       -25
+      ],
+      "tag": [
+       0,
+       80
+      ],
+      "beat": 6.7
+     },
+     {
+      "en": "car",
+      "vi": "ô tô",
+      "way": [
+       [
+        "saigon",
+        "ben-tre",
+        "car"
+       ]
+      ],
+      "icon": "car",
+      "off": [
+       -215,
+       235
+      ],
+      "tag": [
+       0,
+       80
+      ],
+      "beat": 7.5
      }
     ],
     "towns": [
@@ -869,7 +1461,7 @@
      "en": "How we got around",
      "vi": "Đi bằng gì"
     },
-    "beats": 18
+    "beats": 12
    },
    {
     "stats": [
@@ -914,60 +1506,40 @@
      "en": "In numbers",
      "vi": "Tính ra thì"
     },
-    "first": 1,
-    "every": 1.5,
-    "beats": 14
+    "beats": 8,
+    "cut": "cut",
+    "land": [
+     0,
+     0.8,
+     1.6,
+     2.4,
+     3.2,
+     4
+    ],
+    "y": 190
    },
    {
     "facts": [
-     {
-      "en": "8 cats",
-      "vi": "8 chú mèo",
-      "k": "36a8efae301ad7bb",
-      "at": [
-       0.5,
-       0.62
-      ],
-      "zoom": 1.5,
-      "more": {
-       "en": "met. None impressed.",
-       "vi": "đã gặp. Chẳng con nào quan tâm."
-      }
-     },
-     {
-      "en": "1,500 m",
-      "vi": "1.500 m",
-      "k": "3ffa7062366d01ea",
-      "at": [
-       0.45,
-       0.5
-      ],
-      "zoom": 1.25,
-      "more": {
-       "en": "our highest road, on the back of a bike",
-       "vi": "cung đường cao nhất, ngồi sau xe"
-      }
-     },
      {
       "en": "7.9 km",
       "vi": "7,9 km",
       "k": "42b69e89a166ac68",
       "more": {
-       "en": "of cable car, the longest of its kind",
-       "vi": "cáp treo, dài nhất cùng loại"
+       "en": "of cable car,\nthe longest of its kind",
+       "vi": "cáp treo,\ndài nhất cùng loại"
       }
      },
      {
-      "en": "2 nights",
-      "vi": "2 đêm",
-      "k": "4b54a901c593e56b",
+      "en": "250 km",
+      "vi": "250 km",
+      "k": "7c3d34d1dc3300f2",
       "at": [
-       0.62,
-       0.6
+       0.5,
+       0.5
       ],
       "more": {
-       "en": "asleep on the move: one bus, one train",
-       "vi": "ngủ trên đường: một xe khách, một tàu hỏa"
+       "en": "of tunnels at Cu Chi.\nTina fits.",
+       "vi": "địa đạo Củ Chi.\nTina chui vừa."
       }
      }
     ],
@@ -976,26 +1548,30 @@
      "vi": "Chỉ có ở Việt Nam"
     },
     "y": 190,
-    "first": 1,
-    "every": 3.6,
-    "beats": 20
+    "first": 0,
+    "every": 6,
+    "beats": 12,
+    "big": 1
    },
    {
     "map": 1,
-    "from": "saigon",
+    "from": "ben-tre",
     "to": "phnom-penh",
-    "by": "bus",
+    "by": [
+     "car",
+     "bus"
+    ],
     "through": {
-     "0": [
+     "1": [
       [
        11.08,
        106.17
       ]
      ]
     },
-    "beats": 12,
-    "go": 0.3,
-    "arrive": 0.6,
+    "beats": 8,
+    "go": 0.2,
+    "arrive": 0.5,
     "close": 21,
     "stay": 1,
     "title": {
@@ -1003,27 +1579,55 @@
      "vi": "Tiếp theo: Campuchia"
     },
     "size": 104,
-    "settle": 0.45,
-    "title_beat": 2,
+    "settle": 0.4,
+    "title_beat": 1,
     "y": 330,
-    "credits_beat": 3,
+    "credits_beat": 1,
     "credits": {
-     "en": "Music: ‘My Baby’s Gone’ by mobygratis\nfree for non-commercial use, shortened · mobygratis.com\nRoads © OpenStreetMap",
-     "vi": "Nhạc: ‘My Baby’s Gone’ của mobygratis\nmiễn phí khi phi thương mại, đã cắt ngắn · mobygratis.com\nĐường bộ © OpenStreetMap"
-    }
+     "en": "Music: ‘Where It Goes’ by Jahzzar\nCC BY-SA 4.0, shortened · freemusicarchive.org\nRoads and coasts © OpenStreetMap",
+     "vi": "Nhạc: ‘Where It Goes’ của Jahzzar\nCC BY-SA 4.0, đã cắt ngắn · freemusicarchive.org\nĐường và bờ biển © OpenStreetMap"
+    },
+    "via": [
+     "saigon"
+    ]
+   },
+   {
+    "k": "fd7be32370382331",
+    "play": 12.6,
+    "speed": 1.0,
+    "zoom": [
+     1.2,
+     1.2
+    ],
+    "at": [
+     0.12,
+     0.62
+    ],
+    "say": {
+     "en": "That was Vietnam.",
+     "vi": "Việt Nam là thế đó."
+    },
+    "say_at": 1,
+    "say_for": 5.5,
+    "beats": 8
    }
   ],
   "out": {
    "en": {
-    "big": "7f724845a8b029e540c343f3c746bf15",
-    "small": "1d6e9892bd13151dbcc91ef2ad6fe881",
-    "s": 177
+    "big": "b56973e0895c4fab385cb4371198c7c1",
+    "small": "58fee49b41a6546c3546efde3a4bc841",
+    "s": 213,
+    "lite": "d764a17a55d39d0ec1b5d4ad392dec9a"
    },
    "vi": {
-    "big": "f0fe06bc1e3904b2c384662de09182dd",
-    "small": "dc32262a2ce066289a95a9d4c5ca1dc9",
-    "s": 177
-   }
-  }
+    "big": "41eae155d470dfe3994d744e0371c877",
+    "small": "41bba9b796e51e3695ffe285f1959c43",
+    "s": 213,
+    "lite": "6e11a4cce65751a16ebab1cf48ae0fb2"
+   },
+   "trailer": "8defb8342c8600a8c2e387b26e435494",
+   "share": "52d21d13e63357f4cf86e54003f0ab61"
+  },
+  "until": "2026-12-28T13:00"
  }
 }

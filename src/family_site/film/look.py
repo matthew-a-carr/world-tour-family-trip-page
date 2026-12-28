@@ -192,3 +192,30 @@ def print_(photo: np.ndarray, w: int, h: int) -> np.ndarray:
     im = Image.new("RGBA", (w + 2 * b, h + b + int(b * 2.6)), (253, 252, 247, 255))
     im.paste(Image.fromarray(photo[..., ::-1]), (b, b))
     return shadowed(im, 15, 10, 105)
+
+
+def round_(photo: np.ndarray) -> np.ndarray:
+    """A photo (already cropped square) cut out as a circle with a paper edge and a shadow."""
+    d, b = photo.shape[0], 12
+    im = Image.new("RGBA", (d + 2 * b, d + 2 * b), (253, 252, 247, 0))
+    disc = lambda n: Image.fromarray(cv2.circle(np.zeros((n, n), "u1"), (n // 2, n // 2), n // 2 - 1, 255, -1, 16))  # noqa: E731
+    im.paste((253, 252, 247, 255), (0, 0), disc(d + 2 * b))
+    im.paste(Image.fromarray(photo[..., ::-1]), (b, b), disc(d))
+    return shadowed(im, 18, 14, 105)
+
+
+def slide(old: np.ndarray, new: np.ndarray, u: float, up: bool = False) -> np.ndarray:
+    """The next page slides over the last one, from the right or from below, and pushes it a little."""
+    if up:
+        return slide(old.transpose(1, 0, 2), new.transpose(1, 0, 2), u).transpose(1, 0, 2).copy()
+    w = old.shape[1]
+    e = ease(u) * 0.35 + out(u) * 0.65
+    x, back = min(w, max(0, round(w * (1 - e)))), round(w * 0.22 * e)
+    img = np.empty_like(old)
+    img[:, x:] = new[:, : w - x]
+    img[:, :x] = old[:, back : back + x]
+    reach = min(x, 60)  # the shadow the new page throws
+    if reach:
+        dark = (1 - 0.32 * np.linspace(0, 1, reach) ** 2 * (1 - u))[None, :, None]
+        img[:, x - reach : x] = (img[:, x - reach : x] * dark).astype("u1")
+    return img

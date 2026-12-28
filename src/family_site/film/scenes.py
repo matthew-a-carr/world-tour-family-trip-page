@@ -19,6 +19,10 @@ class Scene:
     def draw(self, t: float, n: int) -> np.ndarray:
         raise NotImplementedError
 
+    def reads(self) -> list[tuple[dict, float, float]]:
+        """Everything written in the scene: the words, when they are all there, and when they go (seconds)."""
+        return []
+
     def done(self) -> None:
         """Let go of it all."""
 
@@ -67,7 +71,7 @@ class Shot(Scene):
 
 # where prints land on the table: centre x, centre y, turn; and the size of the photo on each
 TABLE = {
-    1: ((560, 800), [(540, 920, -2.5)]),
+    1: ((840, 1120), [(540, 930, -2.0)]),
     2: ((560, 740), [(375, 690, -5.0), (700, 1290, 4.0)]),
     3: ((500, 560), [(330, 560, -5.0), (740, 960, 4.5), (360, 1400, -3.0)]),
     4: ((430, 520), [(300, 640, -4.0), (780, 720, 3.5), (320, 1290, 3.0), (770, 1370, -4.0)]),
@@ -122,6 +126,66 @@ class Prints(Scene):
         img = cv2.warpAffine(img, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         return look.framed(img, n)
 
+    def reads(self) -> list[tuple[dict, float, float]]:
+        return [(self.spec["title"], 0.85, self.len)] if self.spec.get("title") else []
+
+    def done(self) -> None:
+        self.sprites = self.table = None
+
+
+class Flick(Scene):
+    """One big picture after another in the same place, each on its beat: prints pile up, or round ones swap over.
+
+    `land` (beats) says when each lands; `count` numbers them; `after` is written there last, at `after_at`."""
+
+    def ready(self) -> None:
+        s, f = self.spec, self.film
+        w, h = s.get("size", [900, 900])
+        cut = lambda i: media.crop(media.still(i["k"]), w, h, i.get("at", (0.5, 0.5)), i.get("zoom", 1.0))  # noqa: E731
+        self.sprites = [look.round_(cut(i)) if s.get("round") else look.print_(cut(i), w, h) for i in s["flick"]]
+        gap = s.get("every", 1)
+        self.lands = [x * f.bp for x in s.get("land", [1 + i * gap for i in range(len(self.sprites))])]
+        rng = np.random.default_rng(len(self.sprites))
+        self.lie = [(*rng.uniform(-26, 26, 2), (-1) ** i * rng.uniform(1.5, 5)) for i in range(len(self.sprites))]
+        title = f.say(s["title"])
+        size = next(z for z in range(132, 40, -4) if look.font(z).getlength(title) <= 960)
+        self.title = look.premult(look.words(title, size))
+        self.numbers = [look.premult(look.words(str(i + 1), 250)) for i in range(len(self.sprites))]
+        self.after = look.premult(look.words(f.say(s["after"]), 118, width=980)) if s.get("after") else None
+        self.table, self.landed = look.paper().copy(), 0
+
+    def put(self, img: np.ndarray, i: int, u: float) -> None:
+        x, y, r = self.lie[i] if not self.spec.get("round") else (0, 0, 0)
+        e = look.out(u)
+        turn = r + (9 if i % 2 else -9) * (1 - e)
+        m = look.place(self.sprites[i], W / 2 + x, self.spec.get("y", 940) + y, 1 + 0.16 * (1 - e), turn)
+        look.lay(img, self.sprites[i], m, min(1.0, 0.35 + u * 2))
+
+    def draw(self, t: float, n: int) -> np.ndarray:
+        fall = 0.2
+        while self.landed < len(self.lands) and t >= self.lands[self.landed] + fall:
+            if self.spec.get("round"):
+                self.table = look.paper().copy()
+            self.put(self.table, self.landed, 1.0)
+            self.landed += 1
+        img = self.table.copy()
+        if self.landed < len(self.lands) and t > self.lands[self.landed]:
+            self.put(img, self.landed, (t - self.lands[self.landed]) / fall)
+        look.lay(img, look.wipe(self.title, (t + 0.3) / 0.8), look.place(self.title, W / 2, 270))
+        low, late = self.spec.get("low", 1610), t - self.spec.get("after_at", self.spec["beats"]) * self.film.bp
+        if self.after is not None and late > 0:
+            look.lay(img, look.wipe(self.after, late / 0.7), look.place(self.after, W / 2, low))
+        elif self.spec.get("count") and t > self.lands[0]:
+            i = sum(t >= x for x in self.lands) - 1
+            pop = 1 + 0.25 * (1 - look.out((t - self.lands[i]) / 0.2))
+            look.lay(img, self.numbers[i], look.place(self.numbers[i], W / 2, low, pop))
+        return look.framed(img, n)
+
+    def reads(self) -> list[tuple[dict, float, float]]:
+        s = self.spec
+        after = [(s["after"], s.get("after_at", s["beats"]) * self.film.bp + 0.7, self.len)] if s.get("after") else []
+        return [(s["title"], 0.5, self.len), *after]
+
     def done(self) -> None:
         self.sprites = self.table = None
 
@@ -149,6 +213,9 @@ class Words(Scene):
                 look.lay(img, look.wipe(s, u, rows), look.place(s, x, y))
         return look.framed(img, n)
 
+    def reads(self) -> list[tuple[dict, float, float]]:
+        return [(x, x.get("beat", 0) * self.film.bp + 2.2, self.len) for x in self.spec["lines"]]
+
 
 class Map(Scene):
     """The route to the next stop: the last shot shrinks into the town we leave, a new one opens at the next."""
@@ -163,16 +230,18 @@ class Map(Scene):
         far = s.get("far")  # a long way in from another part of the world
         self.v1 = atlas.fit([self.path], 0.24, s.get("close", 24)) if not far else country
         self.v0 = atlas.View(self.a, far) if far else self.v1.to(country, 0.35)
+        self.early = 0.3  # seconds the camera is already moving when the scene starts
         i = f.scenes.index(self)
         before = f.scenes[i - 1] if i else None
         if isinstance(before, Map):  # one map after another: the camera carries on from where it was
             if before.v1 is None:  # a piece of the film that starts here
                 before.ready()
-            self.v0 = before.v1
+            self.v0, self.early = before.v1, 0.0
         self.icons = [s["by"]] if isinstance(s["by"], str) else s["by"]
         self.past = f.travelled(self)
         self.title = atlas.name(f.say(s["title"]), s.get("size", 210), 25) if s.get("title") else None
-        self.under = atlas.name(f.say(s["under"]), 74) if s.get("under") else None
+        under = f.say(s.get("under"), day=f.day(s["date"]) if s.get("date") else 0)
+        self.under = atlas.name(under, 74) if under else None
         self.credits = atlas.name(f.say(s["credits"]), 36, 13) if s.get("credits") else None
         self.go = s.get("go", 0.25)  # share of the scene before setting off
 
@@ -191,7 +260,7 @@ class Map(Scene):
         return a + (b - a) * (i % 1)
 
     def view(self, t: float) -> atlas.View:
-        u = look.ease((t + 0.3) / (self.len * self.spec.get("settle", 0.9)))
+        u = look.ease((t + self.early) / (self.len * self.spec.get("settle", 0.9)))
         if not self.spec.get("far"):
             return self.v0.to(self.v1, u)
         # a long flight: the camera flies with the plane and settles on the country as it lands
@@ -208,6 +277,8 @@ class Map(Scene):
         u = self.gone(t)
         q = v.px(np.vstack([self.path[: int(u * (len(self.path) - 1)) + 1], self.on_path(u)]))
         atlas.dashes(img, q)
+        if u < 0.999 or self.spec.get("stay"):  # under the names, so it never hides where it is
+            self.traveller(img, v, u, q[-1], t)
         known = self.film.seen(self)
         for who, p in known:
             self.town(img, v, p, who, 1.0)
@@ -215,19 +286,25 @@ class Map(Scene):
         for who, at in zip([*self.spec.get("via", []), self.spec["to"]], [*self.turns, 1.0], strict=True):
             if who not in dict(known):
                 self.town(img, v, self.film.town(who), who, look.out((u - at + 0.16) / 0.16))
-        if u < 0.999 or self.spec.get("stay"):
-            self.traveller(img, v, u, q[-1], t)
         if self.title is not None:
-            w = (t - self.spec.get("title_beat", 0) * self.film.bp) / 1.3
+            w = (t - self.spec.get("title_beat", 0) * self.film.bp) / self.spec.get("write", 1.3)
             if w > 0:
                 y = self.spec.get("y", 215)
                 look.lay(img, look.wipe(self.title, w), look.place(self.title, W / 2, y))
                 if self.under is not None and w > 0.8:
-                    look.lay(img, look.wipe(self.under, w - 0.8), look.place(self.under, W / 2, y + 150))
+                    low = y + 45 + self.title.shape[0] * 0.5
+                    look.lay(img, look.wipe(self.under, w - 0.8), look.place(self.under, W / 2, low))
         if self.credits is not None:
             u = look.ease((t - self.spec.get("credits_beat", 0) * self.film.bp) / 0.8)
             look.lay(img, self.credits, look.place(self.credits, W / 2, 1775), u)
         return look.framed(img, n)
+
+    def reads(self) -> list[tuple[dict, float, float]]:
+        s, bp = self.spec, self.film.bp
+        start, write = s.get("title_beat", 0) * bp, s.get("write", 1.3)
+        out = [(s["title"], start + write, self.len)] if s.get("title") else []
+        out += [(s["under"], start + 1.8 * write, self.len)] if s.get("under") else []
+        return out + ([(s["credits"], s.get("credits_beat", 0) * bp + 0.8, self.len)] if s.get("credits") else [])
 
     def traveller(self, img: np.ndarray, v: atlas.View, u: float, q: np.ndarray, t: float) -> None:
         """The plane points along its line; a bus, train or moped rides above the line, facing the way it goes."""
@@ -246,6 +323,8 @@ class Map(Scene):
         look.lay(img, icon, look.place(icon, q[0], q[1] - 72 + 5 * math.sin(t * 9), 1.0, 4 * math.sin(t * 7)))
 
     def town(self, img: np.ndarray, v: atlas.View, p: np.ndarray, who: str, a: float) -> None:
+        if self.film.towns[who].get("minor"):  # small places come up as the camera gets close
+            a *= min(1.0, max(0.0, (v.s - 40) / 25))
         if a <= 0:
             return
         q = v.px(p)
@@ -299,6 +378,10 @@ class Recap(Scene):
             )
         return look.framed(img, n)
 
+    def reads(self) -> list[tuple[dict, float, float]]:
+        out = [(self.spec["title"], 0.9, self.len)] if self.spec.get("title") else []
+        return out + [(x, x["beat"] * self.film.bp + 1.76, self.len) for x in self.spec["recap"] if "en" in x]
+
 
 class Page(Scene):
     """A paper page that fills in one line at a time, under a handwritten title."""
@@ -313,12 +396,40 @@ class Page(Scene):
     def row(self, img: np.ndarray, i: int, t: float) -> None:
         raise NotImplementedError
 
+    def big(self, img: np.ndarray, i: int, t: float) -> None:
+        """The same row with the page to itself (`big` in the story)."""
+        raise NotImplementedError
+
+    def lands(self) -> list[float]:
+        """The beat each row lands on."""
+        s, n = self.spec, len(self.spec.get("stats") or self.spec["facts"])
+        return s.get("land") or [
+            s.get("first", 0 if s.get("big") else 1) + j * s.get("every", 1.5) for j in range(max(n, 9))
+        ]
+
+    def reads(self) -> list[tuple[dict, float, float]]:
+        at = [x * self.film.bp for x in self.lands()]
+        rows = self.spec.get("stats") or self.spec["facts"]
+        out = [(self.spec["title"], 0.8, self.len)]
+        for i, x in enumerate(rows):
+            goes = at[i + 1] if self.spec.get("big") and i + 1 < len(rows) else self.len
+            out.append(
+                (x.get("more", x), at[i] + (0.95 if self.spec.get("big") else 1.4 if "more" in x else 0.55), goes)
+            )
+        return out
+
     def draw(self, t: float, n: int) -> np.ndarray:
         img = look.paper().copy()
         look.lay(img, look.wipe(self.title, (t + 0.2) / 1.0), look.place(self.title, W / 2, self.spec.get("y", 230)))
+        if self.spec.get("big"):
+            beats = t / self.film.bp - self.spec.get("first", 0)
+            if beats >= 0:
+                i = min(len(self.rows) - 1, int(beats / self.spec["every"]))
+                self.big(img, i, t - (self.spec.get("first", 0) + i * self.spec["every"]) * self.film.bp)
+            return look.framed(img, n)
         for i in range(len(self.rows)):
-            since = t - (self.spec.get("first", 1) + i * self.spec.get("every", 1.5)) * self.film.bp
-            if since > 0:
+            since = t - self.lands()[i] * self.film.bp
+            if since >= 0:
                 self.row(img, i, since)
         return look.framed(img, n)
 
@@ -329,19 +440,19 @@ class Stats(Page):
     def load(self) -> None:
         f = self.film
         self.rows = [
-            (atlas.sticker(x["icon"], 190), f.facts()[x["n"]], look.premult(look.words(f.say(x), 60)))
+            (atlas.sticker(x["icon"], 215), f.facts()[x["n"]], look.premult(look.words(f.say(x), 72)))
             for x in self.spec["stats"]
         ]
 
     def row(self, img: np.ndarray, i: int, t: float) -> None:
         icon, number, words = self.rows[i]
-        x, y = (290, 790)[i % 2], 560 + 440 * (i // 2)
-        e = look.out(t / 0.4)
-        look.lay(img, icon, look.place(icon, x, y - 40 * (1 - e), 1.25 - 0.25 * e, (-4, 4)[i % 2]), min(1.0, t * 5))
-        count = self.film.num(round(number * look.out(t / 0.9)))
-        big = look.premult(look.words(count, 122))
-        look.lay(img, big, look.place(big, x, y + 165), min(1.0, t * 5))
-        look.lay(img, look.wipe(words, (t - 0.25) / 0.7), look.place(words, x, y + 250))
+        x, y = (292, 788)[i % 2], 455 + 505 * (i // 2)
+        e = look.out(t / 0.28)
+        grow, seen = 1.35 - 0.35 * e, min(1.0, 0.3 + t * 6)
+        look.lay(img, icon, look.place(icon, x, y, grow, (-4, 4)[i % 2] + 12 * (1 - e)), seen)
+        count = look.premult(look.words(self.film.num(round(number * look.out(t / 0.55))), 168))
+        look.lay(img, count, look.place(count, x, y + 190, grow), seen)
+        look.lay(img, look.wipe(words, (t - 0.05) / 0.4), look.place(words, x, y + 312))
 
 
 class Facts(Page):
@@ -350,10 +461,29 @@ class Facts(Page):
     def load(self) -> None:
         f = self.film
         self.rows = []
+        if self.spec.get("big"):
+            for x in self.spec["facts"]:
+                pic = media.crop(media.still(x["k"]), 820, 880, x.get("at", (0.5, 0.5)), x.get("zoom", 1.0))
+                words = [
+                    look.premult(look.words(f.say(x), 170)),
+                    look.premult(look.words(f.say(x["more"]), 76, width=900)),
+                ]
+                self.rows.append((look.print_(pic, 820, 880), words))
+            return
         for i, x in enumerate(self.spec["facts"]):
             pic = media.crop(media.still(x["k"]), 372, 330, x.get("at", (0.5, 0.5)), x.get("zoom", 1.0))
             words = [look.premult(look.words(f.say(x), 82)), look.premult(look.words(f.say(x["more"]), 52, width=470))]
             self.rows.append((look.print_(pic, 372, 330), words, (-3, 2.5, -2, 3)[i % 4]))
+
+    def big(self, img: np.ndarray, i: int, t: float) -> None:
+        for j in range(i + 1):  # each print lands on the ones before
+            e = look.out(t / 0.25) if j == i else 1.0
+            photo = self.rows[j][0]
+            m = look.place(photo, W / 2, 850, 1.16 - 0.16 * e, (-3, 2.5, -1.5, 3)[j % 4] + 7 * (1 - e))
+            look.lay(img, photo, m, min(1.0, 0.35 + t * 8) if j == i else 1.0)
+        words, more = self.rows[i][1]
+        look.lay(img, look.wipe(words, (t + 0.05) / 0.4), look.place(words, W / 2, 1490))
+        look.lay(img, look.wipe(more, (t - 0.25) / 0.7), look.place(more, W / 2, 1590 + more.shape[0] / 2))
 
     def row(self, img: np.ndarray, i: int, t: float) -> None:
         photo, (big, small), tilt = self.rows[i]
@@ -367,7 +497,16 @@ class Facts(Page):
         look.lay(img, look.wipe(small, (t - 0.6) / 0.8), look.place(small, x, y - 25 + small.shape[0] / 2))
 
 
-KINDS = {"shot": Shot, "prints": Prints, "words": Words, "map": Map, "recap": Recap, "stats": Stats, "facts": Facts}
+KINDS = {
+    "shot": Shot,
+    "prints": Prints,
+    "flick": Flick,
+    "words": Words,
+    "map": Map,
+    "recap": Recap,
+    "stats": Stats,
+    "facts": Facts,
+}
 
 
 def kind(spec: dict) -> str:

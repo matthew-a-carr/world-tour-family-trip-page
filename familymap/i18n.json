@@ -274,6 +274,9 @@
   "Family day in coconut country": {
    "vi": "Một ngày bên gia đình ở xứ dừa"
   },
+  "Fewer": {
+   "vi": "Thu gọn"
+  },
   "Film": {
    "vi": "Phim"
   },
@@ -550,6 +553,9 @@
   "Moped, pagoda and sunset": {
    "vi": "Xe máy, chùa và hoàng hôn"
   },
+  "More": {
+   "vi": "Xem thêm"
+  },
   "Morning arrival in Da Nang": {
    "vi": "Sáng đến Đà Nẵng"
   },
@@ -582,6 +588,9 @@
   },
   "Next": {
    "vi": "Tiếp theo"
+  },
+  "Next film: {c}": {
+   "vi": "Phim tiếp theo: {c}"
   },
   "Next in {n} days": {
    "vi": "Tiếp theo, {n} ngày nữa"
@@ -687,6 +696,9 @@
   },
   "Opens like an app, one tap from your home screen.": {
    "vi": "Mở như một ứng dụng, chỉ một chạm từ Màn hình chính."
+  },
+  "Our films": {
+   "vi": "Phim của chúng mình"
   },
   "Our photos and videos, newest first": {
    "vi": "Ảnh và video của chúng mình, mới nhất trước"
@@ -829,6 +841,9 @@
   "See the story ↓": {
    "vi": "Xem câu chuyện ↓"
   },
+  "Share": {
+   "vi": "Chia sẻ"
+  },
   "Show me": {
    "vi": "Xem ngay"
   },
@@ -967,6 +982,9 @@
   "That didn’t work. Please try again later.": {
    "vi": "Chưa được. Bạn thử lại sau nhé."
   },
+  "That was {c}": {
+   "vi": "{c} là thế đó"
+  },
   "That’s the lot.": {
    "vi": "Hết rồi."
   },
@@ -1086,6 +1104,9 @@
   },
   "Vietnam's central coast: beaches, the Marble Mountains and Hoi An's lantern-lit old town next door.": {
    "vi": "Bờ biển miền Trung Việt Nam: bãi biển, Ngũ Hành Sơn và phố cổ Hội An lung linh đèn lồng ngay bên cạnh."
+  },
+  "Watch the film": {
+   "vi": "Xem phim"
   },
   "Waved at China from Lung Cu, then held on tight over Ma Pi Leng.": {
    "vi": "Vẫy tay chào Trung Quốc từ Lũng Cú, rồi bám chặt khi vượt đèo Mã Pí Lèng."
@@ -1306,6 +1327,9 @@
   "we’re here": {
    "vi": "đang ở đây"
   },
+  "{a} down, {b} to go": {
+   "vi": "Xong {a} nước, còn {b} nước nữa"
+  },
   "{a} of {b} countries stamped so far. Each one inks in the day we cross the border.": {
    "vi": "Đã đóng dấu {a}/{b} quốc gia. Mỗi con dấu hiện lên vào ngày chúng mình qua biên giới."
   },
@@ -1315,14 +1339,14 @@
   "{lo}–{hi}°C today": {
    "vi": "{lo}–{hi}°C hôm nay"
   },
+  "{n} days": {
+   "vi": "{n} ngày"
+  },
   "{n} days until we fly": {
    "vi": "Còn {n} ngày nữa là bay"
   },
   "{n} days · {m} minutes with music": {
    "vi": "{n} ngày · {m} phút, có nhạc"
-  },
-  "{n} days · {m} with music": {
-   "vi": "{n} ngày · {m}, có nhạc"
   },
   "{n} days · {p} photos": {
    "vi": "{n} ngày · {p} ảnh"

@@ -625,31 +625,50 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 @media (hover:hover){.nav{width:28px;height:28px;font-size:17px;line-height:26px;background:rgb(255 255 255/.55);color:rgb(30 30 30/.8);box-shadow:0 1px 3px rgb(0 0 0/.12);opacity:.8;transition:opacity .15s,background .15s}
 .nav:hover{opacity:1;background:rgb(255 255 255/.8)}.frame .nav{top:calc(50% - 14px)!important}
 .nav:focus:not(:focus-visible){outline:none}.nav:focus-visible{outline:2px solid rgb(255 255 255/.9);outline-offset:1px}}
-/* ---------- country films: the card in the timeline and the full-screen player (docs/films.md) ---------- */
+/* ---------- country films: the row of circles above the photos, the link in the timeline and the full-screen player (docs/films.md) ---------- */
+.fmsh{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:12px 8px;margin:0 0 22px;padding:0}
+.fmsh[hidden],.fmsh>li[hidden],#photos .dd[hidden]{display:none}
+.fmp{display:block;width:100%;border:0;margin:0;padding:0;background:none;color:var(--ink);text-align:center;cursor:pointer;font:500 12px/1.25 var(--sans);overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.fmp i{display:grid;place-items:center;width:60px;height:60px;box-sizing:border-box;margin:0 auto 5px;border-radius:50%;padding:3px;border:2px solid color-mix(in srgb,var(--ink) 26%,transparent);font:600 17px/1 var(--sans)}
+.fmp.new i{border:3px solid var(--hi);padding:2px}
+.fmp i>span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.fmp:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.fmp img,.fmk img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:900px){.fmsh{grid-template-columns:repeat(auto-fill,76px);gap:14px}.fmp{font-size:13px}.fmp i{width:68px;height:68px}}
+.fmpl{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.fmpl::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+/* the big card for a country just finished, on somebody's first visits */
+.fmhi{flex:1 1 100%;position:relative;overflow:hidden;border-radius:6px;background:#1d2a21;color:#fdfbf4;box-shadow:0 2px 3px rgb(0 0 0/.12),0 14px 30px rgb(20 30 24/.28);transform:rotate(-.8deg)}
+.fmhi>button{border:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.fmhi .fmgo{display:block;width:100%;padding:0;background:none;-webkit-tap-highlight-color:transparent}
+.fmhi .fmmv{position:relative;display:block;aspect-ratio:1/.8;overflow:hidden}
+.fmhi .fmmv>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fmhi video{opacity:0;transition:opacity .5s}.fmhi video.on{opacity:1}
+.fmhi .fmsay{position:relative;display:block;margin-top:-96px;padding:58px 18px 18px;background:linear-gradient(rgb(29 42 33/0),rgb(29 42 33/.8) 60px,#1d2a21 95px)}
+.fmhi .fmsay b{display:block;font:700 clamp(24px,7.4vw,34px)/1.08 var(--serif);overflow-wrap:anywhere}
+.fmhi .fmsay small{display:block;font:500 16px/1.35 var(--sans);margin-top:6px;color:#dfe4d6}
+.fmhi .fmbt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:14px;border-radius:26px;background:#d6432f;color:#fff;font:700 18px/1.2 var(--sans);padding:6px 20px}
+.fmhi .fmbt::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.fmhi .fmin{position:absolute;left:14px;top:14px;width:108px;height:108px;box-sizing:border-box;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;color:#b3261e;background:#fdf8ec;border:3px solid #b3261e;box-shadow:inset 0 0 0 4px #fdf8ec,inset 0 0 0 5px #b3261e;--r:-13deg;transform:rotate(var(--r));animation:ink .6s cubic-bezier(.2,1.6,.4,1) .9s both;pointer-events:none}
+.fmhi .fmin span{font-size:24px;line-height:1.1}.fmhi .fmin b{font:700 15px/1.15 var(--serif);max-width:86px;overflow-wrap:anywhere}.fmhi .fmin small{font:600 12px/1.3 var(--sans)}
+.fmhi .fmno{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:rgb(29 42 33/.72);font:500 18px/1 var(--sans);text-align:center}
+.fmhi button:focus-visible{outline:3px solid #fdfbf4;outline-offset:-5px}
+@media (min-width:900px){.fmhi{order:3;transform:rotate(-.4deg)}
+.fmhi .fmgo{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:center}.fmhi .fmmv{aspect-ratio:1/.86}
+.fmhi .fmsay{margin:0;padding:24px 48px;background:none}.fmhi .fmsay b{font-size:52px}.fmhi .fmsay small{font-size:20px;margin-top:10px}
+.fmhi .fmbt{display:inline-flex;margin-top:26px;padding:6px 30px}.fmhi .fmin{width:132px;height:132px;left:20px;top:20px}.fmhi .fmin b{font-size:18px;max-width:106px}.fmhi .fmin span{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.fmhi .fmin{animation:none}}
 .tl>li.fmc{padding-bottom:30px}
-.fmcard{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:#fffdf4;cursor:pointer;color:#fff;text-align:left;box-shadow:0 6px 22px rgb(30 25 10/.18)}
-.fmcard .fmcol{position:absolute;inset:12px;border-radius:7px;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
-.fmcard .fmcol img{width:100%;height:100%;object-fit:cover;display:block;background:#333}
-.fmcard .fmcol img:first-child{grid-row:span 2}
-.fmcard .fmlb{position:absolute;left:12px;right:12px;bottom:12px;border-radius:0 0 7px 7px;padding:60px 80px 16px 16px;background:linear-gradient(transparent,rgb(0 0 0/.72))}
-.fmcard .fmlb b{display:block;font:700 clamp(22px,6vw,32px)/1.1 var(--serif);text-wrap:balance;margin-bottom:4px}
-.fmcard .fmlb span{font:500 14px/1.4 var(--sans);opacity:.92}
-.fmcard .fmpl{position:absolute;right:26px;bottom:28px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
-.fmcard:hover .fmpl{transform:scale(1.06)}
-.fmcard .fmpl::after{content:"";border-left:17px solid #141410;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
-.fmcard .fmbd{z-index:1}
-/* the hand-drawn line: three drawings that take turns, each its own layer, so the wobble never repaints a photo */
-.fmbd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:fmboil .9s steps(1) infinite;will-change:opacity}
-.fmbd path{fill:none;stroke:#1d2a21;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.fmbd.b2{animation-delay:-.3s}.fmbd.b3{animation-delay:-.6s}
-/* it wobbles only while its card is on screen: steps() runs on the page's own thread on iPhones */
-.fmc:not(.on) .fmbd{animation-play-state:paused}
-@keyframes fmboil{0%{opacity:1}33.3%{opacity:0}}
-.fmcard .fmlb,.fmcard .fmpl{z-index:2}
-#fm{position:fixed;inset:0;z-index:60;display:none;background:#f7f1e4;color:#1d2a21;font-family:var(--sans)}
+.fmk{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;border:0;border-radius:4px;padding:8px 14px 8px 8px;background:#1d2a21;color:#fdfbf4;text-align:left;cursor:pointer;box-shadow:0 1px 1px rgb(0 0 0/.08),0 5px 14px rgb(30 25 10/.14)}
+.fmk .fmpi{flex:none;width:58px;height:72px;overflow:hidden;background:#2a2622}
+.fmk .fmtx{flex:1;min-width:0}.fmk b{display:block;font:700 18px/1.2 var(--serif)}
+.fmk .fmpl{flex:none;background:#d6432f}
+#fm .fmnx{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);min-height:48px;max-width:88%;border:2px solid #1d2a21;border-radius:24px;background:#fffdf4;color:#1d2a21;font:600 16px/1.25 var(--sans);padding:6px 20px;cursor:pointer}
+#fm .fmnx[hidden]{display:none}
+#fm{position:fixed;inset:0;z-index:60;display:none;background:#16211a;color:#1d2a21;font-family:var(--sans)}
 #fm.on{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:max(6px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom))}
 #fm .fmst{position:relative;height:100%;aspect-ratio:9/16;max-width:100vw;max-height:177.78vw;overflow:hidden;contain:strict;-webkit-tap-highlight-color:transparent}
-#fm video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#f7f1e4}
+#fm video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#16211a}
 #fm .fmbig{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:3px solid #1d2a21;background:#fffdf4;display:grid;place-items:center;cursor:pointer;padding:0}
 #fm .fmbig::after{content:"";border-left:28px solid #1d2a21;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
 #fm.pl .fmbig,#fm.wt .fmbig{display:none}
@@ -658,7 +677,8 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm.wt .fmwt{display:block}
 #fm .fmui{display:grid;justify-items:center;gap:2px;width:min(100%,520px);padding:4px 16px 0}
 #fm .fmbar{width:100%;height:30px;margin:0;accent-color:#d6544a;cursor:pointer;touch-action:none}
-#fm .fmui a{color:#5d6757;font-size:13px;line-height:1.4;text-align:center;text-decoration:none}
+#fm .fmsh2{min-height:44px;border:2px solid #c3ccbd;border-radius:22px;background:none;color:#fdfbf4;font:600 15px var(--sans);padding:0 18px;cursor:pointer}
+#fm .fmui a{color:#c3ccbd;font-size:13px;line-height:1.4;text-align:center;text-decoration:none}
 /* songs to choose between, on previews while a film's song is still open */
 #fm .fmtr{display:none;width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;overscroll-behavior-x:contain}
 #fm.try .fmtr{display:flex}
@@ -674,13 +694,12 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 @media (min-width:900px) and (min-aspect-ratio:5/4){
 #fm.on{grid-template:minmax(0,1fr)/minmax(0,1fr) auto minmax(0,1fr);padding:8px 0}
 #fm .fmst{grid-column:2;border-radius:14px;box-shadow:0 10px 50px rgb(30 25 10/.3)}
-#fm .fmui{grid-column:3;align-self:end;justify-self:start;width:min(100% - 36px,330px);margin:0 18px 10px;padding:8px 14px 10px;background:rgb(255 253 244/.92);border-radius:18px}
+#fm .fmui{grid-column:3;align-self:end;justify-self:start;width:min(100% - 36px,330px);margin:0 18px 10px;padding:8px 14px 10px;background:rgb(22 33 26/.78);border-radius:18px}
 #fm .fmso{justify-content:flex-start!important}
-#fm .fmgl{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(46px);opacity:.8;pointer-events:none}
+#fm .fmgl{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(46px);opacity:.45;pointer-events:none}
 #fm .fmst,#fm .fmui{z-index:1}
 #fm.fs .fmfs{display:block;position:absolute;top:18px;left:18px;z-index:8;min-height:44px;border-radius:22px;border:2px solid #1d2a21;background:#fffdf4;color:#1d2a21;font:600 15px var(--sans);padding:0 14px;cursor:pointer;transition:opacity .4s}
 }
-@media (prefers-reduced-motion:reduce){.fmbd{animation:none!important}.fmbd.b1{opacity:1}}
 </style>
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and')</script>
 </head>
@@ -732,6 +751,7 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 
 
   <section class="band pics" id="photos"><div class="wrap">
+    <ul class="fmsh" id="films" hidden></ul>
     <ol class="tl" id="story"></ol>
   </div></section>
   <section class="band" id="coming"><div class="wrap">
@@ -771,10 +791,15 @@ const PK=(()=>{const CN='mt-photos-1',mem=new Map();let cp=null;try{if(window.ca
   // A download that stalls (no bytes for 20 s, common on bad signal) is given up so the photo can be tried again (Matt 16 Dec).
   // The clock restarts with every piece that arrives, so a slow but moving download is never cut off.
   const STALL=(window.PK_STALL||20000);
-  async function slice(L,type){if(typeof L==='string'){const ac=window.AbortController?new AbortController():null;let t=0;const kick=()=>{clearTimeout(t);if(ac)t=setTimeout(()=>ac.abort(),STALL)};kick();
+  // While a country film is open the photos wait: those on their way are dropped and asked for again when it closes, so a
+  // weak signal is all the film's.
+  let held=null,free=null;const inFlight=new Set();
+  function hold(on){if(on&&!held){held=new Promise(r=>{free=r});inFlight.forEach(ac=>ac.abort())}else if(!on&&held){held=null;free()}}
+  async function slice(L,type){for(;;){while(held)await held;try{return await take(L,type)}catch(e){if(!held)throw e}}}
+  async function take(L,type){if(typeof L==='string'){const ac=window.AbortController?new AbortController():null;let t=0;const kick=()=>{clearTimeout(t);if(ac)t=setTimeout(()=>ac.abort(),STALL)};kick();if(ac)inFlight.add(ac);
       try{const r=await fetch('/_blob/'+L,ac?{signal:ac.signal}:{});if(!r.ok)throw 0;kick();
         if(!r.body||!r.body.getReader)return new Blob([await r.arrayBuffer()],{type});
-        const rd=r.body.getReader(),parts=[];for(;;){const c=await rd.read();if(c.done)break;parts.push(c.value);kick()}return new Blob(parts,{type})}finally{clearTimeout(t)}}
+        const rd=r.body.getReader(),parts=[];for(;;){const c=await rd.read();if(c.done)break;parts.push(c.value);kick()}return new Blob(parts,{type})}finally{clearTimeout(t);inFlight.delete(ac)}}
     const r=await fetch('packs/'+L[0],{headers:{Range:'bytes='+L[1]+'-'+(L[1]+L[2]-1)}});if(!r.ok)throw 0;
     let b=await r.arrayBuffer();if(r.status===200)b=b.slice(L[1],L[1]+L[2]);if(b.byteLength!==L[2])throw 0;return new Blob([b],{type})}
   function load(id,L,type,v){if(mem.has(id))return mem.get(id);
@@ -810,7 +835,7 @@ const PK=(()=>{const CN='mt-photos-1',mem=new Map();let cp=null;try{if(window.ca
   function gc(){if(!cp)return;const keep=new Set(['/pk/geo.json?'+(D.geov||'')]);N.forEach(n=>(n.photos||[]).forEach(p=>{if(p.v)['720.webp','1080.webp','1080.avif','mp4'].forEach(z=>keep.add('/pk/'+p.file.replace(/\.jpg$/,'')+'.'+z+'?'+p.v))}));
     cp.then(async c=>{if(!c)return;for(const r of await c.keys()){const u=new URL(r.url);if(!keep.has(u.pathname+u.search))c.delete(r)}}).catch(()=>{})}
   setTimeout(()=>(window.requestIdleCallback||setTimeout)(gc),8000);
-  return {get,vid,live,lfit,fill,watch,feed,big}})();
+  return {get,vid,live,lfit,fill,watch,feed,big,hold}})();
 
 // ---------- languages (Matt, 6 Dec: Tina's family read Vietnamese). Translations are stored in i18n.json and baked in by build.py. ----------
 const LANGS=D.langs||['en'];let LG='en';
@@ -1520,47 +1545,81 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
 // ---------- country films (docs/films.md) ----------
 (()=>{const F=D.films||{};if(!Object.keys(F).length)return;
   const PH={};N.forEach(n=>(n.photos||[]).forEach(p=>{PH[p.file.replace(/\.jpg$/,'')]=p}));
-  const mins=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  const BORDER=(()=>{const w=(s)=>{let r=s*9301+49297,q=()=>((r=(r*9301+49297)%233280)/233280-.5),X=()=>q()*1.1,Y=()=>q()*.6;const P=[],a=1.6,b=.9;
-      // a hand-drawn line in the paper margin round the photos (the photos sit inside it, never under it)
-      for(let i=0;i<=10;i++)P.push([a+i*(100-2*a)/10+X(),b+Y()]);for(let i=1;i<=18;i++)P.push([100-a+X(),b+i*(100-2*b)/18+Y()]);
-      for(let i=1;i<=10;i++)P.push([100-a-i*(100-2*a)/10+X(),100-b+Y()]);for(let i=1;i<18;i++)P.push([a+X(),100-b-i*(100-2*b)/18+Y()]);
-      return 'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'};
-    return [1,2,3].map(i=>'<svg class="fmbd b'+i+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+w(i*7)+'" vector-effect="non-scaling-stroke"/></svg>').join('')})();
-  // ---- the card at the end of each country in the timeline ----
+  const CC=Object.keys(F).sort((a,b)=>order.indexOf(a)-order.indexOf(b));  // in the order we went
+  const pic=f=>'<img alt="" data-k="'+esc(f.card[0])+'">';
+  const load=(el,w)=>{const io=new IntersectionObserver(es=>{if(!es[es.length-1].isIntersecting)return;io.disconnect();el.querySelectorAll('img[data-k]').forEach(i=>{const p=PH[i.dataset.k];if(p)PK.get(i.dataset.k,p.v,w).then(u=>{if(u)i.src=u})})},{rootMargin:'300px'});io.observe(el)};
+  // ---- one line of circles above the photos: every country's film, newest first. What doesn't fit is behind "+n" ----
+  const row=$('films'),seen=new Set((()=>{try{return JSON.parse(localStorage.getItem('films-seen'))||[]}catch(e){return []}})());
+  row.setAttribute('aria-label',U('Our films'));row.hidden=false;
+  const spot=(cls,html,tap)=>{const li=document.createElement('li');li.innerHTML='<button type="button" class="fmp '+cls+'">'+html+'</button>';li.firstChild.addEventListener('click',tap);row.appendChild(li);return li};
+  const spots=[...CC].reverse().map(cc=>{const c=C[cc]||[cc],li=spot(seen.has(F[cc].out?.en?.big)?'':'new','<i><span>'+pic(F[cc])+'</span></i>'+esc(TX(c[0])),()=>open(cc));
+    li.firstChild.dataset.cc=cc;li.firstChild.setAttribute('aria-label',U('Our {c} film',{c:TX(c[0])}));load(li,320);return li});
+  let all=false;const more=spot('fmmo','',()=>{all=!all;fit()}),mb=more.firstChild;
+  const fit=()=>{const n=getComputedStyle(row).gridTemplateColumns.split(' ').length,over=spots.length>n,show=over&&!all?n-1:spots.length;
+    spots.forEach((li,i)=>{li.hidden=i>=show});more.hidden=!over;document.querySelector('#photos .dd[data-k="camera"]')?.toggleAttribute('hidden',spots.length>=n);mb.setAttribute('aria-expanded',String(all));
+    mb.innerHTML='<i>'+(all?'−':'+'+(spots.length-show))+'</i>'+esc(U(all?'Fewer':'More'))};
+  addEventListener('resize',fit);fit();
+  // a film's ring is coloured until it has been opened on this phone
+  const saw=cc=>{seen.add(F[cc].out?.en?.big);row.querySelector('[data-cc="'+cc+'"]').classList.remove('new');if(hero&&cc===CC[CC.length-1])hero.gone();try{localStorage.setItem('films-seen',JSON.stringify([...seen]))}catch(e){}};
+  // ---- the newest film opens the page as a big card with a silent trailer, until it is watched or closed, or has been
+  // there on three different days; then only its circle stays. A preview always shows it ----
+  let hero=null;
+  (()=>{const cc=CC[CC.length-1],f=F[cc],c=C[cc]||[cc,''],id=f.out?.en?.big,K='film-card';let m={};
+    try{m=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+    if(m.id!==id)m={id,days:[]};
+    const day=new Date().toDateString(),keep=()=>{try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}};
+    if(!/\.pages\.dev$/.test(location.hostname)&&(m.done||seen.has(id)||(m.days.length>2&&!m.days.includes(day))))return;
+    if(!m.days.includes(day)){m.days.push(day);keep()}
+    const el=document.createElement('div');el.className='fmhi';
+    el.innerHTML='<button type="button" class="fmgo" aria-label="'+esc(U('Our {c} film',{c:TX(c[0])}))+'"><span class="fmmv">'+pic(f)+'</span><span class="fmsay"><b>'+esc(U('That was {c}',{c:TX(c[0])}))+'</b><small>'+esc(U('{a} down, {b} to go',{a:CC.length,b:order.length-CC.length}))+'</small><span class="fmbt">'+esc(U('Watch the film'))+'</span></span></button>'+
+      '<span class="fmin" aria-hidden="true"><span>'+esc(c[1]||'')+'</span><b>'+esc(TX(c[0]))+'</b><small>'+esc(U('{n} days',{n:f.days}))+'</small></span><button type="button" class="fmno" aria-label="'+esc(U('Close'))+'">✕</button>';
+    $('potd').before(el);load(el,720);
+    let io=null;hero={hush(){io?.disconnect();const v=el.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}},gone(){m.done=1;keep();hero.hush();el.remove();hero=null}};
+    el.querySelector('.fmgo').addEventListener('click',()=>open(cc));el.querySelector('.fmno').addEventListener('click',()=>hero.gone());
+    // the trailer waits until the page itself has loaded, and only runs while it can be seen
+    if(!f.out?.trailer||reduce||navigator.connection?.saveData)return;
+    const run=()=>{if(!hero||$('fm')?.classList.contains('on'))return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+      v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src='/_blob/'+encodeURIComponent(f.out.trailer);el.querySelector('.fmmv').appendChild(v);
+      io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)v.play().catch(()=>{});else v.pause()},{threshold:.2});io.observe(el)};
+    document.readyState==='complete'?run():addEventListener('load',run,{once:true})})();
+  // ---- a link at the end of each country in the timeline ----
   const story=$('story');
-  Object.entries(F).forEach(([cc,f])=>{const li=[...story.children].find(l=>{const n=N.find(x=>'s-'+x.id===l.id);return n&&n.cc===cc});if(!li)return;
+  CC.forEach(cc=>{const f=F[cc],li=[...story.children].find(l=>{const n=N.find(x=>'s-'+x.id===l.id);return n&&n.cc===cc});if(!li)return;
     const el=document.createElement('li'),c=C[cc]||[cc,'',''];el.className='fmc';el.style.setProperty('--c',c[2]||'');
-    el.innerHTML='<button type="button" class="fmcard" data-cc="'+esc(cc)+'"><span class="fmcol">'+f.card.map(k=>'<img alt="" data-k="'+esc(k)+'">').join('')+'</span>'+BORDER+'<span class="fmlb"><b>'+esc(U('Our {c} film',{c:TX(c[0])}))+' '+esc(c[1]||'')+'</b><span>'+esc(U('{n} days · {m} with music',{n:f.days,m:mins(f.out.en.s)}))+'</span></span><span class="fmpl" aria-hidden="true"></span></button>';
-    story.insertBefore(el,li);
-    const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();el.querySelectorAll('img[data-k]').forEach(i=>{const p=PH[i.dataset.k];if(p)PK.get(i.dataset.k,p.v,720).then(u=>{if(u)i.src=u})})},{rootMargin:'300px'});io.observe(el);
-    new IntersectionObserver(es=>el.classList.toggle('on',es[es.length-1].isIntersecting)).observe(el);
-    el.querySelector('button').addEventListener('click',()=>open(cc))});
+    el.innerHTML='<button type="button" class="fmk" data-cc="'+esc(cc)+'"><span class="fmpi">'+pic(f)+'</span><span class="fmtx"><b>'+esc(U('Our {c} film',{c:TX(c[0])}))+' '+esc(c[1]||'')+'</b></span><span class="fmpl" aria-hidden="true"></span></button>';
+    story.insertBefore(el,li);load(el,320);el.querySelector('button').addEventListener('click',()=>open(cc))});
   // ---- the player: one finished video per language, its song inside it, so an iPhone plays it like any other video ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
-  fm.innerHTML='<canvas class="fmgl" width="32" height="18" aria-hidden="true"></canvas><div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span></div></div>'+
-    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><div class="fmtr fmso"></div><div class="fmtr fmat"></div><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button><button type="button" class="fmfs">⛶ '+esc(U('Full screen'))+'</button>';
+  fm.innerHTML='<canvas class="fmgl" width="32" height="18" aria-hidden="true"></canvas><div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span></div><button type="button" class="fmnx" hidden></button></div>'+
+    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><div class="fmtr fmso"></div><div class="fmtr fmat"></div><button type="button" class="fmsh2">'+esc(U('Share'))+'</button><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button><button type="button" class="fmfs">⛶ '+esc(U('Full screen'))+'</button>';
   document.body.appendChild(fm);
   const q=x=>fm.querySelector(x),v=q('video'),bar=q('.fmbar'),wt=q('.fmwt span'),cls=(k,on)=>fm.classList.toggle(k,on);
-  let f=null,tr=0,part='start',small=false,want=false,drag=false,late=0,quiet=0,back=null;
-  const url=()=>'/_blob/'+encodeURIComponent(f.tries?f.tries[tr].out[part]:(f.out[LG]||f.out.en)[small?'small':'big']);
+  // three sizes of each film: laptops start with the big one, phones with the small; a slow download steps down
+  const SIZES=['big','small','lite'];let size=innerWidth<900?1:0,f=null,tr=0,part='start',want=false,drag=false,late=0,quiet=0,back=null;
+  const url=()=>'/_blob/'+encodeURIComponent(f.tries?f.tries[tr].out[part]:(f.out[LG]||f.out.en)[SIZES[size]]);
   const credit=()=>{const a=q('.fmui a'),g=f.tries?f.tries[tr]:f.song;a.href='https://'+encodeURI(g.link.replace(/^https?:\/\//,''));a.textContent='♪ '+g.name+' · '+g.by+' · '+g.licence};
   // previews can offer several songs: each is its own video, and a change carries on from the same moment
   const chips=(box,all,now,pick)=>{const sl=box.scrollLeft;box.replaceChildren(...all.map(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(k===now));
     b.addEventListener('click',()=>{const at=v.duration&&!v.ended?v.currentTime/v.duration:0;pick(k);tries();credit();v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at*v.duration},{once:true});go();waiting()});return b}));box.scrollLeft=sl};
-  const tries=()=>{cls('try',!!f.tries);if(!f.tries)return;small=true;const two=!!f.tries[tr].out.midway;if(!two)part='start';  // a short song has no midway
+  const tries=()=>{cls('try',!!f.tries);if(!f.tries)return;const two=!!f.tries[tr].out.midway;if(!two)part='start';  // a short song has no midway
     chips(q('.fmso'),f.tries.map((x,i)=>[i,x.name]),tr,k=>{tr=k});chips(q('.fmat'),two?[['start',U('From the start')],['midway',U('From midway')]]:[],part,k=>{part=k})};
-  const go=()=>{want=true;const r=v.play();if(r)r.catch(e=>{if(e.name==='NotAllowedError'){want=false;cls('wt',false)}})};
-  // on a slow signal the smaller file takes over from the same moment; it stays with it for the rest of this visit
-  function shrink(){clearTimeout(late);if(small||!f)return;const at=v.currentTime;small=true;v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});go()}
-  const waiting=()=>{if(!want)return;clearTimeout(late);late=setTimeout(()=>{if(!want)return;wt.textContent=U('Loading the film…');cls('wt',true);late=setTimeout(shrink,2500)},700)};
+  // at the end of a film, the next country's is one tap away
+  const nx=q('.fmnx'),after=()=>CC[CC.indexOf(Object.keys(F).find(k=>F[k]===f))+1];
+  nx.addEventListener('click',e=>{e.stopPropagation();const n=after();if(n)start(n)});
+  const go=()=>{want=true;nx.hidden=true;const r=v.play();if(r)r.catch(e=>{if(e.name==='NotAllowedError'){want=false;cls('wt',false)}})};
+  // on a slow signal the next smaller file takes over from the same moment; it stays with it for the rest of this visit
+  const last=()=>!!f.tries||size>=2;
+  function shrink(){clearTimeout(late);if(!f||last())return;const at=v.currentTime;size++;v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});go();waiting()}
+  const waiting=()=>{if(!want)return;clearTimeout(late);late=setTimeout(()=>{if(!want)return;wt.textContent=U('Loading the film…');cls('wt',true);late=setTimeout(shrink,size?4500:2500)},700)};
   const hush=()=>{cls('quiet',false);clearTimeout(quiet);quiet=setTimeout(()=>cls('quiet',true),2500)};
+  let cur='';v.addEventListener('playing',()=>{if(cur)saw(cur)});
   v.addEventListener('waiting',waiting);
   v.addEventListener('playing',()=>{clearTimeout(late);cls('wt',false);cls('pl',true);hush()});
   v.addEventListener('pause',()=>{if(!v.seeking){want=false;clearTimeout(late)}cls('pl',false)});
-  v.addEventListener('ended',()=>{want=false;cls('pl',false)});
+  v.addEventListener('ended',()=>{want=false;cls('pl',false);nx.hidden=!after()});
+  v.addEventListener('seeking',()=>{nx.hidden=true});
   v.addEventListener('timeupdate',()=>{if(!drag&&v.duration)bar.value=v.currentTime/v.duration*1000});
-  v.addEventListener('error',()=>{if(!f||!v.getAttribute('src'))return;if(!small)return shrink();want=false;clearTimeout(late);wt.textContent=U('The film did not load. Close it and try again.');cls('wt',true)});
+  v.addEventListener('error',()=>{if(!f||!v.getAttribute('src'))return;if(!last())return shrink();want=false;clearTimeout(late);wt.textContent=U('The film did not load. Close it and try again.');cls('wt',true)});
   // laptops: each new picture melts into the last on a tiny canvas that CSS blurs across the space beside the film
   const wide=matchMedia('(min-width:900px) and (min-aspect-ratio:5/4)'),gl=q('.fmgl').getContext('2d');let glow=0;
   const shine=(a=.12)=>{if(!wide.matches||v.readyState<2)return;gl.globalAlpha=a;gl.drawImage(v,0,v.videoHeight*.2,v.videoWidth,v.videoHeight*.6,0,0,32,18)};
@@ -1573,20 +1632,27 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   bar.addEventListener('input',()=>{drag=true;if(v.duration)v.currentTime=bar.value/1000*v.duration});
   bar.addEventListener('change',()=>{drag=false});
   q('.fmst').addEventListener('click',()=>{if(v.paused){go();waiting()}else v.pause()});
-  function open(cc){f=F[cc];back=document.activeElement;small=small||!!(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')));
+  function open(cc,wait){back=document.activeElement;hero?.hush();if(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))size=2;
+    PK.hold(true);document.querySelectorAll('#story video').forEach(x=>x.pause());
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}  // iPhone: heard with the silent switch on, like any video
-    tr=0;part='start';tries();credit();
-    cls('on',true);cls('pl',false);cls('wt',false);bar.value=0;document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
+    cls('on',true);cls('pl',false);cls('wt',false);document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
     // played from the tap that opened it, so an iPhone lets the sound through
-    v.src=url();go();waiting();q('.fmx').focus({preventScroll:true})}
-  function close(fromPop){if(!fm.classList.contains('on'))return;want=false;clearTimeout(late);clearTimeout(quiet);f=null;v.pause();v.removeAttribute('src');v.load();gl.clearRect(0,0,32,18);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-    ['on','pl','wt','quiet'].forEach(k=>cls(k,false));document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true});if(!fromPop)try{history.back()}catch(e){}}
+    start(cc,wait);q('.fmx').focus({preventScroll:true})}
+  function start(cc,wait){f=F[cc];cur=cc;const n=after();tr=0;part='start';tries();credit();bar.value=0;nx.textContent=n?U('Next film: {c}',{c:TX((C[n]||[n])[0])})+' ▶':'';v.src=url();if(wait){v.poster=f.out.share?'/_blob/'+encodeURIComponent(f.out.share):'';return}v.removeAttribute('poster');go();waiting()}
+  function close(fromPop){if(!fm.classList.contains('on'))return;want=false;clearTimeout(late);clearTimeout(quiet);f=null;nx.hidden=true;PK.hold(false);v.pause();v.removeAttribute('src');v.load();gl.clearRect(0,0,32,18);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    ['on','pl','wt','quiet'].forEach(k=>cls(k,false));document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true});posts.forEach(x=>{if(x._vis)playIn(x)});if(!fromPop)try{history.back()}catch(e){}}
   q('.fmx').addEventListener('click',()=>close());
   addEventListener('popstate',()=>close(true));
   addEventListener('keydown',e=>{if(!fm.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key===' '&&e.target!==bar&&!e.target.closest('button')){e.preventDefault();q('.fmst').click()}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause()});
   fm.addEventListener('pointermove',()=>{if(fm.classList.contains('pl'))hush()});
-  window.__film={open,close,state:()=>({t:v.currentTime,playing:!v.paused,small,src:v.getAttribute('src')||''})};
+  // every film has its own address (/vietnam, made by build-site) to send to people: it opens the page here, at the film
+  const sh=q('.fmsh2');sh.addEventListener('click',async()=>{const u=location.origin+'/'+f.path,c=C[cur]||[cur];
+    if(navigator.share){try{await navigator.share({title:U('Our {c} film',{c:TX(c[0])}),url:u})}catch(e){}return}
+    try{await navigator.clipboard.writeText(u);sh.textContent=U('Link copied')}catch(e){sh.textContent=u}setTimeout(()=>{sh.textContent=U('Share')},4000)});
+  const to=CC.find(k=>F[k].path===new URLSearchParams(location.search).get('film'));
+  if(to){try{history.replaceState(history.state,'','/')}catch(e){}open(to,true)}
+  window.__film={open,close,state:()=>({t:v.currentTime,playing:!v.paused,small:size>0,size:SIZES[size],src:v.getAttribute('src')||''})};
 })();
 }
 

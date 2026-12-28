@@ -14,7 +14,7 @@ infra/.terraform/
 .ruff_cache/
 .pytest_cache/
 .cache/
-site/index.html
+/site/*.html
 site/geo.json
 site/v.json
 film-out/

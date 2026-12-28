@@ -1,16 +1,25 @@
 # Country films
 
-When we leave a country, its film goes in the timeline, on a card right above that country's newest stop. One tap plays
-it full screen with sound. It is a finished video, about two and a half minutes long, one per language, so an iPhone plays it like
+Every country's film is a small circle in one slim line at the top of the photos, newest first, so the day's photos stay in
+charge. The line never grows: what doesn't fit is behind a "+n" circle that opens them all. A film's ring is coloured until it
+has been opened on that phone. A link also stays in the timeline, right above that country's newest stop, and sinks with it
+like any other post.
+
+The newest film also opens the page as a big card with a short silent trailer and that country's stamp, until it has been
+watched or closed, or has been there on three different days. Previews always show it. Each film has its own link to send
+(`/vietnam`, written by `build-site`): a chat shows its name and picture, and it opens the page with the film ready to play.
+The player's Share button sends that link. One tap plays the film
+full screen with sound, and at its end the next country's film is one tap away. It is a finished video, about three minutes long, one per language, so an iPhone plays it like
 any other video: the song is inside it, nothing has to be assembled on the phone, and the silent switch doesn't mute it.
 
 | Piece | Where |
 |---|---|
-| The story | `familymap/films.json`, one per country: `card` (three photos), `days`, `song`, `towns`, `scenes`, and `out` (the finished films' R2 ids, written by `--upload`) |
-| The way we went | `familymap/film-ways.json`: the real roads, railways and flights of each map scene, written by `--ways` |
+| The story | `familymap/films.json`, one per country: `card` (photo ids: the first is the film's picture), `days`, `song`, `towns`, `scenes`, `until` (when we crossed the border: later photos are not counted, and the film may show that same day), `trailer` (`[second, length, top]` for each of the card's moments, cut from the finished English film; `top` slides the square up or down), `share` (three seconds of the trailer for the link's picture), and `out` (the finished files' R2 ids, written by `--upload`) |
+| The way we went | `familymap/film-ways.json`: the real roads, railways, rivers, cable cars and flights of each map scene, written by `--ways` |
+| Close-up shapes | `familymap/film-shapes.json`: islands (`land`), stretches of `coast` and rivers (`water`) drawn in detail where the page's coastline is too coarse. Add a country's own from OpenStreetMap (Nominatim gives an island's or river's outline) or Natural Earth |
 | The film maker | `src/family_site/film/` (`uv run --group film film …`; needs ffmpeg) |
-| Card and player | `familymap/template.html` (`country films`) |
-| Tests | `tests/test_film.py` (the stories), `tests/layout/country-film.test.cjs` (card and player) |
+| Circles, timeline link and player | `familymap/template.html` (`country films`) |
+| Tests | `tests/test_film.py` (the stories), `tests/layout/country-film.test.cjs` (circles and player) |
 
 ## When
 
@@ -32,7 +41,7 @@ publish this"). For every country:
 4. When he says go, it is merged through a pull request. That is the only way a film reaches the real page.
 
 Vietnam's film in `films.json` is the trial the look and the song were agreed on. When we have left, it is made again from the start:
-all the photos looked at afresh, with Christmas and Ben Tre in it, `days` to the day we left, and the numbers and facts
+all the photos looked at afresh, with Christmas Day and Ben Tre in it, `days` to the day we left, and the numbers and facts
 brought up to date.
 
 ## The look
@@ -43,9 +52,12 @@ scaled and cropped: never recoloured, never drawn on. Words sit on their own str
 
 The shape of every story:
 
-1. **Straight in**: a print or two and the way there. No scene-setting lines.
+1. **A cold open**: the best few seconds of the whole trip, before anything is explained. The film ends on the other half of it.
+   Then a print or two and the way there.
 2. **The map**: the flight or bus in, with the country's name.
 3. **The stops**, in the order we went. Real videos and Live Photos first (movement), stills between them.
+   Days out get their own close-up map (a loop, a moped day, a boat or cable car ride), just before their first picture.
+   When a friend joins us: one picture of us all and a page of prints, with a dry line each. Friends are never named.
 4. **Two running jokes**: eight prints landing on the beat (noodles, faces).
 5. **The quiet moment** where the song drops: one photo that says it all.
 6. **How we got around**: the whole country on one map, and everything we travelled by staying beside its line.
@@ -72,7 +84,8 @@ What to pick, the shape, the words and the song: the `country-film` skill. This 
    `family-map/film-songs/`, never in this repo, and `file` is just its name.
    `film --song URL` (or that name) prints its beat (`bp`, `b0`) and how loud every 8 beats are. `use` lists the parts to keep, in beats
    of the original, joined where the loudness either side is alike and always 8 beats apart. `slip` (seconds) lines a
-   later part up when the band drifts from an even beat.
+   later part up when the band drifts from an even beat. The first part may start part-way in (`[[32, 348]]`), to put
+   the song's quiet stretch under the quiet scenes.
 3. **Write the story** in `films.json`; copy Vietnam's and change it. Words: short, only what we did, warm or funny,
    English and Vietnamese. The scenes' `beats` must add up to the beats in `use`; put the biggest moments where the song
    rises, and the quiet moment where it drops. `landed` is the first day in the country: days and nights count from it.
@@ -93,21 +106,38 @@ Each has `beats` (its length) and can have `say` (a paper label: `en`, `vi`), wi
 |---|---|
 | Shot | `k` photo id. Still: `at` [across, down] the point to keep in view, `to` where the camera ends, `zoom` [start, end]. Moving: `play` the second to start at (plays its video or Live Photo clip, silent), `speed`; `back` (seconds of the clip, 0.6 to 1.5) plays that much forwards and backwards, over and over, like a boomerang |
 | Prints | `prints`: 1, 2, 3, 4, 6 or 8 photo ids or `{k, at, zoom}`; `first` and `every` in beats; `title` |
+| Flick | `flick`: photos (`{k, at, zoom}`) that land one after another in the same big place: a pile of prints, or with `round` (for bowls) each swapping for the next; `title`; `land` (the beat each lands on) or `every`; `size` [across, down], `y`; `count` numbers them; `after` is written where the number was, at `after_at` |
 | Words | `lines`: `{en, vi, beat, size}` |
-| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in, for a loop of small places), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat`. The last map takes `title`, `size`, `credits`, `credits_beat`, and `stay` keeps the bus on it |
+| Map | `map: 1`, `from`, `to`, `via` (towns on the way), `by` (a doodle's name, or one per leg), `through` ({leg number: [[lat, lon], …]} points on the way), `close` (a close-up: how far in; about 90 for a loop of small places, 300 for an island, 1,000 for a boat trip in a city; above 100 it uses the close-up shapes; `by` `boat` follows the river, `cablecar` goes straight), and a town marked `minor` is named only on close-ups; for the flight in, `far` (how close the map starts), `title`, `under`, `title_beat`. The last map takes `title`, `size`, `credits`, `credits_beat`, and `stay` keeps the bus on it |
 | Recap | `recap`: what we travelled by, each `{en, vi, icon, beat}` with `way` (a list of legs `[from, to, by]`, as in the map scenes; `{km}` in the words becomes their length) or `at` (a town), `off` [x, y] how far the doodle rests from its line, `stop` where along it (0 to 1); `towns` to mark; `title` |
 | Stats | `stats`: six `{en, vi, icon, n}`, with `n` one of `km`, `places`, `days`, `nights`, `photos`, `videos`; `title`, `first` and `every` in beats |
 | Facts | `facts`: four `{en, vi, more: {en, vi}, k, at, zoom}`: a few big words, a line under them and a photo; `title`, `first`, `every` |
 
-A scene dissolves in over 0.8 s, centred on its beat; maps open and close in a circle over 0.85 s.
+Any map can carry the town's name: `title` with `size`, `write` (seconds to write it) and `y`, and `under`, where `{day}` becomes
+the day of the stay of `date`. `facts` takes `big`: one at a time with the page
+to itself, `every` that many beats. The numbers in `stats` stay on the page as the next ones come (Matt, 25 Dec 2026); `land`
+lists the beat each lands on.
+
+How a scene comes in is `cut`: `slide` (the default: the next page slides over from the right and lands on the beat), `up` (from
+below), `melt` (a 0.8 s dissolve; for the quiet part) or `cut`. Maps open and close in a circle over 0.85 s, and one map after
+another carries straight on.
+
+**Scenes start on a bar or half-bar**: 4, 6, 8, 10 or 12 beats, with the 6s in pairs so the next scene is back on the first beat
+of a bar.
+
+**Every word is finished and stays long enough to read.** `Film.reads()` lists each piece of writing with the moment it is all
+there and the moment it goes; a scene type that writes something must say so in its own `reads`. If one is cut off or too quick,
+`film kh` stops before making anything and says which scene to lengthen, and `tests/test_film.py` fails. Afterwards look at
+them all in the finished film: `film kh --lang vi --stills words` saves a picture of each, just before it goes.
 
 ## Playing
 
 On a laptop the film takes the whole height, with the controls beside it and a soft glow of its own colours behind, and a button
 fills the screen. The film stays upright there too: nearly all our photos are upright, so a wide cut would lose most of each one.
 
-Each film comes in two sizes: 1080 x 1920 and 720 x 1280. The player starts with the big one and moves to the small one,
-at the same moment, if nothing plays for about three seconds. The controls sit under the film. Pausing, leaving the app
+Each film comes in three sizes: `big` 1080 x 1920, `small` 720 x 1280 and `lite` 540 x 960 (under 1 Mbit/s, for weak signal).
+Laptops start with the big one and phones with the small one; if nothing plays for a few seconds the player steps down a size, at
+the same moment. While a film is open the page's photo downloads wait (`PK.hold`), so a weak signal is all the film's. The controls sit under the film. Pausing, leaving the app
 and closing all stop it.
 
 ## Trying songs on a preview
