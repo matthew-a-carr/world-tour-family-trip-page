@@ -74,7 +74,7 @@ def test_songs_being_tried_are_free_to_use_and_stay_on_previews(cc):
         assert set(x["out"]) in ({"start"}, {"start", "midway"}) and all(
             re.fullmatch(r"[0-9a-f]{32}", k) for k in x["out"].values()
         )
-    countries, legs = {cc: {}}, {"x": {"cc": cc}}
+    countries, legs = {cc: ["Vietnam", ""]}, {"x": {"cc": cc}}
     stops = [{"leg": "x", "first": f["landed"], "last": f["landed"]}]
     shown = {**f, "tries": [{"name": "a song"}]}
     today = "2100-01-01"
@@ -145,9 +145,18 @@ def test_a_flick_shows_every_photo_and_then_its_last_words():
 @pytest.mark.parametrize("cc", FILMS)
 def test_the_finished_films_are_named(cc):
     out = FILMS[cc].get("out", {})
-    for lang in out:
+    for lang in {"en", "vi"} & set(out):
         assert all(re.fullmatch(r"[0-9a-f]{32}", out[lang][k]) for k in ("big", "small", "lite"))
         assert 30 <= out[lang]["s"] <= 240
+    if out:
+        assert all(re.fullmatch(r"[0-9a-f]{32}", out[k]) for k in ("trailer", "share"))
+
+
+def test_a_film_has_an_address_that_a_chat_can_show():
+    assert films.path(["Costa Rica", "🇨🇷"]) == "costa-rica"
+    page = films.share_page(["Vietnam", "🇻🇳"], {"path": "vietnam", "out": {"share": "a" * 32}})
+    assert f'og:image" content="{films.SITE}/_blob/{"a" * 32}"' in page
+    assert "Our Vietnam film 🇻🇳" in page and 'location.replace("/?film=vietnam")' in page
 
 
 def test_the_numbers_at_the_end_are_counted_from_the_page():
@@ -264,8 +273,8 @@ def film(last):
 )
 def test_a_film_shows_only_when_the_country_is_finished_and_all_in_it(last, today, shown):
     f = {"vn": film(last)}
-    assert ("vn" in films.on_page(f, STOPS, {"vn": 1}, LEGS, today, preview=False)) is shown
-    assert "vn" in films.on_page(f, STOPS, {"vn": 1}, LEGS, today, preview=True)
+    assert ("vn" in films.on_page(f, STOPS, {"vn": ["Vietnam", ""]}, LEGS, today, preview=False)) is shown
+    assert "vn" in films.on_page(f, STOPS, {"vn": ["Vietnam", ""]}, LEGS, today, preview=True)
 
 
 def test_a_film_is_due_the_day_after_we_leave_until_it_is_finished():
@@ -282,7 +291,7 @@ def test_the_trial_on_file_stays_off_the_real_page():
     vn = {"vn": FILMS["vn"]}
     stay = next(s for s in films.stays(route, legs) if s["cc"] == "vn")
     if vn["vn"]["days"][1] < stay["leave"]:
-        assert not films.on_page(vn, route, {"vn": 1}, legs, "2099-06-01", preview=False)
+        assert not films.on_page(vn, route, {"vn": ["Vietnam", ""]}, legs, "2099-06-01", preview=False)
 
 
 @pytest.mark.parametrize("lang", ["en", "vi"])

@@ -334,6 +334,40 @@ def smaller_copy(done: Path, name: str, size: str, crf: int, rate: str) -> Path:
     return path
 
 
+def trailer(cc: str) -> Path:
+    """The film's best moments, silent and square, for the big card a first visit to the page opens with.
+
+    It is cut from the middle of the picture, clear of the labels, so one file does for both languages.
+    """
+    path = OUT / f"{cc}-trailer.mp4"
+    cmd = ["ffmpeg", "-loglevel", "error", "-y"]
+    bits = json.loads(FILMS.read_text())[cc]["trailer"]
+    for start, secs, _ in bits:
+        cmd += ["-ss", str(start), "-t", str(secs), "-i", str(OUT / f"{cc}-en.mp4")]
+    cut = "".join(f"[{i}:v]crop=960:960:60:{top}[v{i}];" for i, (*_, top) in enumerate(bits))
+    join = "".join(f"[v{i}]" for i in range(len(bits)))
+    cmd += ["-filter_complex", f"{cut}{join}concat=n={len(bits)}:v=1:a=0,scale=720:720:flags=lanczos,fps=30"]
+    cmd += ["-an", "-c:v", "libx264", "-preset", "slow", "-crf", "29", "-maxrate", "1500k", "-bufsize", "3M"]
+    subprocess.run([*cmd, "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)], check=True)
+    return path
+
+
+def share_picture(cc: str) -> Path:
+    """What a chat shows beside the film's link: three of the trailer's moments and a play button, 1200 x 630."""
+    path = OUT / f"{cc}-share.jpg"
+    film = cv2.VideoCapture(str(OUT / f"{cc}-trailer.mp4"))
+    cols = []
+    for at in json.loads(FILMS.read_text())[cc]["share"]:
+        film.set(cv2.CAP_PROP_POS_MSEC, at * 1000)
+        cols.append(film.read()[1][45:675, 162:558])
+    gap = np.full((630, 6, 3), (33, 42, 29), np.uint8)
+    img = np.hstack([cols[0], gap, cols[1], gap, cols[2]])
+    cv2.circle(img, (600, 315), 84, (47, 67, 214), -1, cv2.LINE_AA)
+    cv2.fillPoly(img, [np.array([(574, 268), (574, 362), (654, 315)])], (255, 255, 255), cv2.LINE_AA)
+    cv2.imwrite(str(path), img, [cv2.IMWRITE_JPEG_QUALITY, 86])
+    return path
+
+
 def upload(cc: str, langs: list[str]) -> None:
     """Put the finished films in R2 under the hash of their bytes and note the ids in films.json."""
     films = json.loads(FILMS.read_text())
@@ -343,10 +377,16 @@ def upload(cc: str, langs: list[str]) -> None:
         for name, tail in (("big", ""), *((v[0], f"-{v[0]}") for v in SMALLER)):
             path = OUT / f"{cc}-{lang}{tail}.mp4"
             key = hashlib.sha256(path.read_bytes()).hexdigest()[:32]
-            r2.put(path, key, "video/mp4")
-            out.setdefault(lang, {})[name] = key
+            if out.setdefault(lang, {}).get(name) != key:  # already there: same bytes, same id
+                r2.put(path, key, "video/mp4")
+            out[lang][name] = key
             print(f"{path.name}: {path.stat().st_size / 1e6:.1f} MB -> {key}")
         out[lang]["s"] = round(f.length)
+    for name, path, kind in (("trailer", trailer(cc), "video/mp4"), ("share", share_picture(cc), "image/jpeg")):
+        key = hashlib.sha256(path.read_bytes()).hexdigest()[:32]
+        if out.get(name) != key:
+            r2.put(path, key, kind)
+        out[name] = key
     FILMS.write_text(json.dumps(films, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -362,6 +402,7 @@ def main() -> None:
     )
     ap.add_argument("--lang", choices=("en", "vi"), help="one language only")
     ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--trailer", action="store_true", help="cut the page's short silent trailer from the finished film")
     ap.add_argument(
         "--stills", help="seconds, comma separated, or `words`: every piece of writing, just before it goes"
     )
@@ -384,6 +425,8 @@ def main() -> None:
         f = Film(args.country, "en")
         return ways.find(f.story, f.towns)
     langs = [args.lang] if args.lang else ["en"] if args.draft else ["en", "vi"]
+    if args.trailer:
+        return print(trailer(args.country), share_picture(args.country))
     if args.upload:
         return upload(args.country, langs)
     if args.stills:

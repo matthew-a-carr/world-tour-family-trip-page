@@ -637,17 +637,38 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 @media (min-width:900px){.fmsh{grid-template-columns:repeat(auto-fill,76px);gap:14px}.fmp{font-size:13px}.fmp i{width:68px;height:68px}}
 .fmpl{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
 .fmpl::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+/* the big card for a country just finished, on somebody's first visits */
+.fmhi{flex:1 1 100%;position:relative;overflow:hidden;border-radius:6px;background:#1d2a21;color:#fdfbf4;box-shadow:0 2px 3px rgb(0 0 0/.12),0 14px 30px rgb(20 30 24/.28);transform:rotate(-.8deg)}
+.fmhi>button{border:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.fmhi .fmgo{display:block;width:100%;padding:0;background:none;-webkit-tap-highlight-color:transparent}
+.fmhi .fmmv{position:relative;display:block;aspect-ratio:1/.8;overflow:hidden}
+.fmhi .fmmv>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fmhi video{opacity:0;transition:opacity .5s}.fmhi video.on{opacity:1}
+.fmhi .fmsay{position:relative;display:block;margin-top:-96px;padding:58px 18px 18px;background:linear-gradient(rgb(29 42 33/0),rgb(29 42 33/.8) 60px,#1d2a21 95px)}
+.fmhi .fmsay b{display:block;font:700 clamp(24px,7.4vw,34px)/1.08 var(--serif);overflow-wrap:anywhere}
+.fmhi .fmsay small{display:block;font:500 16px/1.35 var(--sans);margin-top:6px;color:#dfe4d6}
+.fmhi .fmbt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:14px;border-radius:26px;background:#d6432f;color:#fff;font:700 18px/1.2 var(--sans);padding:6px 20px}
+.fmhi .fmbt::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.fmhi .fmin{position:absolute;left:14px;top:14px;width:108px;height:108px;box-sizing:border-box;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;color:#b3261e;background:#fdf8ec;border:3px solid #b3261e;box-shadow:inset 0 0 0 4px #fdf8ec,inset 0 0 0 5px #b3261e;--r:-13deg;transform:rotate(var(--r));animation:ink .6s cubic-bezier(.2,1.6,.4,1) .9s both;pointer-events:none}
+.fmhi .fmin span{font-size:24px;line-height:1.1}.fmhi .fmin b{font:700 15px/1.15 var(--serif);max-width:86px;overflow-wrap:anywhere}.fmhi .fmin small{font:600 12px/1.3 var(--sans)}
+.fmhi .fmno{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:rgb(29 42 33/.72);font:500 18px/1 var(--sans);text-align:center}
+.fmhi button:focus-visible{outline:3px solid #fdfbf4;outline-offset:-5px}
+@media (min-width:900px){.fmhi{order:3;transform:rotate(-.4deg)}
+.fmhi .fmgo{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:center}.fmhi .fmmv{aspect-ratio:1/.86}
+.fmhi .fmsay{margin:0;padding:24px 48px;background:none}.fmhi .fmsay b{font-size:52px}.fmhi .fmsay small{font-size:20px;margin-top:10px}
+.fmhi .fmbt{display:inline-flex;margin-top:26px;padding:6px 30px}.fmhi .fmin{width:132px;height:132px;left:20px;top:20px}.fmhi .fmin b{font-size:18px;max-width:106px}.fmhi .fmin span{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.fmhi .fmin{animation:none}}
 .tl>li.fmc{padding-bottom:30px}
-.fmk{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;border:0;border-radius:4px;padding:8px 14px 8px 8px;background:#fdfbf4;color:#2b2a26;text-align:left;cursor:pointer;box-shadow:0 1px 1px rgb(0 0 0/.08),0 5px 14px rgb(30 25 10/.14)}
+.fmk{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;border:0;border-radius:4px;padding:8px 14px 8px 8px;background:#1d2a21;color:#fdfbf4;text-align:left;cursor:pointer;box-shadow:0 1px 1px rgb(0 0 0/.08),0 5px 14px rgb(30 25 10/.14)}
 .fmk .fmpi{flex:none;width:58px;height:72px;overflow:hidden;background:#2a2622}
 .fmk .fmtx{flex:1;min-width:0}.fmk b{display:block;font:700 18px/1.2 var(--serif)}
-.fmk .fmpl{flex:none;background:#1d2a21}
+.fmk .fmpl{flex:none;background:#d6432f}
 #fm .fmnx{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);min-height:48px;max-width:88%;border:2px solid #1d2a21;border-radius:24px;background:#fffdf4;color:#1d2a21;font:600 16px/1.25 var(--sans);padding:6px 20px;cursor:pointer}
 #fm .fmnx[hidden]{display:none}
-#fm{position:fixed;inset:0;z-index:60;display:none;background:#f7f1e4;color:#1d2a21;font-family:var(--sans)}
+#fm{position:fixed;inset:0;z-index:60;display:none;background:#16211a;color:#1d2a21;font-family:var(--sans)}
 #fm.on{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:max(6px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom))}
 #fm .fmst{position:relative;height:100%;aspect-ratio:9/16;max-width:100vw;max-height:177.78vw;overflow:hidden;contain:strict;-webkit-tap-highlight-color:transparent}
-#fm video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#f7f1e4}
+#fm video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#16211a}
 #fm .fmbig{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:3px solid #1d2a21;background:#fffdf4;display:grid;place-items:center;cursor:pointer;padding:0}
 #fm .fmbig::after{content:"";border-left:28px solid #1d2a21;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
 #fm.pl .fmbig,#fm.wt .fmbig{display:none}
@@ -656,7 +677,8 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 #fm.wt .fmwt{display:block}
 #fm .fmui{display:grid;justify-items:center;gap:2px;width:min(100%,520px);padding:4px 16px 0}
 #fm .fmbar{width:100%;height:30px;margin:0;accent-color:#d6544a;cursor:pointer;touch-action:none}
-#fm .fmui a{color:#5d6757;font-size:13px;line-height:1.4;text-align:center;text-decoration:none}
+#fm .fmsh2{min-height:44px;border:2px solid #c3ccbd;border-radius:22px;background:none;color:#fdfbf4;font:600 15px var(--sans);padding:0 18px;cursor:pointer}
+#fm .fmui a{color:#c3ccbd;font-size:13px;line-height:1.4;text-align:center;text-decoration:none}
 /* songs to choose between, on previews while a film's song is still open */
 #fm .fmtr{display:none;width:100%;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;overscroll-behavior-x:contain}
 #fm.try .fmtr{display:flex}
@@ -672,9 +694,9 @@ body:has(.jump:hover,.jump:focus-within,.lang:hover,.lang:focus-within) .lang{op
 @media (min-width:900px) and (min-aspect-ratio:5/4){
 #fm.on{grid-template:minmax(0,1fr)/minmax(0,1fr) auto minmax(0,1fr);padding:8px 0}
 #fm .fmst{grid-column:2;border-radius:14px;box-shadow:0 10px 50px rgb(30 25 10/.3)}
-#fm .fmui{grid-column:3;align-self:end;justify-self:start;width:min(100% - 36px,330px);margin:0 18px 10px;padding:8px 14px 10px;background:rgb(255 253 244/.92);border-radius:18px}
+#fm .fmui{grid-column:3;align-self:end;justify-self:start;width:min(100% - 36px,330px);margin:0 18px 10px;padding:8px 14px 10px;background:rgb(22 33 26/.78);border-radius:18px}
 #fm .fmso{justify-content:flex-start!important}
-#fm .fmgl{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(46px);opacity:.8;pointer-events:none}
+#fm .fmgl{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(46px);opacity:.45;pointer-events:none}
 #fm .fmst,#fm .fmui{z-index:1}
 #fm.fs .fmfs{display:block;position:absolute;top:18px;left:18px;z-index:8;min-height:44px;border-radius:22px;border:2px solid #1d2a21;background:#fffdf4;color:#1d2a21;font:600 15px var(--sans);padding:0 14px;cursor:pointer;transition:opacity .4s}
 }
@@ -1538,7 +1560,28 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     mb.innerHTML='<i>'+(all?'−':'+'+(spots.length-show))+'</i>'+esc(U(all?'Fewer':'More'))};
   addEventListener('resize',fit);fit();
   // a film's ring is coloured until it has been opened on this phone
-  const saw=cc=>{seen.add(F[cc].out?.en?.big);row.querySelector('[data-cc="'+cc+'"]').classList.remove('new');try{localStorage.setItem('films-seen',JSON.stringify([...seen]))}catch(e){}};
+  const saw=cc=>{seen.add(F[cc].out?.en?.big);row.querySelector('[data-cc="'+cc+'"]').classList.remove('new');if(hero&&cc===CC[CC.length-1])hero.gone();try{localStorage.setItem('films-seen',JSON.stringify([...seen]))}catch(e){}};
+  // ---- the newest film opens the page as a big card with a silent trailer, until it is watched or closed, or has been
+  // there on three different days; then only its circle stays. A preview always shows it ----
+  let hero=null;
+  (()=>{const cc=CC[CC.length-1],f=F[cc],c=C[cc]||[cc,''],id=f.out?.en?.big,K='film-card';let m={};
+    try{m=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+    if(m.id!==id)m={id,days:[]};
+    const day=new Date().toDateString(),keep=()=>{try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}};
+    if(!/\.pages\.dev$/.test(location.hostname)&&(m.done||seen.has(id)||(m.days.length>2&&!m.days.includes(day))))return;
+    if(!m.days.includes(day)){m.days.push(day);keep()}
+    const el=document.createElement('div');el.className='fmhi';
+    el.innerHTML='<button type="button" class="fmgo" aria-label="'+esc(U('Our {c} film',{c:TX(c[0])}))+'"><span class="fmmv">'+pic(f)+'</span><span class="fmsay"><b>'+esc(U('That was {c}',{c:TX(c[0])}))+'</b><small>'+esc(U('{a} down, {b} to go',{a:CC.length,b:order.length-CC.length}))+'</small><span class="fmbt">'+esc(U('Watch the film'))+'</span></span></button>'+
+      '<span class="fmin" aria-hidden="true"><span>'+esc(c[1]||'')+'</span><b>'+esc(TX(c[0]))+'</b><small>'+esc(U('{n} days',{n:f.days}))+'</small></span><button type="button" class="fmno" aria-label="'+esc(U('Close'))+'">✕</button>';
+    $('potd').before(el);load(el,720);
+    let io=null;hero={gone(){m.done=1;keep();io?.disconnect();const v=el.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}el.remove();hero=null}};
+    el.querySelector('.fmgo').addEventListener('click',()=>open(cc));el.querySelector('.fmno').addEventListener('click',()=>hero.gone());
+    // the trailer waits until the page itself has loaded, and only runs while it can be seen
+    if(!f.out?.trailer||reduce||navigator.connection?.saveData)return;
+    const run=()=>{if(!hero)return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+      v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src='/_blob/'+f.out.trailer;el.querySelector('.fmmv').appendChild(v);
+      io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)v.play().catch(()=>{});else v.pause()},{threshold:.2});io.observe(el)};
+    document.readyState==='complete'?run():addEventListener('load',run,{once:true})})();
   // ---- a link at the end of each country in the timeline ----
   const story=$('story');
   CC.forEach(cc=>{const f=F[cc],li=[...story.children].find(l=>{const n=N.find(x=>'s-'+x.id===l.id);return n&&n.cc===cc});if(!li)return;
@@ -1548,7 +1591,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   // ---- the player: one finished video per language, its song inside it, so an iPhone plays it like any other video ----
   const fm=document.createElement('div');fm.id='fm';fm.setAttribute('role','dialog');fm.setAttribute('aria-modal','true');fm.setAttribute('aria-label',U('Film'));
   fm.innerHTML='<canvas class="fmgl" width="32" height="18" aria-hidden="true"></canvas><div class="fmst"><video playsinline webkit-playsinline preload="none"></video><button type="button" class="fmbig" aria-label="'+esc(U('Play'))+'"></button><div class="fmwt" role="status"><span></span></div><button type="button" class="fmnx" hidden></button></div>'+
-    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><div class="fmtr fmso"></div><div class="fmtr fmat"></div><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button><button type="button" class="fmfs">⛶ '+esc(U('Full screen'))+'</button>';
+    '<div class="fmui"><input type="range" class="fmbar" min="0" max="1000" value="0" step="1" aria-label="'+esc(U('Where in the film'))+'"><div class="fmtr fmso"></div><div class="fmtr fmat"></div><button type="button" class="fmsh2">'+esc(U('Share'))+'</button><a target="_blank" rel="noopener"></a></div><button type="button" class="fmx">✕ '+esc(U('Close'))+'</button><button type="button" class="fmfs">⛶ '+esc(U('Full screen'))+'</button>';
   document.body.appendChild(fm);
   const q=x=>fm.querySelector(x),v=q('video'),bar=q('.fmbar'),wt=q('.fmwt span'),cls=(k,on)=>fm.classList.toggle(k,on);
   // three sizes of each film: laptops start with the big one, phones with the small; a slow download steps down
@@ -1569,6 +1612,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   function shrink(){clearTimeout(late);if(!f||last())return;const at=v.currentTime;size++;v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});go();waiting()}
   const waiting=()=>{if(!want)return;clearTimeout(late);late=setTimeout(()=>{if(!want)return;wt.textContent=U('Loading the film…');cls('wt',true);late=setTimeout(shrink,size?4500:2500)},700)};
   const hush=()=>{cls('quiet',false);clearTimeout(quiet);quiet=setTimeout(()=>cls('quiet',true),2500)};
+  let cur='';v.addEventListener('playing',()=>{if(cur)saw(cur)});
   v.addEventListener('waiting',waiting);
   v.addEventListener('playing',()=>{clearTimeout(late);cls('wt',false);cls('pl',true);hush()});
   v.addEventListener('pause',()=>{if(!v.seeking){want=false;clearTimeout(late)}cls('pl',false)});
@@ -1588,13 +1632,13 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   bar.addEventListener('input',()=>{drag=true;if(v.duration)v.currentTime=bar.value/1000*v.duration});
   bar.addEventListener('change',()=>{drag=false});
   q('.fmst').addEventListener('click',()=>{if(v.paused){go();waiting()}else v.pause()});
-  function open(cc){back=document.activeElement;if(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))size=2;
+  function open(cc,wait){back=document.activeElement;if(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))size=2;
     PK.hold(true);document.querySelectorAll('#story video').forEach(x=>x.pause());
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}  // iPhone: heard with the silent switch on, like any video
     cls('on',true);cls('pl',false);cls('wt',false);document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
     // played from the tap that opened it, so an iPhone lets the sound through
-    start(cc);q('.fmx').focus({preventScroll:true})}
-  function start(cc){f=F[cc];saw(cc);const n=after();tr=0;part='start';tries();credit();bar.value=0;nx.textContent=n?U('Next film: {c}',{c:TX((C[n]||[n])[0])})+' ▶':'';v.src=url();go();waiting()}
+    start(cc,wait);q('.fmx').focus({preventScroll:true})}
+  function start(cc,wait){f=F[cc];cur=cc;const n=after();tr=0;part='start';tries();credit();bar.value=0;nx.textContent=n?U('Next film: {c}',{c:TX((C[n]||[n])[0])})+' ▶':'';v.src=url();if(wait){v.poster=f.out.share?'/_blob/'+f.out.share:'';return}v.removeAttribute('poster');go();waiting()}
   function close(fromPop){if(!fm.classList.contains('on'))return;want=false;clearTimeout(late);clearTimeout(quiet);f=null;nx.hidden=true;PK.hold(false);v.pause();v.removeAttribute('src');v.load();gl.clearRect(0,0,32,18);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
     ['on','pl','wt','quiet'].forEach(k=>cls(k,false));document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true});posts.forEach(x=>{if(x._vis)playIn(x)});if(!fromPop)try{history.back()}catch(e){}}
   q('.fmx').addEventListener('click',()=>close());
@@ -1602,6 +1646,12 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   addEventListener('keydown',e=>{if(!fm.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key===' '&&e.target!==bar&&!e.target.closest('button')){e.preventDefault();q('.fmst').click()}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause()});
   fm.addEventListener('pointermove',()=>{if(fm.classList.contains('pl'))hush()});
+  // every film has its own address (/vietnam, made by build-site) to send to people: it opens the page here, at the film
+  const sh=q('.fmsh2');sh.addEventListener('click',async()=>{const u=location.origin+'/'+f.path,c=C[cur]||[cur];
+    if(navigator.share){try{await navigator.share({title:U('Our {c} film',{c:TX(c[0])}),url:u})}catch(e){}return}
+    try{await navigator.clipboard.writeText(u);sh.textContent=U('Link copied')}catch(e){sh.textContent=u}setTimeout(()=>{sh.textContent=U('Share')},4000)});
+  const to=CC.find(k=>F[k].path===new URLSearchParams(location.search).get('film'));
+  if(to){try{history.replaceState(history.state,'','/')}catch(e){}open(to,true)}
   window.__film={open,close,state:()=>({t:v.currentTime,playing:!v.paused,small:size>0,size:SIZES[size],src:v.getAttribute('src')||''})};
 })();
 }

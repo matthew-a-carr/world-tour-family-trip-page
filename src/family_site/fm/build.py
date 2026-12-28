@@ -522,6 +522,8 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(tpl.replace("/*DATA*/null", blob), encoding="utf-8")
+    for cc, film in data["films"].items():  # /vietnam and so on: the link to send
+        (out / f"{film['path']}.html").write_text(films.share_page(P["countries"][cc], film), encoding="utf-8")
     (out / "v.json").write_text(json.dumps({"v": data["ver"]}) + "\n", encoding="utf-8")
     shutil.copy2(DATA / "geo.json", out / "geo.json")
     print(

@@ -497,7 +497,7 @@
    "vi": "León, Granada và đảo núi lửa Ometepe."
   },
   "Link copied": {
-   "vi": "Đã sao chép liên kết"
+   "vi": "Đã chép đường dẫn"
   },
   "Live Photo: press and hold to play": {
    "vi": "Live Photo: chạm và giữ để phát"
@@ -829,6 +829,9 @@
   "See the story ↓": {
    "vi": "Xem câu chuyện ↓"
   },
+  "Share": {
+   "vi": "Chia sẻ"
+  },
   "Show me": {
    "vi": "Xem ngay"
   },
@@ -967,6 +970,9 @@
   "That didn’t work. Please try again later.": {
    "vi": "Chưa được. Bạn thử lại sau nhé."
   },
+  "That was {c}": {
+   "vi": "{c} là thế đó"
+  },
   "That’s the lot.": {
    "vi": "Hết rồi."
   },
@@ -1083,6 +1089,9 @@
   },
   "Vietnam's central coast: beaches, the Marble Mountains and Hoi An's lantern-lit old town next door.": {
    "vi": "Bờ biển miền Trung Việt Nam: bãi biển, Ngũ Hành Sơn và phố cổ Hội An lung linh đèn lồng ngay bên cạnh."
+  },
+  "Watch the film": {
+   "vi": "Xem phim"
   },
   "Waved at China from Lung Cu, then held on tight over Ma Pi Leng.": {
    "vi": "Vẫy tay chào Trung Quốc từ Lũng Cú, rồi bám chặt khi vượt đèo Mã Pí Lèng."
@@ -1303,6 +1312,9 @@
   "we’re here": {
    "vi": "đang ở đây"
   },
+  "{a} down, {b} to go": {
+   "vi": "Xong {a} nước, còn {b} nước nữa"
+  },
   "{a} of {b} countries stamped so far. Each one inks in the day we cross the border.": {
    "vi": "Đã đóng dấu {a}/{b} quốc gia. Mỗi con dấu hiện lên vào ngày chúng mình qua biên giới."
   },
@@ -1311,6 +1323,9 @@
   },
   "{lo}–{hi}°C today": {
    "vi": "{lo}–{hi}°C hôm nay"
+  },
+  "{n} days": {
+   "vi": "{n} ngày"
   },
   "{n} days until we fly": {
    "vi": "Còn {n} ngày nữa là bay"

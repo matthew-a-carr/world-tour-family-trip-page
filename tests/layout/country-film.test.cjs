@@ -17,12 +17,12 @@ const FILM = fs.readFileSync(F);
 const PIC = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
 // slow: ids whose film never arrives; broken: ids that fail
-async function page(b, s, w, h, { slow = () => false, broken = () => false, tries = null, before = null } = {}) {
+async function page(b, s, w, h, { slow = () => false, broken = () => false, tries = null, before = null, path: at = '' } = {}) {
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 800 });
   const p = await c.newPage(), errs = [], asked = [];
   p.on('pageerror', (e) => errs.push(e.message));
   if (before) await p.addInitScript(before);
-  await p.goto(`http://127.0.0.1:${s.address().port}/`);
+  await p.goto(`http://127.0.0.1:${s.address().port}/${at}`);
   const out = await p.evaluate(() => (typeof D !== 'undefined' && D.films && Object.values(D.films)[0] || {}).out);
   // a preview may offer songs to try: only the test of the picker has them
   await p.evaluate((t) => { if (typeof D !== 'undefined') Object.values(D.films || {}).forEach((f) => { delete f.tries; if (t) f.tries = t; }); }, tries);
@@ -108,6 +108,42 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     } finally { await b.close(); s.close(); }
   });
 }
+
+test('a first visit opens with a big card for the newest film; watched or closed, only the circle stays', async () => {
+  for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
+    await withPage(w, h, {}, async ({ p }) => {
+      const r = await p.evaluate(() => { const b = (q) => { const x = document.querySelector(q).getBoundingClientRect(); return { l: x.left, r: x.right, t: x.top, b: x.bottom }; }; return { hi: b('.fmhi'), bt: b('.fmbt'), sw: document.documentElement.scrollWidth }; });
+      assert.ok(r.hi.l >= 0 && r.hi.r <= w + 1 && r.sw <= w + 1, 'inside the screen');
+      if (h > 700) assert.ok(r.bt.b < h, `Watch the film shows without scrolling at ${w}px`);
+      if (w === 1280) await p.locator('.fmhi .fmno').click();
+      else { await p.locator('.fmhi .fmgo').click(); await plays(p); await p.locator('#fm .fmx').click(); }
+      assert.strictEqual(await p.locator('.fmhi').count(), 0, 'gone');
+      await p.reload();
+      assert.strictEqual(await p.locator('.fmhi').count(), 0, 'and still gone on the next visit');
+      assert.ok(await p.locator('#films .fmp').first().isVisible(), 'the circle stays');
+    });
+  }
+});
+
+test('the big card is there on three different days, then leaves by itself', () => withPage(390, 844, {}, async ({ p }) => {
+  const id = await p.evaluate(() => Object.values(D.films).pop().out.en.big);
+  const visit = async (days) => { await p.evaluate(([i, d]) => localStorage.setItem('film-card', JSON.stringify({ id: i, days: d })), [id, days]); await p.reload(); return p.locator('.fmhi').count(); };
+  assert.strictEqual(await visit(['a', 'b']), 1);
+  assert.strictEqual(await visit(['a', 'b', 'c']), 0);
+}));
+
+test('a film has a link to send: it opens at the film, waits for a tap, and closes on the page', () => withPage(390, 844, { path: '?film=vietnam' }, async ({ p }) => {
+  assert.ok(await p.locator('#fm .fmbig').isVisible(), 'Play is offered');
+  assert.strictEqual((await state(p)).playing, false);
+  assert.strictEqual(new URL(p.url()).search, '', 'the address is the page again, so a reload does not bring the film back');
+  await p.click('#fm .fmst');
+  await plays(p);
+  await p.evaluate(() => { Object.defineProperty(navigator, 'share', { value: (x) => { window.__shared = x; return Promise.resolve(); }, configurable: true }); });
+  await p.locator('#fm .fmsh2').click();
+  assert.match((await p.evaluate(() => window.__shared)).url, /\/vietnam$/);
+  await p.locator('#fm .fmx').click();
+  assert.strictEqual(await p.evaluate(() => document.getElementById('fm').classList.contains('on')), false);
+}));
 
 test('a laptop can fill the screen with the film', () => withPage(1280, 800, {}, async ({ p }) => {
   await tapCard(p);
