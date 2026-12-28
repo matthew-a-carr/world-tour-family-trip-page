@@ -17,3 +17,7 @@ updates:
     commit-message: { prefix: build, include: scope }
     groups:
       python: { patterns: ['*'] }
+    # uv-build has no version in uv.lock, and Dependabot drops the whole group when it wants to move it. Its range in
+    # pyproject.toml is changed by hand.
+    ignore:
+      - dependency-name: uv-build
