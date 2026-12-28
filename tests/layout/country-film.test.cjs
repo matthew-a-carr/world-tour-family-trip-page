@@ -213,6 +213,10 @@ test('the icons stay while a keyboard is on one of them', () => withPage(1280, 8
   await p.waitForTimeout(3500);
   assert.strictEqual(await faded(), false);
   assert.ok((await state(p)).playing);
+  await p.keyboard.press('Tab');
+  await p.keyboard.press('Tab');
+  assert.ok(await p.evaluate(() => !document.activeElement.closest('#fm')), 'the keyboard has left the player');
+  await p.waitForFunction(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0', null, { timeout: 6000 });
 }));
 
 test('a tap while the film loads stops it: the dots go and Play is back', () => withPage(390, 844, { slow: () => true }, async ({ p }) => {

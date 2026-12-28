@@ -1620,7 +1620,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   const last=()=>!!f.tries||size>=2;
   function shrink(){clearTimeout(late);if(!f||last())return;const at=v.currentTime;size++;v.src=url();if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});go();waiting()}
   const waiting=()=>{if(!want)return;clearTimeout(late);late=setTimeout(()=>{if(!want)return;wt.textContent=U('Loading the film…');cls('ld',true);cls('wt',true);late=setTimeout(shrink,size?4500:2500)},400)};
-  const hush=()=>{cls('quiet',false);clearTimeout(quiet);quiet=setTimeout(()=>cls('quiet',!fm.querySelector(':focus-visible')),2500)};fm.addEventListener('focusin',hush);
+  const hush=()=>{cls('quiet',false);clearTimeout(quiet);quiet=setTimeout(()=>cls('quiet',!fm.querySelector(':focus-visible')),2500)};['focusin','focusout'].forEach(e=>fm.addEventListener(e,hush));
   let cur='';v.addEventListener('playing',()=>{if(cur)saw(cur)});
   v.addEventListener('waiting',waiting);
   v.addEventListener('playing',()=>{clearTimeout(late);cls('wt',false);cls('ld',false);cls('pl',true);hush()});
