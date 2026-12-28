@@ -80,7 +80,10 @@ in `confirm_removals` (locally, set `CONFIRM_REMOVALS`). This never overrides an
 
 If individual uploads or Live Photo clips fail, `ingest` saves successes and exits with code 3. Album sync tries
 once more after 15 seconds with fresh links, skipping completed items. If failures remain, the workflow pushes
-successful changes, starts CI/CD for them and marks the sync failed. A daily run at 03:17 ICT catches missed
+successful changes, starts CI/CD for them and marks the sync failed. A new item whose files iCloud is still making
+(they follow within minutes) is not a failure: the run stays green and starts another sync four minutes later. It becomes
+one if the files are still missing an hour after the upload or edit (`ICLOUD_GRACE`). While an item waits, other failed
+items are tried again with it, and only the last run is marked failed. A daily run at 03:17 ICT catches missed
 changes and missing clips even when nobody adds another photo.
 
 ## CI/CD
@@ -108,13 +111,18 @@ covered again by the next run.
 On a branch a newer push also stops the running run (only the latest preview matters). `main` never stops a running
 run: a half-done Terraform apply (the R2 state has no lock) or production deploy is worse than waiting a few minutes.
 Album sync is one run at a time across the repo and never stops a running ingest; a waiting one that gets replaced
-loses nothing, because each ingest compares the whole album with `photos.json`.
+loses nothing, because each ingest compares the whole album with `photos.json`. The one exception is a hand-started sync
+with `confirm_removals`: if it was replaced while waiting, start it again.
 
 **ffmpeg** (album sync and the layout tests) comes from `.github/actions/ffmpeg`, which keeps the Ubuntu packages in
 the Actions cache. Only a new runner image downloads them again, and if the Ubuntu mirror stalls then, the last saved
 set is used. The mirror is needed only when nothing is saved (GitHub drops a cache nobody has used for 7 days).
 
 A photo update takes about 2 runner minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
+
+"Today", the newest town and the photos change with no change to the code, so a layout that only fits today's content
+fails on a later night. A test beside such content must try more than today's: the camera doodle test puts names of every
+length, in both languages, into the newest stop at every width.
 
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
   in the run summary (`https://<branch-with-dashes>.world-tour-family-trip-page.pages.dev`). Merge to `main` after Matt says go.

@@ -8,6 +8,7 @@
 //     its column.
 //  3. Feed doodles that cross the timeline line draw above it, and the page is never wider than the screen (a wider page
 //     pans sideways under a swipe that misses the photos, most of all in the home-screen app).
+//  4. The camera doodle stays clear of the newest stop's place line and name, for names of any length in both languages.
 // Run: node --test tests/layout/screen-sizes.test.cjs  (after build-site)
 const test = require('node:test');
 const assert = require('node:assert');
@@ -152,4 +153,53 @@ test('feed doodles draw over the timeline line and the page never pans sideways'
     if (m.sw > m.cw) bad.push(`${size}: page is ${m.sw - m.cw}px wider than the screen`);
   }
   assert.deepStrictEqual(bad, [], bad.length + ' problems');
+});
+
+// The newest stop changes whenever we move on, with no change to the page's code, and its place line and name sit beside the
+// camera doodle. So try names of every length there, not only today's: a design that fits one town and not the next fails
+// here, before it is merged, and not on the night we arrive.
+function tryNames(PAD) {
+  const li = document.querySelector('#story>li'), h3 = li.querySelector('h3'), when = li.querySelector('.when');
+  const dd = document.querySelector('#photos .dd[data-k="camera"]');
+  if (!h3 || !when || !dd) return { err: 'no first stop, place line or camera doodle' };
+  const vi = document.documentElement.lang === 'vi' && JSON.parse(document.getElementById('data').textContent).tr.vi, U = (s) => (vi ? vi[s] || s : s);
+  for (const [cls, text] of [['tag', 'we’re here'], ['nb', 'NEW']]) {
+    if (!h3.querySelector('.' + cls)) h3.append(Object.assign(document.createElement('span'), { className: cls, textContent: U(text) }));
+  }
+  const nb = h3.querySelector('.nb'), name = h3.firstChild, line = (when.dataset.line ??= when.textContent), bad = [];
+  const word = (n) => 'n'.repeat(n), names = [];
+  for (let n = 2; n <= 14; n++) names.push(word(n), `${word(5)} ${word(n)}`, `${word(4)} ${word(3)} ${word(n)}`, `${word(9)} (${word(2)} ${word(n)})`);
+  let tried = 0;
+  for (const badge of ['none', '']) for (const w of [line, `${line} ${word(5)} ${word(6)}`, `${line} ${word(9)} ${word(9)} ${word(9)}`]) for (const s of names) {
+    nb.style.display = badge; when.textContent = w; name.data = s + ' 🇰🇭 '; tried++;
+    const g = (dd.querySelector('svg g') || dd).getBoundingClientRect(), rg = document.createRange();
+    for (const el of [when, h3]) {
+      rg.selectNodeContents(el);
+      for (const r of rg.getClientRects()) {
+        const ox = Math.min(g.right + PAD, r.right) - Math.max(g.left - PAD, r.left), oy = Math.min(g.bottom + PAD, r.bottom) - Math.max(g.top - PAD, r.top);
+        if (r.width > 1 && ox > 1 && oy > 1) { bad.push(`${el === when ? 'place line' : 'name'} "${el.textContent}" (${Math.round(ox)}x${Math.round(oy)}px)`); break; }
+      }
+    }
+  }
+  return { bad, tried };
+}
+test('the camera doodle stays clear of the newest stop, whatever its name', { timeout: 300000 }, async () => {
+  const srv = await serve(), bad = [];
+  const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+  try {
+    await Promise.all(['en-GB', 'vi-VN'].map(async (locale) => {
+      const p = await b.newPage({ locale, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+      await p.route('**/_blob/**', (r) => r.fulfill({ status: 404, body: '' }));
+      await p.goto(`http://127.0.0.1:${srv.address().port}/`, { waitUntil: 'load' });
+      await p.evaluate(() => document.fonts.ready);
+      await p.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });
+      for (const width of [...new Set(SIZES.map(([w]) => w))]) {
+        await p.setViewportSize({ width, height: 850 });
+        const r = await p.evaluate(tryNames, PAD);
+        assert.ok(!r.err && r.tried > 100, `${locale} ${width}px: ${r.err || 'too few names tried'}`);
+        if (r.bad.length) bad.push(`${locale} ${width}px: ${r.bad.length} of ${r.tried}, e.g. ${r.bad[0]}`);
+      }
+    }));
+  } finally { await b.close(); srv.close(); }
+  assert.deepStrictEqual(bad, [], `${bad.length} sizes where a name can reach the camera`);
 });
