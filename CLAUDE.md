@@ -38,7 +38,7 @@ Public family page for Matt and Tina's 2026–28 trip, on Cloudflare Pages + R2.
   photos, wording or looks. Claude judges which, and starts it, by the trip plugin's `change-review` skill.
   A change the reviewer signs off is merged without asking Matt, as the skill says (Matt, 25 Dec), except how the page
   looks or reads, and country films: those still wait for his go on the preview. A change with no review waits for his go too,
-  except Dependabot's updates: the trip plugin's `dependabot-updates` skill merges those that pass.
+  except Dependabot's updates: the trip plugin's `dependabot-updates` skill finishes and merges those, and he is not told or asked.
 - **Infrastructure is Terraform in `infra/`**, applied by Actions on `main`. Never change Cloudflare by hand or with another
   tool (the Vercel `world-tour` CNAME is the one exception, see docs/setup.md); never run `terraform apply` locally. Don't remove `prevent_destroy` on the media bucket.
 - **Cloudflare connector** (on Matt's Claude account): read only. Use it to check Pages deploys, the album watcher's
