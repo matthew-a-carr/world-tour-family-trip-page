@@ -38,6 +38,10 @@ async function open(b, srv, opts = {}) {
   await p.goto(`http://localhost:${srv.address().port}/`);
   await p.addStyleTag({ content: '.a2c{display:none!important}html{scroll-behavior:auto!important}' });
   await p.waitForFunction(() => document.querySelectorAll('#potd .pc img.ld').length >= 2);
+  // on a first visit the newest country's film card sits above the photo: the phone tests keep it there, laptops close it
+  // (there the photo and the map no longer fit on one screen together)
+  if (opts.viewport) await p.evaluate(() => { const x = document.querySelector('.fmhi .fmno'); if (x) x.click(); });
+  await p.evaluate(() => document.getElementById('potd').scrollIntoView({ block: 'center' }));
   p.cdp = await ctx.newCDPSession(p);
   return p;
 }
@@ -211,7 +215,7 @@ test('nothing on the page takes frames from the swipe', async () => {
       const p = await open(b, srv, opts);
       await p.waitForFunction(() => !document.getElementById('load'));
       // the photo of the day and the top of the map on screen together, where it used to stutter
-      await p.evaluate(() => { const m = document.getElementById('mapbox').getBoundingClientRect().top; scrollTo(0, Math.max(0, m - innerHeight + 60)); });
+      await p.evaluate(() => { const m = document.getElementById('mapbox').getBoundingClientRect().top + scrollY; scrollTo(0, Math.max(0, m - innerHeight + 60)); });
       const seen = await p.evaluate(() => [document.getElementById('potd').getBoundingClientRect().bottom > 100, document.getElementById('mapbox').getBoundingClientRect().top < innerHeight]);
       assert.deepStrictEqual(seen, [true, true], `${name}: the photo and the map are both on screen`);
       await p.waitForTimeout(1500);
