@@ -130,7 +130,9 @@ class Film:
         """The country in numbers, from the page's own data, so a later cut brings them up to date."""
         a, b = self.story["landed"], self.story["days"][1]
         days = (date.fromisoformat(b) - date.fromisoformat(a)).days
-        mine = [p for p in media.photos().values() if self.story["days"][0] <= p["date"] <= b and not p.get("hide")]
+        # on the day we leave, only what was taken before the border (`until`) belongs to this country
+        first, until = self.story["days"][0], self.story.get("until", b + "T99")
+        mine = [p for p in media.photos().values() if first <= p["date"] and p["taken"] < until and not p.get("hide")]
         stops = [
             s
             for s in json.loads((DATA / "route.json").read_text())["stops"]
@@ -146,6 +148,26 @@ class Film:
             "photos": sum(not p.get("pv") for p in mine),
             "videos": sum(bool(p.get("pv")) for p in mine),
         }
+
+    def reads(self) -> list[tuple[str, float, float]]:
+        """Every piece of writing in the film: the words, from when they can be read whole, and until when."""
+        out = [(self.say(x), a + 0.55, b - 0.35) for a, b, x in self.captions]
+        for i, (sc, start) in enumerate(zip(self.scenes, self.starts, strict=True)):
+            how, d = self.change(i + 1) if i + 1 < len(self.scenes) else ("melt", 2.4)
+            goes = sc.len - d * (0.8 if how in ("slide", "up") else 0.5)  # the change to the next scene has begun
+            for x, a, b in sc.reads():
+                out.append((x[self.lang], start + a, start + min(b, goes)))
+        return sorted(out, key=lambda x: x[1])
+
+    def unread(self) -> list[str]:
+        """Writing that is cut off before it is all there, or gone before it can be read."""
+        out = []
+        for words, a, b in self.reads():
+            text = " ".join(words.split())
+            need = 1.0 if len(text) < 12 else min(3.0, 0.5 + 0.05 * len(text))
+            if b - a < need - 0.01:
+                out.append(f"{self.lang} {a:.1f} s: {text!r} can be read for {max(0.0, b - a):.1f} s, needs {need:.1f}")
+        return out
 
     # ---- drawing ----
     def lead(self, spec: dict) -> float:
@@ -271,6 +293,8 @@ def still_scene(s) -> bool:
 def make(cc: str, lang: str, draft: bool, jobs: int) -> list[Path]:
     fps = 10 if draft else 30
     f = Film(cc, lang, fps)
+    if f.unread():
+        raise SystemExit("give these scenes more beats, or the words an earlier start:\n" + "\n".join(f.unread()))
     OUT.mkdir(exist_ok=True)
     song = OUT / f"{cc}.wav"
     secs = media.song(f.story["song"], song)
@@ -294,11 +318,20 @@ def make(cc: str, lang: str, draft: bool, jobs: int) -> list[Path]:
         p.unlink()
     if draft:
         return [done]
-    small = OUT / f"{cc}-{lang}-small.mp4"
-    cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", str(done), "-vf", "scale=720:1280:flags=lanczos"]
-    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "25", "-maxrate", "1600k", "-bufsize", "4M", "-g", "60"]
-    subprocess.run([*cmd, "-c:a", "copy", "-movflags", "+faststart", str(small)], check=True)
-    return [done, small]
+    smaller = [smaller_copy(done, *v) for v in SMALLER]
+    return [done, *smaller]
+
+
+# smaller copies for phones and for slow signal: name, size, quality, most bits a second
+SMALLER = (("small", "720:1280", 25, "1600k"), ("lite", "540:960", 27, "750k"))
+
+
+def smaller_copy(done: Path, name: str, size: str, crf: int, rate: str) -> Path:
+    path = done.with_name(f"{done.stem}-{name}.mp4")
+    cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", str(done), "-vf", f"scale={size}:flags=lanczos"]
+    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-maxrate", rate, "-bufsize", "2M", "-g", "60"]
+    subprocess.run([*cmd, "-c:a", "copy", "-movflags", "+faststart", str(path)], check=True)
+    return path
 
 
 def upload(cc: str, langs: list[str]) -> None:
@@ -307,7 +340,7 @@ def upload(cc: str, langs: list[str]) -> None:
     out = films[cc].setdefault("out", {})
     for lang in langs:
         f = Film(cc, lang)
-        for name, tail in (("big", ""), ("small", "-small")):
+        for name, tail in (("big", ""), *((v[0], f"-{v[0]}") for v in SMALLER)):
             path = OUT / f"{cc}-{lang}{tail}.mp4"
             key = hashlib.sha256(path.read_bytes()).hexdigest()[:32]
             r2.put(path, key, "video/mp4")
@@ -329,7 +362,9 @@ def main() -> None:
     )
     ap.add_argument("--lang", choices=("en", "vi"), help="one language only")
     ap.add_argument("--draft", action="store_true")
-    ap.add_argument("--stills", help="seconds, comma separated")
+    ap.add_argument(
+        "--stills", help="seconds, comma separated, or `words`: every piece of writing, just before it goes"
+    )
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--upload", action="store_true", help="upload what is in film-out/ (make it first)")
     args = ap.parse_args()
@@ -353,7 +388,8 @@ def main() -> None:
         return upload(args.country, langs)
     if args.stills:
         OUT.mkdir(exist_ok=True)
-        for t in (float(x) for x in args.stills.split(",")):
+        words = sorted({round(b - 0.1, 2) for _, _, b in Film(args.country, langs[0]).reads()})
+        for t in words if args.stills == "words" else [float(x) for x in args.stills.split(",")]:
             f = Film(args.country, langs[0])
             f.live = {}
             cv2.imwrite(str(OUT / f"still-{langs[0]}-{t:06.2f}.jpg"), f.frame(t), [cv2.IMWRITE_JPEG_QUALITY, 90])

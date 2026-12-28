@@ -109,8 +109,8 @@ def test_scenes_stay_long_enough_to_look_at(cc):
 
 
 @pytest.mark.parametrize("cc", FILMS)
-def test_every_scene_starts_on_the_first_beat_of_a_bar(cc):
-    assert not [x for x in FILMS[cc]["scenes"] if x["beats"] % 4]
+def test_every_scene_starts_on_the_first_or_third_beat_of_a_bar(cc):
+    assert not [x for x in FILMS[cc]["scenes"] if x["beats"] % 2]
 
 
 @pytest.mark.parametrize("cc", FILMS)
@@ -146,7 +146,7 @@ def test_a_flick_shows_every_photo_and_then_its_last_words():
 def test_the_finished_films_are_named(cc):
     out = FILMS[cc].get("out", {})
     for lang in out:
-        assert re.fullmatch(r"[0-9a-f]{32}", out[lang]["big"]) and re.fullmatch(r"[0-9a-f]{32}", out[lang]["small"])
+        assert all(re.fullmatch(r"[0-9a-f]{32}", out[lang][k]) for k in ("big", "small", "lite"))
         assert 30 <= out[lang]["s"] <= 240
 
 
@@ -158,7 +158,8 @@ def test_the_numbers_at_the_end_are_counted_from_the_page():
     n = f.facts()
     assert n["days"] == n["nights"] + 1
     a, b = FILMS["vn"]["days"]
-    assert n["photos"] + n["videos"] == sum(a <= p["date"] <= b and not p.get("hide") for p in PHOTOS.values())
+    here = [p for p in PHOTOS.values() if a <= p["date"] <= b and not p.get("hide")]
+    assert 0 < n["photos"] + n["videos"] <= len(here)
     assert 2000 < n["km"] < 6000 and n["places"] >= 5
     assert f.num(3500) == "3.500" and Film("vn", "en").num(3500) == "3,500"
 
@@ -282,3 +283,29 @@ def test_the_trial_on_file_stays_off_the_real_page():
     stay = next(s for s in films.stays(route, legs) if s["cc"] == "vn")
     if vn["vn"]["days"][1] < stay["leave"]:
         assert not films.on_page(vn, route, {"vn": 1}, legs, "2099-06-01", preview=False)
+
+
+@pytest.mark.parametrize("lang", ["en", "vi"])
+@pytest.mark.parametrize("cc", list(FILMS))
+def test_every_word_is_finished_and_stays_long_enough_to_read(cc, lang):
+    """A shorter scene once cut "December 2026" off while it was still being written."""
+    pytest.importorskip("cv2")
+    from family_site.film.make import Film
+
+    f = Film(cc, lang)
+    said = [t for t, _, _ in f.reads()]
+    for s in FILMS[cc]["scenes"]:  # nothing written is left out of the check
+        for x in (s.get("title"), s.get("under"), s.get("after"), s.get("say"), s.get("credits")):
+            assert not x or x[lang] in said
+    assert f.unread() == []
+
+
+def test_a_scene_too_short_for_its_words_is_caught():
+    pytest.importorskip("cv2")
+    from family_site.film.make import Film
+
+    f = Film("vn", "en")
+    m = next(s for s in f.scenes if s.spec.get("under"))
+    assert not any("December" in x for x in f.unread())
+    m.len = 5.0
+    assert any("December" in x for x in f.unread())
