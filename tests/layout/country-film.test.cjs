@@ -71,11 +71,15 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     const b = await p.evaluate(() => ['.fmst', '.fmbar', '.fmui a', '.fmx'].map((q) => { const x = document.querySelector('#fm ' + q).getBoundingClientRect(); return [x.left, x.top, x.right, x.bottom]; }));
     for (const x of b) assert.ok(x[0] >= -1 && x[1] >= -1 && x[2] <= w + 1 && x[3] <= h + 1, `on screen: ${x}`);
     assert.ok(Math.abs((b[0][2] - b[0][0]) / (b[0][3] - b[0][1]) - 9 / 16) < 0.01, 'the film keeps its shape');
-    if (w < 900) assert.ok(b[1][1] >= b[0][3] - 1, 'the controls are under the film, not over it');
-    else {
-      assert.ok(b[1][0] >= b[0][2] - 1 && b[2][0] >= b[0][2] - 1, 'the controls are beside the film, not over it');
-      assert.ok(b[0][3] - b[0][1] >= h - 20, 'the film takes the whole height');
-    }
+    assert.ok(b[0][2] - b[0][0] >= w - 1 || b[0][3] - b[0][1] >= h - 1, 'the film goes from edge to edge');
+    const shown = () => p.evaluate(() => ['.fmtop', '.fmui'].map((q) => getComputedStyle(document.querySelector('#fm ' + q)).opacity));
+    await p.mouse.move(w / 2, h / 2);
+    await p.evaluate(() => document.activeElement.blur());
+    await p.waitForTimeout(3400);
+    assert.deepStrictEqual(await shown(), ['0', '0'], 'while it plays, nothing lies over the film');
+    await p.locator('#fm .fmst').click();
+    await p.waitForTimeout(600);
+    assert.deepStrictEqual(await shown(), ['1', '1'], 'a tap brings close, share and the time line back');
   }));
 }
 
@@ -150,7 +154,7 @@ test('a laptop can fill the screen with the film', () => withPage(1280, 800, {},
   await plays(p);
   const full = () => p.evaluate(() => !!document.fullscreenElement);
   await p.locator('.fmfs').click();
-  await p.waitForFunction(() => document.fullscreenElement && /Exit/.test(document.querySelector('.fmfs').textContent));
+  await p.waitForFunction(() => document.fullscreenElement && /Exit/.test(document.querySelector('.fmfs').getAttribute('aria-label')));
   await p.locator('.fmfs').click();
   await p.waitForFunction(() => !document.fullscreenElement);
   await p.locator('.fmfs').click();
@@ -240,7 +244,7 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     await p.locator('#fm .fmat button').nth(1).click();
     await p.waitForFunction(() => /3b3b/.test(window.__film.state().src) && window.__film.state().playing && window.__film.state().t > 9, null, { timeout: 9000 });
     const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, ui: document.querySelector('#fm .fmui').getBoundingClientRect().bottom, bar: document.querySelector('#fm .fmbar').getBoundingClientRect().top, st: document.querySelector('#fm .fmst').getBoundingClientRect() }));
-    assert.ok(r.sw <= w + 1 && r.ui <= h + 1 && r.bar >= r.st.bottom - 1, 'everything fits under the film');
+    assert.ok(r.sw <= w + 1 && r.ui <= h + 1, 'everything fits on the screen');
     assert.ok(Math.abs(r.st.width / r.st.height - 9 / 16) < 0.01, 'the film keeps its shape');
   }));
 }

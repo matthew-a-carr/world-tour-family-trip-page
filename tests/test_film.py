@@ -149,7 +149,7 @@ def test_the_finished_films_are_named(cc):
         assert all(re.fullmatch(r"[0-9a-f]{32}", out[lang][k]) for k in ("big", "small", "lite"))
         assert 30 <= out[lang]["s"] <= 240
     if out:
-        assert all(re.fullmatch(r"[0-9a-f]{32}", out[k]) for k in ("trailer", "share"))
+        assert all(re.fullmatch(r"[0-9a-f]{32}", out[k]) for k in ("trailer", "share", "poster"))
 
 
 def test_a_film_has_an_address_that_a_chat_can_show():

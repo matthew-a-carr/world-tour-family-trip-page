@@ -368,6 +368,15 @@ def share_picture(cc: str) -> Path:
     return path
 
 
+def poster(cc: str) -> Path:
+    """One whole picture of the film, without words: what somebody who followed its link sees before they press play."""
+    path = OUT / f"{cc}-poster.jpg"
+    at = str(json.loads(FILMS.read_text())[cc]["poster"])
+    cmd = ["ffmpeg", "-loglevel", "error", "-y", "-ss", at, "-i", str(OUT / f"{cc}-en.mp4")]
+    subprocess.run([*cmd, "-frames:v", "1", "-q:v", "4", str(path)], check=True)
+    return path
+
+
 def upload(cc: str, langs: list[str]) -> None:
     """Put the finished films in R2 under the hash of their bytes and note the ids in films.json."""
     films = json.loads(FILMS.read_text())
@@ -382,7 +391,11 @@ def upload(cc: str, langs: list[str]) -> None:
             out[lang][name] = key
             print(f"{path.name}: {path.stat().st_size / 1e6:.1f} MB -> {key}")
         out[lang]["s"] = round(f.length)
-    for name, path, kind in (("trailer", trailer(cc), "video/mp4"), ("share", share_picture(cc), "image/jpeg")):
+    for name, path, kind in (
+        ("trailer", trailer(cc), "video/mp4"),
+        ("share", share_picture(cc), "image/jpeg"),
+        ("poster", poster(cc), "image/jpeg"),
+    ):
         key = hashlib.sha256(path.read_bytes()).hexdigest()[:32]
         if out.get(name) != key:
             r2.put(path, key, kind)
