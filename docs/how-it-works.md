@@ -129,7 +129,7 @@ length, in both languages, into the newest stop at every width.
   `familymap/template.html` is the master (the Claude artifact became a "we've moved" page on 10 Dec 2026).
 - **Dependabot** (`.github/dependabot.yml`): one grouped pull request a week (Mondays 06:00 ICT) for GitHub Actions
   (`ci(deps): …`) and one for uv packages (`build(deps): …`), plus security updates as soon as GitHub knows of one.
-  Merge when CI is green.
+  Each one starts a Claude job that merges it when CI is green, or fixes what it breaks, by the trip plugin's `dependabot-updates` skill.
 - **CodeQL** (`.github/workflows/codeql.yml`): code scanning of the Python, the JavaScript (template, Functions, Worker) and
   the workflows on pushes to `main` that change code, on pull requests and weekly. Results: Security › Code scanning.
 - Infrastructure lives only in `infra/` (Terraform). The one DNS record (`world-tour` CNAME on Vercel) is managed with Claude's Vercel connector.
