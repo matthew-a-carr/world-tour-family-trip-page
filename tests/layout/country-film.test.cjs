@@ -18,14 +18,15 @@ const PIC = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 
 // slow: ids whose film never arrives; broken: ids that fail
 async function page(b, s, w, h, { slow = () => false, broken = () => false, tries = null, before = null, path: at = '' } = {}) {
-  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 800 });
+  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: Math.min(w, h) < 500 });
   const p = await c.newPage(), errs = [], asked = [];
   p.on('pageerror', (e) => errs.push(e.message));
   if (before) await p.addInitScript(before);
   await p.goto(`http://127.0.0.1:${s.address().port}/${at}`);
-  const out = await p.evaluate(() => (typeof D !== 'undefined' && D.films && Object.values(D.films)[0] || {}).out);
+  const { built, out } = await p.evaluate(() => ({ built: Object.keys(JSON.parse(document.getElementById('data').textContent).films || {}).length, out: (Object.values((window.__film || {}).films || {})[0] || {}).out }));
+  assert.strictEqual(!!out, built > 0, 'the tests can see the film this build has');
   // a preview may offer songs to try: only the test of the picker has them
-  await p.evaluate((t) => { if (typeof D !== 'undefined') Object.values(D.films || {}).forEach((f) => { delete f.tries; if (t) f.tries = t; }); }, tries);
+  await p.evaluate((t) => { Object.values((window.__film || {}).films || {}).forEach((f) => { delete f.tries; if (t) f.tries = t; }); }, tries);
   const films = [...(out ? [...Object.values(out.en), ...Object.values(out.vi)] : []), ...(tries || []).flatMap((x) => Object.values(x.out))];
   await p.route('**/_blob/*', (r) => {
     const id = r.request().url().split('/').pop();
@@ -130,7 +131,7 @@ test('a first visit opens with a big card for the newest film; watched or closed
 });
 
 test('the big card is there on three different days, then leaves by itself', () => withPage(390, 844, {}, async ({ p }) => {
-  const id = await p.evaluate(() => Object.values(D.films).pop().out.en.big);
+  const id = await p.evaluate(() => Object.values(window.__film.films).pop().out.en.big);
   const visit = async (days) => { await p.evaluate(([i, d]) => localStorage.setItem('film-card', JSON.stringify({ id: i, days: d })), [id, days]); await p.reload(); return p.locator('.fmhi').count(); };
   assert.strictEqual(await visit(['a', 'b']), 1);
   assert.strictEqual(await visit(['a', 'b', 'c']), 0);
@@ -187,6 +188,34 @@ test('one tap plays with sound; pause, move along, close, open again', () => wit
   assert.strictEqual(await p.evaluate(() => document.getElementById('fm').classList.contains('on')), false, 'Back closes it');
 }));
 
+for (const [w, h] of [[390, 844], [844, 390]]) {
+  test(`a tap where Close was, or beside the film, brings the icons back at ${w}x${h}`, () => withPage(w, h, {}, async ({ p }) => {
+    await tapCard(p);
+    await plays(p);
+    const x = await p.locator('#fm .fmx').boundingBox();
+    for (const at of [[x.x + x.width / 2, x.y + x.height / 2], [4, 4]]) {
+      await p.waitForFunction(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0', null, { timeout: 6000 });
+      await p.touchscreen.tap(...at);
+      await p.waitForFunction(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '1', null, { timeout: 2000 });
+      assert.ok((await state(p)).playing, 'the film plays on');
+    }
+    await p.touchscreen.tap(x.x + x.width / 2, x.y + x.height / 2);
+    await p.waitForFunction(() => !document.getElementById('fm').classList.contains('on'));
+  }));
+}
+
+test('a tap while the film loads stops it: the dots go and Play is back', () => withPage(390, 844, { slow: () => true }, async ({ p }) => {
+  await tapCard(p);
+  await p.waitForSelector('#fm.wt.ld');
+  await p.click('#fm .fmst', { position: { x: 60, y: 200 } });
+  await p.waitForSelector('#fm .fmbig', { state: 'visible', timeout: 2000 });
+  assert.strictEqual(await p.locator('#fm .fmdt').isVisible(), false);
+  await p.waitForTimeout(3500);
+  assert.strictEqual(await p.locator('#fm .fmdt').isVisible(), false, 'and it does not start again by itself');
+  await p.click('#fm .fmst', { position: { x: 60, y: 200 } });
+  await p.waitForSelector('#fm.wt.ld');
+}));
+
 test('a slow signal steps down to the light film by itself', () => withPage(390, 844, { slow: (id, o) => id !== o.en.lite }, async ({ p, out }) => {
   await tapCard(p);
   await p.waitForSelector('#fm.wt');
@@ -209,7 +238,7 @@ test('photos wait while a film is open, then load', () => withPage(390, 844, {},
   await tapCard(p);
   await plays(p);
   seen.length = 0;
-  const got = p.evaluate(() => { const x = [...document.querySelectorAll('.sl[data-k]')].slice(-1)[0]; window.__got = 0; PK.get(x.dataset.k, 'test', 720).then((u) => { window.__got = u ? 1 : -1; }); });
+  const got = p.evaluate(() => { const x = [...document.querySelectorAll('.sl[data-k]')].slice(-1)[0]; window.__got = 0; window.__film.photo(x.dataset.k, 'test', 720).then((u) => { window.__got = u ? 1 : -1; }); });
   await got;
   await p.waitForTimeout(700);
   assert.deepStrictEqual([seen.length, await p.evaluate(() => window.__got)], [0, 0], 'nothing asked for while the film plays');
@@ -224,8 +253,7 @@ test('a film that will not load says so', () => withPage(390, 844, { broken: () 
   await p.click('#fm .fmx');
 }));
 
-test('Vietnamese readers get the Vietnamese film', () => withPage(390, 844, {}, async ({ p, out }) => {
-  await p.evaluate(() => { LG = 'vi'; });
+test('Vietnamese readers get the Vietnamese film', () => withPage(390, 844, { before: () => localStorage.setItem('lwr-lang', 'vi') }, async ({ p, out }) => {
   await tapCard(p);
   await plays(p);
   assert.match((await state(p)).src, new RegExp(out.vi.small));

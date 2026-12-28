@@ -1623,7 +1623,8 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   let cur='';v.addEventListener('playing',()=>{if(cur)saw(cur)});
   v.addEventListener('waiting',waiting);
   v.addEventListener('playing',()=>{clearTimeout(late);cls('wt',false);cls('ld',false);cls('pl',true);hush()});
-  v.addEventListener('pause',()=>{if(!v.seeking){want=false;clearTimeout(late)}cls('pl',false)});
+  const rest=()=>{want=false;clearTimeout(late);if(fm.classList.contains('ld')){cls('ld',false);cls('wt',false)}};  // stopped: no dots, the play button is back
+  v.addEventListener('pause',()=>{if(!v.seeking)rest();cls('pl',false)});
   v.addEventListener('ended',()=>{want=false;cls('pl',false);nx.hidden=!after()});
   v.addEventListener('seeking',()=>{nx.hidden=true});
   v.addEventListener('timeupdate',()=>{if(!drag&&v.duration)bar.value=v.currentTime/v.duration*1000});
@@ -1639,7 +1640,8 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   document.addEventListener('fullscreenchange',()=>{fs.setAttribute('aria-label',document.fullscreenElement?U('Exit full screen'):U('Full screen'))});
   bar.addEventListener('input',()=>{drag=true;if(v.duration)v.currentTime=bar.value/1000*v.duration});
   bar.addEventListener('change',()=>{drag=false});
-  q('.fmst').addEventListener('click',()=>{if(v.paused){go();waiting()}else v.pause()});
+  q('.fmst').addEventListener('click',()=>{if(v.paused){go();waiting()}else{v.pause();rest()}});
+  fm.addEventListener('click',()=>{if(fm.classList.contains('pl'))hush()});  // a tap beside the film, or where a faded icon was, brings the icons back
   function open(cc,wait){back=document.activeElement;hero?.hush();if(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))size=2;
     PK.hold(true);document.querySelectorAll('#story video').forEach(x=>x.pause());
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}  // iPhone: heard with the silent switch on, like any video
@@ -1660,7 +1662,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     try{await navigator.clipboard.writeText(u);wt.textContent=U('Link copied')}catch(e){wt.textContent=u}cls('ld',false);cls('wt',true);setTimeout(()=>{if(!fm.classList.contains('ld'))cls('wt',false)},2500)});
   const to=CC.find(k=>F[k].path===new URLSearchParams(location.search).get('film'));
   if(to){try{history.replaceState(history.state,'','/')}catch(e){}open(to,true)}
-  window.__film={open,close,state:()=>({t:v.currentTime,playing:!v.paused,small:size>0,size:SIZES[size],src:v.getAttribute('src')||''})};
+  window.__film={films:F,photo:PK.get,open,close,state:()=>({t:v.currentTime,playing:!v.paused,small:size>0,size:SIZES[size],src:v.getAttribute('src')||''})};
 })();
 }
 
