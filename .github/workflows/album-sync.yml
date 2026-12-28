@@ -88,6 +88,17 @@ jobs:
           curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/ci-cd.yml/dispatches" -d '{"ref":"main"}'
           echo "Started CI/CD on main." >> "$GITHUB_STEP_SUMMARY"
+      - name: Look again soon (iCloud is still preparing new items)
+        # Neither the album's count nor its newest item changes when iCloud finishes, so the Worker would not start a run.
+        # ingest stops saying "waiting" once an item is an hour old, so this cannot go on for ever.
+        if: steps.ingest.outputs.waiting == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 240
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/album-sync.yml/dispatches" -d '{"ref":"main"}'
+          echo "Some new items are not ready in iCloud yet: started another Album sync." >> "$GITHUB_STEP_SUMMARY"
       - name: Report remaining failures
         if: steps.ingest.outputs.partial == 'true'
         run: |

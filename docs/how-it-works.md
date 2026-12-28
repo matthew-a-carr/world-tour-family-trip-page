@@ -80,7 +80,9 @@ in `confirm_removals` (locally, set `CONFIRM_REMOVALS`). This never overrides an
 
 If individual uploads or Live Photo clips fail, `ingest` saves successes and exits with code 3. Album sync tries
 once more after 15 seconds with fresh links, skipping completed items. If failures remain, the workflow pushes
-successful changes, starts CI/CD for them and marks the sync failed. A daily run at 03:17 ICT catches missed
+successful changes, starts CI/CD for them and marks the sync failed. A new item whose files iCloud is still making
+(they follow within minutes) is not a failure: the run stays green and starts another sync four minutes later. It becomes
+one if the files are still missing an hour after the upload (`ICLOUD_GRACE`). A daily run at 03:17 ICT catches missed
 changes and missing clips even when nobody adds another photo.
 
 ## CI/CD
@@ -115,6 +117,10 @@ the Actions cache. Only a new runner image downloads them again, and if the Ubun
 set is used. The mirror is needed only when nothing is saved (GitHub drops a cache nobody has used for 7 days).
 
 A photo update takes about 2 runner minutes instead of 8. If the daily layout run fails, GitHub emails Matt; fix forward.
+
+"Today", the newest town and the photos change with no change to the code, so a layout that only fits today's content
+fails on a later night. A test beside such content must try more than today's: the camera doodle test puts names of every
+length, in both languages, into the newest stop at every width.
 
 - **Previews** (design/theme): edit `familymap/template.html` on a `claude/<topic>` branch and push. The preview link is
   in the run summary (`https://<branch-with-dashes>.world-tour-family-trip-page.pages.dev`). Merge to `main` after Matt says go.

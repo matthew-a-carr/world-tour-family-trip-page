@@ -243,3 +243,36 @@ def test_the_newest_copy_of_a_master_wins(sync, monkeypatch):
     batch["records"].insert(2, copy)
     sync(21, batch, page())
     assert {p["id"]: p for p in photolist.load()}["0"]["ed"] == "edit"
+
+
+@pytest.mark.parametrize(("minutes", "waits"), [(5, True), (90, False), (None, False)])
+def test_an_item_icloud_is_still_preparing_waits_and_does_not_fail(sync, tmp_path, monkeypatch, capsys, minutes, waits):
+    batch = page(*range(22))
+    if minutes is not None:
+        batch["records"][-1]["created"] = {"timestamp": (time.time() - minutes * 60) * 1000}
+    monkeypatch.setattr(r2, "put", Mock())
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "out"))
+    real = ingest.photo
+
+    def photo(master, asset=None):
+        if master["recordName"] == "21":
+            raise ingest.NotReady("no JPEG rendition")
+        return real(master, asset)
+
+    monkeypatch.setattr(ingest, "photo", photo)
+    if waits:
+        sync(22, batch, page())
+    else:
+        with pytest.raises(SystemExit) as err:
+            sync(22, batch, page())
+        assert err.value.code == 3
+    assert {p["id"] for p in photolist.load()} == {str(i) for i in range(21)}, "the item is not saved, the others are"
+    assert (tmp_path / "out").read_text() == f"waiting={'true' if waits else 'false'}\n"
+    assert ("waiting for iCloud 1" in capsys.readouterr().out) is waits
+
+
+def test_an_item_with_no_files_is_not_ready(tmp_path, monkeypatch):
+    with pytest.raises(ingest.NotReady):
+        ingest.photo({"fields": {}})
+    with pytest.raises(ingest.NotReady):
+        ingest.video({"fields": {}}, tmp_path / "v.mp4")
