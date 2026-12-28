@@ -91,7 +91,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-1.63.0-${{ runner.os }}
+          key: playwright-1.66.1-${{ runner.os }}
       - name: ffmpeg for the layout tests
         if: steps.scope.outputs.layout == 'true'
         timeout-minutes: 12
@@ -106,7 +106,7 @@ jobs:
         run: |
           # Timeouts for playwright install-deps, which uses apt.
           echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/99timeouts >/dev/null
-          npm i --no-save --no-package-lock playwright@1.63.0
+          npm i --no-save --no-package-lock playwright@1.66.1
           if [ "$PW_CACHED" = true ]; then npx playwright install-deps chromium; else npx playwright install --with-deps chromium; fi
           node --test tests/layout/*.test.cjs
       - name: Keep site/ for the deploy job (only when Terraform runs first)
