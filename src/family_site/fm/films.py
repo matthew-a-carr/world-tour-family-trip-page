@@ -29,9 +29,14 @@ def stays(stops: list[dict], legs: dict) -> list[dict]:
 
 
 def finished(cc: str, film: dict, stops: list[dict], legs: dict, today: str) -> bool:
-    """Whether we have left the country and the film covers all of our time there."""
+    """Whether we have left the country and the film covers all of our time there.
+
+    A film that says when we crossed the border (`until`) is whole on the day we leave; any other, from the day after.
+    """
     stay = next((s for s in stays(stops, legs) if s["cc"] == cc and film["landed"] <= s["leave"]), None)
-    return bool(stay) and stay["leave"] < today and film["days"][1] >= stay["leave"]
+    if not stay or film["days"][1] < stay["leave"]:
+        return False
+    return stay["leave"] < today or (stay["leave"] == today and film.get("until", "").startswith(today))
 
 
 def due(films: dict, stops: list[dict], legs: dict, today: str) -> list[dict]:

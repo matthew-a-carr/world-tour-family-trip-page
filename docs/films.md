@@ -14,7 +14,7 @@ any other video: the song is inside it, nothing has to be assembled on the phone
 
 | Piece | Where |
 |---|---|
-| The story | `familymap/films.json`, one per country: `card` (photo ids: the first is the film's picture), `days`, `song`, `towns`, `scenes`, `until` (when we crossed the border: later photos are not counted), `trailer` (`[second, length, top]` for each of the card's moments, cut from the finished English film; `top` slides the square up or down), `share` (three seconds of the trailer for the link's picture), and `out` (the finished files' R2 ids, written by `--upload`) |
+| The story | `familymap/films.json`, one per country: `card` (photo ids: the first is the film's picture), `days`, `song`, `towns`, `scenes`, `until` (when we crossed the border: later photos are not counted, and the film may show that same day), `trailer` (`[second, length, top]` for each of the card's moments, cut from the finished English film; `top` slides the square up or down), `share` (three seconds of the trailer for the link's picture), and `out` (the finished files' R2 ids, written by `--upload`) |
 | The way we went | `familymap/film-ways.json`: the real roads, railways, rivers, cable cars and flights of each map scene, written by `--ways` |
 | Close-up shapes | `familymap/film-shapes.json`: islands (`land`), stretches of `coast` and rivers (`water`) drawn in detail where the page's coastline is too coarse. Add a country's own from OpenStreetMap (Nominatim gives an island's or river's outline) or Natural Earth |
 | The film maker | `src/family_site/film/` (`uv run --group film film …`; needs ffmpeg) |

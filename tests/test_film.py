@@ -277,6 +277,13 @@ def test_a_film_shows_only_when_the_country_is_finished_and_all_in_it(last, toda
     assert "vn" in films.on_page(f, STOPS, {"vn": ["Vietnam", ""]}, LEGS, today, preview=True)
 
 
+def test_a_film_that_ends_at_the_border_may_show_the_day_we_leave():
+    f = {"vn": {**film("2099-12-28"), "until": "2099-12-28T13:00"}}
+    legs = {"vn": ["Vietnam", ""]}
+    assert "vn" in films.on_page(f, STOPS, legs, LEGS, "2099-12-28", preview=False)
+    assert "vn" not in films.on_page(f, STOPS, legs, LEGS, "2099-12-27", preview=False)
+
+
 def test_a_film_is_due_the_day_after_we_leave_until_it_is_finished():
     due = lambda f, today: [s["cc"] for s in films.due(f, STOPS, LEGS, today)]  # noqa: E731
     assert due({}, "2099-12-28") == []

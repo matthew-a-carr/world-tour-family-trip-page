@@ -1574,11 +1574,11 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     el.innerHTML='<button type="button" class="fmgo" aria-label="'+esc(U('Our {c} film',{c:TX(c[0])}))+'"><span class="fmmv">'+pic(f)+'</span><span class="fmsay"><b>'+esc(U('That was {c}',{c:TX(c[0])}))+'</b><small>'+esc(U('{a} down, {b} to go',{a:CC.length,b:order.length-CC.length}))+'</small><span class="fmbt">'+esc(U('Watch the film'))+'</span></span></button>'+
       '<span class="fmin" aria-hidden="true"><span>'+esc(c[1]||'')+'</span><b>'+esc(TX(c[0]))+'</b><small>'+esc(U('{n} days',{n:f.days}))+'</small></span><button type="button" class="fmno" aria-label="'+esc(U('Close'))+'">✕</button>';
     $('potd').before(el);load(el,720);
-    let io=null;hero={gone(){m.done=1;keep();io?.disconnect();const v=el.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}el.remove();hero=null}};
+    let io=null;hero={hush(){io?.disconnect();const v=el.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}},gone(){m.done=1;keep();hero.hush();el.remove();hero=null}};
     el.querySelector('.fmgo').addEventListener('click',()=>open(cc));el.querySelector('.fmno').addEventListener('click',()=>hero.gone());
     // the trailer waits until the page itself has loaded, and only runs while it can be seen
     if(!f.out?.trailer||reduce||navigator.connection?.saveData)return;
-    const run=()=>{if(!hero)return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+    const run=()=>{if(!hero||$('fm')?.classList.contains('on'))return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
       v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src='/_blob/'+f.out.trailer;el.querySelector('.fmmv').appendChild(v);
       io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)v.play().catch(()=>{});else v.pause()},{threshold:.2});io.observe(el)};
     document.readyState==='complete'?run():addEventListener('load',run,{once:true})})();
@@ -1632,7 +1632,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
   bar.addEventListener('input',()=>{drag=true;if(v.duration)v.currentTime=bar.value/1000*v.duration});
   bar.addEventListener('change',()=>{drag=false});
   q('.fmst').addEventListener('click',()=>{if(v.paused){go();waiting()}else v.pause()});
-  function open(cc,wait){back=document.activeElement;if(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))size=2;
+  function open(cc,wait){back=document.activeElement;hero?.hush();if(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))size=2;
     PK.hold(true);document.querySelectorAll('#story video').forEach(x=>x.pause());
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}  // iPhone: heard with the silent switch on, like any video
     cls('on',true);cls('pl',false);cls('wt',false);document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
