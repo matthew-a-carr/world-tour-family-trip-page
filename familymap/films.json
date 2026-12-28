@@ -1567,16 +1567,16 @@
   ],
   "out": {
    "en": {
-    "big": "6b324703190153f390be3f94f2e72703",
-    "small": "dd1e8da9bdd6756dec35ab9de49e8d6c",
-    "s": 170,
-    "lite": "701f641ea4d17476564222671b873a74"
+    "big": "b56973e0895c4fab385cb4371198c7c1",
+    "small": "58fee49b41a6546c3546efde3a4bc841",
+    "s": 213,
+    "lite": "d764a17a55d39d0ec1b5d4ad392dec9a"
    },
    "vi": {
-    "big": "225c0899605520e54f34046aedb3d05f",
-    "small": "052106bbbbefb6e4987413ed53e994ee",
-    "s": 170,
-    "lite": "d9f829ca3f4018146bdf549e7176a3fd"
+    "big": "41eae155d470dfe3994d744e0371c877",
+    "small": "41bba9b796e51e3695ffe285f1959c43",
+    "s": 213,
+    "lite": "6e11a4cce65751a16ebab1cf48ae0fb2"
    }
   },
   "until": "2026-12-28T13:00"
