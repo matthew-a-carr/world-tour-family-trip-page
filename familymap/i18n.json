@@ -271,6 +271,9 @@
   "Family day in coconut country": {
    "vi": "Một ngày bên gia đình ở xứ dừa"
   },
+  "Fewer": {
+   "vi": "Thu gọn"
+  },
   "Film": {
    "vi": "Phim"
   },
@@ -544,6 +547,9 @@
   "Moped, pagoda and sunset": {
    "vi": "Xe máy, chùa và hoàng hôn"
   },
+  "More": {
+   "vi": "Xem thêm"
+  },
   "Morning arrival in Da Nang": {
    "vi": "Sáng đến Đà Nẵng"
   },
@@ -576,6 +582,9 @@
   },
   "Next": {
    "vi": "Tiếp theo"
+  },
+  "Next film: {c}": {
+   "vi": "Phim tiếp theo: {c}"
   },
   "Next in {n} days": {
    "vi": "Tiếp theo, {n} ngày nữa"
@@ -678,6 +687,9 @@
   },
   "Opens like an app, one tap from your home screen.": {
    "vi": "Mở như một ứng dụng, chỉ một chạm từ Màn hình chính."
+  },
+  "Our films": {
+   "vi": "Phim của chúng mình"
   },
   "Our photos and videos, newest first": {
    "vi": "Ảnh và video của chúng mình, mới nhất trước"
@@ -810,6 +822,9 @@
   },
   "Sections": {
    "vi": "Các mục"
+  },
+  "See every country": {
+   "vi": "Xem tất cả các nước"
   },
   "See the story ↓": {
    "vi": "Xem câu chuyện ↓"
@@ -1303,9 +1318,6 @@
   "{n} days · {m} minutes with music": {
    "vi": "{n} ngày · {m} phút, có nhạc"
   },
-  "{n} days · {m} with music": {
-   "vi": "{n} ngày · {m}, có nhạc"
-  },
   "{n} days · {p} photos": {
    "vi": "{n} ngày · {p} ảnh"
   },
@@ -1347,9 +1359,6 @@
   },
   "✕ Close": {
    "vi": "✕ Đóng"
-  },
-  "See every country": {
-   "vi": "Xem tất cả các nước"
   }
  }
 }

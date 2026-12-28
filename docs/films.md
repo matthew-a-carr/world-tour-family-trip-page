@@ -1,17 +1,20 @@
 # Country films
 
-When we leave a country, its film goes in the timeline, on a card right above that country's newest stop. One tap plays
-it full screen with sound. It is a finished video, about three minutes long, one per language, so an iPhone plays it like
+Every country's film is a small circle in one slim line at the top of the photos, newest first, so the day's photos stay in
+charge. The line never grows: what doesn't fit is behind a "+n" circle that opens them all. A film's ring is coloured until it
+has been opened on that phone. A link also stays in the timeline, right above that country's newest stop, and sinks with it
+like any other post. One tap plays the film
+full screen with sound, and at its end the next country's film is one tap away. It is a finished video, about three minutes long, one per language, so an iPhone plays it like
 any other video: the song is inside it, nothing has to be assembled on the phone, and the silent switch doesn't mute it.
 
 | Piece | Where |
 |---|---|
-| The story | `familymap/films.json`, one per country: `card` (three photos), `days`, `song`, `towns`, `scenes`, and `out` (the finished films' R2 ids, written by `--upload`) |
+| The story | `familymap/films.json`, one per country: `card` (photo ids: the first is the film's picture), `days`, `song`, `towns`, `scenes`, and `out` (the finished films' R2 ids, written by `--upload`) |
 | The way we went | `familymap/film-ways.json`: the real roads, railways, rivers, cable cars and flights of each map scene, written by `--ways` |
 | Close-up shapes | `familymap/film-shapes.json`: islands (`land`), stretches of `coast` and rivers (`water`) drawn in detail where the page's coastline is too coarse. Add a country's own from OpenStreetMap (Nominatim gives an island's or river's outline) or Natural Earth |
 | The film maker | `src/family_site/film/` (`uv run --group film film …`; needs ffmpeg) |
-| Card and player | `familymap/template.html` (`country films`) |
-| Tests | `tests/test_film.py` (the stories), `tests/layout/country-film.test.cjs` (card and player) |
+| Circles, timeline link and player | `familymap/template.html` (`country films`) |
+| Tests | `tests/test_film.py` (the stories), `tests/layout/country-film.test.cjs` (circles and player) |
 
 ## When
 
@@ -114,15 +117,22 @@ How a scene comes in is `cut`: `slide` (the default: the next page slides over f
 below), `melt` (a 0.8 s dissolve; for the quiet part) or `cut`. Maps open and close in a circle over 0.85 s, and one map after
 another carries straight on.
 
-**Every scene is a whole number of bars (4, 8, 12 or 16 beats)**, so each change lands on the first beat of a bar.
+**Scenes start on a bar or half-bar**: 4, 6, 8, 10 or 12 beats, with the 6s in pairs so the next scene is back on the first beat
+of a bar.
+
+**Every word is finished and stays long enough to read.** `Film.reads()` lists each piece of writing with the moment it is all
+there and the moment it goes; a scene type that writes something must say so in its own `reads`. If one is cut off or too quick,
+`film kh` stops before making anything and says which scene to lengthen, and `tests/test_film.py` fails. Afterwards look at
+them all in the finished film: `film kh --lang vi --stills words` saves a picture of each, just before it goes.
 
 ## Playing
 
 On a laptop the film takes the whole height, with the controls beside it and a soft glow of its own colours behind, and a button
 fills the screen. The film stays upright there too: nearly all our photos are upright, so a wide cut would lose most of each one.
 
-Each film comes in two sizes: 1080 x 1920 and 720 x 1280. The player starts with the big one and moves to the small one,
-at the same moment, if nothing plays for about three seconds. The controls sit under the film. Pausing, leaving the app
+Each film comes in three sizes: `big` 1080 x 1920, `small` 720 x 1280 and `lite` 540 x 960 (under 1 Mbit/s, for weak signal).
+Laptops start with the big one and phones with the small one; if nothing plays for a few seconds the player steps down a size, at
+the same moment. While a film is open the page's photo downloads wait (`PK.hold`), so a weak signal is all the film's. The controls sit under the film. Pausing, leaving the app
 and closing all stop it.
 
 ## Trying songs on a preview
