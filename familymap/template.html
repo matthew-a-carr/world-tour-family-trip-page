@@ -1579,7 +1579,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     // the trailer waits until the page itself has loaded, and only runs while it can be seen
     if(!f.out?.trailer||reduce||navigator.connection?.saveData)return;
     const run=()=>{if(!hero||$('fm')?.classList.contains('on'))return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
-      v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src='/_blob/'+f.out.trailer;el.querySelector('.fmmv').appendChild(v);
+      v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src='/_blob/'+encodeURIComponent(f.out.trailer);el.querySelector('.fmmv').appendChild(v);
       io=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)v.play().catch(()=>{});else v.pause()},{threshold:.2});io.observe(el)};
     document.readyState==='complete'?run():addEventListener('load',run,{once:true})})();
   // ---- a link at the end of each country in the timeline ----
@@ -1638,7 +1638,7 @@ try{(()=>{const V=D.ver;if(!V||!window.fetch)return;let t=0,want=false;
     cls('on',true);cls('pl',false);cls('wt',false);document.documentElement.style.overflow='hidden';try{history.pushState({fm:1},'')}catch(e){}
     // played from the tap that opened it, so an iPhone lets the sound through
     start(cc,wait);q('.fmx').focus({preventScroll:true})}
-  function start(cc,wait){f=F[cc];cur=cc;const n=after();tr=0;part='start';tries();credit();bar.value=0;nx.textContent=n?U('Next film: {c}',{c:TX((C[n]||[n])[0])})+' ▶':'';v.src=url();if(wait){v.poster=f.out.share?'/_blob/'+f.out.share:'';return}v.removeAttribute('poster');go();waiting()}
+  function start(cc,wait){f=F[cc];cur=cc;const n=after();tr=0;part='start';tries();credit();bar.value=0;nx.textContent=n?U('Next film: {c}',{c:TX((C[n]||[n])[0])})+' ▶':'';v.src=url();if(wait){v.poster=f.out.share?'/_blob/'+encodeURIComponent(f.out.share):'';return}v.removeAttribute('poster');go();waiting()}
   function close(fromPop){if(!fm.classList.contains('on'))return;want=false;clearTimeout(late);clearTimeout(quiet);f=null;nx.hidden=true;PK.hold(false);v.pause();v.removeAttribute('src');v.load();gl.clearRect(0,0,32,18);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
     ['on','pl','wt','quiet'].forEach(k=>cls(k,false));document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true});posts.forEach(x=>{if(x._vis)playIn(x)});if(!fromPop)try{history.back()}catch(e){}}
   q('.fmx').addEventListener('click',()=>close());
