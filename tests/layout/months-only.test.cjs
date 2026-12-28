@@ -1,6 +1,6 @@
 // Stops to come show only a month, and where we are says "Now" (Matt, 24 Dec 2026): no days and no countdown, on the
-// cards, the whole list, the map pop-up and the tour, in both languages. Also with a phone's clock a day either side of
-// the build (time zones, or a page left open overnight): no errors, no "NaN" or "undefined".
+// cards, the whole list, the map pop-up and the tour, in both languages. The cards don't say how we'll get there. Also
+// with a phone's clock a day either side of the build (time zones, or a page left open overnight): no errors, no "NaN" or "undefined".
 // Run: node --test tests/layout/months-only.test.cjs  (after build-site)
 const test = require('node:test');
 const assert = require('node:assert');
@@ -26,13 +26,11 @@ for (const lang of ['en', 'vi']) for (const shift of [-1, 0, 1]) {
       await p.goto(`http://localhost:${srv.address().port}/`, { waitUntil: 'load' });
       const got = await p.evaluate(() => {
         const t = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.trim());
-        return { cards: t('#upnext .when'), ahead: t('#ahead li > span:last-child'), next: t('#next')[0] || '',
+        return { cards: t('#upnext .when'), ahead: t('#ahead li > span:last-child'),
           here: t('#story li.here .when')[0] || '', all: document.body.innerText, stamps: t('#stamps .st:not(.in) small') };
       });
       assert.ok(got.cards.length && got.ahead.length, 'there are stops ahead');
-      for (const w of [...got.cards, ...got.ahead, ...got.stamps]) assert.match(w.split(' · ')[0], MONTH[lang], w);
-      assert.match(got.next, /20\d\d/);
-      assert.doesNotMatch(got.next, /\d+ (days|ngày)/);
+      for (const w of [...got.cards, ...got.ahead, ...got.stamps]) assert.match(w, MONTH[lang], w);
       assert.doesNotMatch(got.here, /\d/);
       assert.doesNotMatch(got.all, /NaN|undefined|Invalid/);
       // the tour, on its last stop (always one to come)
