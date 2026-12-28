@@ -204,6 +204,17 @@ for (const [w, h] of [[390, 844], [844, 390]]) {
   }));
 }
 
+test('the icons stay while a keyboard is on one of them', () => withPage(1280, 800, {}, async ({ p }) => {
+  await tapCard(p);
+  await plays(p);
+  const faded = () => p.evaluate(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0');
+  await p.waitForFunction(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0', null, { timeout: 6000 });
+  await p.keyboard.press('Shift+Tab');
+  await p.waitForTimeout(3500);
+  assert.strictEqual(await faded(), false);
+  assert.ok((await state(p)).playing);
+}));
+
 test('a tap while the film loads stops it: the dots go and Play is back', () => withPage(390, 844, { slow: () => true }, async ({ p }) => {
   await tapCard(p);
   await p.waitForSelector('#fm.wt.ld');
