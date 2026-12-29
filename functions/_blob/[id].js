@@ -1,5 +1,4 @@
-// Serves one photo/video from R2 at /_blob/<id>, the same URL the artifact uses,
-// so the page built by family-map/build.py runs here unchanged.
+// Serves one photo/video from R2 at /_blob/<id>, the address the page built by `uv run build-site` loads it from.
 // Objects are immutable (a new photo gets a new id), so they cache for a year.
 // Supports Range requests, so iOS can stream videos instead of downloading them whole.
 const ID = /^[0-9a-f]{32}$/;

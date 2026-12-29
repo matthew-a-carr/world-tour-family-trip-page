@@ -1,10 +1,10 @@
-"""Cloudflare-only sharper photos (Matt, 9 Dec 2026: photos on a laptop look much worse than the originals).
+"""Sharper photos, redone by hand (`uv run ingest` makes new ones this size; Matt, 9 Dec 2026: photos on a laptop look much worse than the originals).
 
     uv run photo-hq [--dry-run] [--limit N]
 
-The artifact holds one 1080 px WebP (q80) per photo, made from a 1600 px copy. For the Cloudflare page, replace the
+For photos still held as a 1080 px WebP (q80), replace the
 R2 object for each photo's asset id with a 2048 px WebP (q88) made from the album's full-quality JPEG rendition, so
-/_blob/<id> and the page HTML stay identical to the artifact's. EXIF (incl. GPS) is never written; the colour profile
+/_blob/<id> and the page HTML stay as they are. EXIF (incl. GPS) is never written; the colour profile
 is kept. If the album rendition's shape doesn't match the page's photo (edited/cropped later), it's skipped and keeps
 the 1080 copy. Done ids go in media-hq.json (ids only).
 Needs ICLOUD_ALBUM_TOKEN (or ALBUM_TOKEN), CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; npx wrangler.
