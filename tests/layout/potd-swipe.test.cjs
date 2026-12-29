@@ -53,7 +53,8 @@ const state = (p) => p.evaluate(() => {
   return { tops: tops.length, k: c.querySelector('.pol').dataset.k, ld: !!c.querySelector('img.ld'), behind: seen.map((q) => q.querySelector('.pol').dataset.k), x: new DOMMatrix(getComputedStyle(c).transform).e, href: document.getElementById('potd').getAttribute('href'), running: document.getElementById('potd').getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition)).length };
 });
 const mid = (p) => p.evaluate(() => { const r = document.getElementById('potd').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
-const touch = (p, type, x, y) => p.cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+// `at` (seconds) is when the finger was there; without it, the moment the browser gets the event
+const touch = (p, type, x, y, at) => p.cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }], ...(at ? { timestamp: at } : {}) });
 async function drag(p, from, by, steps = 6) {
   await touch(p, 'touchStart', from[0], from[1]);
   for (let i = 1; i <= steps; i++) { await touch(p, 'touchMove', from[0] + (by * i) / steps, from[1] + i); await p.waitForTimeout(16); }
@@ -135,9 +136,11 @@ test('the photo of the day swipes smoothly', async () => {
     // pulled right on the first page, let go, and thrown left at once: the throw counts, wherever the card is by then
     await drag(p, [x - 40, y], 150);
     await touch(p, 'touchEnd');
-    await touch(p, 'touchStart', x, y);
-    for (const d of [30, 60, 100]) await touch(p, 'touchMove', x - d, y);
-    await touch(p, 'touchEnd');
+    // the page tells a throw by its speed, so the finger keeps its own time: a busy machine must not turn it into a slow drag
+    const t0 = Date.now() / 1000;
+    await touch(p, 'touchStart', x, y, t0);
+    for (const [i, d] of [30, 60, 100].entries()) await touch(p, 'touchMove', x - d, y, t0 + 0.016 * (i + 1));
+    await touch(p, 'touchEnd', 0, 0, t0 + 0.064);
     s = await state(p);
     assert.strictEqual(s.k, ks[1], 'a throw goes the way the finger went');
     await p.waitForTimeout(950);
