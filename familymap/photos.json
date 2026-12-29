@@ -19468,5 +19468,24 @@
   "place": "near Phnom Penh",
   "p": "804d4f9feadbf0f9b641f4a6347b5de9",
   "v": "804d4f9f"
+ },
+ {
+  "id": "ATwTwt5MWnGFIQOM81X6I0NanzsV",
+  "file": "23a0f06406504504.jpg",
+  "taken": "2026-12-29T16:09:03",
+  "off": "+07:00",
+  "date": "2026-12-29",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAACwBQCdASoUABsAPu1iq1AppSOisBgIATAdiWQAvkmNDFJX7N5TG1/56UofcHE6GxWmK2fPOAAA87dd5fRqf+kbyObut5T+vadJ+Vdv20EOMZicc+0V08SOUG8cD9vU3J25xaZEOSSv/Os+T7OjNLLehkBRRZ3ft2N4Pmxr88NdfuVYOX4lCfY3QMTVCjE8AX3XkvB7V/5kixdi1Q5oOTxJkpK5M9nA9A1JxCJahkvvhXdrpM4ged3FqiPbNZWPxt6vPP7PEXmgj1Nt3h0CKEF+nuCua9ZTq8nj/UbcgZT1qY62D8LacJMxg6AAAA==",
+  "dhash": "072e66b793959d98",
+  "added": "2026-12-29T09:11Z",
+  "area": [
+   11.6,
+   104.9
+  ],
+  "place": "near Phnom Penh",
+  "p": "9786b34d49b5e6a429b5386a46231152",
+  "v": "9786b34d"
  }
 ]
