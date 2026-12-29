@@ -209,12 +209,11 @@ test('the icons stay while a keyboard is on one of them', () => withPage(1280, 8
   await plays(p);
   const faded = () => p.evaluate(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0');
   await p.waitForFunction(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0', null, { timeout: 6000 });
-  await p.keyboard.press('Shift+Tab');
+  await p.keyboard.press('Tab');
   await p.waitForTimeout(3500);
   assert.strictEqual(await faded(), false);
   assert.ok((await state(p)).playing);
-  await p.keyboard.press('Tab');
-  await p.keyboard.press('Tab');
+  for (let i = 0; i < 8 && await p.evaluate(() => !!document.activeElement.closest('#fm')); i++) await p.keyboard.press('Tab');
   assert.ok(await p.evaluate(() => !document.activeElement.closest('#fm')), 'the keyboard has left the player');
   await p.waitForFunction(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0', null, { timeout: 6000 });
 }));
