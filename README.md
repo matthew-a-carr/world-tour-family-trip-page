@@ -12,7 +12,7 @@ the only family page since 10 Dec 2026 (the old Claude artifact link shows a "we
 - **Nightly (Claude):** captions + Vietnamese, then `uv run sync-inputs` pushes them into `familymap/`.
 - **Tooling:** Python 3.14 package `family_site` (`src/`), managed with [uv](https://docs.astral.sh/uv/):
   `uv sync`, then `uv run build-site | check-site | check-photos | prune-media | prune-previews | prune-branches | ingest | sync-inputs | album-status`, `uv run pytest`.
-- **CI/CD:** `.github/workflows/ci-cd.yml`: check → terraform plan/apply → deploy (live on `main`, preview on any other branch; Terraform deploys the Worker on `main`).
+- **CI/CD:** `.github/workflows/ci-cd.yml`: check → deploy (live on `main`, preview on any other branch). When `infra/`, `worker/` or a workflow changed, Terraform runs between the two and deploys the Worker on `main`.
 - **Watchdogs:** `photo-check.yml` checks nightly that every listed photo, video and clip loads from R2; CodeQL scans the
   code; Dependabot opens weekly update pull requests.
 

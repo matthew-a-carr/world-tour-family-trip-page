@@ -2,7 +2,7 @@
 
 **This file: instructions only, 25 KB at most.** Why a rule exists, Matt's words and dated examples go in project memory, not here. It lives in the repo world-tour-family-trip-page (`jobs/family-page.md`); change it by pull request.
 
-Runs every night at 23:03 local time as the scheduled task "Family page nightly update (fresh session)". Each run is a FRESH session in a NEW thread of the Travelling project (Matt, 8 Dec: moved off the "Build the family trip map" thread, whose long history made every run slow and costly). You have no earlier history: everything you need is in this file and in /mnt/project-files/travel-plan/family-map/README.md.
+Runs every night at 23:03 local time as the scheduled task "Family page nightly update (fresh session)". Each run is a FRESH session in a NEW thread of the Travelling project (Matt, 8 Dec: moved off the "Build the family trip map" thread, whose long history made every run slow and costly). You have no earlier history: everything you need is in this file.
 
 Who edits this file: the thread "Build the family trip map" (its id is in /mnt/project-files/travel-plan/jobs/task-ids.md) owns the family page and this file. Other threads ask it for changes. Change THIS FILE, not the scheduled task's prompt or the pointer file it names in the project folder.
 

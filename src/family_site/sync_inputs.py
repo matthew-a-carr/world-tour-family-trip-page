@@ -27,7 +27,7 @@ from family_site.job import days as job_days
 from family_site.paths import DATA, FAMILY_MAP
 
 COPY = ("places.json", "captions.json", "i18n.json", "geo.json")
-OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job (must show a person)
+OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job
 EMOJI = {e for e, _ in MODES}
 
 # Other emoji people type for the same kind of journey -> the page's own emoji (MODES).

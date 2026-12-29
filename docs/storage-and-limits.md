@@ -6,7 +6,7 @@ Checked 9 Dec 2026 (R2 figures 21 Dec 2026). Re-check the official pages before 
 The Claude artifact allows **1 GB and 5,000 uploaded files per artifact**, the same on every Claude plan
 ([Claude help](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)).
 Week one of the trip (2–8 Dec) used 79 MB / 210 files, about 11 MB and 30 files a day
-(videos ≈ 57% of bytes), so the artifact fills around early March 2027. A full trip is ~4–5 GB.
+(videos ≈ 57% of bytes), so the page would have outgrown an artifact in about three months.
 
 ## Cloudflare (free plan)
 
@@ -30,10 +30,10 @@ Sources: [Pages limits](https://developers.cloudflare.com/pages/platform/limits/
 - **R2 over 10 GB:** expected around Mar 2027 at ~100 MB a day; cost stays cents a month. `prune-media` deletes
   media no branch uses (older renders, items taken out of the album) after 14 days unused, so only what the page
   shows is paid for.
-- **Quality differs from the artifact (Matt, 9 Dec 2026), same URLs:** the artifact keeps 720p videos (CRF 28) and 1080 px
-  WebP q80 photos. For Cloudflare, `uv run video-1080` re-encodes each video from the album ORIGINAL to 1080p H.264
+- **Photo and video quality (Matt, 9 Dec 2026):** `uv run ingest` makes each new photo and video at full quality; two commands
+  redo old ones by hand. `uv run video-1080` re-encodes each video from the album ORIGINAL to 1080p H.264
   (short side 1080, CRF 22 capped at 5 Mbit/s, HDR tone-mapped, ≤90 s, all metadata incl. location stripped and
   checked) and `uv run photo-hq` replaces each photo with a 2048 px WebP q88 from Apple's full-quality JPEG (no EXIF,
   colour profile kept). Both overwrite the R2 object under the same asset id, tracked in `media-1080.json` /
-  `media-hq.json`. Roughly 3–16 MB per video and 150–300 KB per photo, so a year stays around 5–10 GB.
+  `media-hq.json`. Roughly 3–16 MB per video and 150–300 KB per photo (the total is in the table above).
   Visitors who already opened a photo keep the cached old copy. Matt's rule: full quality, every photo, no archiving.
