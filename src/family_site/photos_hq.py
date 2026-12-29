@@ -1,4 +1,5 @@
-"""Sharper photos, redone by hand (`uv run ingest` makes new ones this size; Matt, 9 Dec 2026: photos on a laptop look much worse than the originals).
+"""Sharper photos, redone by hand (`uv run ingest` makes new ones this size; Matt, 9 Dec 2026: on a laptop they
+looked much worse than the originals).
 
     uv run photo-hq [--dry-run] [--limit N]
 

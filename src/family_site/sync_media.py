@@ -1,4 +1,4 @@
-"""Upload photos/videos listed in the project folder that aren't in R2 yet (from before album sync; not part of any job).
+"""Upload photos/videos listed in the project folder that aren't in R2 yet (from before album sync; not in any job).
 
     uv run sync-media [--dry-run]
 
