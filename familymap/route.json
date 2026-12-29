@@ -106,8 +106,7 @@
    "firm": "fixed",
    "how": "🚌",
    "first": "2026-12-28",
-   "last": "2026-12-30",
-   "cont": true
+   "last": "2026-12-30"
   },
   {
    "key": "siem-reap",
@@ -115,7 +114,9 @@
    "place": "Siem Reap",
    "firm": "fixed",
    "how": "🚌",
-   "m": "2026-12"
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "cont": true
   },
   {
    "key": "don-det",
