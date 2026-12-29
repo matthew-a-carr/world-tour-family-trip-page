@@ -144,8 +144,9 @@ until that night's run.
 
 ## Transport emoji (11 Dec 2026)
 
-The mode on the map, the coming-up cards and the journeys count comes from the Route tab's "Getting there" for the
-stop we arrive at. `sync_inputs.transport()` keeps only the transport emoji, in order (`⛴ … then 🚌` = boat + bus).
+The mode on the map, on the stops we've reached and in the journeys count comes from the Route tab's "Getting there"
+for the stop we arrive at. "Next" and the coming-up cards show only the place and its month, not the transport.
+`sync_inputs.transport()` keeps only the transport emoji, in order (`⛴ … then 🚌` = boat + bus).
 Other emoji for the same thing are mapped to the page's own (🚍→🚌, 🚄→🚆, 🚕/🛺→🚗, 🚢→⛴, 🛵→🏍); with no emoji at all it
 falls back to words (bus, coach, train, flight, ferry, minibus, taxi, motorbike). A stop with text but no mode prints
 `MODE?`. The route reaches the page twice a day: the 6:41 brief (`--route`) and the 23:03 nightly (full sync).
