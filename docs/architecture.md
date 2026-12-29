@@ -24,9 +24,8 @@ flowchart LR
     W[ci-cd.yml<br/>build-site, check, deploy]
   end
   subgraph Claude["Claude project (nightly 23:03 ICT)"]
-    C[captions + Vietnamese<br/>route, template]
+    C[captions + Vietnamese<br/>route, places]
     SI[uv run sync-inputs]
-    AR["Old artifact link<br/>'we have moved' button"]
   end
   V[Vercel DNS<br/>world-tour CNAME]
   FAM[👪 Family<br/>world-tour.matthewcarr.dev]
@@ -39,7 +38,6 @@ flowchart LR
   AS -->|photos.json, no exact GPS| R
   AS -->|workflow_dispatch| W
   C --> SI -->|git push| R
-  C --> AR
   R -->|push| W
   W -->|wrangler pages deploy| PG
   W -->|terraform apply| WK
