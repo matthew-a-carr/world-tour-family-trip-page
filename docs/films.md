@@ -8,13 +8,14 @@ like any other post.
 The newest film also opens the page as a big card with a short silent trailer and that country's stamp, until it has been
 watched or closed, or has been there on three different days. Previews always show it. Each film has its own link to send
 (`/vietnam`, written by `build-site`): a chat shows its name and picture, and it opens the page with the film ready to play.
-The player's Share button sends that link. One tap plays the film
+The player's share icon sends that link. The film is the whole screen: close, share and the time line lie over it and fade
+away while it plays. One tap plays the film
 full screen with sound, and at its end the next country's film is one tap away. It is a finished video, about three minutes long, one per language, so an iPhone plays it like
 any other video: the song is inside it, nothing has to be assembled on the phone, and the silent switch doesn't mute it.
 
 | Piece | Where |
 |---|---|
-| The story | `familymap/films.json`, one per country: `card` (photo ids: the first is the film's picture), `days`, `song`, `towns`, `scenes`, `until` (when we crossed the border: later photos are not counted, and the film may show that same day), `trailer` (`[second, length, top]` for each of the card's moments, cut from the finished English film; `top` slides the square up or down), `share` (three seconds of the trailer for the link's picture), and `out` (the finished files' R2 ids, written by `--upload`) |
+| The story | `familymap/films.json`, one per country: `card` (photo ids: the first is the film's picture), `days`, `song`, `towns`, `scenes`, `until` (when we crossed the border: later photos are not counted, and the film may show that same day), `trailer` (`[second, length, top]` for each of the card's moments, cut from the finished English film; `top` slides the square up or down), `share` (three seconds of the trailer for the link's picture), `poster` (a second of the film without words: the picture a link opens on), and `out` (the finished files' R2 ids, written by `--upload`) |
 | The way we went | `familymap/film-ways.json`: the real roads, railways, rivers, cable cars and flights of each map scene, written by `--ways` |
 | Close-up shapes | `familymap/film-shapes.json`: islands (`land`), stretches of `coast` and rivers (`water`) drawn in detail where the page's coastline is too coarse. Add a country's own from OpenStreetMap (Nominatim gives an island's or river's outline) or Natural Earth |
 | The film maker | `src/family_site/film/` (`uv run --group film film …`; needs ffmpeg) |

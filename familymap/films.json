@@ -52,6 +52,7 @@
    3.3,
    6.75
   ],
+  "poster": 48.1,
   "landed": "2026-12-03",
   "days": [
    "2026-12-02",
@@ -1625,8 +1626,9 @@
     "s": 213,
     "lite": "6e11a4cce65751a16ebab1cf48ae0fb2"
    },
-   "trailer": "8defb8342c8600a8c2e387b26e435494",
-   "share": "52d21d13e63357f4cf86e54003f0ab61"
+   "trailer": "471bd9526401af3836c435c6c40416a6",
+   "share": "52d21d13e63357f4cf86e54003f0ab61",
+   "poster": "2618331d40fdabe4e52dd1d168cbda45"
   },
   "until": "2026-12-28T13:00"
  }
