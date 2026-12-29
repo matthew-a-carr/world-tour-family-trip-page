@@ -18856,6 +18856,25 @@
   "v": "c03793f3"
  },
  {
+  "id": "AY4qMsBSWNG7UXGFPV6zHWxWnIvB",
+  "file": "d25fb511cd3d97f3.jpg",
+  "taken": "2026-12-28T18:51:43",
+  "off": "+07:00",
+  "date": "2026-12-28",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBQCdASoUABsAPu1iqU2ppaQiMAgBMB2JQBWEJ6E/wGggjgpbGe/RnVNVl0h0FYRTDOiAAAD+8N9Qr+SzTHV15mKWsZ0OnwvxJDfTLoTvqMF5TBmPM31h9jGaqV1+VuFIv1ouuCOkrFkHC6fzfBSEyclcmgaL2al5Jyp1R+nDwBj8j1kT4wX84mmMrfS8bZol+4GPNxR7gUAvpBPHb5tHcawn03znTKrlTG331GwAWr4wnoIUID0DxjdUkWshelYVMR1EkAA=",
+  "dhash": "f1e93e5a5a595919",
+  "added": "2026-12-29T13:56Z",
+  "area": [
+   11.6,
+   104.9
+  ],
+  "place": "near Phnom Penh",
+  "p": "c639399c14ad790d1742195ee555e8dd",
+  "v": "c639399c"
+ },
+ {
   "id": "AeBuHi3Anx7j1MOkNGhH1G0m8xbu",
   "file": "c6a086cc31381d10.jpg",
   "taken": "2026-12-28T18:52:23",
@@ -18873,6 +18892,25 @@
   "place": "near Phnom Penh",
   "p": "4d9b6771760336a4aeabd71139717f68",
   "v": "4d9b6771"
+ },
+ {
+  "id": "AXnkGV7BcBa7gPHGSFDp3+IwYUZF",
+  "file": "6625a07f2427e698.jpg",
+  "taken": "2026-12-28T19:01:15",
+  "off": "+07:00",
+  "date": "2026-12-28",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAACwBQCdASoUABsAPu1srFEppaQiqAqpMB2JZACsIMg1AAaVVa9HuqlBQkbvJ7l2YYoWjaGjJHAA/tIBT+1kbw2dwiUZvG4RboFIFhlYEtuJxov+TUAF8FUdKmW2aQKfCTBhskpOHE6AA2uLnV3eLVSvhdzrI3kjNKb3Zt6fxPDQr9HK66UMKnvC07BCjbFz60SVl++5LTp3hUFarXrMBtnJiYRbVi0xjF3e2qXjyWnTucJun4uVDAfeu4yx+Kpyb87lEMKJDx94TLhiBxWpDANlMLhAiLgA",
+  "dhash": "eff6c82c2d2b564e",
+  "added": "2026-12-29T13:56Z",
+  "area": [
+   11.6,
+   104.9
+  ],
+  "place": "near Phnom Penh",
+  "p": "1ebdd6f4e06be1988d0cc8944d35ff88",
+  "v": "1ebdd6f4"
  },
  {
   "id": "AXLnX/mWKqkY469S/QqpyeoOd1Hm",
