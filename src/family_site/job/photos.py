@@ -10,6 +10,8 @@ new prints `ADDED_BY_DAY <date>:<count> ...` and `BACKDATED_DAYS <date> ...` (`-
 added after the newest one the last count had seen (kept as `seen` in the project folder's runs.jsonl), then appends
 this count to that file. So a photo is reported once, by the first run that sees it, however late album sync brings
 it. A photo taken more than a day before today counts as backdated.
+It also prints `POTD_GONE <date> <file>` for each photo of the day, or spare, that the page no longer has, every night
+until potd.json is put right.
 
 fetch downloads each picture once (a video's poster frame for a clip) as DIR/<date>/<name>.webp and prints a JSON
 list of {date, file, path, place, video}; `file` is the name to use in potd.json. DIR defaults to
@@ -22,6 +24,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from family_site.fm.build import potd_files
 from family_site.paths import DATA, FAMILY_MAP
 
 SITE = "https://world-tour.matthewcarr.dev"
@@ -72,6 +75,18 @@ def new(now: dt.datetime | None = None) -> None:
         fh.write(json.dumps(entry) + "\n")
     print("ADDED_BY_DAY", " ".join(f"{d}:{n}" for d, n in sorted(by.items())) or "-")
     print("BACKDATED_DAYS", " ".join(back) or "-")
+    for d, f in potd_gone(items):
+        print("POTD_GONE", d, f)
+
+
+def potd_gone(items: list) -> list[tuple[str, str]]:
+    """(date, file) of every photo of the day or spare that is no longer among the page's still photos."""
+    try:
+        potd = json.loads((FAMILY_MAP / "potd.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    stills = {p["file"] for p in items if not p.get("video") and not p.get("hide")}
+    return [(d, f) for d in sorted(potd) for f in potd_files(potd[d]) if f not in stills]
 
 
 def _get(blob: str) -> bytes:
