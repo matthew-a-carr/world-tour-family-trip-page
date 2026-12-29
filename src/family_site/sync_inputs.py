@@ -11,7 +11,7 @@ template.html is NOT copied: since 10 Dec (artifact retired) familymap/template.
 The photo list is NOT copied: GitHub Actions owns familymap/photos.json and trail.json (uv run ingest).
 
 Transport (11 Dec, Matt: "make sure it automatically picks this up"): the map's mode comes from the emoji at the
-start of the Route tab's "Getting there". Other emoji for the same thing (🚍 🚄 🚕 🛺 🛵 🚢 ...) are mapped to the
+start of the route's "Getting there". Other emoji for the same thing (🚍 🚄 🚕 🛺 🛵 🚢 ...) are mapped to the
 page's own, and a "Getting there" with no emoji at all falls back to words (bus, coach, train, flight, ferry ...).
 A dated stop with text but no mode found is printed as "MODE?" so the job can report it.
 """
@@ -27,7 +27,7 @@ from family_site.job import days as job_days
 from family_site.paths import DATA, FAMILY_MAP
 
 COPY = ("places.json", "captions.json", "i18n.json", "geo.json")
-OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job (must show a person)
+OPTIONAL = ("potd.json",)  # photo of the day, picked by the nightly job
 EMOJI = {e for e, _ in MODES}
 
 # Other emoji people type for the same kind of journey -> the page's own emoji (MODES).

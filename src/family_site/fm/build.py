@@ -1,8 +1,8 @@
-"""Build site/index.html + site/geo.json from familymap/ (port of the project's family-map/build.py).
+"""Build site/index.html + site/geo.json from familymap/ (the page's master build).
 
     uv run build-site [--today YYYY-MM-DD] [--out DIR] [--template FILE]
 
-Same page logic as the Claude artifact build, but reads repo data only, so GitHub Actions can run it:
+Reads repo data only, so GitHub Actions can run it:
   familymap/route.json   stops (sanitised: no transport numbers or times; 'how' holds only transport emoji)
   familymap/places.json  public coordinates and one-liners      familymap/photos.json  photo list (NO exact GPS)
   familymap/days.json    day names     captions.json   i18n.json   template.html   geo.json   km-cache.json   trail.json
@@ -446,8 +446,8 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         moments=moments,
         weather=weather,
     )
-    # photo of the day (Tina 9 Dec): latest day in potd.json whose pick is on the page; Matt: it must show a person, so
-    # the nightly Claude job picks it (never random). No pick, no Polaroid.
+    # photo of the day (Tina 9 Dec): latest day in potd.json whose pick is on the page; the nightly
+    # Claude job picks it (never random). No pick, no Polaroid.
     potd = _load("potd.json", {})
     potd_pics = {p["file"]: (n["id"], p) for n in nodes for p in n["photos"] if not p.get("video")}
     # every earlier pick too, newest first, for the "photos of the day" pop-out (Matt 11 Dec)

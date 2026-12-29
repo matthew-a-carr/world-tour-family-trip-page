@@ -1,9 +1,9 @@
-"""Upload every family-page photo/video that isn't in R2 yet.
+"""Upload photos/videos listed in the project folder that aren't in R2 yet (from before album sync; not in any job).
 
     uv run sync-media [--dry-run]
 
 Reads family-map/assets.json (sha -> {id, name, size}) and uploads family-map/photos/<name> to R2 bucket
-family-trip-media under key <id>, the same id the artifact uses, so /_blob/<id> works on both. Uploaded ids are
+family-trip-media under key <id>, which the page loads as /_blob/<id>. Uploaded ids are
 kept in media-uploaded.json (ids only: no photos, GPS or names leave the project folder).
 Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (environment secrets) and npx wrangler.
 """

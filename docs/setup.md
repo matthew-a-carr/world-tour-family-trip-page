@@ -22,10 +22,10 @@ Everything long-lived on Cloudflare (R2 bucket, Pages project, R2 binding, custo
 | `WORKER_GITHUB_TOKEN` | **needed for 5-minute photo updates**: without it the Worker can't start album sync (it holds the change until the token exists). Fine-grained GitHub token, this repo only, Repository permissions › Contents: Read and write (lets the Worker send `album-changed`). Set an expiry and a calendar reminder to renew it. |
 | `ACCESS_EMAILS` | optional: who may open preview links, email addresses separated by commas (section 5). Add it only after steps 1 and 2 there |
 
-4. **Claude project environment** (Project settings → cloud environment → Network secrets), for the nightly job:
+4. **Claude project environment** (Project settings → cloud environment → Network secrets), for media commands run by hand and `album-status`; the nightly job needs none of them:
    - `CLOUDFLARE_API_TOKEN`: a *separate* token with only Account › Workers R2 Storage › Edit (uploads photos)
    - `CLOUDFLARE_ACCOUNT_ID`
-   - `ICLOUD_ALBUM_TOKEN`: the album token, so it no longer has to live in project files
+   - `ICLOUD_ALBUM_TOKEN`: the album token
 
 Never paste any of these into a chat.
 
@@ -44,13 +44,14 @@ Push to `main` (or re-run the "CI/CD" workflow). It will:
 Cloudflare then issues the certificate (minutes). The apex CAA records allow `pki.goog` and `letsencrypt.org`,
 which Cloudflare uses; `.dev` is HTTPS-only, which is fine.
 
-## 3. Photos (Claude)
+## 3. Photos
+Post them to the shared iCloud album. The Worker sees them within 5 minutes and starts `album-sync.yml`, which uploads
+them to R2 and redeploys the page ([how it works](how-it-works.md)). To start it by hand: Actions → *Album sync* → Run workflow.
+
+To build the page in a checkout:
 ```
 uv sync                                     # Python 3.14 + deps from uv.lock
-uv run sync-media --dry-run                 # list what would upload
-uv run sync-media                           # upload all assets to R2
 uv run build-site && uv run check-site
-git commit -am "Sync" && git push           # Actions deploys main
 ```
 
 ## 4. Album watcher Worker

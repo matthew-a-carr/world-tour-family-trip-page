@@ -24,9 +24,8 @@ flowchart LR
     W[ci-cd.yml<br/>build-site, check, deploy]
   end
   subgraph Claude["Claude project (nightly 23:03 ICT)"]
-    C[captions + Vietnamese<br/>route, template]
+    C[captions + Vietnamese<br/>route, places]
     SI[uv run sync-inputs]
-    AR["Old artifact link<br/>'we have moved' button"]
   end
   V[Vercel DNS<br/>world-tour CNAME]
   FAM[👪 Family<br/>world-tour.matthewcarr.dev]
@@ -39,7 +38,6 @@ flowchart LR
   AS -->|photos.json, no exact GPS| R
   AS -->|workflow_dispatch| W
   C --> SI -->|git push| R
-  C --> AR
   R -->|push| W
   W -->|wrangler pages deploy| PG
   W -->|terraform apply| WK
@@ -64,7 +62,7 @@ sequenceDiagram
   GA->>GA: new master ids → resize/encode, strip EXIF/GPS, place name, area
   GA->>R2: put sha256 ids
   GA->>GH: commit familymap/photos.json + trail.json
-  GA->>GA: CI/CD: build-site → check-site → terraform
+  GA->>GA: CI/CD: build-site → check-site
   GA->>P: wrangler pages deploy (production)
   J->>J: captions, photo of the day, Vietnamese (uv run i18n-todo)
   J->>GH: uv run sync-inputs, push familymap/
@@ -77,7 +75,9 @@ sequenceDiagram
 flowchart TD
   push([git push / album sync / 00:05 ICT daily]) --> check
   check["check (uv, Python 3.14)<br/>ruff, pytest, build site/ from familymap/,<br/>privacy + size guard, Worker tests"] -->|fail| stop([❌ stop, nothing deployed])
-  check -->|pass| infra
+  check -->|pass| changed{"infra/, worker/ or .github/ changed,<br/>a new branch, or a full run?"}
+  changed -->|no| direct["check job deploys<br/>live on main, preview on any other branch"]
+  changed -->|yes| infra
   infra["infra<br/>terraform init (state in R2 world-tour-tfstate)<br/>fmt, validate, plan"] --> isMain{branch is main?}
   isMain -->|yes| apply[terraform apply] --> prod["deploy: wrangler pages deploy<br/>→ world-tour.matthewcarr.dev"]
   isMain -->|no| prev["deploy: wrangler pages deploy --branch<br/>→ preview URL in run summary"]

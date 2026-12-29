@@ -1,14 +1,14 @@
-"""Cloudflare-only 1080p videos (Matt, 9 Dec 2026: "just the 1080p versions and no 4K button, for the Cloudflare
-page only"; the Claude artifact keeps its 720p copies).
+"""1080p videos, redone by hand (`uv run ingest` makes new ones this size; Matt, 9 Dec 2026: "just the 1080p versions
+and no 4K button").
 
     uv run video-1080 [--dry-run] [--limit N]
 
 For every video on the page (family-map/photos.json entries with "video") whose asset id is in assets.json and not
 yet in media-1080.json: download the ORIGINAL from the shared album (often 4K HEVC, sometimes HDR), re-encode to
-1080p H.264 (short side 1080, capped at 5 Mbit/s, HDR tone-mapped to SDR, first 90 s like the artifact), strip ALL
+1080p H.264 (short side 1080, capped at 5 Mbit/s, HDR tone-mapped to SDR, first 90 s), strip ALL
 metadata including location, check no location tag survived, and upload it to R2 under the SAME asset id,
 replacing the 720p copy, so
-/_blob/<id> and the page HTML stay identical to the artifact's. Done ids go in media-1080.json (ids only).
+/_blob/<id> and the page HTML stay as they are. Done ids go in media-1080.json (ids only).
 Needs ICLOUD_ALBUM_TOKEN (or ALBUM_TOKEN), CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; ffmpeg; npx wrangler.
 """
 
@@ -26,7 +26,7 @@ from family_site.paths import FAMILY_MAP, REPO
 from family_site.sync_media import BUCKET
 
 DONE = REPO / "media-1080.json"
-VIDMAX = 90  # seconds, same trim as the artifact
+VIDMAX = 90  # seconds
 SHORT_SIDE = 1080
 HDR = {"arib-std-b67", "smpte2084"}
 TONEMAP = (
