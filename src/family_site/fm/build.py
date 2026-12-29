@@ -357,6 +357,24 @@ POTD_HASH_FIELDS = ("k", "v", "lq")
 PRIVACY_RE = re.compile(r"\b(?:VN|SE|TO|GYG|12GO)\d{2,}|[£$€]\s?\d|\d{6,}")
 
 
+def potd_files(entry: str | list[str]) -> list[str]:
+    """A day's entry in potd.json as a list: its photo of the day, then the spare. Older days hold one plain name."""
+    return [entry] if isinstance(entry, str) else list(entry)
+
+
+def photos_of_the_day(potd: dict, nodes: list[dict], today: str) -> list[dict]:
+    """Each day's photo of the day, newest first: the first of its files that is on the page. The page follows the
+    album, so a chosen photo can leave it at any time; the spare then takes its place at the next build."""
+    pics = {p["file"]: (n["id"], p) for n in nodes for p in n["photos"] if not p.get("video")}
+    out = []
+    for d in sorted((d for d in potd if d <= today), reverse=True):
+        f = next((f for f in potd_files(potd[d]) if f in pics), None)
+        if f:
+            nid, p = pics[f]
+            out.append(dict(k=f[:-4], v=p.get("v", ""), lq=p.get("lq", ""), date=p.get("date") or d, node=nid))
+    return out
+
+
 def potd_guard_view(potds: list[dict]) -> list[dict]:
     """The photos of the day as the privacy guard scans them: everything but the hash fields."""
     return [{k: v for k, v in x.items() if k not in POTD_HASH_FIELDS} for x in potds]
@@ -446,18 +464,9 @@ def build(today: str, out: Path, template: Path | None = None, captions: Path | 
         moments=moments,
         weather=weather,
     )
-    # photo of the day (Tina 9 Dec): latest day in potd.json whose pick is on the page; the nightly
-    # Claude job picks it (never random). No pick, no Polaroid.
-    potd = _load("potd.json", {})
-    potd_pics = {p["file"]: (n["id"], p) for n in nodes for p in n["photos"] if not p.get("video")}
-    # every earlier pick too, newest first, for the "photos of the day" pop-out (Matt 11 Dec)
-    data["potds"] = []
-    for d in sorted((d for d in potd if d <= today), reverse=True):
-        if potd[d] in potd_pics:
-            nid, p = potd_pics[potd[d]]
-            data["potds"].append(
-                dict(k=p["file"][:-4], v=p.get("v", ""), lq=p.get("lq", ""), date=p.get("date") or d, node=nid)
-            )
+    # photo of the day (Tina 9 Dec): the latest day in potd.json, and every earlier one to swipe back to (Matt 11 Dec);
+    # the nightly Claude job picks them (never random). No pick, no Polaroid.
+    data["potds"] = photos_of_the_day(_load("potd.json", {}), nodes, today)
     if data["potds"]:
         data["potd"] = data["potds"][0]
     # country films (docs/films.md): the finished videos, one per language, made by `uv run film` from films.json.
