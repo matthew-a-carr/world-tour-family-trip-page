@@ -76,10 +76,13 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     const shown = () => p.evaluate(() => ['.fmtop', '.fmui'].map((q) => getComputedStyle(document.querySelector('#fm ' + q)).opacity));
     await p.mouse.move(w / 2, h / 2);
     await p.evaluate(() => document.activeElement.blur());
+    const faded = () => p.waitForFunction(() => ['.fmtop', '.fmui'].every((q) => !document.querySelector('#fm ' + q).getAnimations().length), null, { timeout: 3000 });
     await p.waitForTimeout(3400);
+    await faded();
     assert.deepStrictEqual(await shown(), ['0', '0'], 'while it plays, nothing lies over the film');
     await p.locator('#fm .fmst').click();
     await p.waitForTimeout(600);
+    await faded();
     assert.deepStrictEqual(await shown(), ['1', '1'], 'a tap brings close, share and the time line back');
   }));
 }
@@ -209,12 +212,11 @@ test('the icons stay while a keyboard is on one of them', () => withPage(1280, 8
   await plays(p);
   const faded = () => p.evaluate(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0');
   await p.waitForFunction(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0', null, { timeout: 6000 });
-  await p.keyboard.press('Shift+Tab');
+  await p.keyboard.press('Tab');
   await p.waitForTimeout(3500);
   assert.strictEqual(await faded(), false);
   assert.ok((await state(p)).playing);
-  await p.keyboard.press('Tab');
-  await p.keyboard.press('Tab');
+  for (let i = 0; i < 8 && await p.evaluate(() => !!document.activeElement.closest('#fm')); i++) await p.keyboard.press('Tab');
   assert.ok(await p.evaluate(() => !document.activeElement.closest('#fm')), 'the keyboard has left the player');
   await p.waitForFunction(() => getComputedStyle(document.querySelector('#fm .fmtop')).opacity === '0', null, { timeout: 6000 });
 }));
