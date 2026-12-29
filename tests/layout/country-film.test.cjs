@@ -76,10 +76,13 @@ for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) {
     const shown = () => p.evaluate(() => ['.fmtop', '.fmui'].map((q) => getComputedStyle(document.querySelector('#fm ' + q)).opacity));
     await p.mouse.move(w / 2, h / 2);
     await p.evaluate(() => document.activeElement.blur());
+    const faded = () => p.waitForFunction(() => ['.fmtop', '.fmui'].every((q) => !document.querySelector('#fm ' + q).getAnimations().length), null, { timeout: 3000 });
     await p.waitForTimeout(3400);
+    await faded();
     assert.deepStrictEqual(await shown(), ['0', '0'], 'while it plays, nothing lies over the film');
     await p.locator('#fm .fmst').click();
     await p.waitForTimeout(600);
+    await faded();
     assert.deepStrictEqual(await shown(), ['1', '1'], 'a tap brings close, share and the time line back');
   }));
 }
