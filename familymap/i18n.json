@@ -10,6 +10,9 @@
   "A boat through the Trang An caves, then the long climb up Mua Cave.": {
    "vi": "Đi thuyền qua các hang động Tràng An, rồi leo dốc dài lên Hang Múa."
   },
+  "A day with Cambodia’s history": {
+   "vi": "Một ngày cùng lịch sử Campuchia"
+  },
   "A few days in Singapore.": {
    "vi": "Vài ngày ở Singapore."
   },
@@ -373,6 +376,9 @@
   "Hanoi": {
    "vi": "Hà Nội"
   },
+  "Headphones on at Tuol Sleng, then the Killing Fields. A day for listening.": {
+   "vi": "Đeo tai nghe ở Tuol Sleng, rồi đến Cánh đồng Chết. Một ngày để lắng nghe."
+  },
   "Heaven's Gate and a waterfall on day one of the loop. Pillion suits us.": {
    "vi": "Ngày đầu của cung đường: Cổng Trời và một thác nước. Ngồi sau xe hợp với chúng mình."
   },
@@ -405,6 +411,9 @@
   },
   "In from Saigon by bus, over the border: tuk-tuks at sunset, Angkor beers on a rooftop and a late dinner.": {
    "vi": "Từ Sài Gòn đi xe buýt qua biên giới: xe tuk-tuk lúc hoàng hôn, bia Angkor trên sân thượng và bữa tối muộn."
+  },
+  "In from Saigon by bus. A day of listening at Tuol Sleng and the Killing Fields, then dusk by the river and a market after dark.": {
+   "vi": "Từ Sài Gòn sang bằng xe buýt. Một ngày lắng nghe ở Tuol Sleng và Cánh đồng Chết, rồi hoàng hôn bên sông và dạo chợ tối."
   },
   "In {n} days": {
    "vi": "{n} ngày nữa"
@@ -1347,6 +1356,9 @@
   },
   "{n} days · {m} minutes with music": {
    "vi": "{n} ngày · {m} phút, có nhạc"
+  },
+  "{n} days · {m} with music": {
+   "vi": "{n} ngày · {m}, có nhạc"
   },
   "{n} days · {p} photos": {
    "vi": "{n} ngày · {p} ảnh"
