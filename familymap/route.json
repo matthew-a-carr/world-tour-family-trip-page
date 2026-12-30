@@ -115,7 +115,7 @@
    "firm": "fixed",
    "how": "🚌",
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "cont": true
   },
   {
@@ -178,40 +178,16 @@
    "key": "pai",
    "leg": "Thailand",
    "place": "Pai",
-   "firm": "planned",
+   "firm": "fixed",
    "how": "🚐",
    "m": "2027-01"
   },
   {
-   "key": "night-train-3",
+   "key": "phuket",
    "leg": "Thailand",
-   "place": "Night train",
+   "place": "Phuket Old Town",
    "firm": "planned",
-   "how": "🚐🚆",
-   "m": "2027-01"
-  },
-  {
-   "key": "bangkok-2",
-   "leg": "Thailand",
-   "place": "Bangkok",
-   "firm": "planned",
-   "how": "🚆",
-   "m": "2027-01"
-  },
-  {
-   "key": "night-train-4",
-   "leg": "Thailand",
-   "place": "Night train",
-   "firm": "planned",
-   "how": "🚆",
-   "m": "2027-01"
-  },
-  {
-   "key": "koh-samui",
-   "leg": "Thailand",
-   "place": "Koh Samui",
-   "firm": "planned",
-   "how": "⛴",
+   "how": "🚐✈",
    "m": "2027-01"
   },
   {
@@ -220,7 +196,7 @@
    "place": "Krabi (Ao Nang)",
    "firm": "planned",
    "how": "⛴",
-   "m": "2027-02"
+   "m": "2027-01"
   },
   {
    "key": "koh-lipe",
