@@ -13400,18 +13400,19 @@
   "taken": "2026-12-19T17:58:58",
   "off": "+07:00",
   "date": "2026-12-19",
-  "w": 1536,
-  "h": 2048,
-  "lq": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAABQBQCdASoUABsAPu1qrFCppaQiqAqpMB2JaACdKKZA6f6hbb50aVsB/s65/gIatITZcKAA/Z12IaoH1UBJ9rUHe3pqi7uj/vaBTcQEyGd78VPWv5lzrfPLyZU8GxDDLQ+pRCR0rv00ugYYh/aAWAqZ/xtkbZbEbv92LBVLJnG5McrrWOTN10adLKqZtDxnpbOZCfzNsSvO/0wHh8zET9L8W307EqS1KdW+Pl75ebCEFN0H8AAY0p5Y5Qyg9stj0Nddt6HGQ9E0UfUdKaxlZFhHtnkOYT1LwRgyrEqggAA=",
-  "dhash": "84847466c7c6a64c",
+  "w": 1308,
+  "h": 1744,
+  "lq": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAACQBQCdASoUABsAPu1qq1EppaOiqAqpMB2JagCdMuLHDBJGV8TXrua+Tl70LI9iAqcyDS5MAAD45Iv1pnzB1oIOwfbrY2B+aeSNCvfFohoX279tC5qxeKASGfqPwyfOavzFSMORRyrWJ5nFdsZlY8/09lph6oW6pXYwRGc/AdvTA1XI32uBDSe1xxtZzKejsRCG7oOXOcO43AAgpJY3cDwyX+C86osM1WgOLBnfa2H8zFbg8erAB3JCpDldYAzCuwG5Fo/QpF4c3jQ/D75LB/1OzgAAAA==",
+  "dhash": "044c7642c7c4266e",
   "added": "2026-12-19T11:05Z",
   "area": [
    10.2,
    104.0
   ],
   "place": "near Duong Dong",
-  "p": "419b0fd775f78df109d56c8fe2b0d176",
-  "v": "419b0fd7"
+  "p": "decd789e3e16f1a38c0e419d0e5fd1e6",
+  "v": "decd789e",
+  "ed": "keyframe 2.458"
  },
  {
   "id": "AWhfLlfd0lp20Jpm3JDTeOaZS7zV",
