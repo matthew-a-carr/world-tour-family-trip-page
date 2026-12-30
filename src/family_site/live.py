@@ -118,6 +118,12 @@ def has_clip(master: dict) -> bool:
     return not album.is_video(master) and "resOriginalVidComplRes" in master["fields"]
 
 
+def edited_still(asset: dict | None) -> str:
+    """Which edited still iCloud has for an item: its usual size, else the full size, else "" for none."""
+    f = (asset or {}).get("fields", {})
+    return next((n for n in ("resJPEGMed", "resJPEGFull") if f"{n}Fingerprint" in f), "")
+
+
 def key_frame(asset: dict | None) -> float | None:
     """Seconds into the clip of a newly chosen key frame that iCloud has no picture of, else None.
 
@@ -125,7 +131,7 @@ def key_frame(asset: dict | None) -> float | None:
     edit's recipe arrives, and then the album still serves the frame the camera chose."""
     f = (asset or {}).get("fields", {})
     recipe = f.get("adjustmentSimpleDataEnc", {}).get("value")
-    if not recipe or "resJPEGMedFingerprint" in f:
+    if not recipe or edited_still(asset):
         return None
     try:
         raw = base64.b64decode(recipe)

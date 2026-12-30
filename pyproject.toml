@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "pillow>=12",  # photo encode, previews and dHash (ingest, seed-photos)
+    "pillow-heif>=1.1",
     "pywebpush>=2.5.0",  # new-photo notifications (notify-photos)
 ]
 
