@@ -16192,7 +16192,7 @@
   "date": "2026-12-24",
   "w": 1536,
   "h": 2048,
-  "lq": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADwBACdASoUABsAPu1qrVCppaQiqAqpMB2JQBjPgiDQfN7+mFstMob3nQSxLRja4AAA/urZpE735hPDjwA1j5CIi+R81Y1LLmy0kH5PoVmXsgbQ+dCC0GOIG+NFybnfDbTkSkU5ovnSQ7llOnIbUU+iYkEY1raoVO4jwqqjNpOLt1Fcy1TLNBDh+4Rso0E8XKfXyTVNXWDS4Ix9eyi/OEcygedcc0TJWo+X9aKgAAA=",
+  "lq": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBQCdASoUABsAPu1srFEppaQiqAqpMB2JQBjTmQAwUpF8Uv4AyXA/M6NHpYMilfKltAD+6tmkTvfmE8OPADWPkGU1Todm4g1KDZWsS+hWZeyBtD5xhARmxCvcS0PhqAToTgacFRZdzNa12dBOpdbP+29ZFjecMtwaUIFohyzXiAh+aip1AETPs/rx+fggIbIl04F/HnzcxolBATMP9iqjUHeeNep6pZiKgAAA",
   "dhash": "7e2b4f2ca331387f",
   "added": "2026-12-24T11:32Z",
   "area": [
@@ -16200,8 +16200,9 @@
    106.7
   ],
   "place": "Nha Hat Thanh pho",
-  "p": "1ec444de4a91a6e1ceff39cbc2eec277",
-  "v": "1ec444de"
+  "p": "6f52e198117527a79440e093257b77c5",
+  "v": "6f52e198",
+  "ed": "AeYfR8rijxiz/DM9T3Xwz2KF6WsX"
  },
  {
   "id": "AUkvkCX/LIDwLnDWY+Yu+5Nw7zRG",
