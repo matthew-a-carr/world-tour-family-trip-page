@@ -31,6 +31,7 @@ import urllib.request
 from pathlib import Path
 
 from PIL import Image, ImageOps
+from pillow_heif import register_heif_opener
 
 from family_site import album, r2
 from family_site import live as LV
@@ -38,6 +39,8 @@ from family_site import photolist as PL
 from family_site.paths import DATA, REPO
 from family_site.photos_hq import LONG_SIDE, QUALITY
 from family_site.videos import encode
+
+register_heif_opener()  # iCloud sometimes has an edited still only as HEIC
 
 HQ = REPO / "media-hq.json"
 V1080 = REPO / "media-1080.json"
@@ -79,7 +82,7 @@ def edit_mark(asset: dict) -> str:
     """Fingerprint of the album's edited still, or "" when the item is unedited.
 
     A new Live Photo key frame without an edited still is marked by its time, so a real still can replace it."""
-    done = asset["fields"].get("resJPEGMedFingerprint", {}).get("value", "")
+    done = asset["fields"].get(f"{LV.edited_still(asset)}Fingerprint", {}).get("value", "")
     t = None if done else LV.key_frame(asset)
     return done if t is None else f"keyframe {t:.3f}"
 
@@ -99,8 +102,9 @@ def chosen_frame(master: dict, asset: dict | None) -> bytes | None:
 def photo(master: dict, asset: dict | None = None) -> tuple[bytes, Image.Image]:
     raw = chosen_frame(master, asset)
     if raw is None:
-        f = asset["fields"] if asset and "resJPEGMedFingerprint" in asset["fields"] else master["fields"]
-        res = f.get("resJPEGMedRes") or f.get("resJPEGThumbRes")
+        size = LV.edited_still(asset)
+        f = asset["fields"] if asset and size else master["fields"]
+        res = f.get(f"{size or 'resJPEGMed'}Res") or f.get("resJPEGThumbRes")
         if not res:
             raise NotReady("no JPEG rendition")
         raw = _get(res["value"]["downloadURL"].replace("${f}", "photo.jpg"))
@@ -281,8 +285,12 @@ def main() -> None:
     PL.save(photos)
     LV.save({k: v for k, v in (LV.load() | lives).items() if k in live})
     PL.TRAIL.write_text(json.dumps(PL.trail(pts), indent=1) + "\n")
-    HQ.write_text(json.dumps(sorted(hq | _ids(HQ))))  # union: photo-hq/video-1080 may have written meanwhile
-    V1080.write_text(json.dumps(sorted(v1080 | _ids(V1080))))
+    # Only what the page uses: a replaced clip named in live-fit.json would never be pruned from R2.
+    clips = set(LV.load().values())
+    LV.save_fit({k: v for k, v in LV.load_fit().items() if k in clips})
+    # union first: photo-hq/video-1080 may have written meanwhile
+    HQ.write_text(json.dumps(sorted((hq | _ids(HQ)) & {p.get("p") for p in photos})))
+    V1080.write_text(json.dumps(sorted((v1080 | _ids(V1080)) & {p.get("pv") for p in photos})))
     by_day: dict[str, int] = {}
     for e in added:
         by_day[e.get("date") or "?"] = by_day.get(e.get("date") or "?", 0) + 1

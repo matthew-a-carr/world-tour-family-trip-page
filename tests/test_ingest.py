@@ -266,6 +266,28 @@ def test_a_new_key_frame_icloud_has_no_still_of_is_cut_from_the_clip(monkeypatch
     assert ingest.chosen_frame(master, asset) is None
 
 
+def test_an_edit_icloud_has_only_as_a_full_size_heic_is_used(monkeypatch):
+    heic = io.BytesIO()
+    Image.new("RGB", (64, 80), "red").save(heic, "HEIF")
+    monkeypatch.setattr(ingest, "_get", lambda url, timeout=0: {"full": heic.getvalue()}[url])
+    res = {"value": {"downloadURL": "full"}}
+    asset = {"fields": recipe(KEY_FRAME) | {"resJPEGFullFingerprint": {"value": "e"}, "resJPEGFullRes": res}}
+    master = {"fields": {"resJPEGMedRes": {"value": {"downloadURL": "original"}}, "resOriginalVidComplRes": {}}}
+    assert ingest.edit_mark(asset) == "e"
+    assert ingest.photo(master, asset)[1].size == (64, 80)
+
+
+def test_a_replaced_clip_leaves_no_record_behind(sync, monkeypatch):
+    """The prune keeps every key named under familymap/, so a leftover would keep the old clip in R2 for good."""
+    monkeypatch.setattr(r2, "put", Mock())
+    live.save_fit({"clip": [1.0, 0.0, 0.0], "old": [1.0, 0.0, 0.0]})
+    ingest.HQ.write_text('["gone"]')
+    ingest.V1080.write_text('["gone"]')
+    sync(20, page(*range(20)), page())
+    assert live.load_fit() == {"clip": [1.0, 0.0, 0.0]}
+    assert ingest.HQ.read_text() == ingest.V1080.read_text() == "[]"
+
+
 @pytest.mark.parametrize(
     "fields",
     [
