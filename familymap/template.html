@@ -586,7 +586,12 @@ body{padding-bottom:0}footer{padding-bottom:calc(118px + var(--sab))}
   box-shadow:inset 0 1px 0 rgb(255 255 255/.75),inset 0 -1px 0 rgb(255 255 255/.25),0 8px 26px rgb(30 30 10/.22),0 1px 3px rgb(30 30 10/.12)}
 .jump a,.jump a:first-child{min-height:48px!important;margin:0!important;border:0!important;border-radius:26px;transition:background .2s}
 .jump a[aria-current=true]{background:rgb(255 255 255/.55);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 1px 4px rgb(30 30 10/.12)}
+/* like Instagram (Matt, 30 Dec): scrolling down makes the whole bar a little smaller, scrolling up brings it back. Only a transform
+   moves, so nothing is laid out again; each button's touch area fills the bar's full height, so the small bar is still easy to hit. */
+.jump{transform-origin:50% 100%;transition:transform .28s cubic-bezier(.22,.8,.24,1)}
+.jump a{position:relative}.jump a::after{content:"";position:absolute;inset:-5px 0}
 .a2c{bottom:calc(max(22px,calc(var(--sab) + 6px)) + 72px)}}
+@media (max-width:899px) and (prefers-reduced-motion:no-preference){.jump.small{transform:scale(.86)}}
 @media (max-width:899px) and (prefers-color-scheme:dark){
 .jump{background:linear-gradient(rgb(255 255 255/.10),rgb(255 255 255/.02)),rgb(58 59 34/.45)!important;border-color:rgb(255 255 255/.16)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 8px 26px rgb(0 0 0/.45)}
 .jump a[aria-current=true]{background:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}}
@@ -914,6 +919,15 @@ $('ahead').innerHTML=ahead.map(n=>'<li><span>'+esc(flag(n))+'</span><span><b>'+e
   const jl=[...document.querySelectorAll('#jump a:not(.brand)')],secs=jl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const spy=()=>{const y=innerHeight*.35;let k=-1,best=-1e9;secs.forEach((s,i)=>{const t=s.getBoundingClientRect().top;if(t<y&&t>best){best=t;k=i}});jl.forEach((a,i)=>a.setAttribute('aria-current',i===k?'true':'false'))};
   addEventListener('scroll',spy,{passive:true});spy();
+  // Phone bar: smaller after 10 px of scrolling down, full size after 10 px up or at the top of the page. The iPhone's bounce past
+  // either end does not count. Only the family's own scrolling shrinks it: it stays full size while a tab or a notification moves the page.
+  const bar=$('jump'),STEP=10;let from=scrollY,own=false;
+  const size=()=>{const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),small=bar.classList.contains('small');
+    if(!own||(small?y>from:y<from))from=y;
+    if(small?(y<=STEP||from-y>=STEP):(own&&y>STEP&&y-from>=STEP)){bar.classList.toggle('small');from=y}};
+  addEventListener('scroll',size,{passive:true});
+  ['pointerdown','wheel','keydown'].forEach(e=>addEventListener(e,()=>{own=true},{passive:true}));
+  bar.addEventListener('click',e=>{if(e.target.closest('a')){own=false;bar.classList.remove('small')}});
   // laptops: the language switch lives in the sidebar (inside the hero it sat under the menu's layer and could not be clicked)
   const lg=document.getElementById('lang'),home=lg&&lg.parentNode,mq=matchMedia('(min-width:900px)'),place=()=>{if(!lg)return;if(mq.matches)$('jump').appendChild(lg);else if(lg.parentNode!==home)home.insertBefore(lg,home.firstChild)};
   place();mq.addEventListener('change',place)})();
