@@ -18,7 +18,7 @@ async function open(b, srv, opts) {
   await p.waitForTimeout(500);
   return p;
 }
-const by = async (p, d) => { await p.evaluate((q) => scrollBy(0, q), d); await p.waitForTimeout(450); };
+const by = async (p, d) => { await p.evaluate((q) => scrollBy(0, q), d); await p.waitForTimeout(700); };
 const bar = (p) => p.evaluate(() => {
   const r = document.getElementById('jump').getBoundingClientRect();
   return { h: r.height, w: r.width, x: r.left + r.width / 2, gap: innerHeight - r.bottom, small: document.getElementById('jump').classList.contains('small') };
@@ -50,7 +50,7 @@ test('the phone bar shrinks on the way down and comes back on the way up', async
       await by(p, -40);
       assert.ok(Math.abs((await bar(p)).h - full.h) < 0.6, `${d}: scrolling up should bring back the full size`);
       await by(p, 300);
-      await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(450);
+      await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(700);
       assert.equal((await bar(p)).small, false, `${d}: full size at the top`);
       await by(p, 300);
       await p.locator('#jump a[href="#stampsec"]').click(); await p.waitForTimeout(600);
@@ -70,7 +70,7 @@ test('only a transform moves, and never for reduced motion or on a laptop', asyn
     const moved = await p.evaluate(() => new Promise((ok) => {
       const j = document.getElementById('jump'), seen = [];
       j.addEventListener('transitionrun', (e) => { if (e.target === j) seen.push(e.propertyName); });
-      scrollBy(0, 300); setTimeout(() => ok(seen), 500);
+      scrollBy(0, 300); setTimeout(() => ok(seen), 700);
     }));
     assert.deepEqual(moved, ['transform']);
     for (const o of [{ ...devices['iPhone 15 Pro'], reducedMotion: 'reduce' }, { viewport: { width: 1280, height: 800 } }]) {
@@ -79,5 +79,26 @@ test('only a transform moves, and never for reduced motion or on a laptop', asyn
       const now = await bar(q);
       assert.ok(now.h === was.h && now.w === was.w, `the bar changed size: ${JSON.stringify(now)}`);
     }
+  } finally { await b.close(); srv.close(); }
+});
+
+test('the change of size starts and stops gently (Matt, 30 Dec: "smoother")', async () => {
+  const srv = await serve(), b = await chromium.launch();
+  try {
+    const p = await open(b, srv, devices['iPhone 15 Pro']);
+    await own(p);
+    // the transition is stepped through exact 60 Hz times, so a slow runner does not change the numbers
+    const w = await p.evaluate(async () => {
+      const j = document.getElementById('jump'), out = [];
+      const ran = new Promise((ok) => { j.addEventListener('transitionrun', ok, { once: true }); });
+      scrollBy(0, 300); await ran;
+      const a = j.getAnimations().find((x) => x.transitionProperty === 'transform'), end = a.effect.getTiming().duration;
+      a.pause();
+      for (let t = 0; t < end; t += 1000 / 60) { a.currentTime = t; out.push(j.getBoundingClientRect().width); }
+      return out;
+    });
+    const step = w.slice(1).map((x, i) => w[i] - x);
+    assert.ok(Math.max(...step) < 5, `the bar jumps ${Math.max(...step).toFixed(1)} px in one frame`);
+    assert.ok(step[0] < 1 && step.at(-1) < 1, `it starts with ${step[0].toFixed(1)} px and ends with ${step.at(-1).toFixed(1)} px`);
   } finally { await b.close(); srv.close(); }
 });
