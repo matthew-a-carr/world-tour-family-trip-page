@@ -10,6 +10,7 @@ record {master id: key} in live.json. ingest.py calls clip() for new photos, so 
 Needs ICLOUD_ALBUM_TOKEN (or ALBUM_TOKEN), CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; ffmpeg; npx wrangler.
 """
 
+import base64
 import hashlib
 import json
 import subprocess
@@ -17,6 +18,7 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
+import zlib
 from pathlib import Path
 
 from family_site import album, r2
@@ -116,6 +118,36 @@ def has_clip(master: dict) -> bool:
     return not album.is_video(master) and "resOriginalVidComplRes" in master["fields"]
 
 
+def key_frame(asset: dict | None) -> float | None:
+    """Seconds into the clip of a newly chosen key frame that iCloud has no picture of, else None.
+
+    Photos keeps a new key frame as an edit. iCloud normally gets the edited still with it, but sometimes only the
+    edit's recipe arrives, and then the album still serves the frame the camera chose."""
+    f = (asset or {}).get("fields", {})
+    recipe = f.get("adjustmentSimpleDataEnc", {}).get("value")
+    if not recipe or "resJPEGMedFingerprint" in f:
+        return None
+    try:
+        raw = base64.b64decode(recipe)
+        edits = json.loads(raw if raw[:1] == b"{" else zlib.decompress(raw, -15))["adjustments"]
+        t = next(
+            e["settings"]["time"] for e in edits if e["identifier"] == "LivePhotoKeyFrame" and e.get("enabled", True)
+        )
+        return t["value"] / t["timescale"]
+    except ValueError, KeyError, TypeError, StopIteration, ZeroDivisionError, zlib.error:
+        return None
+
+
+def frame(src: Path, seconds: float) -> bytes | None:
+    """One full-size frame of a clip as a PNG, or None when the clip has no frame there."""
+    v = next(s for s in _probe(src)["streams"] if s["codec_type"] == "video")
+    cmd = ["ffmpeg", "-v", "error", "-ss", f"{seconds:.3f}", "-i", str(src), "-map", "0:v:0", "-frames:v", "1"]
+    if v.get("color_transfer") in HDR:
+        cmd += ["-vf", TONEMAP]
+    cmd += ["-f", "image2pipe", "-c:v", "png", "-"]
+    return subprocess.run(cmd, check=True, capture_output=True).stdout or None
+
+
 def encode(src: Path, dst: Path) -> None:
     v = next(s for s in _probe(src)["streams"] if s["codec_type"] == "video")
     scale = f"scale='if(gt(iw,ih),-2,min({SHORT_SIDE},iw))':'if(gt(iw,ih),min({SHORT_SIDE},ih),-2)'"
@@ -146,7 +178,8 @@ def clip(master: dict, still: bytes | None = None, asset: dict | None = None) ->
         r2.put(dst, key, "video/mp4")
         if still:
             try:
-                save_fit(load_fit() | {key: fit(dst, still)})
+                # a still cut from the clip itself already lies exactly over it
+                save_fit(load_fit() | {key: [1.0, 0.0, 0.0] if key_frame(asset) is not None else fit(dst, still)})
             except Exception as ex:  # no fit just means no correction
                 print(f"no fit for one clip: {type(ex).__name__}")
         return key
