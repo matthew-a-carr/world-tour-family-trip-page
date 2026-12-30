@@ -1,8 +1,12 @@
 """Exercise the real album pagination and file writes without contacting iCloud or R2."""
 
+import base64
+import io
+import json
 import sys
 import threading
 import time
+import zlib
 from unittest.mock import Mock
 
 import pytest
@@ -231,6 +235,49 @@ def test_an_album_edit_replaces_the_still_and_clip(sync, monkeypatch):
     assert live.load()["0"] == "new-clip"
     sync(20, batch, page())  # unchanged edit: nothing redone
     assert put.call_count == 1
+
+
+def recipe(*edits, packed=True):
+    raw = json.dumps({"adjustments": list(edits)}).encode()
+    if packed:
+        c = zlib.compressobj(wbits=-15)
+        raw = c.compress(raw) + c.flush()
+    return {"adjustmentSimpleDataEnc": {"value": base64.b64encode(raw).decode()}}
+
+
+KEY_FRAME = {"identifier": "LivePhotoKeyFrame", "settings": {"time": {"value": 1475, "timescale": 600}}}
+
+
+def test_a_new_key_frame_icloud_has_no_still_of_is_cut_from_the_clip(monkeypatch):
+    png = io.BytesIO()
+    Image.new("RGB", (30, 40), "red").save(png, "PNG")
+    asked = []
+    monkeypatch.setattr(live, "frame", lambda src, t: asked.append(round(t, 3)) or png.getvalue())
+    monkeypatch.setattr(ingest, "_get", lambda url, timeout=0: url.encode())
+    clip = {"value": {"downloadURL": "clip"}}
+    master = {"fields": {"resOriginalVidComplRes": clip, "resJPEGMedRes": {"value": {"downloadURL": "still"}}}}
+    for packed in (True, False):
+        asset = {"fields": recipe({"identifier": "SemanticStyle", "settings": {}}, KEY_FRAME, packed=packed)}
+        assert ingest.edit_mark(asset) == "keyframe 2.458"
+        assert ingest.photo(master, asset)[1].size == (30, 40)
+    assert asked == [2.458, 2.458]
+    asset["fields"] |= {"resJPEGMedFingerprint": {"value": "real"}}  # iCloud's own still arrives: it takes over
+    assert ingest.edit_mark(asset) == "real"
+    assert ingest.chosen_frame(master, asset) is None
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {},
+        recipe({"identifier": "Crop", "settings": {}}),
+        recipe(KEY_FRAME | {"enabled": False}),
+        {"adjustmentSimpleDataEnc": {"value": base64.b64encode(b"not a recipe").decode()}},
+    ],
+)
+def test_other_edits_have_no_key_frame(fields):
+    assert live.key_frame({"fields": fields}) is None
+    assert ingest.edit_mark({"fields": fields}) == ""
 
 
 def test_the_newest_copy_of_a_master_wins(sync, monkeypatch):

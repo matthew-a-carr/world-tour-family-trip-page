@@ -76,16 +76,34 @@ def list_album(token: str) -> tuple[dict, dict]:
 
 
 def edit_mark(asset: dict) -> str:
-    """Fingerprint of the album's edited still, or "" when the item is unedited."""
-    return asset["fields"].get("resJPEGMedFingerprint", {}).get("value", "")
+    """Fingerprint of the album's edited still, or "" when the item is unedited.
+
+    A new Live Photo key frame without an edited still is marked by its time, so a real still can replace it."""
+    done = asset["fields"].get("resJPEGMedFingerprint", {}).get("value", "")
+    t = None if done else LV.key_frame(asset)
+    return done if t is None else f"keyframe {t:.3f}"
+
+
+def chosen_frame(master: dict, asset: dict | None) -> bytes | None:
+    """A new key frame that iCloud has no still of, cut from the clip; None for any other item."""
+    t = LV.key_frame(asset)
+    res = master["fields"].get("resOriginalVidComplRes")
+    if t is None or not res:
+        return None
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / "l.mov"
+        src.write_bytes(_get(res["value"]["downloadURL"].replace("${f}", "live.mov")))
+        return LV.frame(src, t)
 
 
 def photo(master: dict, asset: dict | None = None) -> tuple[bytes, Image.Image]:
-    f = asset["fields"] if asset and edit_mark(asset) else master["fields"]
-    res = f.get("resJPEGMedRes") or f.get("resJPEGThumbRes")
-    if not res:
-        raise NotReady("no JPEG rendition")
-    raw = _get(res["value"]["downloadURL"].replace("${f}", "photo.jpg"))
+    raw = chosen_frame(master, asset)
+    if raw is None:
+        f = asset["fields"] if asset and "resJPEGMedFingerprint" in asset["fields"] else master["fields"]
+        res = f.get("resJPEGMedRes") or f.get("resJPEGThumbRes")
+        if not res:
+            raise NotReady("no JPEG rendition")
+        raw = _get(res["value"]["downloadURL"].replace("${f}", "photo.jpg"))
     img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
     icc = img.info.get("icc_profile")
     img = img.convert("RGB")
