@@ -20888,5 +20888,24 @@
   "place": "near Siem Reap",
   "p": "1233515a6cb0f65590aa471e09c0a458",
   "v": "1233515a"
+ },
+ {
+  "id": "AQHahS8oPi5/9R/y90wFVsmj6vgB",
+  "file": "c6ad835f72bae6f1.jpg",
+  "taken": "2026-12-31T18:14:35",
+  "off": "+07:00",
+  "date": "2026-12-31",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAABQBQCdASoUABsAPu1qrVCppaQiqAqpMB2JbACdMuGCAAUAO3VOMAiTnw4ecqiToXhbwyAA/u8oRjwTdWxnjmnuz2+1Gaw6kayNRWrxP4BEb627cs1RtUAiseYLBVFM/LCX7/AFwGcpbySp2OI6o/2vlo763C9Lnxof2RaFHa1FPjAlLQKq8awZ++O1sEckCf7109yivfhxmTSiQdnNNKCw/6M6qCxgTo965ELq+xpOZCaydePM9aDVNpnL/O0Upsi4iI9r2DEgz/KT7bjuxyXVVy7oEZQWweW6Uo7HPgAAAA==",
+  "dhash": "22059ede3e3e3cf9",
+  "added": "2026-12-31T11:16Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "near Siem Reap",
+  "p": "35df9e5dc400ff83aa60d5be48823a38",
+  "v": "35df9e5d"
  }
 ]
