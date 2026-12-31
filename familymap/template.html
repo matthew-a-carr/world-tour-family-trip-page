@@ -481,6 +481,21 @@ h1{color:var(--h1c)}.where{color:var(--h1c)}
 @keyframes fly{from{transform:translate(-3px,3px) rotate(-4deg)}to{transform:translate(4px,-5px) rotate(5deg)}}
 @keyframes hop{0%,100%{transform:translateY(0) scale(1.04,.96)}35%{transform:translateY(-9px) scale(.97,1.04)}60%{transform:translateY(-3px)}80%{transform:translateY(0) scale(1.05,.95)}}
 @keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}@keyframes sway2{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+/* New Year (docs/doodles.md): "Happy 2027!" above New Year's Eve in the feed. Two poppers go off as it scrolls into view, and again
+   on a tap. The confetti moves by transform and opacity only, and is taken off the page once it has fallen. */
+.ny{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:clamp(4px,2vw,14px);width:100%;max-width:520px;margin:26px 0 30px;padding:14px 0;border:0;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ny b{font:700 clamp(23px,7.2vw,38px)/1.1 var(--serif);letter-spacing:-.02em}
+.ny .np{position:relative;flex:none;width:clamp(44px,13vw,64px);aspect-ratio:1}
+.ny .np.r{transform:scaleX(-1)}
+.ny .np svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:12% 90%}
+.ny .o{stroke:var(--dink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ny .o:not([style]){fill:none}.ny .o.in{stroke:#1d2a21}
+@media (prefers-color-scheme:dark){.ny .o:not(.in){stroke:#efe4cc}}
+.ny .cf{position:absolute;left:58%;top:36%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) calc(var(--w)/-2);border-radius:var(--q);background:var(--c);opacity:0;pointer-events:none;animation:nycf var(--t) var(--dl) both}
+.ny.bang .np svg{animation:nypop .7s cubic-bezier(.3,0,.3,1)}
+.ny.bang b{animation:nyb .8s .08s cubic-bezier(.3,0,.3,1)}
+@keyframes nypop{0%{transform:none}18%{transform:rotate(-10deg) scale(.86)}38%{transform:rotate(9deg) scale(1.16)}65%{transform:rotate(-3deg) scale(.98)}100%{transform:none}}
+@keyframes nyb{0%,25%{transform:none}50%{transform:scale(1.12) rotate(-2deg)}75%{transform:scale(.98) rotate(1deg)}100%{transform:none}}
+@keyframes nycf{0%{opacity:0;transform:translate(0,0) scale(.2);animation-timing-function:cubic-bezier(.1,.7,.3,1)}4%{opacity:1}38%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--a));animation-timing-function:cubic-bezier(.45,0,.8,.6)}80%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x)*1.15),calc(var(--y) + var(--f))) rotate(calc(var(--a)*3))}}
 /* round 5 (Matt 9 Dec): a few moving doodles around every photo day */
 .dd svg{will-change:transform}
 .dd.wd{display:none}
@@ -1192,6 +1207,19 @@ posts.forEach(post=>{const car=post.querySelector('.car');LV.hold(car,e=>{const 
     const n=mine.length,sz=m=>'--s:'+(38+(((i+m)*7)%18))+'px;--r:'+(((i*3+m)*13)%26-13)+'deg;';
     mine.forEach((k,m)=>{put(p,k,sz(m)+'--t:'+Math.round(4+m*80/(n-1))+'%;--x:'+((((i+m)*11)%5)*8-16)+'px','fd wd '+((m+side)%2?'fr':'fl'));
       put(m===1||m>2?f:p,k,'--r:'+(((i*3+m)*13)%26-13)+'deg','fp s'+m)})});
+  // New Year: "Happy 2027!" stands above New Year's Eve in the feed, with a popper either side
+  const nye=document.querySelector('#story .post[id$="-2026-12-31"]');
+  if(nye&&DD.popper){const el=document.createElement('button');el.type='button';el.className='ny';
+    el.innerHTML='<span class="np" aria-hidden="true">'+svg('popper')+'</span><b>'+esc(U('Happy 2027!'))+'</b><span class="np r" aria-hidden="true">'+svg('popper')+'</span>';
+    nye.before(el);
+    let end,armed=true;const r=(a,b)=>a+Math.random()*(b-a),clear=()=>{el.classList.remove('bang');el.querySelectorAll('.cf').forEach(c=>c.remove())};
+    const pop=()=>{if(VRM)return;clearTimeout(end);clear();void el.offsetWidth;const reach=Math.min(innerWidth*.72,360);
+      el.querySelectorAll('.np').forEach(n=>{let h='';for(let i=0;i<32;i++){const g=r(.15,1.75),d=reach*r(.3,1),k=i%3,w=k===1?r(7,10):r(6,10);
+        h+='<i class="cf" style="--w:'+w.toFixed(1)+'px;--h:'+(k===0?w*1.7:k===1?w:w*.55).toFixed(1)+'px;--q:'+(k===1?'50%':'1.5px')+';--c:var(--'+['d1','d2','d3','d4','leaf'][i%5]+');--x:'+Math.round(Math.cos(g)*d)+'px;--y:'+Math.round(-Math.sin(g)*d*.8)+'px;--f:'+Math.round(r(170,330))+'px;--a:'+Math.round(r(-260,260))+'deg;--t:'+r(1.9,3).toFixed(2)+'s;--dl:'+r(.12,.24).toFixed(2)+'s"></i>'}
+        n.insertAdjacentHTML('beforeend',h)});
+      el.classList.add('bang');end=setTimeout(clear,3400)};
+    el.addEventListener('click',pop);
+    if(window.IntersectionObserver)new IntersectionObserver(es=>{const e=es[es.length-1];if(!e.isIntersecting)armed=true;else if(armed&&e.intersectionRatio>=.95){armed=false;pop()}},{threshold:[0,.95],rootMargin:'0px 0px -20% 0px'}).observe(el)}
   document.querySelectorAll('.stk').forEach(e=>e.classList.add('ani'));
   const io2=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('vis',e.isIntersecting);if(e.isIntersecting)e.target.classList.add('go')}),{threshold:.5}):null;
   document.querySelectorAll('.ani').forEach(e=>io2?io2.observe(e):e.classList.add('go','vis'));

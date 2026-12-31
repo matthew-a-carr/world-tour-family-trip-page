@@ -57,6 +57,12 @@ missing). Syne's figures are old-style, so each icon is centred on the short fig
 `translateY(.064em)`. `tests/layout/screen-sizes.test.cjs` (CI, same sizes as above) fails if an icon is more than 1.5 px off
 that centre, touches its number, or a stat spills out of its column. Shared sizes and server: `tests/layout/common.cjs`.
 
+## New Year
+
+"Happy 2027!" stands above New Year's Eve in the photo feed with a `popper` doodle (template only, `pick: false`) either side. Both
+go off with confetti each time it scrolls into view, and on a tap. The confetti animates `transform` and `opacity` only and is
+removed once it has fallen; with reduced motion on there is none. Test: `tests/layout/new-year.test.cjs`.
+
 ## Adding a doodle (nightly job step 1b3, or by hand)
 
 1. If nothing in `doodles.json` fits a new place, food, animal or activity (temples at Angkor, elephants or yoga in
