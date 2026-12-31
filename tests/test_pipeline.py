@@ -318,3 +318,18 @@ def test_album_sync_looks_again_only_while_icloud_is_preparing_items():
     assert push < again < report, "publish what is ready first, and look again even when another item failed"
     assert steps[again].index("status=$status") < steps[again].index("/dispatches"), "never cancel a sync that waits"
     assert "waiting != 'true'" in steps[report], "one failed run, not one every few minutes while an item waits"
+
+
+def test_an_old_town_is_found_by_its_own_name(monkeypatch):
+    """GeoNames lists Phuket, not "Phuket Old Town"; a stop there still needs its pin. Its own listing wins."""
+    from family_site.fm import places_auto
+
+    towns = {
+        "phuket": (75_000, 0, 7.891, 98.398, "Asia/Bangkok"),
+        "lanta old town": (900, -1, 7.5, 99.1, "Asia/Bangkok"),
+    }
+    towns["lanta"] = (5_000, -2, 7.6, 99.0, "Asia/Bangkok")
+    monkeypatch.setattr(places_auto, "_towns", lambda cc: towns)
+    assert places_auto.find_town("Phuket Old Town", "th")["lat"] == 7.891
+    assert places_auto.find_town("Lanta Old Town", "th")["lat"] == 7.5
+    assert places_auto.find_town("Nowhere Old Town", "th") is None
