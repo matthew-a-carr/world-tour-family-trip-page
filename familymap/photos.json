@@ -21459,6 +21459,139 @@
   "video": "cb5efe5d66a7e7f6.mp4"
  },
  {
+  "id": "AdorIy462vxMRjm3ck6SGXc2riOB",
+  "file": "57feb56aa635579b.jpg",
+  "taken": "2027-01-01T06:46:22",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABwBQCdASoUABsAPu1ur1IppiQiqAgBMB2JYwCuIbAAxNkErchpIZZsXVCU6XhnDDyIr2oAAPw3vwqFqihzZaMXHXHLfuhMlOfHh+f0hEUcUDsYYC1pQXPoYYs57ihKtokM96NpEgDrqvqU763S+u3X0ZwMpu4u6BmueZDwLTGT7I4EtzC9JW0E4vZrrk2VTcD+SuuZgXxr7HOal/O/d8+KMw/9OIG7p0YjuKGzPwCV1vYu5f4f/CcAAAA=",
+  "dhash": "109ccac62434399d",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "near Siem Reap",
+  "p": "7ba1cc5af790e02e122337db6e67fcf5",
+  "v": "7ba1cc5a"
+ },
+ {
+  "id": "AUTeea+85yKg5MzqqqJiTVmlngG7",
+  "file": "b4733d3cda9c5776.jpg",
+  "taken": "2027-01-01T06:58:12",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBQCdASoUABsAPu1mqU4ppaOiMAgBMB2JZQDG9CHucoJmCcUh1dXpuKN+rUfGCARIAPekGIH4G1/P7Adz7vnRbkCZ6NZ3AD61Le2QpaDDGrvlIQkaTFJQMEOJjkHso+EiYsYo3ZerxucSkmdHH4+UNpW0u1x/Q2iGHi7Tn2n7nQZYVCNXgHgA",
+  "dhash": "bffeb9e1b1b9fcf8",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "near Siem Reap",
+  "p": "98a0791e5dc6473ad753ecafbf2d9ddc",
+  "v": "98a0791e"
+ },
+ {
+  "id": "AYFvGxhQBFVIogEPPgPQiAPH6H5C",
+  "file": "f3dba06b37f1975e.jpg",
+  "taken": "2027-01-01T07:09:04",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwBACdASoUABsAPu1kqU2ppaQiMAgBMB2JZwDLLBgepTBsWXM1XZ9ihSc5rmgAAPel4lBLFKL27mKL9ksAA85zjakEUut8OznOsFnyuB1ldfqtb7NvLyAfiUjQgDdsJHye/RrOZax3yhgaTqm98Tmou90oAAAA",
+  "dhash": "eeedfcf8f46c7774",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Angkor Wat",
+  "p": "dd7d3b52c9295f7025391b2b3414d930",
+  "v": "dd7d3b52"
+ },
+ {
+  "id": "AVCtsgeM+qBdiL0Rlr9BL4Dnkm8v",
+  "file": "3db9fdf811c1d7c2.jpg",
+  "taken": "2027-01-01T07:27:35",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBQCdASoUABsAPu1kqk2ppaQiMAgBMB2JYwCuPGUDBDEtNI4mlHsD65MiPli2CjcnLd2/gAD+8qkZuem/do8lJr/LzcAq2rXU1lF2MBjGciJkXxaLKZcFb+GAfxQxDztv+lg4v2GngBszsl/jehbEWI9Or34n3iNtrbVYYTyDF2aKiE0qw+/MDIpYtNlud3+pzg2fBkBuT0pReyQ1yb/IJHGueEvl6AAAAA==",
+  "dhash": "b4ca1e0624000101",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Angkor Wat",
+  "p": "bc2216bfc4fc9366523d626921f0071d",
+  "v": "bc2216bf"
+ },
+ {
+  "id": "AfO01S4klFcZfKMoTkxzeh4FqAiu",
+  "file": "287cd2529b118425.jpg",
+  "taken": "2027-01-01T07:29:02",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBACdASoUABsAPulepk2pJSOiN/VYASAdCUAABBHaaeMNZ1TrNrB6P5zv35gEAAD+r24XFJhlFHFe2Bw4j3TnQ3UkkxBeorq+Y3jfwa7d4/P7m7O1K5IgdJuYiXIo+LXcTIC0C8EslsXSquuGJbIXgmkmK/CTk2KOYfZ+7EaNO1c+cRRIykfJVHTHU83HrgAAAA==",
+  "dhash": "78646225df9b3f3f",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Angkor Wat",
+  "p": "3fa8f9bce179846176d5cf2317cfd4fa",
+  "v": "3fa8f9bc"
+ },
+ {
+  "id": "AW9/Q1Go8Ts7hqP3e8h8/3LXJvr0",
+  "file": "93d97fdf8c6c84f3.jpg",
+  "taken": "2027-01-01T07:29:44",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBQCdASoUABsAPu1krU+ppSQiMBgIATAdiWUAqPQPChlEEJVciMVxaobN8c5y0Ojgro3uwAD1z+Nq9Q2Odi4/iLVgqrjjvdweWxaCXMwtAj+xQFK9VIEwcHVoxSHwK+jahboPszKwby0sd6REmftKTYvU6q33SZhFwpl9EJtepSxWr7GCDxjxu7O9wcIYQW9u5dKpihl5hyNSPq47YXNlQ22p3GA8JSD33eOjO2jxbsma95EB97qFMuMsswAA",
+  "dhash": "3f7a4b4d8f0f0d86",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Angkor Wat",
+  "p": "5f8a873a7ea250712af6e6abdfd69c37",
+  "v": "5f8a873a"
+ },
+ {
+  "id": "ARkl2MYDbQ27sP9mC4kDPgtlhd2q",
+  "file": "09d0787088ac3dac.jpg",
+  "taken": "2027-01-01T07:32:28",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBACdASoUABsAPu1or1CppaSiqAqpMB2JZAC06A+4tV7XHbUgFfPtiDxMgEFcKAAA/uNIk+YXjqg4gulc4hwW6fdeeEqxAdk6r+JHdV6TzSmsmbOZslHPLf04V/9f4dTOj6pSEZpvx7WxHCuMoFZZ7aVtKzLgwL/L0v3yj+6/EZlaEv7p8PACoAZRvEmT6NY1G+PoLEzhezHjdsRoAA==",
+  "dhash": "80c0a890e290fc7c",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Angkor Wat",
+  "p": "ae97c3019e578bf112f26dcaa3ba7b96",
+  "v": "ae97c301"
+ },
+ {
   "id": "AV+lIx2Qsr+U8RbS2WHpcbJ+itXb",
   "file": "ff155ec92fe0e427.jpg",
   "taken": "2027-01-01T07:33:46",
@@ -21481,26 +21614,83 @@
   "video": "ff155ec92fe0e427.mp4"
  },
  {
-  "id": "ATbPTFR3spW/YjIG6Y29pNMSgZX2",
-  "file": "e1d5d1b905a4b8fc.jpg",
+  "id": "AVHZy9Kkd7Ep13CV5okdlMOtsg9m",
+  "file": "d4b80f74cff33684.jpg",
+  "taken": "2027-01-01T08:06:40",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAQBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JQBdgBDuWi4mOJ63RfD9kqxhX3QoXGyGAAPFp+o30o7mUQMXYVyDWVDzHTcZpN2aPRtC+SCa2w0L62l7UjLaYi4CWyuZaLKWoITAdGfVQpCINQgVcTMbCBmlTUCUrUR8MbhXn3HhJFp+OL6i2ptCZ9YGXmUc1RVXxXJEtI9K+eyoHdcA0ThB4TVV8QAAA",
+  "dhash": "8ecc0c9674c981de",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Angkor Wat",
+  "p": "5b063e7486514e3438d388f7c4604907",
+  "v": "5b063e74"
+ },
+ {
+  "id": "AahMWc2OeT84w0fTg+XzGltuJJbX",
+  "file": "7b327d1b8cb693ba.jpg",
+  "taken": "2027-01-01T08:07:55",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACwBQCdASoUABsAPu1gp02ppaOiMAgBMB2JYgCxH2jC+RhY1xTYlw2lu0PKPvqkxXTxgcAmiIAA/j4cb8/SW9tj7ylRsd/8+KBa35TmVwCvSkbROAfEMjcptWsH9+9WX4F8HHR/m6/WgebCLs/MgWUX9FdlPYriF+1pKXZgrnUoFmMiwD9Ch8CmGEnfLUOeeHdo31BIikpBGDVHScPBtdXstaaYJeFjH9ka6AAA",
+  "dhash": "b353110baaa4dcfc",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Angkor Wat",
+  "p": "e4791a9e3a6920df5c40aac7caa31184",
+  "v": "e4791a9e"
+ },
+ {
+  "id": "AZ2A5JZ4heCN4ja9jcik+7k5ESNY",
+  "file": "72d206b23751ca0b.jpg",
   "taken": "2027-01-01T08:18:06",
   "off": "+07:00",
   "date": "2027-01-01",
-  "w": 311,
-  "h": 554,
-  "lq": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASoUACQAPuVeqE2pJSQiMBqtUSAciWMAwoANStAc00LNzC+8dulxCe/JtpUbmIAA1izkP5M9HBFAvm3uztEQnQJyfpVFvMtjHG6y6XrCnHjdpHgkuZlZNRxUQylDce7hjPs0GUdid5L+32DVR3AAAA==",
-  "dhash": "e53f5f93935e1f3f",
-  "added": "2027-01-01T06:22Z",
+  "w": 1152,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBQCdASoUACQAPuFeqk2opSQiMBqtURAcCWMAvdAOvtWSAZyVPK1cvWHskAU4pD/QAAD3AdirBk/8kBjv4u7D8jVS64uaInZs1WYDAU8Q0TfiEqQ+56COVCMs+Azyk06n5+Y5Q+Njz8kR/+q8QNaVofmg5XzY7cVCWAAA",
+  "dhash": "ed3f2f93935e3f1f",
+  "added": "2027-01-01T06:27Z",
   "area": [
    13.4,
    103.9
   ],
   "place": "near Siem Reap",
-  "p": "8c2f8de862917c1670cf7b6e1d13079b",
-  "v": "8c2f8de8",
+  "p": "7f3357ccdc11911052d07e2cefbf3f86",
+  "v": "7f3357cc",
   "dur": 11,
-  "pv": "28cb155ca6a0fe696a2882736d2932e7",
-  "video": "e1d5d1b905a4b8fc.mp4"
+  "pv": "9a3dbd58761270cc64e8969974231328",
+  "video": "72d206b23751ca0b.mp4"
+ },
+ {
+  "id": "AaTQleXwnj3ofTE7uENSV/KiE9uc",
+  "file": "022af015292d161a.jpg",
+  "taken": "2027-01-01T08:18:40",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 2048,
+  "h": 1536,
+  "lq": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoUAA8APu1kqk4ppaQiMAgBMB2JQBOmUABoWqu35X2vcAD+1f2lLqIt71KvhSmbTpzhcJDXPgoA47Cpz/9RIk3llSg451/Yd7AkRP2nOTTKCpdvZcpbCJ+8gAA=",
+  "dhash": "3840072fefff1f3f",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "near Siem Reap",
+  "p": "2bd4630bdb49fb871675bbdd5131f554",
+  "v": "2bd4630b"
  },
  {
   "id": "AS76U3dKQaEdrukGgtlAKO2Zh9LF",
@@ -21525,6 +21715,63 @@
   "video": "63c50aa1f9e6b52a.mp4"
  },
  {
+  "id": "AeB5RHSOT5Ns3pMJ9Aox5TlEYBix",
+  "file": "157323bb1c245e4c.jpg",
+  "taken": "2027-01-01T09:26:17",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADwBQCdASoUABsAPu1kqk+ppSOiMBgIATAdiWIAnTKEgp0AANPLMeZViMFWbzdJ7Oz+WFgZ9X24AAD+5zWkFm6DUH9DGesKOCIsLUcw9xM8q5HatoAzaCmsanNEynyRqqgQJ4zuU4lJNlSXz+m1NwF+EYIpN4c8212X4Phr4ppWeYsoTq1iyIAbLPRkFjjTlgkzzr6Zf9HrBWsLBy2TX/k5adPTmNtbCim3Ihz1QomnFYPwAAA=",
+  "dhash": "644c4b83aeffffff",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Bayon",
+  "p": "6cfafb364cba1f19c09f7c3749b6d8be",
+  "v": "6cfafb36"
+ },
+ {
+  "id": "AZ9gYRN5fp+W8crHX83d9cTn+w2v",
+  "file": "65073df83e0f43a0.jpg",
+  "taken": "2027-01-01T11:02:39",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADwBACdASoUABsAPu1sq1EppaOiqAqpMB2JQBOgO6FHiYqyc5afT7qosIRFXiT84AAA/aOSyPW5vam0LMYYvtHP+h60R/gkLp7yk3H73Bk661ul5ujf6mzjEz43Mv+4OCPvFFkLSI2vPZpT9hb3aQKRzYRHsHtoQxEpC3Vbh4B2bg0e2un8Xe5k2GqhwQWKcXDBP692/7cdhtCvWrBaZv6TeIH0vQd1+YhOe09mRBf2LBVy+LZJGZaSC+4pzRL+EAA=",
+  "dhash": "56889894ce9890e1",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "near Angkor Thum",
+  "p": "934c3b15447b76711fc5743cd5b8455f",
+  "v": "934c3b15"
+ },
+ {
+  "id": "AanBIt47Y+8JyO/8HI0q+6GmGbI/",
+  "file": "e9b4a081a861cf83.jpg",
+  "taken": "2027-01-01T11:28:03",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoUABsAPuFeqk2opSQiMAwBEBwJQBOgA9LQFPqzmc60PWrnMKwmjH9I7Ulm6/+2AAD2H/ECrRwUvKVaxcig3n3WX+51YAwKlp3ZaY6O5OKyEXlzL5Fs/Kilx2VPTKklznDHziH6GN7zUMwx07tLN68A8u2nZvE7wDhJETYtPWYTpFt2YNMC/7bjIg2GXFw/4plr57vez2+KKJB0Tr2j/XwQgAA=",
+  "dhash": "6dad38a96cc808c8",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Ta Prohm",
+  "p": "5e2aab1b2a1d24679b243263d2ce3981",
+  "v": "5e2aab1b"
+ },
+ {
   "id": "AQ1qHY2aEOpNRcXoZ8qMWhDYETfW",
   "file": "371b0b1cb50488dd.jpg",
   "taken": "2027-01-01T11:31:44",
@@ -21545,5 +21792,214 @@
   "dur": 9,
   "pv": "40e40f95ac71253ae802b35681306c0c",
   "video": "371b0b1cb50488dd.mp4"
+ },
+ {
+  "id": "AZrpzSt2sz0xS88OE5fuF19Xgz0S",
+  "file": "e4864a186d91feac.jpg",
+  "taken": "2027-01-01T11:37:29",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoUABsAPu1qqk8ppiOiMBgIATAdiWUAuwAFy/Yb4uB1w+KAowv0ruiih6O6AAD+62gr2iiCaY0oYSTp2G4L7TpoFmRugPaD0O/QesyQmnHzpMn7jsveqRws23HpEdJDdBsfc3cv8aqOPbUHcAIE0C7kRBh06g0RqmRsHgTTe2PodDBE5ywY3wGFds+TgTi04qElXWKvIOvTpqwKUmun7b/TqMpy93jixFnEMAAA",
+  "dhash": "574654cc6d298cdc",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Ta Prohm",
+  "p": "2a5243a87e76c4951ff354b030fd83bb",
+  "v": "2a5243a8"
+ },
+ {
+  "id": "AVZob6qy2n4UYxUMk+smEGK6AmwL",
+  "file": "ed5adb9ccadb303f.jpg",
+  "taken": "2027-01-01T11:40:01",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASoUABsAPu1kqU2ppaQiMAgBMB2JYwC06CE6OGqGlgsMtKRaSUktSvK4uU9CUAD+7JI8a3sAYmpMuE2Gm81A5M79TVTCSNxND/PAUWQzAYjYtuGaOgHimh7Kd55ZFgbQAxBVAjHSHkiMLu+2HnF/YdVg8Guj0CnUT7o8JqaPaYxx1dAam8lY7zkmuy33KBdrLJ6f9XoXjqvlQAAA",
+  "dhash": "ceac9690f0f08381",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Ta Prohm",
+  "p": "ffdfe1fd5f01d9e0e271d448f33fe101",
+  "v": "ffdfe1fd"
+ },
+ {
+  "id": "AXPwqEnRY27zm+4XwzLPhyw20VCA",
+  "file": "2fffa31a5440902f.jpg",
+  "taken": "2027-01-01T11:42:51",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAACwBQCdASoUABsAPu1qrVCppaQiqAqpMB2JYgCdAAv8dpq01Z8N6IFGg/WutclJRRnoAXpiQQAA/GD6K/UrrUhkOHNtX74BHWLnkYRlXbPut2IBgsAgruQY5epmIfXFBlh95DI+PFIefBDuhbpryxnnnOPURX8kQXSCcZluCRg8VJewIdbUxZhAzGORddHS2n+Px0rlbsJ+Jn1NsYAc9Rhootjj1jiOX/pQ1NhScthZxOV/nBPPU6q61FUwX3ub3OF+WESX3LMb2bZon6QulvNhDCm3xRlmWY1rPtLAAAA=",
+  "dhash": "e323abe07463339d",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Ta Prohm",
+  "p": "85e468c5a838df84dde881e71ef60472",
+  "v": "85e468c5"
+ },
+ {
+  "id": "AVyT6PHYimtmPfcRJvY76qoYuWL6",
+  "file": "257b618779726ea6.jpg",
+  "taken": "2027-01-01T11:42:58",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBQCdASoUABsAPu1mp02ppaOiMBgMATAdiWUAyNQGmdd0KyxbVK/E1z41uS1yq50AAPuEZWSEb9r3p2iYLadZmU9hhVr8nPp6wwMquj3AU7iLJtshqCRGfu0IjCmudAWrAkSCS2Q2zq5ui7VBMHh9+blRFv+lsUTbG7PWsIvbAKH/TnhLEAo88rChXexPbdzFXNlUH1JMXLQwAAA=",
+  "dhash": "c1c1444624240440",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Ta Prohm",
+  "p": "58c62f69474ccb1a359fa3bfff6da23f",
+  "v": "58c62f69"
+ },
+ {
+  "id": "AbA/JlYWRC/+YBCtPUvMCx/rZ0Mc",
+  "file": "526d31cd2305a045.jpg",
+  "taken": "2027-01-01T11:46:57",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBQCdASoUABsAPu1iq1AppSOisBgIATAdiUAWnQI9MCxVZV+DwY3t2BJGXGWNJV0lJ87Rq0AA/LMjHqJ+yBbZPsZCDbHwrUgSc8EfGHIfxLsCBbM0kxJYyiAcBXJ38QuvsbTG04DHgE4jZ7XAXi5An+qiMRLKjdD8nIUUGoQDgg7fOhW3jzBLsDLWql6WVKj4/FcmXlBWgzkrSdQG4MTjIxD7/RdAw6q0QLrwG5oKXauL+MAT/d/SwuvYl/l/vWYQAA==",
+  "dhash": "3119eb3863272203",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Ta Prohm",
+  "p": "887c0703bb99ba18cbaa75fd3ab25df3",
+  "v": "887c0703"
+ },
+ {
+  "id": "AYjDptSD4sQL+BSYob49q7SgetZl",
+  "file": "fd426f79f85b0040.jpg",
+  "taken": "2027-01-01T12:26:25",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASoUABsAPu1iqU2ppaQiMAgBMB2JQBOmZl5af+AYtApL2fo4ILI/9fpXbIg+5gbgAAD0O4wieW5MoE9RhkP9MUuQjLttleAuwxEX2tUWeUnjC7j5g7C1TW2YAnHHb4Ufxn9RxFYCH+EjXdd6IP7Nozcla68U7EsuZxBP9BXYlUprxtcAVLdpbG9bEptP2fR33/ROAu9acDjQYGNhgtOAAA==",
+  "dhash": "e0484ae0c38c8683",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Banteai Kdei",
+  "p": "16ae84224e54f1841beb2e3deb07850f",
+  "v": "16ae8422"
+ },
+ {
+  "id": "AaG2Pz19o8sLuKWHxCCB7xPnio30",
+  "file": "d865a91fb0a77ce6.jpg",
+  "taken": "2027-01-01T12:28:18",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABQBQCdASoUABsAPu1krU+ppSQiMBgIATAdiUAXZB/gIIe5y9uLw2SMTnAzcETi49KZvqAAy0qkx71KqbJhlYqyYwnLmhBdFS79IXrgcxIJdiPbUusOWSNSFr9+AFuemRjgmNZoOn99wFBNzpUe9jjwJLRVnhRc+0ZFkwXK8S+HGANfNm90qRzydJP7txe4fEqvfSh1rSd0PiaDdbdrImy5Lfn/zPjjMHAG/LQs5SNU0iAA",
+  "dhash": "f4cc4d19d8c0cde4",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Banteai Kdei",
+  "p": "2639969852534d3630f5176eab6ea8af",
+  "v": "26399698"
+ },
+ {
+  "id": "AeG6WGvM6yDnvCMSthMPevT6/1Yk",
+  "file": "c21e8a16e7a612c2.jpg",
+  "taken": "2027-01-01T12:29:52",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBQCdASoUABsAPu1kq0+ppSOiMBgIATAdiWUAACO+nb/r/KTL/tmLH9rHiS+ebfCzelpWAAD9NFgqPTZGhJjezPPB8UroIE7bNi1LQ03rCov85m1j3zk07jqHVy++QPrIpkfh22aogqYyniTlep46hYm3lUo8hx4+02frNzevSgH9R3XD0M5AjV5rhzuRhlBNuUzzeHqEEdFLSPr2yhKKAAA=",
+  "dhash": "e1f1733670f0e0e5",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Banteai Kdei",
+  "p": "345dc63615c0af9b39af997dc9fe88ca",
+  "v": "345dc636"
+ },
+ {
+  "id": "AYkp1g8idFiQgAMjXL+am8GJIZhK",
+  "file": "f9897ff5d90013ed.jpg",
+  "taken": "2027-01-01T12:29:58",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADwBQCdASoUABsAPu1irFAppSQisBgIATAdiWMAw3Ws5RiIwkt6TpMxREqcD+uT3O1H7FofxKggAADS8r7whxc+mG5IoTE6876d59CFXzzE2XJZZ3Oax8DHAsGormq/WcW286P+oHDELUOFwnSGW65BiWeVwS4EXbWWspupi8arEd1h53UqxpYyjUj2KxoyZjPdx4XaYcKgPLWXcHTgDXrHyAWa9ZLDc4mfe7qOVaAAAA==",
+  "dhash": "e4e9a8d6d2dac3f2",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Banteai Kdei",
+  "p": "ff1c41a41439bf9369e749da5019c086",
+  "v": "ff1c41a4"
+ },
+ {
+  "id": "AaAV3YPoFTjhYvYa4e9fWU8AgYlX",
+  "file": "6f94514949445077.jpg",
+  "taken": "2027-01-01T12:43:10",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASoUABsAPu1grFAppKQisBgIATAdiUAVHoHeTJNIeWbusbHqbKpJmTeMaKngAP7fhaMmB8RKDqAKbvtcVfGUlU/WQNVIKJT6CGhH5R9WV01K0DE8HWEj4vByUmhGpveBxx8UnqBO5xMNH0cATw6IskB4F0MJ3b1ik54sVaGuOfZAeSiJdbCfcnuCdmiYVAs3BEev1c/Wo82mAhkdv/OuDZa1M7dHXPnhQp1IAA==",
+  "dhash": "919a899914e1f1f6",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Banteai Kdei",
+  "p": "63e343d90a2cfdf473424edab1505d5d",
+  "v": "63e343d9"
+ },
+ {
+  "id": "AXmAqFt0xWFsobuuHsZ4gz4thHgr",
+  "file": "9c20674c404eaae8.jpg",
+  "taken": "2027-01-01T12:44:50",
+  "off": "+07:00",
+  "date": "2027-01-01",
+  "w": 1536,
+  "h": 2048,
+  "lq": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBACdASoUABsAPu1sqlEppaOiqAqpMB2JQBOkJ3Aq6kcS1blzCQt7BkH4Xz6uMAAA/pGlQzegJ158LXg1j1kCFA98ER5k3+dVC1TPwJxPuy5+OwbgG/LQu/AdUAt75hVStDqFkMgDOq3ufYoxbN4WaBwWzeFulHAOoAMaT/fht/oonnPpp4gBhJyYXisCD2OdvCNk0EWEFd6Y+59T6Py2AnZskBm9oqYfijBLDgnqnI3k7GHgAAAA",
+  "dhash": "9092a4d919e1f072",
+  "added": "2027-01-01T06:27Z",
+  "area": [
+   13.4,
+   103.9
+  ],
+  "place": "Banteai Kdei",
+  "p": "65d814a4bb67ba2f9db1842749029ac5",
+  "v": "65d814a4"
  }
 ]
