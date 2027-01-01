@@ -115,8 +115,7 @@
    "firm": "fixed",
    "how": "🚌",
    "first": "2026-12-31",
-   "last": "2027-01-02",
-   "cont": true
+   "last": "2027-01-02"
   },
   {
    "key": "don-det",
@@ -124,7 +123,9 @@
    "place": "Don Det",
    "firm": "fixed",
    "how": "🚐",
-   "m": "2027-01"
+   "first": "2027-01-03",
+   "last": "2027-01-03",
+   "cont": true
   },
   {
    "key": "night-bus-2",
