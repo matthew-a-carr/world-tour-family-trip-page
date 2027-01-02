@@ -59,6 +59,9 @@ def main_mode(found):
     return min(found, key=MAIN.index) if found else None
 
 
+OVERNIGHT = {"Night train": "train", "Night bus": "bus"}  # a night on board is drawn by what we sleep on
+
+
 def _load(name, default):
     try:
         return json.loads((DATA / name).read_text(encoding="utf-8"))
@@ -130,7 +133,7 @@ def build_nodes(route, P, today):
     for s in route["stops"]:
         leg = s["leg"]
         L = P["legs"].get(leg, {})
-        transit = s["place"] in ("Night train", "Night bus")
+        transit = s["place"] in OVERNIGHT
         # a stop after tomorrow has only its month in the repo (sync_inputs.sanitise_route): {"m": "2027-01"}
         when = dict(first=s["first"], last=s["last"]) if "first" in s else dict(m=s["m"])
         town_ok = (
@@ -149,7 +152,7 @@ def build_nodes(route, P, today):
                     cc=L.get("cc"),
                     leg=leg,
                     **when,
-                    mode=main_mode(m),
+                    mode=OVERNIGHT[s["place"]],
                     modes=m,
                 )
             )
@@ -175,7 +178,7 @@ def build_nodes(route, P, today):
             )
             way = s.get("hops") or []
             if way and nodes[-2]["kind"] != "transit" and all(h["to"] in P["stops"] for h in way):
-                nodes[-1]["mode"] = modes(way[-1]["how"])[0]
+                nodes[-1]["end"] = modes(way[-1]["how"])[0]  # the last part's own; `mode` names the whole journey
                 nodes[-1]["via"] = [
                     dict(
                         mode=modes(h["how"])[0],
@@ -341,7 +344,7 @@ def add_km(nodes, trail):
                 if g := GX.leg_geo(at, to, v["mode"], kmc):
                     v["geo"] = g
                 at = to
-            n["km"] += GX.leg_km(at, (n["lat"], n["lon"]), n.get("mode"), kmc)
+            n["km"] += GX.leg_km(at, (n["lat"], n["lon"]), n.get("end", n.get("mode")), kmc)
 
         def town(x):
             return x["kind"] in ("town", "start")
@@ -355,7 +358,7 @@ def add_km(nodes, trail):
                 nodes[i + 1]["geo"] = h2
         elif n["kind"] == "town" and town(p):
             a = (n.get("via") or [p])[-1]
-            g = GX.leg_geo((a["lat"], a["lon"]), (n["lat"], n["lon"]), n.get("mode"), kmc)
+            g = GX.leg_geo((a["lat"], a["lon"]), (n["lat"], n["lon"]), n.get("end", n.get("mode")), kmc)
             if g:
                 n["geo"] = g
         # day trips: per-day trail km (trail.json, from ingest); travel days are skipped

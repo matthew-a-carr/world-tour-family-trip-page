@@ -910,10 +910,10 @@ const way=(a,b,mode,geo,km)=>{const pts=[];
   else if(geo&&geo.length>1){pts.push(a);geo.forEach(q=>pts.push(proj(q[0],q[1])));pts.push(b)}
   else pts.push(a,b);return pts};
 // n.pts: the whole line to a stop. n.parts: one entry per transport on it, as a van to the airport then a flight (n.via: the
-// places we change), each with its own line and icon.
+// places we change), each with its own line and icon; n.end is the last one's transport, n.mode names the whole journey.
 N.forEach((n,i)=>{n.p=proj(n.lat,n.lon);n.i=i;const c=C[n.cc];n.col=c?c[2]:'#8a877f';
   if(!i)return;let a=N[i-1].p,from=N[i-1].name;n.km=(n.km!=null?n.km:hav(N[i-1],n));
-  n.parts=[...(n.via||[]),n].map(v=>{const b=proj(v.lat,v.lon),q={id:v===n?n.id:n.id+'~'+v.name,mode:v.mode,from,to:v.name,pts:way(a,b,v.mode,v.geo,n.km)};a=b;from=v.name;return q});
+  n.parts=[...(n.via||[]),n].map(v=>{const b=proj(v.lat,v.lon),md=v.end||v.mode,q={id:v===n?n.id:n.id+'~'+v.name,mode:md,from,to:v.name,pts:way(a,b,md,v.geo,n.km)};a=b;from=v.name;return q});
   n.pts=n.parts.flatMap(q=>q.pts)});
 // ---------- hero ----------
 const flag=n=>(C[n.cc]||['',''])[1];

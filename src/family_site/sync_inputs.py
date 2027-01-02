@@ -16,7 +16,8 @@ page's own, and a "Getting there" with no emoji at all falls back to words (bus,
 A dated stop with text but no mode found is printed as "MODE?" so the job can report it.
 
 Booked journeys: the project's route.json gives the booked way to a stop (`journey`, from the booking records). Here it
-becomes `booked` on a stop whose beds aren't booked yet, so the map draws it, and `hops` when we change on the way.
+becomes the transport in place of those words, `booked` on a planned stop whose beds aren't booked yet, so the map draws
+it, and `hops` when we change on the way. Only keys of stops on the route are kept, never a name from a booking.
 """
 
 import datetime as dt
@@ -24,7 +25,6 @@ import json
 import re
 import shutil
 import sys
-from itertools import pairwise
 
 from family_site.fm.build import MODES
 from family_site.job import days as job_days
@@ -82,29 +82,16 @@ TRANSIT = ("Night train", "Night bus")
 HOW = {"flight": "✈", "train": "🚆", "bus": "🚌", "van": "🚐", "car": "🚗", "boat": "⛴"}  # a booking's mode -> MODES
 
 
-def _words(text: str) -> str:
-    return " " + " ".join(re.findall(r"\w+", text.casefold())) + " "
-
-
-def hops(stops: list[dict], i: int) -> list[dict]:
-    """The booked way to stop `i` when we change on it: [{how, to}], each `to` the key of a stop on the route, so no
-    other name ever gets out. Empty for one journey, or when a change is somewhere the route never stops (the map then
-    draws the whole way as one)."""
-    journey, out = stops[i].get("journey") or [], []
-    before = stops[i - 1]["place"] if i else ""
-    for a, b in pairwise(journey):
-        ends = [_words(a["to"]), _words(b["from"])]
-        at = [s for s in (*reversed(stops[:i]), *stops[i + 1 :]) if s["place"] not in TRANSIT
-              and any(_words(re.sub(r"\(.*?\)", " ", s["place"])) in e for e in ends)]  # fmt: skip
-        if not at or a["mode"] not in HOW:
-            return []
-        if at[0]["place"] == before:  # a ride to the station or airport of the town we leave
-            out = []
-        else:
-            out.append({"how": HOW[a["mode"]], "to": at[0]["key"]})
-    if not out or journey[-1]["mode"] not in HOW:
-        return []
-    return [*out, {"how": HOW[journey[-1]["mode"]], "to": stops[i]["key"]}]
+def booked_way(stops: list[dict], i: int) -> list[dict]:
+    """The booked way to stop `i`, as the transport of each part and the key of the stop it ends at ("" when the route
+    never stops there): [{how, to}]. Left out: a ride to the station or airport of the town we leave, and after a night
+    train or bus, what that stop already draws."""
+    way = [{"how": HOW.get(p["mode"], ""), "to": p.get("at", "")} for p in stops[i].get("journey") or []]
+    before = stops[i - 1] if i else {"key": "", "place": ""}
+    if before["place"] in TRANSIT:
+        return way[-1:]
+    home = {s["key"] for s in stops if s["place"] == before["place"]}
+    return way[next((n + 1 for n in reversed(range(len(way))) if way[n]["to"] in home), 0) :]
 
 
 MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
@@ -127,7 +114,9 @@ def sanitise_route(route: dict, cut: str | None = None) -> dict:
     cut = cut or cut_day()
     stops, n = [], {}
     for i, s in enumerate(route["stops"]):
-        how = transport(s.get("how") or "")
+        way = booked_way(route["stops"], i)
+        # the booking wins over the words typed in the route
+        how = transport("".join(p["how"] for p in way) or s.get("how") or "")
         if s.get("how") and not how:
             print(f"MODE? {s['key']}: no transport emoji or word in 'Getting there'", file=sys.stderr)
         key = s["key"]
@@ -138,8 +127,10 @@ def sanitise_route(route: dict, cut: str | None = None) -> dict:
         out = {"key": key} | {k: s[k] for k in ("leg", "place", "firm")} | {"how": how}
         if s["firm"] == "planned" and (s.get("journey") or s.get("booked")):
             out["booked"] = True
-        if way := hops(route["stops"], i) or s.get("hops"):
+        if len(way) > 1 and all(p["how"] and p["to"] for p in way):
             out["hops"] = way
+        elif s.get("hops"):
+            out["hops"] = s["hops"]
         first = s.get("first")
         if not first or first > cut:
             out["m"] = (first or s["m"])[:7]
