@@ -153,6 +153,13 @@ Other emoji for the same thing are mapped to the page's own (🚍→🚌, 🚄�
 falls back to words (bus, coach, train, flight, ferry, minibus, taxi, motorbike). A stop with text but no mode prints
 `MODE?`. The route reaches the page twice a day: the 6:41 brief (`--route`) and the 23:03 nightly (full sync).
 
+A stop still to come is on the map once its beds are booked (`firm: fixed`) or its way there is (`booked`, 2 Jan 2027: a
+booked flight was missing because only the beds counted). `booked` comes from the booking records, through `journey` in the
+project's `route.json`. When a booked journey changes at another stop of the route, `hops` holds each part's emoji and the
+key of the stop it goes to, never any other name; the map then draws each part its own way, with its own icon (a van by
+road, then a flight). A change anywhere else is not drawn: the whole way is one line by its main mode (`main_mode`: a
+flight before a train, boat, bus, van, car).
+
 On the map every journey gets its transport icon (11 Dec 2026; before, legs under 70 px on screen had none, so the booked
 Saigon → Phnom Penh bus showed no bus). Icons sit on or just beside their line, clear of town dots, names and other icons;
 short legs get a smaller one; a leg under 26 px on screen shows one only where there is room. There and back between the
