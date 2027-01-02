@@ -62,7 +62,7 @@
   "siem-reap": {
    "lat": 13.36,
    "lon": 103.86,
-   "line": "A circus on New Year's Eve, then New Year's Day at Angkor: sunrise, stone faces, monkeys and trees growing over temples."
+   "line": "A circus on New Year's Eve, sunrise at Angkor on New Year's Day, then a mountain waterfall and a huge reclining Buddha."
   },
   "don-det": {
    "lat": 13.97,
@@ -117,6 +117,12 @@
   "koh-lipe": {
    "lat": 6.49,
    "lon": 99.309,
+   "line": "",
+   "auto": true
+  },
+  "phuket": {
+   "lat": 7.891,
+   "lon": 98.398,
    "line": "",
    "auto": true
   }
