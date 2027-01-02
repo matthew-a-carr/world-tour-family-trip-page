@@ -905,11 +905,16 @@ const whenAt=n=>!been(n)?soon(n):n===cur?U('Now'):n.kind==='country'?mon(n.first
 const W=3600,SC=W/(2*Math.PI),L0=155,TOP=-SC*Math.log(Math.tan(Math.PI/4+70*Math.PI/360));
 const proj=(la,lo)=>{let dl=lo-L0;while(dl>180)dl-=360;while(dl<-180)dl+=360;return[W/2+SC*dl*Math.PI/180,-SC*Math.log(Math.tan(Math.PI/4+la*Math.PI/360))-TOP]};
 const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const way=(a,b,mode,geo,km)=>{const pts=[];
+  if(mode==='flight'||(!mode&&km>1500)){const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;let ux=-dy/len,uy=dx/len;if(uy>0){ux=-ux;uy=-uy}const k=Math.min(len*.18,160),cx=(a[0]+b[0])/2+ux*k,cy=(a[1]+b[1])/2+uy*k;for(let t=0;t<=1.0001;t+=1/40){const u=1-t;pts.push([u*u*a[0]+2*u*t*cx+t*t*b[0],u*u*a[1]+2*u*t*cy+t*t*b[1]])}}
+  else if(geo&&geo.length>1){pts.push(a);geo.forEach(q=>pts.push(proj(q[0],q[1])));pts.push(b)}
+  else pts.push(a,b);return pts};
+// n.pts: the whole line to a stop. n.parts: one entry per transport on it, as a van to the airport then a flight (n.via: the
+// places we change), each with its own line and icon; n.end is the last one's transport, n.mode names the whole journey.
 N.forEach((n,i)=>{n.p=proj(n.lat,n.lon);n.i=i;const c=C[n.cc];n.col=c?c[2]:'#8a877f';
-  if(!i)return;const a=N[i-1].p,b=n.p,pts=[];n.km=(n.km!=null?n.km:hav(N[i-1],n));
-  if(n.mode==='flight'||(!n.mode&&n.km>1500)){const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;let ux=-dy/len,uy=dx/len;if(uy>0){ux=-ux;uy=-uy}const k=Math.min(len*.18,160),cx=(a[0]+b[0])/2+ux*k,cy=(a[1]+b[1])/2+uy*k;for(let t=0;t<=1.0001;t+=1/40){const u=1-t;pts.push([u*u*a[0]+2*u*t*cx+t*t*b[0],u*u*a[1]+2*u*t*cy+t*t*b[1]])}}
-  else if(n.geo&&n.geo.length>1){pts.push(a);n.geo.forEach(q=>pts.push(proj(q[0],q[1])));pts.push(b)}
-  else pts.push(a,b);n.pts=pts});
+  if(!i)return;let a=N[i-1].p,from=N[i-1].name;n.km=(n.km!=null?n.km:hav(N[i-1],n));
+  n.parts=[...(n.via||[]),n].map(v=>{const b=proj(v.lat,v.lon),md=v.end||v.mode,q={id:v===n?n.id:n.id+'~'+v.name,mode:md,from,to:v.name,pts:way(a,b,md,v.geo,n.km)};a=b;from=v.name;return q});
+  n.pts=n.parts.flatMap(q=>q.pts)});
 // ---------- hero ----------
 const flag=n=>(C[n.cc]||['',''])[1];
 const cname=n=>TX((C[n.cc]||[''])[0]);
@@ -1427,19 +1432,19 @@ function draw(){if(!vw)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.
   const free=(q,r,lv)=>q[0]>=r&&q[0]<=vw-r&&q[1]>=60+r&&q[1]<=vh-r&&!put.some(c=>Math.hypot(c.q[0]-q[0],c.q[1]-q[1])<c.r+r)&&(lv>1||!dots.some(d=>Math.hypot(d[0]-q[0],d[1]-q[1])<r+3))&&(lv>0||!boxes.some(o=>hit([q[0]-r,q[1]-r,2*r,2*r],o)));
   const at=(pts,f)=>{const m=f*(pts.length-1),j=Math.min(pts.length-2,Math.floor(m)),u=m-j;return [pts[j][0]+(pts[j+1][0]-pts[j][0])*u,pts[j][1]+(pts[j+1][1]-pts[j][1])*u]};
   const doodle=md=>MDK[md]||md,legs=[];
-  for(let i=1;i<N.length;i++){const n=N[i],pr=N[i-1];if(pr.kind==='transit'||!n.pts||n.pts.length<2)continue;const md=n.mode||(n.km>1500?'flight':null);if(!MODE[md])continue;
-    const sp=n.pts.map(S),a=sp[0],z=sp[sp.length-1],len=Math.hypot(a[0]-z[0],a[1]-z[1]);
+  for(let i=1;i<N.length;i++){const n=N[i],pr=N[i-1];if(pr.kind==='transit')continue;for(const q of n.parts){const md=q.mode||(n.km>1500?'flight':null);if(!MODE[md])continue;
+    const sp=q.pts.map(S),a=sp[0],z=sp[sp.length-1],len=Math.hypot(a[0]-z[0],a[1]-z[1]);
     if(Math.max(a[0],z[0])<0||Math.min(a[0],z[0])>vw||Math.max(a[1],z[1])<60||Math.min(a[1],z[1])>vh)continue;
-    seen.legs.push({id:n.id,len:Math.floor(len),mode:md,firm:n.kind!=='country'});
-    legs.push({n,md,sp,a,z,len,k:doodle(md)+'|'+[pr.name,n.name].sort().join('|')})}
+    seen.legs.push({id:q.id,len:Math.floor(len),mode:md,firm:n.kind!=='country'});
+    legs.push({n,id:q.id,md,sp,a,z,len,k:doodle(md)+'|'+[q.from,q.to].sort().join('|')})}}
   legs.sort((p,q)=>(p.len<26)-(q.len<26)||p.len-q.len);
-  for(const {n,md,sp,a,z,len,k} of legs){
-    if(put.some(c=>c.k===k)){seen.shared.push(n.id);continue}
+  for(const {n,id,md,sp,a,z,len,k} of legs){
+    if(put.some(c=>c.k===k)){seen.shared.push(id);continue}
     const r=len<70?10:13,dx=(z[0]-a[0])/(len||1),dy=(z[1]-a[1])/(len||1),cand=[];
     for(const f of n.kind==='transit'?[1,.75,.5]:[.5,.4,.6,.3,.7,.2,.8]){const q=at(sp,f);cand.push(q);for(const s of [1,-1,2,-2]){const c=[q[0]-dy*(r+7)*s,q[1]+dx*(r+7)*s];c.on=q;c.far=Math.abs(s)>1;cand.push(c)}}
     const near=cand.filter(c=>!c.far),q=near.find(c=>free(c,r,0))||(len>=26?near.find(c=>free(c,r,1))||cand.find(c=>free(c,r,0))||cand.find(c=>free(c,r,2))||cand[0]:cand.find(c=>free(c,r,0)));
-    if(!q){seen.small.push(n.id);continue}
-    put.push({q,r,md,n,k,on:q.on});seen.drawn.push(n.id)}
+    if(!q){seen.small.push(id);continue}
+    put.push({q,r,md,n,k,on:q.on});seen.drawn.push(id)}
   window.__mapIcons=seen;
   ctx.textAlign='center';ctx.textBaseline='middle';
   for(const {q,on,n} of put)if(on){const d=Math.hypot(q[0]-on[0],q[1]-on[1]);ctx.beginPath();ctx.moveTo(on[0],on[1]);ctx.lineTo(q[0]+(on[0]-q[0])*10/d,q[1]+(on[1]-q[1])*10/d);ctx.strokeStyle=K.fut;ctx.lineWidth=1;ctx.globalAlpha=n.i<=prog?.9:.6;ctx.stroke();ctx.globalAlpha=1}

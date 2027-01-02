@@ -14,6 +14,10 @@ Transport (11 Dec, Matt: "make sure it automatically picks this up"): the map's 
 start of the route's "Getting there". Other emoji for the same thing (🚍 🚄 🚕 🛺 🛵 🚢 ...) are mapped to the
 page's own, and a "Getting there" with no emoji at all falls back to words (bus, coach, train, flight, ferry ...).
 A dated stop with text but no mode found is printed as "MODE?" so the job can report it.
+
+Booked journeys: the project's route.json gives the booked way to a stop (`journey`, from the booking records). Here it
+becomes the transport in place of those words, `booked` on a planned stop whose beds aren't booked yet, so the map draws
+it, and `hops` when we change on the way. Only keys of stops on the route are kept, never a name from a booking.
 """
 
 import datetime as dt
@@ -75,6 +79,21 @@ def transport(how: str) -> str:
 
 
 TRANSIT = ("Night train", "Night bus")
+HOW = {"flight": "✈", "train": "🚆", "bus": "🚌", "van": "🚐", "car": "🚗", "boat": "⛴"}  # a booking's mode -> MODES
+
+
+def booked_way(stops: list[dict], i: int) -> list[dict]:
+    """The booked way to stop `i`, as the transport of each part and the key of the stop it ends at ("" when the route
+    never stops there): [{how, to}]. Left out: a ride to the station or airport of the town we leave, and after a night
+    train or bus, what that stop already draws."""
+    way = [{"how": HOW.get(p["mode"], ""), "to": p.get("at", "")} for p in stops[i].get("journey") or []]
+    before = stops[i - 1] if i else {"key": "", "place": ""}
+    if before["place"] in TRANSIT:
+        return way[-1:]
+    home = {s["key"] for s in stops if s["place"] == before["place"]}
+    return way[next((n + 1 for n in reversed(range(len(way))) if way[n]["to"] in home), 0) :]
+
+
 MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 
 
@@ -89,12 +108,15 @@ def sanitise_route(route: dict, cut: str | None = None) -> dict:
     """Each stop keeps only key, leg, place, firm and the transport emoji of 'how', plus its days up to `cut`:
     - a stop that starts after `cut` keeps only its month (`m`), never its days;
     - a stop that runs past `cut` keeps `last` = `cut` and `cont: true` (the day we leave isn't public yet);
+    - `booked` marks a stop we have a ticket to but not every bed yet, `hops` the changes on a booked way there;
     - night trains and buses get keys of their own ("night-train-2"), as the plan's keys name train numbers.
     Safe to run on its own output."""
     cut = cut or cut_day()
     stops, n = [], {}
-    for s in route["stops"]:
-        how = transport(s.get("how") or "")
+    for i, s in enumerate(route["stops"]):
+        way = booked_way(route["stops"], i)
+        # the booking wins over the words typed in the route
+        how = transport("".join(p["how"] for p in way) or s.get("how") or "")
         if s.get("how") and not how:
             print(f"MODE? {s['key']}: no transport emoji or word in 'Getting there'", file=sys.stderr)
         key = s["key"]
@@ -103,6 +125,12 @@ def sanitise_route(route: dict, cut: str | None = None) -> dict:
             n[kind] = n.get(kind, 0) + 1
             key = f"{kind}-{n[kind]}"
         out = {"key": key} | {k: s[k] for k in ("leg", "place", "firm")} | {"how": how}
+        if s["firm"] == "planned" and (s.get("journey") or s.get("booked")):
+            out["booked"] = True
+        if len(way) > 1 and all(p["how"] and p["to"] for p in way):
+            out["hops"] = way
+        elif s.get("hops"):
+            out["hops"] = s["hops"]
         first = s.get("first")
         if not first or first > cut:
             out["m"] = (first or s["m"])[:7]

@@ -50,7 +50,10 @@ def _towns(cc):
 
 def find_town(name, cc):
     towns = _towns(cc)
-    found = [towns[n] for n in {_a(name), _a(re.sub(r"\s*\(.*\)", "", name))} if n in towns]
+    plain = _a(re.sub(r"\s*\(.*\)", "", name))
+    found = [towns[n] for n in {_a(name), plain} if n in towns]
+    if not found:  # "Phuket Old Town" is a part of Phuket that GeoNames doesn't list
+        found = [towns[n] for n in {re.sub(r"\s+old (town|quarter|city)$", "", plain)} if n in towns]
     if not found:
         return None
     _, _, lat, lon, tz = max(found)

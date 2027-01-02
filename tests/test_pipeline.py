@@ -318,3 +318,131 @@ def test_album_sync_looks_again_only_while_icloud_is_preparing_items():
     assert push < again < report, "publish what is ready first, and look again even when another item failed"
     assert steps[again].index("status=$status") < steps[again].index("/dispatches"), "never cancel a sync that waits"
     assert "waiting != 'true'" in steps[report], "one failed run, not one every few minutes while an item waits"
+
+
+def test_an_old_town_is_found_by_its_own_name(monkeypatch):
+    """GeoNames lists Phuket, not "Phuket Old Town"; a stop there still needs its pin. Its own listing wins."""
+    from family_site.fm import places_auto
+
+    towns = {
+        "phuket": (75_000, 0, 7.891, 98.398, "Asia/Bangkok"),
+        "lanta old town": (900, -1, 7.5, 99.1, "Asia/Bangkok"),
+    }
+    towns["lanta"] = (5_000, -2, 7.6, 99.0, "Asia/Bangkok")
+    monkeypatch.setattr(places_auto, "_towns", lambda cc: towns)
+    assert places_auto.find_town("Phuket Old Town", "th")["lat"] == 7.891
+    assert places_auto.find_town("Lanta Old Town", "th")["lat"] == 7.5
+    assert places_auto.find_town("Nowhere Old Town", "th") is None
+
+
+def _trip(**last):
+    """A made-up trip: Aland, Bland, back through Aland to Cland, whose beds aren't booked."""
+    base = dict(leg="L", firm="fixed", how="🚌")
+    stops = [
+        base | dict(key="aland", place="Aland", first="2099-01-01", last="2099-01-03"),
+        base | dict(key="bland", place="Bland", first="2099-01-04", last="2099-01-05"),
+        base | dict(key="cland", place="Cland Old Town", first="2099-01-06", last="2099-01-08", how="🚐✈")
+        | dict(firm="planned") | last,
+    ]  # fmt: skip
+    spot = {"aland": (18.0, 98.0), "bland": (19.0, 98.5), "cland": (8.0, 98.3)}
+    P = {"start": {"lat": 51.0, "lon": 0.0}, "legs": {"L": {"cc": "th", "lat": 15.0, "lon": 100.0}}}
+    P["stops"] = {k: {"lat": a, "lon": b} for k, (a, b) in spot.items()}
+    return {"stops": stops}, P
+
+
+VAN_THEN_FLIGHT = [
+    {"mode": "van", "from": "Bland", "to": "Aland Airport", "at": "aland"},
+    {"mode": "flight", "from": "Aland", "to": "Cland", "at": "cland"},
+]
+
+
+def test_a_booked_flight_is_on_the_map_before_its_bed_is(monkeypatch):
+    """Matt, 2 Jan 2027: the flight to Phuket was booked and the map had neither. A ticket puts the stop on
+    the map, and a journey with a change draws each part by its own mode."""
+    from family_site.fm import build, geo
+
+    raw, P = _trip(journey=VAN_THEN_FLIGHT)
+    route = sanitise_route(raw, cut="2099-01-02")
+    assert sanitise_route(route, cut="2099-01-02") == route
+    assert route["stops"][2] == dict(
+        key="cland", leg="L", place="Cland Old Town", firm="planned", how="🚐✈", booked=True, m="2099-01",
+        hops=[{"how": "🚐", "to": "aland"}, {"how": "✈", "to": "cland"}],
+    )  # fmt: skip
+    n = build.build_nodes(route, P, "2099-01-01")[-1]
+    assert (n["id"], n["mode"], n["end"], n["modes"]) == ("cland", "flight", "flight", ["van", "flight"])
+    assert [(v["mode"], v["name"]) for v in n["via"]] == [("van", "Aland")]
+
+    monkeypatch.setattr(geo, "load_cache", dict)
+    monkeypatch.setattr(geo, "save_cache", lambda c: None)
+    monkeypatch.setattr(geo, "leg_km", lambda a, b, mode, c: {"van": 100, "flight": 1000}.get(mode, 1))
+    monkeypatch.setattr(geo, "leg_geo", lambda a, b, mode, c: [a, b] if mode == "van" else None)
+    nodes = build.build_nodes(route, P, "2099-01-01")
+    build.add_km(nodes, {})
+    assert nodes[-1]["km"] == 1100
+    assert nodes[-1]["via"][0]["geo"] == [(19.0, 98.5), (18.0, 98.0)] and "geo" not in nodes[-1]
+
+
+def test_a_planned_stop_with_no_ticket_stays_off_the_map():
+    from family_site.fm.build import build_nodes
+
+    raw, P = _trip()
+    route = sanitise_route(raw, cut="2099-01-02")
+    assert "booked" not in route["stops"][2] and "hops" not in route["stops"][2]
+    assert [n["id"] for n in build_nodes(route, P, "2099-01-01")][-1] == "bland"
+
+
+@pytest.mark.parametrize(
+    ("first", "how"),
+    [
+        ({"mode": "van", "from": "Bland", "to": "Acme depot", "at": ""}, "🚐✈"),  # a change off the route
+        ({"mode": "car", "from": "Acme", "to": "Bland Airport", "at": "bland"}, "✈"),  # a ride to the airport
+    ],
+)
+def test_a_journey_with_no_change_worth_drawing_is_one_flight(first, how):
+    from family_site.fm.build import build_nodes
+
+    raw, P = _trip(journey=[first, {"mode": "flight", "from": "Zed", "to": "Cland", "at": "cland"}], how="")
+    route = sanitise_route(raw, cut="2099-01-02")
+    assert "Acme" not in json.dumps(route) and "Zed" not in json.dumps(route)
+    assert route["stops"][2]["how"] == how  # the booking, though the route's own words say nothing
+    n = build_nodes(route, P, "2099-01-01")[-1]
+    assert n["id"] == "cland" and n["mode"] == "flight" and "via" not in n
+
+
+def test_a_flight_then_a_van_arrived_by_plane():
+    from family_site.fm.build import build_nodes
+
+    raw, P = _trip(journey=[VAN_THEN_FLIGHT[0] | {"mode": "flight"}, VAN_THEN_FLIGHT[1] | {"mode": "van"}])
+    n = build_nodes(sanitise_route(raw, cut="2099-01-02"), P, "2099-01-01")[-1]
+    assert (n["mode"], n["end"], n["via"][0]["mode"]) == ("flight", "van", "flight")
+
+
+def test_a_rough_stop_with_a_ticket_still_shows_as_its_country():
+    raw, P = _trip(journey=VAN_THEN_FLIGHT, firm="rough")
+    assert "booked" not in sanitise_route(raw, cut="2099-01-02")["stops"][2]
+
+
+def test_a_night_bus_that_ends_on_a_ferry_is_still_a_bus():
+    """And the stop after it is drawn by the ride that follows the bus, which has its own stop."""
+    from family_site.fm.build import build_nodes
+
+    raw, P = _trip(
+        journey=[
+            {"mode": "bus", "from": "Bland", "to": "Zed", "at": ""},
+            {"mode": "train", "from": "Zed", "to": "Cland", "at": "cland"},
+        ]
+    )
+    raw["stops"][1] |= dict(key="acme-7", place="Night bus", how="🚌⛴")
+    route = sanitise_route(raw, cut="2099-01-02")
+    assert route["stops"][2]["how"] == "🚆"
+    bus, town = build_nodes(route, P, "2099-01-01")[-2:]
+    assert (bus["mode"], town["mode"]) == ("bus", "train")
+
+
+@pytest.mark.parametrize(
+    ("how", "main"), [("🚐✈", "flight"), ("🚐🚆", "train"), ("🚐🚌", "bus"), ("🚌", "bus"), ("", None)]
+)
+def test_a_journey_is_named_by_its_main_mode(how, main):
+    from family_site.fm.build import main_mode
+
+    assert main_mode(modes(how)) == main
